@@ -150,7 +150,7 @@ Three free services, none with an end date:
 |---|---|---|
 | Website | Cloudflare Pages | Builds from GitHub: root `frontend`, command `npm run build`, output `out`, variable `NEXT_PUBLIC_API_URL` = the backend's address |
 | Backend | A Linux server with Docker (Oracle Always Free) | `deploy/`: copy `.env.example` to `.env`, fill it in, `docker compose up -d --build` |
-| Database | Neon (Postgres 17) | Its address goes in `deploy/.env` |
+| Database | Neon (Postgres 18) | Its address goes in `deploy/.env` |
 
 On the server only Caddy can be reached, on ports 80 and 443. It gets the HTTPS certificate by itself.
 

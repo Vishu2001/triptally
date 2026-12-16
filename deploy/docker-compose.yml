@@ -60,7 +60,7 @@ services:
   # A copy of the database every night, in deploy/backups.
   backup:
     <<: *defaults
-    image: postgres:17-alpine
+    image: postgres:18-alpine   # at least as new as the database at Neon, or it refuses to copy it
     init: true   # stops at once when asked to
     entrypoint: ["sh", "/backup.sh"]
     environment:
