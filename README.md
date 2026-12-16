@@ -1,0 +1,196 @@
+# TripTally
+
+**What will this trip *really* cost, door to door?**
+
+Plan a trip from your area of Delhi and get an honest per-person cost: the metro or cab to the station, the train/bus/flight, the cab up the hill, hotel rooms, food, local travel and entry tickets, plus a day-by-day plan. Built as a **Next.js** frontend and a layered **Spring Boot** API.
+
+![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?logo=springboot&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B["Browser"] -->|"page :3000"| FE["Next.js frontend"]
+    B -->|"GET /api/catalog<br/>POST /api/plans<br/>POST /api/suggestions :8080"| BE["Spring Boot API"]
+    BE --> ENG["Cost engine<br/>(cheapest cab/room mix,<br/>itinerary builder)"]
+    ENG --> MEM["Live catalog<br/>(in memory)"]
+    MEM --> DB[("Postgres<br/>catalog_version<br/>fares · hotels · sights")]
+    ADM["/admin page"] -->|"PUT /api/admin/catalog<br/>(admin token)"| BE
+```
+
+The browser calls the API directly (CORS allows `localhost:3000`). Prices come from a **deterministic engine**, so every rupee on the bill can be explained line by line.
+
+**Where prices live:** Postgres, one row per *version* of the catalog (a JSONB document with every fare, hotel rate, distance and sight fee, plus the date the prices were checked and a note). The newest row is live; older rows are the history. The API keeps the live version in memory, so plans never wait on a query. On an empty database, `catalog.json` is saved as version 1. Editing prices at `/admin` saves a new version (checked first, so a typo can't break plans) and swaps it in at once; other servers sharing the database pick it up within 5 minutes. The site shows "Prices last checked <date>" from the live version.
+
+**Flight fares (optional, needs `TRAVELPAYOUTS_TOKEN`):** recent non-stop fares from the Travelpayouts Data API are used in two ways.
+
+- *No travel dates:* a daily job (3:30 am India time, or as soon after as the server is on) reads fares for the next few months on every route, takes out what the date itself adds, and keeps the median as the usual fare. A change of more than 40% against the last 7 nights is held until it lasts 3 nights, so a spike never reaches the site. With Docker, new fares go live by themselves once a day; set `FARES_AUTO_APPLY=false` to approve them at `/admin` instead. Either way they're saved as a new catalog version.
+- *Exact dates:* the plan uses the recent fare for those days, fetched on request and kept for an hour. If there's none, the usual fare and the date rules apply.
+- *Longer trips (7+ days, or more days than the place needs):* with dates, flights with one stop are offered when the layover is 45 minutes to 4 hours and the whole trip gets at least ₹500 cheaper per person. The plan starts with direct flights; the traveller switches.
+
+Without a token all of this is off and the catalog's prices are used.
+
+---
+
+## Features
+
+- **Start from your current location:** the browser shares GPS once; the API estimates road km to each station/airport with the haversine formula × 1.3 road factor (no maps API). Locations outside Delhi NCR get a friendly 422. Coordinates are never stored, and share links carry only the nearest area
+- **Train fares for any city:** an Indian Railways fare calculator (telescopic base fare by distance + reservation + superfast + GST, rounded up to ₹5) driven by a fare table in `catalog.json`, calibrated to published fares (within 5%). Trips can start from Delhi NCR or 20 other cities; outside Delhi NCR, trains are priced and other modes are marked "coming soon"
+- **Live results:** once a trip is shown, every change in the form recalculates it, so the form and the result always match
+- **Door-to-door cost, round trip:** home ↔ hub, main journey, last mile, meals on the way, hotel, food, local travel, entry fees, 7% buffer
+- **Compares travel modes:** train vs bus vs flight vs road trip, marks the cheapest and fastest, and says why a mode doesn't work ("needs at least 4 days")
+- **Group-size optimiser:** an unbounded-knapsack search picks the cheapest mix of cabs (sedan / SUV / tempo traveller) and rooms (double / extra bed); a tip appears when one more person would lower everyone's share
+- **Travel styles:** Backpacker · Comfort · Premium · Luxury (train class, hotel, food, cab type)
+- **"My place isn't listed":** visitors type the place they want; each is counted (nothing about the visitor is kept) and listed at `/admin`, most wanted first
+- **"Not sure where?":** ranks destinations by vibe, days and budget
+- **Share link:** the URL holds the whole plan
+
+---
+
+## Project structure
+
+```
+TripTally/
+├── backend/                                   Spring Boot API (Java 21)
+│   └── src/main/java/dev/vishal/triptally/
+│       ├── common/
+│       │   ├── config/        CorsConfig
+│       │   └── exception/     GlobalExceptionHandler (RFC 9457 problem details), UnknownOptionException
+│       ├── catalog/           reference data: zones, hubs, tiers, destinations
+│       │   ├── controller/    GET /api/catalog
+│       │   ├── dto/  mapper/  model/
+│       │   ├── repository/    CatalogRepository, CatalogStore + impl/ (LiveCatalogRepository, PostgresCatalogStore)
+│       │   ├── validation/    CatalogReader: parses and sanity-checks a catalog before it goes live
+│       │   └── service/       CatalogService + impl/
+│       ├── places/            places visitors asked for: public POST, admin list
+│       ├── admin/             price editing API (/api/admin/catalog) + token check
+│       ├── fares/             recent flight fares: Travelpayouts client, spike check, nightly job, exact-date lookup
+│       └── planner/           trip planning
+│           ├── controller/    POST /api/plans, POST /api/suggestions
+│           ├── dto/  mapper/  model/
+│           ├── engine/        CheapestComboCalculator, TravelOptionCalculator, ItineraryBuilder, Money
+│           └── service/       PlannerService + impl/
+│   ├── src/main/resources/catalog/catalog.json   starting prices (saved as version 1 on an empty database)
+│   └── src/main/resources/db/migration/          Flyway: the database tables
+└── frontend/                                  Next.js 16 + TypeScript + Tailwind 4
+    └── src/
+        ├── app/               layout, page, globals.css (design tokens)
+        ├── components/        Planner, PlannerForm, PlanResult, OptionCards, CostBreakdown, Itinerary, Suggestions …
+        └── lib/               api.ts (API client), types.ts (DTO shapes), format.ts
+```
+
+---
+
+## Run it locally
+
+Needs **JDK 21+**, **Node.js 20+** and **Docker Desktop** (for Postgres).
+
+**Option A: everything in Docker** (no JDK or Node needed)
+
+```powershell
+copy .env.example .env    # then set POSTGRES_PASSWORD and ADMIN_TOKEN in .env
+docker compose up --build
+```
+
+Site: http://localhost:3000 · price editor: http://localhost:3000/admin (enter your `ADMIN_TOKEN`) · API: http://localhost:8081.
+Ports taken? Set `WEB_PORT` / `API_PORT` in `.env`.
+
+**Option B: develop with live reload**
+
+**0. Database** (Postgres in Docker, on port 5434)
+
+```powershell
+docker compose up -d db
+```
+
+**1. Backend** (port 8080). Set `ADMIN_TOKEN` to use the price editor, and `DATABASE_PASSWORD` if you changed `POSTGRES_PASSWORD` in `.env`:
+
+```powershell
+cd backend
+$env:ADMIN_TOKEN = "your-admin-token"
+.\mvnw.cmd spring-boot:run
+```
+
+If `JAVA_HOME` points to an older JDK, point it at JDK 21 for that terminal first:
+
+```powershell
+$env:JAVA_HOME = "$HOME\.jdks\openjdk-21.0.2"
+```
+
+**2. Frontend** (port 3000), in a second terminal
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+**Tests** (Docker must be running: they start a throwaway Postgres with Testcontainers)
+
+```powershell
+cd backend
+.\mvnw.cmd test
+```
+
+---
+
+## Put it online
+
+Three free services, none with an end date:
+
+| Part | Where | How |
+|---|---|---|
+| Website | Cloudflare Pages | Builds from GitHub: root `frontend`, command `npm run build`, output `out`, variable `NEXT_PUBLIC_API_URL` = the backend's address |
+| Backend | A Linux server with Docker (Oracle Always Free) | `deploy/`: copy `.env.example` to `.env`, fill it in, `docker compose up -d --build` |
+| Database | Neon (Postgres 17) | Its address goes in `deploy/.env` |
+
+On the server only Caddy can be reached, on ports 80 and 443. It gets the HTTPS certificate by itself.
+
+- **Updates:** every push runs the tests (`.github/workflows/ci.yml`). On `main` the server is then updated, once the four settings listed at the top of that file exist. Cloudflare builds the website by itself.
+- **Backups:** every night into `deploy/backups` on the server, 14 kept. The live data is at Neon, so losing the server loses nothing. How to restore one is in `deploy/backup.sh`.
+- **Is it up?** Point an uptime monitor at `https://<API_DOMAIN>/api/health`. It doesn't wake the database.
+- **Limits:** one address gets 240 requests a minute and 20 place requests an hour. Ten wrong admin tokens lock it out of `/admin` for 15 minutes.
+
+Neon's free plan counts the hours the database is awake, so the backend keeps prices in memory and leaves it asleep most of the day.
+
+---
+
+## Travel dates (optional)
+
+A plan never needs a date: without one it uses the usual prices. Once the traveller adds travel dates in the planner, `DatePricing` adjusts them and the page lists what changed and why:
+
+- **Flights:** how far ahead you book, Friday/Sunday vs midweek, holiday weeks. Each direction is priced for its own day
+- **Buses:** Friday/Sunday and holiday weeks
+- **Hotels:** weekend nights, holiday weeks, off season (outside the destination's best months)
+- **Trains and cabs:** no change, their rates don't depend on the date
+
+These are rules of thumb, not live fares. The percentages and the festival dates are at the top of `planner/engine/DatePricing.java`; add the next year's Holi, Dussehra and Diwali when they're announced.
+
+---
+
+## Keeping prices honest
+
+1. Open `/admin`, enter the admin token.
+2. Pick a destination (or **Everywhere** for food, cabs and train rates), change what's out of date.
+3. Set **Prices checked on** and say what changed, then **Save new prices**. Nothing changed? **Confirm prices** still moves the "last checked" date.
+4. Made a mistake? **History → Make live** brings back any earlier version.
+
+---
+
+## Roadmap
+
+1. **AI layer:** an LLM writes richer, personalised itinerary text from the engine's output; prices always come from the engine
+2. More starting cities and destinations
+
+## Photo credits
+
+- **Destinations** (`frontend/public/scenes`): sources in `frontend/src/components/photos.ts`. The loading scene uses a crop of each (`frontend/public/views/<key>.jpg`, 1100 × 720).
+- **Small round photos** (`frontend/public/photos`), free from [Pexels](https://www.pexels.com/license/): train [29528961](https://www.pexels.com/photo/29528961/), bus [34713168](https://www.pexels.com/photo/34713168/), road trip [4498352](https://www.pexels.com/photo/4498352/), flight [14158322](https://www.pexels.com/photo/14158322/), [29214790](https://www.pexels.com/photo/29214790/), [189293](https://www.pexels.com/photo/189293/), [14904586](https://www.pexels.com/photo/14904586/), [33726144](https://www.pexels.com/photo/33726144/), [32797056](https://www.pexels.com/photo/32797056/), [4246844](https://www.pexels.com/photo/4246844/) and a still from [18983875](https://www.pexels.com/video/18983875/).

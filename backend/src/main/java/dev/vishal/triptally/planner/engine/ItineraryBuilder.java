@@ -1,0 +1,144 @@
+package dev.vishal.triptally.planner.engine;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Component;
+
+import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.SightDay;
+import dev.vishal.triptally.planner.model.ItineraryDay;
+import dev.vishal.triptally.planner.model.PlanEdits;
+import dev.vishal.triptally.planner.model.PlanEdits.ExtraPlace;
+import dev.vishal.triptally.planner.model.ItineraryDay.Type;
+
+/**
+ * Lays out the days: travel day(s) out, sightseeing days from the destination's list,
+ * open days if the trip is longer than the list, travel day(s) back.
+ * The traveller's edits apply on top: removed stops drop out (and their share of the day's fee),
+ * added places go on the day they picked, and an open day with places of its own becomes a sightseeing day.
+ * (Later an LLM can rewrite these into richer text; the structure stays the same.)
+ */
+@Component
+public class ItineraryBuilder {
+
+    /** What the builder needs to know about the journey. */
+    public record Journey(String modeLabel, String fromName, String toName, double hoursOneWay, boolean overnight, int days) {
+    }
+
+    /**
+     * The days, plus what the places in them cost per person.
+     *
+     * @param sightFeePerPerson the recommended places' tickets (before the travel style's multiplier)
+     * @param extras            the traveller's own places, all of which made it into the days
+     */
+    public record Itinerary(List<ItineraryDay> days, double sightFeePerPerson, List<ExtraPlace> extras) {
+
+        public int extrasFeePerPerson() {
+            return extras.stream().mapToInt(ExtraPlace::feePerPerson).sum();
+        }
+    }
+
+    static final String OPEN_DAY = "Open day";
+    static final String OWN_DAY = "Your own day";
+
+    public Itinerary build(Destination dest, Journey j) {
+        return build(dest, j, PlanEdits.NONE);
+    }
+
+    public Itinerary build(Destination dest, Journey j, PlanEdits edits) {
+        double h = Math.round(j.hoursOneWay() * 2) / 2.0;
+        String hours = (h == Math.floor(h) ? String.valueOf((int) h) : String.valueOf(h)) + "h";
+
+        List<Draft> first = new ArrayList<>();
+        if (j.overnight()) {
+            first.add(new Draft("Depart for " + dest.name(), Type.TRAVEL, List.of(
+                    "Leave home for " + j.fromName(),
+                    j.modeLabel() + " towards " + j.toName() + " (~" + hours + " door to door)",
+                    "Night on the move: carry snacks, water & a power bank")));
+            first.add(new Draft("Arrive in " + dest.name(), Type.TRAVEL, List.of(
+                    "Reach " + j.toName() + " and transfer to your hotel", "Check in and rest", "Easy evening walk near the hotel")));
+        } else {
+            first.add(new Draft("Travel to " + dest.name(), Type.TRAVEL, List.of(
+                    "Leave home early for " + j.fromName(),
+                    j.modeLabel() + " to " + j.toName() + " (~" + hours + " door to door)",
+                    "Check in, evening at leisure")));
+        }
+
+        int returnDays = j.overnight() ? 2 : 1;
+        int sightDays = Math.max(0, j.days() - first.size() - returnDays);
+        List<Draft> middle = new ArrayList<>();
+        double fee = 0;
+        int usedSights = 0;
+        for (int i = 0; i < sightDays; i++) {
+            if (i < dest.sights().size()) {
+                SightDay sight = dest.sights().get(i);
+                usedSights++;
+                List<String> kept = sight.items().stream().filter(item -> !edits.skip().contains(item)).toList();
+                // The day's fee covers its stops: dropping one of three stops drops a third of it.
+                fee += (double) sight.feePerPerson() * kept.size() / sight.items().size();
+                middle.add(kept.isEmpty() ? openDay() : new Draft(sight.title(), Type.SIGHT, kept));
+            } else {
+                middle.add(openDay());
+            }
+        }
+
+        List<Draft> last = new ArrayList<>();
+        if (j.overnight()) {
+            last.add(new Draft("Last morning & depart", Type.TRAVEL, List.of(
+                    "Check out after breakfast", "Souvenir shopping", "Evening " + j.modeLabel().toLowerCase() + " back towards Delhi")));
+            last.add(new Draft("Back home", Type.TRAVEL, List.of("Arrive at " + j.fromName(), "Head home")));
+        } else {
+            List<String> items = new ArrayList<>(List.of("Check out after breakfast", j.modeLabel() + " back from " + j.toName(), "Home by night"));
+            if (usedSights < dest.sights().size()) {
+                // A short trip still gets one quick stop on the way out
+                dest.sights().get(usedSights).items().stream().filter(item -> !edits.skip().contains(item)).findFirst()
+                        .ifPresent(stop -> items.add(1, "Quick morning stop: " + stop));
+            }
+            last.add(new Draft("Head home", Type.TRAVEL, items));
+        }
+
+        // The traveller's own places: on the day they picked, or squeezed into the last day if the trip has no free days.
+        for (ExtraPlace place : edits.extras()) {
+            if (middle.isEmpty()) {
+                Draft home = last.getLast();
+                home.items.add(Math.min(1, home.items.size()), "Quick stop: " + place.name());
+                continue;
+            }
+            Draft day = middle.get(Math.min(place.slot(), middle.size() - 1));
+            if (day.type == Type.FREE) {
+                day.title = OWN_DAY;
+                day.type = Type.SIGHT;
+                day.items.clear();
+            }
+            day.items.add(place.name());
+        }
+
+        List<ItineraryDay> days = new ArrayList<>();
+        for (List<Draft> part : List.of(first, middle, last)) {
+            for (Draft d : part) {
+                days.add(new ItineraryDay(days.size() + 1, d.title, d.type, List.copyOf(d.items)));
+            }
+        }
+        return new Itinerary(days, fee, edits.extras());
+    }
+
+    /** A day we have no recommendation for: the traveller can fill it with their own places. */
+    private static Draft openDay() {
+        return new Draft(OPEN_DAY, Type.FREE, List.of(
+                "Add your own places to this day, and the budget updates",
+                "Or take it slow: cafés, local markets, a favourite spot again"));
+    }
+
+    private static final class Draft {
+        String title;
+        Type type;
+        final List<String> items;
+
+        Draft(String title, Type type, List<String> items) {
+            this.title = title;
+            this.type = type;
+            this.items = new ArrayList<>(items);
+        }
+    }
+}

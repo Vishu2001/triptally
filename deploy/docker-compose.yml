@@ -1,0 +1,78 @@
+# TripTally's backend on a server. The website is on Cloudflare Pages and the database on Neon.
+#
+#   First time:      cp .env.example .env, and fill it in
+#   Start / update:  docker compose up -d --build        (in this folder)
+#   Logs:            docker compose logs -f api
+#   Back up now:     docker compose exec backup sh /backup.sh now      (it also runs every night)
+#
+# Only Caddy can be reached from outside. It gets the HTTPS certificate by itself.
+# A missing setting stops the start, with its name. Runs on Intel/AMD and ARM.
+
+name: triptally-server
+
+x-defaults: &defaults
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }   # old logs can't fill the disk
+
+services:
+  caddy:
+    <<: *defaults
+    image: caddy:2-alpine
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set it in .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data   # the certificates: keep, or every restart asks for new ones
+    mem_limit: 128m
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    <<: *defaults
+    build: ../backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set it in .env}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:?set it in .env}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?set it in .env}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set it in .env}
+      TRAVELPAYOUTS_TOKEN: ${TRAVELPAYOUTS_TOKEN:-}
+      FARES_AUTO_APPLY: ${FARES_AUTO_APPLY:-true}
+      APP_ADMIN_TOKEN_MIN_LENGTH: 32
+      SERVER_FORWARD_HEADERS_STRATEGY: native   # the visitor's own address, from Caddy: the rate limit counts per address
+      APP_CORS_ALLOWED_ORIGINS: ${SITE_ORIGIN:?set it in .env}
+      # Neon's free plan counts the hours the database is awake, and it sleeps after 5 quiet minutes.
+      # So: no connections kept open, and no regular look for prices changed by another server (there is none).
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: 0
+      SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT: 60000
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 5
+      APP_CATALOG_REFRESH_EVERY: PT12H
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/liveness"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      start_interval: 2s
+
+  # A copy of the database every night, in deploy/backups.
+  backup:
+    <<: *defaults
+    image: postgres:17-alpine
+    init: true   # stops at once when asked to
+    entrypoint: ["sh", "/backup.sh"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      PGUSER: ${DATABASE_USERNAME}
+      PGPASSWORD: ${DATABASE_PASSWORD}
+      PING_URL: ${BACKUP_PING_URL:-}
+      TZ: Asia/Kolkata
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    mem_limit: 128m
+
+volumes:
+  caddy-data:

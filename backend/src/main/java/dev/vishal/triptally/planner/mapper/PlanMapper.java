@@ -1,0 +1,77 @@
+package dev.vishal.triptally.planner.mapper;
+
+import org.springframework.stereotype.Component;
+
+import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.TravelMode;
+import dev.vishal.triptally.planner.dto.PlanResponse;
+import dev.vishal.triptally.planner.dto.SuggestionResponse;
+import dev.vishal.triptally.planner.model.OneStopOffer;
+import dev.vishal.triptally.planner.model.Suggestion;
+import dev.vishal.triptally.planner.model.TravelOption;
+import dev.vishal.triptally.planner.model.TripPlan;
+import dev.vishal.triptally.planner.model.TripQuery;
+
+/** Domain results → response DTOs (lowercase mode keys, hours rounded to the half hour). */
+@Component
+public class PlanMapper {
+
+    public PlanResponse toResponse(TripPlan plan) {
+        TripQuery q = plan.query();
+        Destination d = q.destination();
+        return new PlanResponse(
+                new PlanResponse.DestinationSummary(d.key(), d.name(), d.state(), d.emoji(), d.bestMonths(), d.idealDays(), d.morePlaces()),
+                q.origin().label(),
+                q.origin().nearestZone(),
+                q.origin().isDelhi() ? null : q.origin().city().key(),
+                q.origin().isDelhi() ? "DEL" : q.origin().city().code(),
+                q.origin().fromLocation(),
+                q.tier().label(),
+                q.people(),
+                q.days(),
+                q.dates() == null ? null : q.dates().start(),
+                q.dates() == null ? null : q.dates().start().plusDays(q.days() - 1),
+                plan.requested() == null ? "any" : plan.requested().key(),
+                plan.options().stream().map(this::toDto).toList(),
+                key(plan.selected()),
+                key(plan.cheapest()),
+                key(plan.fastest()),
+                plan.note(),
+                plan.tip());
+    }
+
+    public SuggestionResponse toResponse(Suggestion s) {
+        Destination d = s.destination();
+        return new SuggestionResponse(d.key(), d.name(), d.emoji(), d.state(), d.bestMonths(), s.score(), s.reasons(),
+                s.cheapest().perPerson(), s.cheapest().total(), s.cheapest().mode().label());
+    }
+
+    private PlanResponse.TravelOptionDto toDto(TravelOption o) {
+        return new PlanResponse.TravelOptionDto(
+                o.mode().key(),
+                o.mode().label(),
+                o.available(),
+                o.reason(),
+                o.total(),
+                o.perPerson(),
+                Math.round(o.hoursOneWay() * 2) / 2.0,
+                Math.round(o.travelHours() * 2) / 2.0,
+                o.nights(),
+                o.overnight(),
+                o.lines().stream().map(l -> new PlanResponse.CostLineDto(l.group(), l.label(), l.detail(), l.amount())).toList(),
+                o.itinerary().stream()
+                        .map(day -> new PlanResponse.ItineraryDayDto(day.day(), day.title(), day.type().name().toLowerCase(), day.items()))
+                        .toList(),
+                o.priceChanges().stream().map(c -> new PlanResponse.PriceChangeDto(c.what(), c.percent(), c.reason())).toList(),
+                toDto(o.oneStop()));
+    }
+
+    private static PlanResponse.OneStopDto toDto(OneStopOffer offer) {
+        return offer == null ? null : new PlanResponse.OneStopDto(offer.savingPerPerson(), offer.chosen(),
+                offer.layovers().stream().map(l -> new PlanResponse.LayoverDto(l.direction(), l.minutes())).toList());
+    }
+
+    private static String key(TravelMode mode) {
+        return mode == null ? null : mode.key();
+    }
+}

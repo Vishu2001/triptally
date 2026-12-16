@@ -1,0 +1,124 @@
+// Shapes of the Spring Boot API's JSON (mirror the backend DTOs in planner/dto and catalog/dto).
+
+export type Mode = "train" | "bus" | "flight" | "cab";
+export type ModeChoice = Mode | "any";
+
+export type Catalog = {
+  zones: { key: string; label: string }[];
+  /** Cities outside Delhi NCR (trains only for now). */
+  cities: { key: string; label: string }[];
+  tiers: { key: string; label: string; hint: string }[];
+  destinations: { key: string; name: string; emoji: string; idealDays: number; minDays: number; recommendedDays: number; modes: Mode[] }[];
+  vibes: string[];
+  /** ISO date ("2026-12-14") the prices were last checked against real ones. */
+  pricesCheckedOn: string;
+  /** The newest automatic check of flight fares, or null. */
+  flightFaresCheckedOn: string | null;
+};
+
+export type CostLine = { group: string; label: string; detail: string; amount: number };
+
+export type ItineraryDay = { day: number; title: string; type: "travel" | "sight" | "free"; items: string[] };
+
+export type TravelOption = {
+  mode: Mode;
+  label: string;
+  available: boolean;
+  reason: string | null;
+  total: number;
+  perPerson: number;
+  /** Door to door: getting to the station or airport, waiting, the journey, and the last mile. */
+  hoursOneWay: number;
+  /** On the train, bus or plane itself (for a cab, the whole drive). */
+  travelHours: number;
+  nights: number;
+  overnight: boolean;
+  lines: CostLine[];
+  itinerary: ItineraryDay[];
+  /** What the travel dates did to the prices; empty without dates. */
+  priceChanges: PriceChange[];
+  /** Cheaper flights with a short layover, offered on longer trips with dates. */
+  oneStop: OneStopOffer | null;
+};
+
+/** savingPerPerson is on the whole trip; chosen = this plan already uses them. */
+export type OneStopOffer = { savingPerPerson: number; chosen: boolean; layovers: { direction: string; minutes: number }[] };
+
+/** percent is against the usual price: 35 = 35% more, -20 = 20% less. */
+export type PriceChange = { what: string; percent: number; reason: string };
+
+export type Plan = {
+  destination: { key: string; name: string; state: string; emoji: string; bestMonths: string; idealDays: number; morePlaces: PlaceIdea[] };
+  from: string;
+  /** Delhi zone for share links (the nearest one when planned from GPS: exact coordinates are never shared). */
+  startZone: string | null;
+  /** City for share links when the trip starts outside Delhi NCR. */
+  startCity: string | null;
+  /** Short code for the boarding pass: DEL, BOM, BLR... */
+  fromCode: string;
+  fromLocation: boolean;
+  tier: string;
+  people: number;
+  days: number;
+  /** First and last day ("2026-12-20"), or null when the plan uses usual prices. */
+  startDate: string | null;
+  endDate: string | null;
+  requestedMode: ModeChoice;
+  options: TravelOption[];
+  selected: Mode | null;
+  cheapest: Mode | null;
+  fastest: Mode | null;
+  note: string | null;
+  tip: string | null;
+};
+
+export type Suggestion = {
+  key: string;
+  name: string;
+  emoji: string;
+  state: string;
+  bestMonths: string;
+  score: number;
+  reasons: string[];
+  perPerson: number;
+  total: number;
+  via: string;
+};
+
+/** Start value meaning "use my GPS location". */
+export const HERE = "here";
+
+/** Start values for other cities look like "city:mumbai", so one dropdown holds areas and cities. */
+export const CITY_PREFIX = "city:";
+
+/** What the form holds. destination "" means "not sure, suggest for me". */
+/** A place worth adding beyond the suggested days, with a typical ticket per person (0 = free). */
+export type PlaceIdea = { name: string; feePerPerson: number };
+
+/** A place the traveller added: which sightseeing day (0 = the first) and its ticket per person. */
+export type ExtraPlace = { name: string; feePerPerson: number; slot: number };
+
+/** The traveller's own changes to the suggested days. */
+export type PlanEdits = { skip: string[]; extras: ExtraPlace[] };
+
+export type TripForm = {
+  /** A Delhi zone key, "city:<key>" for another city, or HERE to start from lat/lng. */
+  zone: string;
+  lat?: number;
+  lng?: number;
+  destination: string;
+  people: number;
+  days: number;
+  tier: string;
+  mode: ModeChoice;
+  vibe: string;
+  budgetPerPerson: string;
+  /** "2026-12-20", or "" for usual prices. */
+  startDate: string;
+  /** Take flights with a stop where they save money. */
+  oneStop: boolean;
+  /** Suggested stops the traveller removed, by their text. */
+  skip: string[];
+  /** Places the traveller added. */
+  extras: ExtraPlace[];
+};

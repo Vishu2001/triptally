@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripTally backend explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111215,#eceef1);--muted:light-dark(#555a63,#a2a7b0);--line:light-dark(#d3d6db,#2f3237);
+  --accent:#ff4f00;
+  --blue:light-dark(#1d4ed8,#7aa2ff);--blue-bg:light-dark(#e6eeff,#18233d);
+  --teal:light-dark(#0f766e,#5eead4);--teal-bg:light-dark(#dcf5f1,#12302c);
+  --yel:light-dark(#7a5a00,#fde68a);--yel-bg:light-dark(#fff4c2,#3a3010);
+  --red:light-dark(#b91c1c,#fca5a5);--red-bg:light-dark(#fde4e4,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:'Geist Mono',ui-monospace,monospace;font-size:.88em}
+html{scroll-padding-top:72px}
+header,section{padding:40px 16px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;color:var(--muted);max-width:68ch}
+nav.scroll{display:flex;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--accent);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.card{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+figure{margin:18px 0 0;background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:500}
+.t-blue{background:var(--blue-bg);color:var(--blue)}.t-teal{background:var(--teal-bg);color:var(--teal)}
+.t-yel{background:var(--yel-bg);color:var(--yel)}.t-red{background:var(--red-bg);color:var(--red)}
+.box{border-radius:14px;padding:16px 18px;margin-top:14px;border-left:6px solid}
+.box p:last-child{margin:0}
+.b-blue{background:var(--blue-bg);border-color:var(--blue)}.b-teal{background:var(--teal-bg);border-color:var(--teal)}
+.b-yel{background:var(--yel-bg);border-color:#e0b100}.b-red{background:var(--red-bg);border-color:var(--red)}
+.box strong.h{display:block;margin-bottom:4px}
+.big{font-size:clamp(54px,9vw,96px);font-weight:700;line-height:1;color:var(--accent)}
+.api{display:flex;flex-direction:column;gap:8px}
+.verb{font:500 13px 'Geist Mono',monospace;padding:2px 8px;border-radius:6px;color:#fff;margin-right:6px}
+.get{background:#0f766e}.post{background:#ff4f00}.health{background:#555a63}
+pre{background:light-dark(#f4f5f7,#121315);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 0;font:13px/1.5 'Geist Mono',monospace}
+.layer{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:12px;margin-top:8px;align-items:start}
+.layer b{font-family:'Geist Mono',monospace;font-size:14px}
+.layer span{color:var(--muted);font-size:15px}
+@media(max-width:600px){.layer{grid-template-columns:1fr;gap:2px}}
+ol.steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--card);display:grid;place-items:center;font-weight:700}
+.bill{margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 90px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row small{display:block;color:var(--muted);font-size:13px}
+.track{height:14px;background:light-dark(#eef0f3,#26292d);border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;font-size:18px}
+.total b{font-size:28px;color:var(--accent)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 80px}.row .track{grid-column:1/-1;order:3}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500;color:var(--muted)}
+td.win{color:var(--accent);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin-top:8px}
+summary{cursor:pointer;padding:14px 16px;font-weight:500;min-height:44px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details>div{padding:0 16px 14px;color:var(--muted)}
+.band{background:var(--card);border-block:1px solid var(--line)}
+footer{padding:30px 16px;color:var(--muted);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>TripTally backend, explained</h1>
+    <p class="lede">A Spring Boot 4.2 API (Java 21) that prices a trip door to door. It has <b>3 APIs</b> of its own, plus 2 health endpoints that Spring adds. Every request follows the same path: controller → service → engine → repository.</p>
+    <figure>
+      <svg viewBox="0 0 1000 300" role="img" aria-label="A planning request flows from the browser through CorsConfig, the controller, the service, the engine and the repository to catalog.json; successes return JSON 200, errors go to GlobalExceptionHandler and return 400">
+        <defs>
+          <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff4f00"/></marker>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+        </defs>
+        <g font-family="Geist, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="14" y="110" width="120" height="70" rx="10"/>
+            <rect x="156" y="110" width="120" height="70" rx="10"/>
+            <rect x="298" y="110" width="120" height="70" rx="10"/>
+            <rect x="440" y="110" width="120" height="70" rx="10"/>
+            <rect x="582" y="110" width="120" height="70" rx="10" stroke="#ff4f00" stroke-width="2.5"/>
+            <rect x="724" y="110" width="120" height="70" rx="10"/>
+            <rect x="866" y="110" width="120" height="70" rx="10" stroke-dasharray="5 4"/>
+            <rect x="330" y="232" width="200" height="50" rx="10" stroke="#dc2626"/>
+          </g>
+          <text x="74" y="140" font-weight="700">Browser</text><text x="74" y="160" font-size="12">Next.js :3000</text>
+          <text x="216" y="140" font-weight="700">CorsConfig</text><text x="216" y="160" font-size="12">allows :3000</text>
+          <text x="358" y="140" font-weight="700">Controller</text><text x="358" y="160" font-size="12">@Valid DTO</text>
+          <text x="500" y="140" font-weight="700">Service</text><text x="500" y="160" font-size="12">rules + picks</text>
+          <text x="642" y="140" font-weight="700">Engine</text><text x="642" y="160" font-size="12">prices the trip</text>
+          <text x="784" y="140" font-weight="700">Repository</text><text x="784" y="160" font-size="12">O(1) lookups</text>
+          <text x="926" y="140" font-weight="700">catalog.json</text><text x="926" y="160" font-size="12">read once</text>
+          <text x="430" y="262" font-weight="700" fill="#dc2626">GlobalExceptionHandler</text>
+          <g stroke="#ff4f00" stroke-width="2" fill="none" marker-end="url(#ao)">
+            <line x1="134" y1="145" x2="154" y2="145"/><line x1="276" y1="145" x2="296" y2="145"/>
+            <line x1="418" y1="145" x2="438" y2="145"/><line x1="560" y1="145" x2="580" y2="145"/>
+            <line x1="702" y1="145" x2="722" y2="145"/>
+          </g>
+          <line x1="864" y1="145" x2="846" y2="145" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ao)"/>
+          <text x="500" y="100" font-size="12" opacity=".7">PlanRequest → TripQuery → TravelOption ×4</text>
+          <path d="M358,110 V56 H74 V108" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#ag)"/>
+          <text x="216" y="48" fill="#0d9488" font-weight="500">200 · PlanResponse JSON</text>
+          <g stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)">
+            <line x1="358" y1="180" x2="380" y2="230"/><line x1="500" y1="180" x2="480" y2="230"/>
+          </g>
+          <path d="M330,257 H74 V182" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#ar)"/>
+          <text x="200" y="250" fill="#dc2626" font-weight="500">400 · ProblemDetail JSON</text>
+          <text x="926" y="200" font-size="12">loaded at startup</text>
+        </g>
+      </svg>
+      <figcaption>Orange is the happy path. The engine (orange box) is where the money is calculated. Red dashed lines: if validation fails in the controller, or the service can't find a zone or destination, the error handler answers with 400 instead.</figcaption>
+    </figure>
+    <div class="legend" aria-label="Colour code">
+      <span class="tag t-blue">Blue = structure</span><span class="tag t-teal">Teal = how it works</span>
+      <span class="tag t-yel">Yellow = remember for interviews</span><span class="tag t-red">Red = trap or bug</span>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#apis">The 3 APIs</a><a href="#layers">Packages</a><a href="#startup">Startup</a><a href="#request">One request</a>
+  <a href="#bill">The bill</a><a href="#knapsack">Cab &amp; room optimiser</a><a href="#rules">Rules</a><a href="#errors">Errors</a><a href="#tests">Tests</a><a href="#quiz">Self-test</a>
+</nav>
+
+<section id="apis">
+  <div class="wrap">
+    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <div class="big">3</div>
+      <div><h2>APIs you wrote, plus 2 free health checks</h2>
+        <p>All three live under <code>/api</code> on port 8080. The browser calls them directly; CORS allows <code>localhost:3000</code>.</p></div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="card api">
+        <h3><span class="verb get">GET</span><code>/api/catalog</code></h3>
+        <p>Everything the form needs for its dropdowns: 7 Delhi zones, 4 comfort tiers, 8 destinations, 8 vibes. No prices.</p>
+        <p style="color:var(--muted);font-size:14px">CatalogController → CatalogService → CatalogRepository</p>
+<pre>{ "zones": [{"key":"south","label":"South Delhi (Saket, Hauz Khas)"}, …],
+  "tiers": [{"key":"budget","label":"Budget","hint":"Sleeper train, metro…"}, …],
+  "destinations": [{"key":"mussoorie","name":"Mussoorie","emoji":"🏔️","idealDays":3}, …],
+  "vibes": ["mountains","beach", …] }</pre>
+      </div>
+      <div class="card api">
+        <h3><span class="verb post">POST</span><code>/api/plans</code></h3>
+        <p>The main one. Prices the trip by <b>all 4 modes</b> (train, bus, flight, cab) in one call, then picks which to show first.</p>
+        <p style="color:var(--muted);font-size:14px">PlannerController → PlannerService → TravelOptionCalculator</p>
+<pre>→ {"zone":"south","destination":"mussoorie",
+   "people":3,"days":3,"tier":"standard","mode":"any"}
+
+← { "options": [ {"mode":"train","total":31180,
+                  "perPerson":10393,"lines":[…],"itinerary":[…]},
+                 …bus, flight, cab ],
+    "selected":"train","cheapest":"train","fastest":"flight",
+    "note":null,
+    "tip":"…with 4 people each person would pay ₹10,197…" }</pre>
+      </div>
+      <div class="card api">
+        <h3><span class="verb post">POST</span><code>/api/suggestions</code></h3>
+        <p>"Not sure where to go?" Scores all 8 destinations by vibe, days and budget, and returns the best 4 with their cheapest price.</p>
+        <p style="color:var(--muted);font-size:14px">PlannerController → PlannerService.suggest()</p>
+<pre>→ {"zone":"central","people":2,"days":3,"tier":"standard",
+   "vibe":"mountains","budgetPerPerson":15000}
+
+← [ {"name":"Nainital","score":7,
+     "reasons":["great for mountains","3 days is enough",
+                "fits your budget"],
+     "perPerson":11877,"via":"Bus"}, … 3 more ]</pre>
+      </div>
+      <div class="card api">
+        <h3><span class="verb health">GET</span><code>/actuator/health</code> · <code>/actuator/info</code></h3>
+        <p>Not written by you: Spring Boot Actuator adds them. <code>application.properties</code> exposes only these two.</p>
+<pre>{"status":"UP","groups":["liveness","readiness"]}</pre>
+        <div class="box b-yel"><strong class="h">Remember</strong><p>Docker, ECS and Kubernetes call <code>/actuator/health</code> to decide whether the app is alive. It's the same pattern as in your portfolio.</p></div>
+      </div>
+    </div>
+    <div class="box b-yel"><strong class="h">Why POST for plans, not GET?</strong><p>The input is a small JSON object with validation rules, and nothing is stored. POST with a body keeps the input typed and validated with <code>@Valid</code>. (GET with query params would also be defensible, since it's safe and repeatable. Be ready to argue either way.)</p></div>
+  </div>
+</section>
+
+<section id="layers" class="band">
+  <div class="wrap">
+    <h2>Packages: two features, one shape</h2>
+    <p>Each feature (<code>catalog</code>, <code>planner</code>) has the same layers as your portfolio's <code>contact</code> feature. Base package: <code>dev.vishal.triptally</code>, 46 Java files.</p>
+    <div class="layer" style="background:var(--blue-bg)"><b>controller/</b><span>HTTP only: route, <code>@Valid</code>, delegate. No logic, no try/catch. <code>CatalogController</code>, <code>PlannerController</code>.</span></div>
+    <div class="layer" style="background:var(--blue-bg)"><b>dto/</b><span>The JSON shapes in and out: <code>PlanRequest</code> (with validation annotations), <code>PlanResponse</code>, <code>SuggestionRequest/Response</code>, <code>CatalogResponse</code>. Java records.</span></div>
+    <div class="layer" style="background:var(--blue-bg)"><b>service/ + impl/</b><span>Interface + implementation. <code>PlannerServiceImpl</code> holds the business rules: look things up, price every mode, choose, add the note and tip.</span></div>
+    <div class="layer" style="background:var(--teal-bg)"><b>engine/</b><span>New compared with the portfolio: the pure calculation code, with no HTTP and no Spring web types. <code>TravelOptionCalculator</code>, <code>CheapestComboCalculator</code>, <code>ItineraryBuilder</code>, <code>Money</code>.</span></div>
+    <div class="layer" style="background:var(--blue-bg)"><b>model/</b><span>Domain objects the logic works with: <code>TripQuery</code>, <code>TravelOption</code>, <code>CostLine</code>, <code>ItineraryDay</code>, <code>TripPlan</code>; catalog side: <code>Destination</code>, <code>Route</code>, <code>ComfortTier</code>, <code>TravelMode</code> (enum)…</span></div>
+    <div class="layer" style="background:var(--blue-bg)"><b>mapper/</b><span>Model → DTO conversion in one place: <code>PlanMapper</code>, <code>CatalogMapper</code> (lowercase mode keys, hours rounded to ½).</span></div>
+    <div class="layer" style="background:var(--blue-bg)"><b>repository/ + impl/</b><span><code>CatalogRepository</code> interface; <code>JsonCatalogRepository</code> reads <code>catalog.json</code>. Swap in MySQL later without touching anything above it.</span></div>
+    <div class="layer" style="background:var(--red-bg)"><b>common/</b><span><code>config/CorsConfig</code>, <code>exception/GlobalExceptionHandler</code>, <code>exception/UnknownOptionException</code>.</span></div>
+    <div class="box b-yel"><strong class="h">Interview line: why model and DTO separately?</strong><p>The API's JSON shape and the internal shape change for different reasons. <code>TravelOption</code> holds a <code>TravelMode</code> enum and exact hours; the DTO sends <code>"train"</code> and 8.5. The mapper is the one place that translates, so renaming a JSON field never touches the engine.</p></div>
+  </div>
+</section>
+
+<section id="startup">
+  <div class="wrap">
+    <h2>What happens when the app starts</h2>
+    <ol class="steps">
+      <li><code>TripTallyApiApplication.main()</code> starts Spring. <code>@SpringBootApplication</code> scans <code>dev.vishal.triptally.**</code> for components.</li>
+      <li>Spring builds <code>JsonCatalogRepository</code>. Its constructor gets the file location from <code>app.catalog.location</code> and Spring's <code>JsonMapper</code> (Jackson 3), then reads the whole <code>catalog.json</code> into a <code>Catalog</code> record.</li>
+      <li>It indexes zones, hubs, tiers and destinations into <code>LinkedHashMap</code>s by key, so every later lookup is O(1) and keeps the file's order for the UI. The log line reads: <i>Catalog loaded: 7 zones, 8 destinations, 4 tiers</i>.</li>
+      <li>Spring builds the engine (<code>CheapestComboCalculator</code>, <code>ItineraryBuilder</code>, <code>TravelOptionCalculator</code>), the services and the controllers, all through <b>constructor injection</b>: no <code>@Autowired</code> fields.</li>
+      <li><code>CorsConfig</code> registers CORS for <code>/api/**</code>. Tomcat listens on <b>8080</b>.</li>
+    </ol>
+    <div class="box b-red"><strong class="h">Trap: a broken catalog.json fails at startup, not at request time</strong><p>If the JSON is malformed, the constructor throws and the app refuses to start. That's on purpose (fail fast), but it means a typo in the data takes the whole API down. Later, a test that loads the catalog in CI would catch it before deploy.</p></div>
+  </div>
+</section>
+
+<section id="request" class="band">
+  <div class="wrap">
+    <h2>One request, step by step: POST /api/plans</h2>
+    <p>3 people, from South Delhi to Mussoorie, 3 days, Standard comfort, "cheapest".</p>
+    <ol class="steps">
+      <li><b>Jackson</b> turns the JSON body into a <code>PlanRequest</code> record. <b>@Valid</b> checks the annotations: <code>people</code> 1–20, <code>days</code> 2–15, <code>mode</code> must match <code>any|train|bus|flight|cab</code>. If anything fails, the code below never runs and you get a 400.</li>
+      <li><code>PlannerController.plan()</code> just calls <code>plannerService.plan(request)</code>.</li>
+      <li><code>PlannerServiceImpl</code> looks up the zone, destination and tier in the repository. An unknown key throws <code>UnknownOptionException</code>, which becomes a 400. Together they form a <code>TripQuery</code>.</li>
+      <li>It calls <code>TravelOptionCalculator.calculate(query, mode)</code> <b>4 times</b>, once per <code>TravelMode</code>. Each call returns a <code>TravelOption</code>: either a full bill, or "unavailable" with a reason.</li>
+      <li>From the available ones: <b>cheapest</b> = lowest total, <b>fastest</b> = fewest hours. <b>selected</b> = the mode you asked for if it works, otherwise the cheapest, with a <b>note</b> explaining why.</li>
+      <li><b>Group-size tip:</b> it prices the selected mode again with people + 1. If each person would save ≥ ₹150, it adds the tip. That's your "3 people pay as much for a cab as 4" idea.</li>
+      <li><code>PlanMapper</code> converts <code>TripPlan</code> to <code>PlanResponse</code>. Jackson writes it as JSON, with status 200.</li>
+    </ol>
+    <div class="box b-teal"><strong class="h">Why return all 4 options at once?</strong><p>The UI switches between train, bus, flight and cab instantly, without another request. Pricing 4 modes is a few microseconds of arithmetic, so it's cheaper than extra round trips.</p></div>
+  </div>
+</section>
+
+<section id="bill">
+  <div class="wrap">
+    <h2>The bill: how ₹31,180 is built</h2>
+    <p><code>TravelOptionCalculator</code> adds one <code>CostLine</code> per cost, round trip. These are the real lines for the example above (train, Standard, 3 people, 2 nights).</p>
+    <div class="card bill" id="billCard"></div>
+    <div class="box b-teal"><strong class="h">The formulas</strong>
+      <p><b>Hours one way</b> = 1h to reach the hub + train 6h + last mile 1.5h = 8.5h.<br>
+      <b>Nights</b> = days − 1 − (2 if overnight) = 3 − 1 = 2.<br>
+      <b>Every travel leg × 2</b> (there and back). <b>Meals on the way</b> = ⌈8.5 ÷ 6⌉ = 2 per way.<br>
+      <b>Buffer</b> = 7% of everything before it: 29,140 × 0.07 ≈ 2,040.<br>
+      <b>Per person</b> = 31,180 ÷ 3 = 10,393.</p></div>
+    <div class="box b-yel"><strong class="h">Remember: deterministic on purpose</strong><p>Every rupee is a line you can explain, so you can unit-test it. The planned AI layer will only rewrite the itinerary text; it will never produce prices. LLMs make up fares.</p></div>
+  </div>
+</section>
+
+<section id="knapsack" class="band">
+  <div class="wrap">
+    <h2>Cab &amp; room optimiser: unbounded knapsack</h2>
+    <p><code>CheapestComboCalculator.cheapest(people, units)</code> finds the cheapest mix of cabs (or rooms, or scooties) that seats everyone. A unit may have spare seats.</p>
+    <div class="box b-teal"><strong class="h">The idea in one line</strong><p><code>best[i] = min over every unit u of best[max(0, i − u.capacity)] + u.cost</code>. Start from <code>best[0] = 0</code> and fill 1, 2, 3… up to the group size. It runs in O(people × unit types).</p></div>
+    <p style="margin-top:14px">Example with local sightseeing cabs: Sedan (4 seats, ₹2,500), SUV (6, ₹3,500), Tempo (12, ₹6,000). The winning choice is in orange.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>People i</th><th>Last = Sedan</th><th>Last = SUV</th><th>Last = Tempo</th><th>best[i]</th><th>Mix</th></tr></thead>
+      <tbody id="dp"></tbody>
+    </table></div>
+    <div class="box b-teal"><strong class="h">Same code, three jobs</strong><p>Rooms: <code>double room</code> (2 people, rate) vs <code>room with extra bed</code> (3 people, rate × 1.3). That's why 3 people get one ₹3,900 room instead of two ₹3,000 rooms (₹6,000). The Luxury style turns the extra bed off. Budget Goa uses the same code for scooties (2 per scooty).</p></div>
+    <div class="box b-yel"><strong class="h">Interview line</strong><p>"Unbounded knapsack, minimising cost with a coverage constraint. Greedy (biggest vehicle first) fails: for 5 people, a greedy Tempo costs ₹6,000 while one SUV costs ₹3,500. The DP table checks every option."</p></div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>The rules in the engine</h2>
+    <div class="grid">
+      <div class="card"><h3>Overnight journeys</h3><p>A trip of <b>≥ 10h</b> door to door uses up a night each way. Goa by train (~29h) with 3 days → 0 nights → "needs at least 4 days".</p></div>
+      <div class="card"><h3>Budget tier is different</h3><p>Home ↔ station by <b>Delhi Metro</b> (₹50 a head), last mile by <b>shared taxi</b>, local travel by shared jeeps or a rented auto or scooty. Other tiers use the cab optimiser.</p></div>
+      <div class="card"><h3>Comfort tier changes everything</h3><p>Train class (SL / 3A / 2A / 1A), hotel, food per day, and <code>cabMultiplier</code> (1, 1, 1.4, 2.5). The Luxury style never takes a bus.</p></div>
+      <div class="card"><h3>Missing routes</h3><p>A mode missing from a destination's <code>routes</code> means "No practical route" (no train to Manali, no bus to Goa). A <code>null</code> fare means that tier isn't offered.</p></div>
+      <div class="card"><h3>Itinerary</h3><p><code>ItineraryBuilder</code>: travel day(s) out → one sightseeing day per <code>SightDay</code> → "Free day" if days run out → travel back. Fees are charged only for the sights actually in your plan.</p></div>
+      <div class="card"><h3>Money in Indian format</h3><p><code>Money.inr(123050)</code> → ₹1,23,050, written by hand.</p></div>
+    </div>
+    <div class="box b-red"><strong class="h">Trap: DecimalFormat can't do lakhs</strong><p>Java's <code>DecimalFormat</code> supports only one grouping size, so the en-IN locale still prints 123,050. Hence the small hand-written loop in <code>Money</code>, with a unit test.</p></div>
+  </div>
+</section>
+
+<section id="errors" class="band">
+  <div class="wrap">
+    <h2>Errors: one handler for everything</h2>
+    <p><code>GlobalExceptionHandler</code> (<code>@RestControllerAdvice</code>) turns exceptions into RFC 9457 <b>ProblemDetail</b> JSON, so controllers never use try/catch.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>What went wrong</th><th>Exception</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>people = 0, mode = "boat"</td><td><code>MethodArgumentNotValidException</code></td><td>400 + one message per field</td></tr>
+        <tr><td>destination = "atlantis"</td><td><code>UnknownOptionException</code></td><td>400 + field name</td></tr>
+        <tr><td>Broken JSON / no body</td><td><code>HttpMessageNotReadableException</code></td><td>400</td></tr>
+        <tr><td>Wrong URL / method</td><td>Spring's own <code>ErrorResponse</code></td><td>404 / 405 (kept)</td></tr>
+        <tr><td>Anything else</td><td><code>Exception</code></td><td>500, details only in the log</td></tr>
+      </tbody>
+    </table></div>
+<pre>POST /api/plans  {"people":0, "mode":"boat", …}
+← 400 {"title":"Invalid request","detail":"Some fields need fixing.",
+       "errors":{"people":"At least 1 person",
+                 "mode":"Mode must be any, train, bus, flight or cab"}}</pre>
+    <div class="box b-yel"><strong class="h">Remember</strong><p>The frontend's <code>api.ts</code> reads <code>errors</code> and <code>detail</code> from this JSON, so the same contract works for the UI and for any other client.</p></div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="wrap">
+    <h2>14 tests, all passing</h2>
+    <div class="grid">
+      <div class="card"><h3>CheapestComboCalculatorTest · 5</h3><p>3 people → 1 sedan; 5 → 1 SUV, not 2 sedans; 10 → ₹6,000; 3 → extra-bed room, 4 → 2 doubles; 0 people → error.</p></div>
+      <div class="card"><h3>MoneyTest · 1</h3><p>₹0, ₹950, ₹31,180, ₹1,23,050, ₹1,23,45,678.</p></div>
+      <div class="card"><h3>PlannerControllerTest · 7</h3><p>Full stack through MockMvc: catalog has 8 destinations; Mussoorie picks train, extra-bed room and the 4-people tip; Goa bus → falls back to train; Goa train in 3 days → flight + "needs 4 days"; 400s for bad fields and unknown places; suggestions within budget.</p></div>
+      <div class="card"><h3>TripTallyApiApplicationTests · 1</h3><p>The Spring context starts, so wiring and catalog loading work.</p></div>
+    </div>
+    <div class="box b-red"><strong class="h">Traps you hit on this machine</strong><p><b>JAVA_HOME = JDK 17</b> → "release version 21 not supported". Use <code>~/.jdks/openjdk-21.0.2</code>.<br><b>IntelliJ sync error</b> (Guice MissingImplementation) → IntelliJ couldn't load the wrapper's Maven 3.10.1. Set Maven home to <i>Bundled</i>, and project SDK + Maven runner JRE to 21.</p></div>
+  </div>
+</section>
+
+<section id="quiz" class="band">
+  <div class="wrap">
+    <h2>Self-test: click to reveal</h2>
+    <details><summary>How many endpoints does the backend expose, and which did you write?</summary><div>5 in total. You wrote 3: GET /api/catalog, POST /api/plans, POST /api/suggestions. Actuator adds /actuator/health and /actuator/info.</div></details>
+    <details><summary>Where does validation happen, and what stops bad data reaching the service?</summary><div>On the PlanRequest record's annotations, triggered by @Valid in the controller. If it fails, Spring throws MethodArgumentNotValidException before the method body runs; the handler returns 400.</div></details>
+    <details><summary>Why is catalog.json read in the repository's constructor?</summary><div>It's small and read-only: load once at startup, index in maps, and serve every request from memory in O(1). It also fails fast if the file is broken.</div></details>
+    <details><summary>5 people, Sedan ₹2,500 (4), SUV ₹3,500 (6). What does the optimiser pick, and why not greedy?</summary><div>1 SUV for ₹3,500. A rule like "fill sedans first" gives 2 sedans (₹5,000), and "biggest first" can pick an oversized tempo. The DP checks every last-unit choice.</div></details>
+    <details><summary>When does a trip lose 2 hotel nights?</summary><div>When the one-way door-to-door time is ≥ 10h (overnight each way): nights = days − 1 − 2.</div></details>
+    <details><summary>How would you move the catalog to MySQL?</summary><div>Add JPA + Flyway, write a JpaCatalogRepository implementing CatalogRepository, and remove @Repository from JsonCatalogRepository. Services, engine and controllers don't change, because they depend on the interface (Dependency Inversion).</div></details>
+    <details><summary>Where would the AI itinerary layer plug in, and what must it never do?</summary><div>After TravelOptionCalculator: a new service takes the TravelOption (lines + itinerary skeleton) and asks an LLM to write richer day text. It must never create or change prices; those stay deterministic.</div></details>
+  </div>
+</section>
+
+<footer>TripTally · backend at <code>backend/src/main/java/dev/vishal/triptally</code> · examples are from the running API on 14 Dec 2026</footer>
+
+<script>
+{
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const C = {get:'#ff4f00', stay:'#7c3aed', food:'#db2777', local:'#2563eb', sight:'#0d9488', buf:'#8a8f98'};
+  const lines = [
+    ['Home ↔ New Delhi Railway Station', '1 sedan · 15 km each way × 2', 600, C.get],
+    ['Train NDLS → Dehradun', '3A · 3 × ₹690 × 2', 4140, C.get],
+    ['Dehradun → Mussoorie', '1 sedan · 35 km × 2', 1400, C.get],
+    ['Meals on the way', '2 meals × ₹300 × 3 people × 2', 3600, C.get],
+    ['3★ hotel', '1 room with extra bed × ₹3,900 × 2 nights', 7800, C.stay],
+    ['Food at destination', '3 × 2 days × ₹1,000', 6000, C.food],
+    ['Sightseeing cab', '1 sedan × ₹2,500 × 2 days', 5000, C.local],
+    ['Entry tickets', '3 × ₹200 (Gun Hill ropeway…)', 600, C.sight],
+    ['Buffer', '7% of ₹29,140', 2040, C.buf],
+  ];
+  const max = Math.max(...lines.map((l) => l[2]));
+  const total = lines.reduce((s, l) => s + l[2], 0);
+  document.getElementById('billCard').innerHTML = lines.map(([label, detail, amt, col]) =>
+    `<div class="row"><div>${esc(label)}<small>${esc(detail)}</small></div>
+      <div class="track"><div class="fill" style="width:${(amt / max) * 100}%;background:${col}"></div></div>
+      <div class="amt">${inr(amt)}</div></div>`).join('') +
+    `<div class="total"><span>Total for 3 people · ${inr(total / 3)} each</span><b>${inr(total)}</b></div>`;
+
+  const units = [['Sedan', 4, 2500], ['SUV', 6, 3500], ['Tempo', 12, 6000]];
+  const best = [0], pick = [null], rows = [];
+  for (let i = 1; i <= 8; i++) {
+    const tries = units.map(([n, cap, cost]) => best[Math.max(0, i - cap)] + cost);
+    const k = tries.indexOf(Math.min(...tries));
+    best[i] = tries[k]; pick[i] = units[k];
+    const mix = {}; for (let j = i; j > 0; j = Math.max(0, j - pick[j][1])) mix[pick[j][0]] = (mix[pick[j][0]] || 0) + 1;
+    rows.push(`<tr><td>${i}</td>${tries.map((t, x) => `<td class="${x === k ? 'win' : ''}">${inr(t)}</td>`).join('')}
+      <td><b>${inr(best[i])}</b></td><td>${Object.entries(mix).map(([n, c]) => c + ' × ' + n).join(' + ')}</td></tr>`);
+  }
+  document.getElementById('dp').innerHTML = rows.join('');
+}
+</script>
+</body>
+</html>

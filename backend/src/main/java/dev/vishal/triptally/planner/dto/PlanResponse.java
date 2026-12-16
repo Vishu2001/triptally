@@ -1,0 +1,76 @@
+package dev.vishal.triptally.planner.dto;
+
+import java.time.LocalDate;
+import java.util.List;
+
+/**
+ * DTO: what POST /api/plans returns. Every travel option is included (available or not),
+ * so the UI can show a comparison and switch between them without another request.
+ *
+ * @param startZone the Delhi zone to put in a share link (the nearest one when planning from GPS), or null
+ * @param startCity the city to put in a share link when starting outside Delhi NCR, or null
+ * @param fromCode  short code for the start, e.g. DEL or BOM
+ * @param startDate the day they leave, or null when the plan uses usual prices
+ * @param endDate   the day they're back home, or null
+ * @param selected  mode to show first; null when no option fits the number of days
+ */
+public record PlanResponse(
+        DestinationSummary destination,
+        String from,
+        String startZone,
+        String startCity,
+        String fromCode,
+        boolean fromLocation,
+        String tier,
+        int people,
+        int days,
+        LocalDate startDate,
+        LocalDate endDate,
+        String requestedMode,
+        List<TravelOptionDto> options,
+        String selected,
+        String cheapest,
+        String fastest,
+        String note,
+        String tip
+) {
+
+    public record DestinationSummary(String key, String name, String state, String emoji, String bestMonths, int idealDays,
+                                     List<dev.vishal.triptally.catalog.model.PlaceIdea> morePlaces) {
+    }
+
+    public record TravelOptionDto(
+            String mode,
+            String label,
+            boolean available,
+            String reason,
+            int total,
+            int perPerson,
+            double hoursOneWay,
+            double travelHours,
+            int nights,
+            boolean overnight,
+            List<CostLineDto> lines,
+            List<ItineraryDayDto> itinerary,
+            List<PriceChangeDto> priceChanges,
+            OneStopDto oneStop
+    ) {
+    }
+
+    /** Cheaper flights with a stop, offered on longer trips (null when there are none). */
+    public record OneStopDto(int savingPerPerson, boolean chosen, List<LayoverDto> layovers) {
+    }
+
+    public record LayoverDto(String direction, int minutes) {
+    }
+
+    /** What the dates did to one price: percent against the usual price, and why. */
+    public record PriceChangeDto(String what, int percent, String reason) {
+    }
+
+    public record CostLineDto(String group, String label, String detail, int amount) {
+    }
+
+    public record ItineraryDayDto(int day, String title, String type, List<String> items) {
+    }
+}

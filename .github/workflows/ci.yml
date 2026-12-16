@@ -1,0 +1,68 @@
+# On every push and pull request: test everything. On main, when that passes, update the server.
+# The website isn't here: Cloudflare Pages builds it from GitHub by itself.
+#
+# Deploying is off until these are set (Settings > Secrets and variables > Actions):
+#   variable SERVER_HOST         the server's address
+#   variable SERVER_USER         e.g. ubuntu
+#   variable SERVER_KNOWN_HOSTS  what `ssh-keyscan <address>` prints, so it can't be sent to a fake server
+#   secret   SERVER_SSH_KEY      a private key made only for this
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: sh mvnw -B -ntp test   # starts its own Postgres in Docker
+        working-directory: backend
+      - run: docker build backend
+      - name: Check the server's HTTPS settings
+        run: docker run --rm -e API_DOMAIN=api.example.com -v ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
+
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: { working-directory: frontend }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env: { CF_PAGES: 1 }   # the same build as on Cloudflare
+
+  deploy:
+    needs: [backend, website]
+    if: github.event_name == 'push' && vars.SERVER_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: server   # one at a time
+    steps:
+      - uses: actions/checkout@v7
+      - name: Send the code and restart
+        env:
+          KEY: ${{ secrets.SERVER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.SERVER_KNOWN_HOSTS }}
+          SERVER: ${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519)
+          # The server's own settings and backups stay as they are.
+          rsync -rlptz --delete --exclude=.env --exclude=backups backend deploy "$SERVER:triptally/"
+          # If the new version doesn't build, the old one keeps running.
+          ssh "$SERVER" 'cd triptally/deploy && docker compose up -d --build --wait && docker image prune -f'

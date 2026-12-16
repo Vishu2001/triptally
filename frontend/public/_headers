@@ -1,0 +1,18 @@
+# For Cloudflare Pages.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
+
+# Photos: browsers keep them for a day.
+/scenes/*
+  Cache-Control: public, max-age=86400
+/views/*
+  Cache-Control: public, max-age=86400
+/photos/*
+  Cache-Control: public, max-age=86400
+
+# The admin page stays out of search engines.
+/admin*
+  X-Robots-Tag: noindex

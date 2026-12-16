@@ -1,0 +1,380 @@
+package dev.vishal.triptally.planner.controller;
+
+import static org.hamcrest.Matchers.everyItem;
+import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.lessThanOrEqualTo;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.temporal.TemporalAdjusters;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+
+import dev.vishal.triptally.TestcontainersConfiguration;
+
+/** Full-stack HTTP tests: controller → service → engine → catalog.json, plus error handling. */
+@SpringBootTest
+@Import(TestcontainersConfiguration.class)
+@AutoConfigureMockMvc
+class PlannerControllerTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    private ResultActions postJson(String path, String body) throws Exception {
+        return mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    @Test
+    void catalogListsTheFormOptions() throws Exception {
+        mvc.perform(get("/api/catalog"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.destinations", hasSize(18)))
+                .andExpect(jsonPath("$.tiers[0].key").value("budget"))
+                // the form greys out ways that don't exist: no flights to Shimla
+                .andExpect(jsonPath("$.destinations[?(@.key == 'shimla')].modes").value(
+                        org.hamcrest.Matchers.contains(java.util.List.of("train", "bus", "cab"))));
+    }
+
+    @Test
+    void plansAMussoorieTripAndPicksTheCheapestMode() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"mussoorie","people":3,"days":3,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.destination.name").value("Mussoorie"))
+                .andExpect(jsonPath("$.options", hasSize(4)))
+                .andExpect(jsonPath("$.selected").value("train"))
+                .andExpect(jsonPath("$.cheapest").value("train"))
+                .andExpect(jsonPath("$.fastest").value("flight"))
+                // 3 people share one room with an extra bed
+                .andExpect(jsonPath("$.options[0].lines[?(@.group == 'Stay')].detail").value(
+                        org.hamcrest.Matchers.contains(org.hamcrest.Matchers.startsWith("1 × room with extra bed"))))
+                .andExpect(jsonPath("$.options[0].itinerary", hasSize(3)))
+                // a 4th person makes the shared cab and rooms cheaper per head
+                .andExpect(jsonPath("$.tip").value(org.hamcrest.Matchers.containsString("with 4 people")));
+    }
+
+    @Test
+    void separatesTheFlightItselfFromTheDoorToDoorTime() throws Exception {
+        // Delhi → Varanasi: about 1.5h in the air, but about 3h door to door (airport, check-in, transfer).
+        postJson("/api/plans", """
+                {"zone":"central","destination":"varanasi","people":2,"days":3,"tier":"premium","mode":"flight"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[?(@.mode == 'flight')].travelHours").value(org.hamcrest.Matchers.contains(1.5)))
+                .andExpect(jsonPath("$.options[?(@.mode == 'flight')].hoursOneWay").value(org.hamcrest.Matchers.contains(3.0)));
+    }
+
+    @Test
+    void leavesAnOpenDayWhenTheTripOutlastsTheSuggestions() throws Exception {
+        // Mussoorie has 3 suggested days; 6 days by road = travel, 3 sights, 1 open day, home.
+        postJson("/api/plans", """
+                {"zone":"central","destination":"mussoorie","people":2,"days":6,"tier":"standard","mode":"cab"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[4].title").value(org.hamcrest.Matchers.contains("Open day")))
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[4].type").value(org.hamcrest.Matchers.contains("free")));
+    }
+
+    @Test
+    void putsTheTravellersOwnPlaceOnTheDayTheyPickedAndBillsIt() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"central","destination":"mussoorie","people":2,"days":6,"tier":"standard","mode":"cab",
+                 "extras":[{"name":"Dhanaulti day trip","feePerPerson":300,"slot":3}]}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[4].title").value(org.hamcrest.Matchers.contains("Your own day")))
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[4].items[0]").value(org.hamcrest.Matchers.contains("Dhanaulti day trip")))
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].lines[?(@.label == 'Your own places')].amount").value(org.hamcrest.Matchers.contains(600)));
+    }
+
+    @Test
+    void dropsRemovedStopsAndTheirShareOfTheFee() throws Exception {
+        String all = """
+                {"zone":"central","destination":"mussoorie","people":2,"days":6,"tier":"standard","mode":"cab",
+                 "skip":["Ropeway to Gun Hill for Doon valley views","Stroll Mall Road & Camel's Back Road at sunset","Dinner at a Mall Road café","Company Garden"]}
+                """;
+        postJson("/api/plans", all)
+                .andExpect(status().isOk())
+                // Every stop of day 2 removed: it opens up for the traveller's own places.
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[1].title").value(org.hamcrest.Matchers.contains("Open day")))
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[3].items").value(org.hamcrest.Matchers.contains(
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasItem("Company Garden")))));
+    }
+
+    @Test
+    void offersMorePlacesThatAreNotAlreadyInTheDays() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"central","destination":"mussoorie","people":2,"days":4,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.destination.morePlaces[0].name").value("Dhanaulti & Eco Park"))
+                .andExpect(jsonPath("$.destination.morePlaces[*].feePerPerson").value(everyItem(org.hamcrest.Matchers.greaterThanOrEqualTo(0))))
+                .andExpect(jsonPath("$.destination.morePlaces[*].name").value(org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasItem("Company Garden"))));
+    }
+
+    @Test
+    void recommendsEnoughDaysToSeeEverySuggestedPlace() throws Exception {
+        // Mussoorie: 3 sightseeing days + a travel day each way = 5 (its "ideal" of 3 would skip two of them).
+        mvc.perform(get("/api/catalog"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.destinations[?(@.key == 'mussoorie')].recommendedDays").value(org.hamcrest.Matchers.contains(5)))
+                .andExpect(jsonPath("$.destinations[?(@.key == 'mussoorie')].minDays").value(org.hamcrest.Matchers.contains(2)))
+                .andExpect(jsonPath("$.destinations[*].recommendedDays").value(everyItem(lessThanOrEqualTo(15))));
+    }
+
+    @Test
+    void rejectsAnUnrealisticTicketPrice() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"central","destination":"mussoorie","people":2,"days":4,"tier":"standard","mode":"any",
+                 "extras":[{"name":"Something","feePerPerson":50000,"slot":0}]}
+                """)
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void fallsBackToTheCheapestWhenTheRequestedModeDoesNotExist() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"east","destination":"goa","people":2,"days":5,"tier":"budget","mode":"bus"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.selected").value("train"))
+                .andExpect(jsonPath("$.note").value(org.hamcrest.Matchers.startsWith("Bus doesn't work")));
+    }
+
+    @Test
+    void explainsWhenTheRequestedModeIsTooSlowForTheDays() throws Exception {
+        // The Goa train takes ~29h door to door, so it needs 4+ days; 3 days only works by flight
+        postJson("/api/plans", """
+                {"zone":"east","destination":"goa","people":2,"days":3,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.selected").value("flight"))
+                .andExpect(jsonPath("$.note").value(org.hamcrest.Matchers.containsString("needs at least 4 days")));
+    }
+
+    @Test
+    void rejectsInvalidInputWithFieldErrors() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"mussoorie","people":0,"days":3,"tier":"standard","mode":"boat"}
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.people").value("At least 1 person"))
+                .andExpect(jsonPath("$.errors.mode").exists());
+    }
+
+    @Test
+    void rejectsAnUnknownDestination() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"atlantis","people":2,"days":3,"tier":"standard"}
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.destination").exists());
+    }
+
+    @Test
+    void suggestsMountainTripsWithinBudget() throws Exception {
+        postJson("/api/suggestions", """
+                {"zone":"central","people":2,"days":3,"tier":"standard","vibe":"mountains","budgetPerPerson":15000}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(4)))
+                .andExpect(jsonPath("$[0].reasons[0]").value("great for mountains"))
+                .andExpect(jsonPath("$[*].perPerson", everyItem(greaterThan(0))))
+                .andExpect(jsonPath("$[0:3].perPerson", everyItem(lessThanOrEqualTo(15000))));
+    }
+
+    @Test
+    void plansFromTheTravellersGpsLocation() throws Exception {
+        // Saket, South Delhi
+        postJson("/api/plans", """
+                {"lat":28.5245,"lng":77.2066,"destination":"mussoorie","people":3,"days":3,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.from").value("Your current location (near South Delhi (Saket, Hauz Khas))"))
+                .andExpect(jsonPath("$.startZone").value("south"))
+                .andExpect(jsonPath("$.fromLocation").value(true))
+                // Saket → New Delhi station: ~13 km straight × 1.3 road factor
+                .andExpect(jsonPath("$.options[0].lines[0].detail").value(org.hamcrest.Matchers.endsWith("17 km each way")));
+    }
+
+    @Test
+    void zonePlansReportTheirOwnZoneForShareLinks() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"noida","destination":"agra","people":2,"days":2,"tier":"budget"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.startZone").value("noida"))
+                .andExpect(jsonPath("$.fromLocation").value(false));
+    }
+
+    @Test
+    void refusesLocationsFarFromEveryCity() throws Exception {
+        // Leh: the nearest city we know (Amritsar) is ~375 km away
+        postJson("/api/plans", """
+                {"lat":34.1526,"lng":77.5771,"destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.title").value("Outside service area"))
+                .andExpect(jsonPath("$.errors.location").value(org.hamcrest.Matchers.containsString("Amritsar")));
+    }
+
+    @Test
+    void plansATrainTripFromAnotherCity() throws Exception {
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.from").value("Mumbai"))
+                .andExpect(jsonPath("$.startCity").value("mumbai"))
+                .andExpect(jsonPath("$.startZone").doesNotExist())
+                .andExpect(jsonPath("$.fromCode").value("BOM"))
+                .andExpect(jsonPath("$.selected").value("train"))
+                .andExpect(jsonPath("$.options[0].lines[1].label").value("Train: Mumbai CSMT → Madgaon"))
+                .andExpect(jsonPath("$.options[0].lines[1].detail").value(org.hamcrest.Matchers.containsString("(estimated)")))
+                .andExpect(jsonPath("$.options[1].available").value(false))
+                .andExpect(jsonPath("$.options[1].reason").value("Coming soon from Mumbai: trains only for now"));
+    }
+
+    @Test
+    void gpsNearACityStartsFromThatCity() throws Exception {
+        // Bandra, Mumbai
+        postJson("/api/plans", """
+                {"lat":19.0596,"lng":72.8295,"destination":"goa","people":2,"days":5,"tier":"budget"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.from").value("Your current location (near Mumbai)"))
+                .andExpect(jsonPath("$.startCity").value("mumbai"))
+                .andExpect(jsonPath("$.fromLocation").value(true));
+    }
+
+    @Test
+    void noTrainWhenYouAreAlreadyThere() throws Exception {
+        postJson("/api/plans", """
+                {"city":"jaipur","destination":"jaipur","people":2,"days":3,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[0].available").value(false))
+                .andExpect(jsonPath("$.options[0].reason").value(org.hamcrest.Matchers.containsString("already close")));
+    }
+
+    @Test
+    void delhiTrainFaresComeFromTheFareTable() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"central","destination":"mussoorie","people":2,"days":3,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.fromCode").value("DEL"))
+                .andExpect(jsonPath("$.options[0].lines[1].detail").value(org.hamcrest.Matchers.containsString("315 km · fare = base")));
+    }
+
+    @Test
+    void rejectsUnknownCities() throws Exception {
+        postJson("/api/plans", """
+                {"city":"atlantis","destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void needsAZoneOrALocation() throws Exception {
+        postJson("/api/plans", """
+                {"destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.start").value("Pick where you're starting from or share your location"));
+    }
+
+    @Test
+    void rejectsImpossibleCoordinates() throws Exception {
+        postJson("/api/plans", """
+                {"lat":128.5,"lng":77.2,"destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.lat").exists());
+    }
+
+    @Test
+    void suggestsFromAGpsLocationToo() throws Exception {
+        postJson("/api/suggestions", """
+                {"lat":28.6315,"lng":77.2167,"people":2,"days":3,"tier":"budget","vibe":"heritage"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].reasons[0]").value("great for heritage"));
+    }
+
+    /** Two months ahead on a Monday, so only the hotel's season can move the prices. */
+    private static LocalDate aMonday() {
+        return LocalDate.now(ZoneId.of("Asia/Kolkata")).plusDays(60).with(TemporalAdjusters.next(DayOfWeek.MONDAY));
+    }
+
+    @Test
+    void withoutADateThePlanUsesUsualPrices() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"central","destination":"goa","people":2,"days":5,"tier":"standard","mode":"flight"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.startDate").doesNotExist())
+                .andExpect(jsonPath("$.options[?(@.mode == 'flight')].priceChanges[*]").isEmpty())
+                // ₹6,000 a seat in the catalog × 2 people × both ways
+                .andExpect(jsonPath("$.options[?(@.mode == 'flight')].lines[1].amount").value(org.hamcrest.Matchers.contains(24000)));
+    }
+
+    @Test
+    void aDateExplainsWhatItDidToEachPrice() throws Exception {
+        LocalDate start = aMonday();
+        postJson("/api/plans", """
+                {"zone":"central","destination":"goa","people":2,"days":5,"tier":"standard","mode":"flight","startDate":"%s"}
+                """.formatted(start))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.startDate").value(start.toString()))
+                .andExpect(jsonPath("$.endDate").value(start.plusDays(4).toString()))
+                .andExpect(jsonPath("$.options[?(@.mode == 'flight')].priceChanges[*].what").value(
+                        org.hamcrest.Matchers.contains("Flight there", "Flight back", "Hotel")))
+                // Train fares are fixed
+                .andExpect(jsonPath("$.options[?(@.mode == 'train')].priceChanges[0].percent").value(org.hamcrest.Matchers.contains(0)));
+    }
+
+    @Test
+    void aFlightTomorrowCostsMoreThanTheUsualFare() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"central","destination":"goa","people":2,"days":5,"tier":"standard","mode":"flight","startDate":"%s"}
+                """.formatted(LocalDate.now(ZoneId.of("Asia/Kolkata")).plusDays(1)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[?(@.mode == 'flight')].lines[1].amount").value(org.hamcrest.Matchers.contains(greaterThan(24000))));
+    }
+
+    @Test
+    void rejectsDatesThatCantBePlanned() throws Exception {
+        for (LocalDate day : new LocalDate[]{LocalDate.now().minusDays(2), LocalDate.now().plusYears(1).plusDays(2)}) {
+            postJson("/api/plans", """
+                    {"zone":"central","destination":"goa","people":2,"days":5,"tier":"standard","startDate":"%s"}
+                    """.formatted(day))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errors.startDateInRange").value("Pick a start date between today and a year from now"));
+        }
+    }
+
+    @Test
+    void suggestionsTakeADateToo() throws Exception {
+        postJson("/api/suggestions", """
+                {"zone":"central","people":2,"days":4,"tier":"standard","vibe":"beach","startDate":"%s"}
+                """.formatted(aMonday()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].perPerson").value(greaterThan(0)));
+    }
+}

@@ -1,0 +1,297 @@
+package dev.vishal.triptally.fares;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+
+import com.sun.net.httpserver.HttpServer;
+
+import dev.vishal.triptally.TestcontainersConfiguration;
+import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.TravelMode;
+import dev.vishal.triptally.catalog.repository.CatalogRepository;
+import dev.vishal.triptally.fares.model.Airports;
+import dev.vishal.triptally.fares.service.FlightFareUpdater;
+import dev.vishal.triptally.planner.dto.TripDay;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+/** From the fare source's HTTP answer to the price on a traveller's plan, with a stand-in for the source. */
+@SpringBootTest(properties = {"app.admin.token=test-admin-token", "app.fares.token=test-fares-token",
+        "app.fares.first-look=PT24H", "app.fares.not-before=00:00"})
+@AutoConfigureMockMvc
+@Import(TestcontainersConfiguration.class)
+class FlightFaresEndToEndTest {
+
+    /** What the stand-in answers: a flat fare for every day, in this currency. */
+    private static volatile int fare;
+    /** The cheapest ticket when stops are allowed: one stop, with this layover. */
+    private static volatile int stopFare;
+    private static volatile int layover;
+    private static volatile String currency;
+    private static volatile String lastToken;
+    private static volatile String lastQuery;
+    private static final HttpServer SOURCE = startSource();
+
+    @Autowired
+    MockMvc mvc;
+    @Autowired
+    JsonMapper json;
+    @Autowired
+    JdbcClient jdbc;
+    @Autowired
+    CatalogRepository catalog;
+    @Autowired
+    FlightFareUpdater updater;
+
+    private static HttpServer startSource() {
+        try {
+            HttpServer server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+            server.createContext("/aviasales/v3/grouped_prices", exchange -> {
+                lastToken = exchange.getRequestHeaders().getFirst("X-Access-Token");
+                lastQuery = exchange.getRequestURI().getQuery();
+                Map<String, String> q = Arrays.stream(exchange.getRequestURI().getQuery().split("&"))
+                        .map(p -> p.split("=")).collect(Collectors.toMap(p -> p[0], p -> p[1]));
+                YearMonth month = YearMonth.parse(q.get("departure_at"));
+                boolean direct = q.get("direct").equals("true");
+                String ticket = direct ? "{\"price\":%d,\"transfers\":0,\"duration\":160,\"duration_to\":160}".formatted(fare)
+                        : "{\"price\":%d,\"transfers\":1,\"duration\":%d,\"duration_to\":190}".formatted(stopFare, 190 + layover);
+                String days = IntStream.rangeClosed(1, month.lengthOfMonth())
+                        .mapToObj(d -> "\"%s\":%s".formatted(month.atDay(d), ticket))
+                        .collect(Collectors.joining(","));
+                byte[] body = "{\"success\":true,\"currency\":\"%s\",\"data\":{%s}}".formatted(currency, days).getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, body.length);
+                exchange.getResponseBody().write(body);
+                exchange.close();
+            });
+            server.start();
+            return server;
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @DynamicPropertySource
+    static void source(DynamicPropertyRegistry registry) {
+        registry.add("app.fares.url", () -> "http://localhost:" + SOURCE.getAddress().getPort());
+    }
+
+    @AfterAll
+    static void stop() {
+        SOURCE.stop(0);
+    }
+
+    @BeforeEach
+    void startClean() throws Exception {
+        currency = "inr";
+        jdbc.sql("delete from flight_fare_check").update();
+        mvc.perform(admin(post("/api/admin/catalog/versions/1/restore"))).andExpect(status().isOk());
+    }
+
+    private static MockHttpServletRequestBuilder admin(MockHttpServletRequestBuilder request) {
+        return request.header(HttpHeaders.AUTHORIZATION, "Bearer test-admin-token");
+    }
+
+    private JsonNode body(MockHttpServletRequestBuilder request) throws Exception {
+        return json.readTree(mvc.perform(request).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8));
+    }
+
+    private JsonNode route(JsonNode view, String destination) {
+        for (JsonNode r : view.get("routes")) {
+            if (r.get("destination").asString().equals(destination)) {
+                return r;
+            }
+        }
+        throw new AssertionError("No " + destination + " in " + view);
+    }
+
+    private int goaFare(String tier) {
+        return catalog.findDestination("goa").orElseThrow().route(TravelMode.FLIGHT).orElseThrow().fareFor(tier);
+    }
+
+    private JsonNode flight(String destination, String tier, LocalDate start) throws Exception {
+        return flight(destination, tier, start, 4, false);
+    }
+
+    private JsonNode flight(String destination, String tier, LocalDate start, int days, boolean oneStop) throws Exception {
+        JsonNode plan = body(post("/api/plans").contentType(MediaType.APPLICATION_JSON).content("""
+                {"zone":"central","destination":"%s","people":2,"days":%d,"tier":"%s","mode":"flight","startDate":"%s","oneStop":%s}"""
+                .formatted(destination, days, tier, start, oneStop)));
+        for (JsonNode option : plan.get("options")) {
+            if (option.get("mode").asString().equals("flight")) {
+                return option;
+            }
+        }
+        throw new AssertionError("No flight");
+    }
+
+    @Test
+    void everyFlightRouteHasAnAirportCode() {
+        assertThat(catalog.findDestinations().stream().filter(d -> d.route(TravelMode.FLIGHT).isPresent()).map(Destination::key))
+                .allSatisfy(key -> assertThat(Airports.of(key)).isPresent());
+    }
+
+    @Test
+    void suggestsFirstAndChangesPricesOnlyWhenApproved() throws Exception {
+        fare = 6500;
+        JsonNode goa = route(body(admin(post("/api/admin/fares/check"))), "goa");
+        assertThat(lastToken).isEqualTo("test-fares-token");
+        assertThat(lastQuery).contains("direct=true", "currency=inr").doesNotContain("test-fares-token");
+        assertThat(goa.get("current").asInt()).isEqualTo(5000);
+        assertThat(goa.get("status").asString()).isEqualTo("ACCEPTED");
+        assertThat(goa.get("ready").asBoolean()).isTrue();
+        assertThat(goaFare("budget")).isEqualTo(5000); // not live yet
+
+        int found = goa.get("found").asInt();
+        body(admin(post("/api/admin/fares/apply")));
+        assertThat(goaFare("budget")).isEqualTo(found);
+        // Business class keeps its distance: 4 × the cheapest seat, as before.
+        assertThat(goaFare("premium")).isBetween(found * 4 - 100, found * 4 + 100);
+        mvc.perform(admin(get("/api/admin/catalog/versions"))).andExpect(jsonPath("$[0].note", containsString("Flight fares")));
+        mvc.perform(get("/api/catalog")).andExpect(jsonPath("$.pricesCheckedOn").value("2026-12-14"));
+    }
+
+    /** Forgets today's check, in the database and in the updater's memory. */
+    private void startNewDay() {
+        jdbc.sql("delete from flight_fare_run").update();
+        ReflectionTestUtils.setField(updater, "doneOn", null);
+    }
+
+    @Test
+    void checksOnceADayAndTellsVisitorsWhen() throws Exception {
+        startNewDay();
+        mvc.perform(get("/api/catalog")).andExpect(jsonPath("$.flightFaresCheckedOn").doesNotExist());
+
+        currency = "rub"; // nothing usable: the day stays open for another try
+        ReflectionTestUtils.invokeMethod(updater, "daily");
+        currency = "inr";
+        fare = 5100;
+        ReflectionTestUtils.invokeMethod(updater, "daily");
+        mvc.perform(get("/api/catalog")).andExpect(jsonPath("$.flightFaresCheckedOn").value(TripDay.today().toString()));
+
+        fare = 5200; // the second look of the day does nothing
+        ReflectionTestUtils.invokeMethod(updater, "daily");
+        assertThat(jdbc.sql("select count(*) from flight_fare_run").query(Integer.class).single()).isEqualTo(1);
+        JsonNode goa = route(body(admin(get("/api/admin/fares"))), "goa");
+        assertThat(goa.get("found").asInt()).isLessThanOrEqualTo(5100);
+    }
+
+    @Test
+    void automaticUpdatesGoLiveOnceADaySoAnUndoHolds() throws Exception {
+        startNewDay();
+        ReflectionTestUtils.setField(updater, "autoApply", true);
+        try {
+            fare = 6500;
+            ReflectionTestUtils.invokeMethod(updater, "daily");
+            assertThat(goaFare("budget")).isGreaterThan(5000);
+
+            mvc.perform(admin(post("/api/admin/catalog/versions/1/restore"))).andExpect(status().isOk());
+            ReflectionTestUtils.invokeMethod(updater, "daily");
+            assertThat(goaFare("budget")).isEqualTo(5000);
+        } finally {
+            ReflectionTestUtils.setField(updater, "autoApply", false);
+        }
+    }
+
+    @Test
+    void aSpikeIsHeldAndCantBeApplied() throws Exception {
+        fare = 25000;
+        JsonNode goa = route(body(admin(post("/api/admin/fares/check"))), "goa");
+        assertThat(goa.get("status").asString()).isEqualTo("HELD");
+        body(admin(post("/api/admin/fares/apply")));
+        assertThat(goaFare("budget")).isEqualTo(5000);
+    }
+
+    @Test
+    void refusesFaresInAnotherCurrency() throws Exception {
+        fare = 5500;
+        currency = "rub";
+        assertThat(body(admin(post("/api/admin/fares/check"))).get("routes")).isEmpty();
+    }
+
+    @Test
+    void exactDatesUseTheFareSeenForThoseDays() throws Exception {
+        fare = 7000;
+        JsonNode flight = flight("goa", "budget", TripDay.today().plusDays(40));
+        assertThat(flight.get("priceChanges").get(0).get("reason").asString()).isEqualTo("recent fares for this day");
+        assertThat(flight.get("priceChanges").get(0).get("percent").asInt()).isEqualTo(40); // 7,000 against a usual 5,000
+        assertThat(flight.get("lines").toString()).contains("₹7,000 going, ₹7,000 coming back");
+    }
+
+    @Test
+    void exactDatesFallBackToTheRulesWhenTheFareCantBeTrusted() throws Exception {
+        fare = 900; // under 40% of the usual: a mistake, not a bargain
+        JsonNode flight = flight("udaipur", "budget", TripDay.today().plusDays(40));
+        assertThat(flight.get("priceChanges").get(0).get("reason").asString()).isNotEqualTo("recent fares for this day");
+    }
+
+    /** Each test uses its own month, since fares are remembered for an hour. */
+    @Test
+    void aLongTripIsOfferedACheaperFlightWithAStopAndCanTakeIt() throws Exception {
+        fare = 9000;
+        stopFare = 7000;
+        layover = 125;
+        LocalDate start = TripDay.today().plusMonths(4).withDayOfMonth(5);
+        JsonNode direct = flight("goa", "budget", start, 8, false);
+        JsonNode offer = direct.get("oneStop");
+        assertThat(offer.get("chosen").asBoolean()).isFalse();
+        assertThat(offer.get("layovers")).hasSize(2);
+        assertThat(offer.get("layovers").get(0).get("minutes").asInt()).isEqualTo(125);
+
+        JsonNode taken = flight("goa", "budget", start, 8, true);
+        assertThat(taken.get("oneStop").get("chosen").asBoolean()).isTrue();
+        assertThat(taken.get("lines").toString()).contains("₹7,000 going, ₹7,000 coming back · 1 stop going, 2h 05m layover");
+        // The promised saving is what the total really drops by, and the longer journey shows.
+        assertThat(direct.get("perPerson").asInt() - taken.get("perPerson").asInt()).isEqualTo(offer.get("savingPerPerson").asInt());
+        assertThat(taken.get("travelHours").asDouble()).isGreaterThan(direct.get("travelHours").asDouble());
+
+        // Not on a short trip, and not in business class.
+        assertThat(flight("goa", "budget", start, 3, true).get("oneStop").isNull()).isTrue();
+        assertThat(flight("goa", "premium", start, 8, true).get("oneStop").isNull()).isTrue();
+    }
+
+    @Test
+    void neverOffersALongLayover() throws Exception {
+        fare = 9000;
+        stopFare = 5000;
+        layover = 600;
+        JsonNode flight = flight("goa", "budget", TripDay.today().plusMonths(6).withDayOfMonth(5), 8, true);
+        assertThat(flight.get("oneStop").isNull()).isTrue();
+        assertThat(flight.get("lines").toString()).contains("₹9,000 going");
+    }
+
+    @Test
+    void faresNeedTheAdminToken() throws Exception {
+        mvc.perform(get("/api/admin/fares")).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/admin/fares/apply")).andExpect(status().isUnauthorized());
+    }
+}

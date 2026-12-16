@@ -1,0 +1,24 @@
+{$API_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Robots-Tag noindex
+		-Server
+	}
+	# Only the API. Anything else the backend offers stays private.
+	handle /api/* {
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy api:8080
+	}
+	# For uptime monitors: is the server running? Doesn't wake the database.
+	handle /api/health {
+		rewrite * /actuator/health/liveness
+		reverse_proxy api:8080
+	}
+	handle {
+		respond 404
+	}
+}

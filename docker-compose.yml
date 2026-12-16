@@ -1,0 +1,54 @@
+# TripTally on your machine.
+#
+#   Whole site:     docker compose up --build        → http://localhost:3000  (admin: /admin; API on :8081)
+#   Ports taken?    set WEB_PORT / API_PORT in .env (e.g. WEB_PORT=3001)
+#   Database only:  docker compose up -d db          (then run the backend with mvnw and the site with npm run dev)
+#   Stop:           docker compose down              (add -v to also delete the database)
+#
+# Passwords and the admin token come from .env (copy .env.example; .env is never committed).
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: triptally
+      POSTGRES_USER: triptally
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-triptally}
+    ports:
+      - "5434:5432"   # 5434 on your machine: 5432 and 5433 are often taken by a locally installed Postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U triptally -d triptally"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/triptally
+      DATABASE_USERNAME: triptally
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-triptally}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      TRAVELPAYOUTS_TOKEN: ${TRAVELPAYOUTS_TOKEN:-}
+      FARES_AUTO_APPLY: ${FARES_AUTO_APPLY:-true}
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-3000}
+    ports:
+      - "${API_PORT:-8081}:8080"   # 8081 on your machine, so it doesn't clash with other apps on 8080
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:${API_PORT:-8081}   # the browser calls the API directly
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+
+volumes:
+  db-data:

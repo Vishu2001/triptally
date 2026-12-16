@@ -1,0 +1,18 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Database copies
+deploy/backups/
+
+# Build output and dependencies (each app's own .gitignore covers the rest)
+frontend/node_modules/
+frontend/.next/
+backend/target/
+
+# Logs and OS clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
