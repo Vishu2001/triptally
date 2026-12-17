@@ -5,7 +5,7 @@ import { useState } from "react";
 import { TIER_STAYS } from "@/lib/format";
 import { HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
 import MissingPlace from "./MissingPlace";
-import StartPicker from "./StartPicker";
+import StartPicker, { type StartList } from "./StartPicker";
 import TravelDates from "./TravelDates";
 import Icon, { type IconName } from "./Icon";
 
@@ -35,6 +35,7 @@ type Props = {
   catalog: Catalog;
   form: TripForm;
   location: LocationStatus;
+  startList: StartList;
   busy: boolean;
   /** A result is on screen. It follows every change by itself, so the button is only a way down to it on phones. */
   planned: boolean;
@@ -44,12 +45,13 @@ type Props = {
   notice: { mode: Mode; text: string } | null;
   onChange: (form: TripForm) => void;
   onPickZone: (zone: string) => void;
+  onStartList: (list: StartList) => void;
   onSubmit: () => void;
 };
 
 // As few words as possible: one-word labels, and anything optional stays folded until it's wanted.
 // On a laptop the whole form fits beside the result, so every change can be seen taking effect.
-export default function PlannerForm({ catalog, form, location, busy, planned, blocked, notice, onChange, onPickZone, onSubmit }: Props) {
+export default function PlannerForm({ catalog, form, location, startList, busy, planned, blocked, notice, onChange, onPickZone, onStartList, onSubmit }: Props) {
   const set = <K extends keyof TripForm>(key: K, value: TripForm[K]) => onChange({ ...form, [key]: value });
   const dest = catalog.destinations.find((d) => d.key === form.destination);
   const [asking, setAsking] = useState(false);
@@ -68,7 +70,7 @@ export default function PlannerForm({ catalog, form, location, busy, planned, bl
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
         <Place label="From" list>
-          <StartPicker catalog={catalog} value={origin} onPick={onPickZone} />
+          <StartPicker catalog={catalog} value={origin} list={startList} onList={onStartList} onPick={onPickZone} />
           <LocationLine status={location} />
         </Place>
         <Place label="To">

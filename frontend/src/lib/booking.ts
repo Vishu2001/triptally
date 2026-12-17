@@ -16,6 +16,7 @@ const PLACE_CITY: Record<string, string> = {
   "New Jalpaiguri (NJP)": "New Jalpaiguri",
   "Jaipur Sindhi Camp": "Jaipur",
   "Agra Idgah bus stand": "Agra",
+  "Panaji (Goa) bus stand": "Goa",
   // redBus lists McLeod Ganj buses under Dharamshala, 10 km below it.
   "McLeod Ganj bus stand": "Dharamshala",
 };
@@ -53,8 +54,9 @@ export function linkFor(line: CostLine, plan: Plan, option: TravelOption): Booki
       return { photo: "train", what: `Train tickets, ${from} → ${to}`, site: "IRCTC", url: "https://www.irctc.co.in/nget/train-search" };
     }
     if (mode === "Flight") {
-      const q = encodeURIComponent(`Flights from ${startCity(plan)} to ${cityOf(to)}${flightDates(plan, option)}`);
-      return { photo: "flight", what: `Flights, ${startCity(plan)} → ${cityOf(to)}`, site: "Google Flights", url: `https://www.google.com/travel/flights?q=${q}` };
+      // The airport's city, not always the traveller's: from Ludhiana people fly out of Chandigarh.
+      const q = encodeURIComponent(`Flights from ${cityOf(from)} to ${cityOf(to)}${flightDates(plan, option)}`);
+      return { photo: "flight", what: `Flights, ${cityOf(from)} → ${cityOf(to)}`, site: "Google Flights", url: `https://www.google.com/travel/flights?q=${q}` };
     }
     return {
       photo: "bus", what: `Buses, ${startCity(plan)} → ${cityOf(to)}`, site: "redBus",

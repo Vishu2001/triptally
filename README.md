@@ -2,7 +2,7 @@
 
 **What will this trip *really* cost, door to door?**
 
-Plan a trip from your area of Delhi and get an honest per-person cost: the metro or cab to the station, the train/bus/flight, the cab up the hill, hotel rooms, food, local travel and entry tickets, plus a day-by-day plan. Built as a **Next.js** frontend and a layered **Spring Boot** API.
+Plan a trip from 37 cities across India and get an honest per-person cost: the metro or cab to the station, the train/bus/flight, the cab up the hill, hotel rooms, food, local travel and entry tickets, plus a day-by-day plan. Built as a **Next.js** frontend and a layered **Spring Boot** API.
 
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?logo=springboot&logoColor=white)
@@ -40,10 +40,11 @@ Without a token all of this is off and the catalog's prices are used.
 
 ## Features
 
-- **Start from your current location:** the browser shares GPS once; the API estimates road km to each station/airport with the haversine formula × 1.3 road factor (no maps API). Locations outside Delhi NCR get a friendly 422. Coordinates are never stored, and share links carry only the nearest area
-- **Train fares for any city:** an Indian Railways fare calculator (telescopic base fare by distance + reservation + superfast + GST, rounded up to ₹5) driven by a fare table in `catalog.json`, calibrated to published fares (within 5%). Trips can start from Delhi NCR or 36 other cities; outside Delhi NCR, trains are priced and other modes are marked "coming soon"
+- **Start from your current location:** the browser shares GPS once; the API estimates road km to each station/airport with the haversine formula × 1.3 road factor (no maps API). Locations far from every city on the list get a friendly 422. Coordinates are never stored, and share links carry only the nearest area or city
+- **Train fares for any city:** an Indian Railways fare calculator (telescopic base fare by distance + reservation + superfast + GST, rounded up to ₹5) driven by a fare table in `catalog.json`, calibrated to published fares (within 5%). Trips can start from any of the 37 cities
 - **Live results:** once a trip is shown, every change in the form recalculates it, so the form and the result always match
 - **Door-to-door cost, round trip:** home ↔ hub, main journey, last mile, meals on the way, hotel, food, local travel, entry fees, 7% buffer
+- **Every way of travelling from every city:** Delhi's routes are checked by hand. From the other cities, flights use recent fares for that route (or an estimate by distance), and road trips and buses use the real road distance. Estimates say so on the bill. Airports and distances are in `backend/src/main/resources/catalog/places.json`; road distances © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - **Compares travel modes:** train vs bus vs flight vs road trip, marks the cheapest and fastest, and says why a mode doesn't work ("needs at least 4 days")
 - **Group-size optimiser:** an unbounded-knapsack search picks the cheapest mix of cabs (sedan / SUV / tempo traveller) and rooms (double / extra bed); a tip appears when one more person would lower everyone's share
 - **Travel styles:** Backpacker · Comfort · Premium · Luxury (train class, hotel, food, cab type)

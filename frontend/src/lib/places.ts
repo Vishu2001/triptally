@@ -17,7 +17,7 @@ export const PLACES: Record<string, Place> = {
   mussoorie: {
     name: "Mussoorie",
     tips: [
-      "Weekend traffic jams the hill road from Dehradun. Leave Delhi by 5 am, or go midweek.",
+      "Weekend traffic jams the hill road from Dehradun. Start the climb early in the morning, or go midweek.",
       "Walk up to Landour early for quiet lanes and breakfast at Char Dukan.",
       "Evenings turn cold even in summer. Pack a light jacket.",
     ],

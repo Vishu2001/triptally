@@ -71,6 +71,10 @@ export default function PrivacyPage() {
           Like every website, our hosts (Cloudflare and Oracle) receive your IP address when you visit. Our server also keeps it in memory for
           a short time, to stop anyone from flooding the site.
         </p>
+        <p>
+          Road distances come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className={LINK}>OpenStreetMap</a>{" "}
+          and its contributors. We looked them up once, so nothing about you goes there.
+        </p>
         <p>Booking links open other companies&rsquo; websites, which have their own privacy rules.</p>
       </Part>
 

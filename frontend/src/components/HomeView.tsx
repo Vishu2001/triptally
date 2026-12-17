@@ -28,7 +28,7 @@ export default function HomeView() {
         <div className="mx-auto flex min-h-[21rem] max-w-[1480px] flex-col justify-between px-5 pb-26 sm:px-8 lg:min-h-[clamp(28rem,57svh,40rem)] lg:px-10 lg:pb-28">
           <div className="flex items-center justify-between gap-2 pt-4 sm:pt-6">
             <Logo />
-            <span className="whitespace-nowrap rounded-full bg-black/50 px-2 py-1.5 text-[0.6875rem] font-semibold text-white sm:px-3 sm:text-sm">Delhi NCR + 36 cities</span>
+            <span className="whitespace-nowrap rounded-full bg-black/50 px-2 py-1.5 text-[0.6875rem] font-semibold text-white sm:px-3 sm:text-sm">37 cities across India</span>
           </div>
           <div className="flex flex-col justify-between gap-5 pt-8 lg:flex-row lg:items-end lg:gap-8">
             <div>

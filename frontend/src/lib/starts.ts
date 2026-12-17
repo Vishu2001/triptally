@@ -1,16 +1,23 @@
 import { CITY_PREFIX, type Catalog } from "./types";
 
-export type Start = { value: string; label: string };
+/** hidden: only comes up in a search. */
+export type Start = { value: string; label: string; hidden?: boolean };
+
+/** Delhi's centre, which stands for the whole city in the list. */
+const DELHI = "central";
+/** Cities of their own, though the catalog counts them with Delhi. */
+const NEXT_TO_DELHI = ["noida", "gurgaon"];
 
 /**
  * Other things people type for a starting point: old names, stations, and towns close by
  * ("near ...": the same cities "Use my current location" would pick for them).
  */
 const ALSO: Record<string, string[]> = {
-  central: ["New Delhi", "Connaught Place", "Old Delhi", "Chandni Chowk"],
+  central: ["New Delhi", "Central Delhi", "Delhi NCR", "Connaught Place", "Old Delhi", "Chandni Chowk", "Karol Bagh"],
   noida: ["near Greater Noida", "near Ghaziabad"],
   gurgaon: ["Gurgaon", "near Manesar"],
-  south: ["near Faridabad"],
+  south: ["Lajpat Nagar", "near Faridabad"],
+  west: ["Rajouri Garden"],
   [CITY_PREFIX + "mumbai"]: ["Bombay", "near Thane", "near Navi Mumbai"],
   [CITY_PREFIX + "bengaluru"]: ["Bangalore"],
   [CITY_PREFIX + "chennai"]: ["Madras"],
@@ -32,10 +39,15 @@ const ALSO: Record<string, string[]> = {
   [CITY_PREFIX + "thiruvananthapuram"]: ["Trivandrum"],
 };
 
-export const startGroups = (catalog: Catalog): { name: string; starts: Start[] }[] => [
-  { name: "Delhi NCR", starts: catalog.zones.map((z) => ({ value: z.key, label: z.label })) },
-  { name: "Other cities (trains for now)", starts: catalog.cities.map((c) => ({ value: CITY_PREFIX + c.key, label: c.label })) },
-];
+/** Every city, A to Z. Delhi's areas come up when searched for: they make the cab fare to the station more exact. */
+export const starts = (catalog: Catalog): Start[] => [
+  ...catalog.zones.map((z) => ({
+    value: z.key,
+    label: z.key === DELHI ? "Delhi" : z.label,
+    hidden: z.key !== DELHI && !NEXT_TO_DELHI.includes(z.key),
+  })),
+  ...catalog.cities.map((c) => ({ value: CITY_PREFIX + c.key, label: c.label })),
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const plain = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()}`;
 

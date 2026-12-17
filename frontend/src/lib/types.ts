@@ -5,10 +5,10 @@ export type ModeChoice = Mode | "any";
 
 export type Catalog = {
   zones: { key: string; label: string }[];
-  /** Cities outside Delhi NCR (trains only for now). */
-  cities: { key: string; label: string }[];
+  /** Every other city, with the ways to get to each destination from there. */
+  cities: { key: string; label: string; modes: Record<string, Mode[]> }[];
   tiers: { key: string; label: string; hint: string }[];
-  destinations: { key: string; name: string; emoji: string; idealDays: number; minDays: number; recommendedDays: number; modes: Mode[] }[];
+  destinations: { key: string; name: string; emoji: string; idealDays: number; minDays: number; recommendedDays: number; /** From Delhi. */ modes: Mode[] }[];
   vibes: string[];
   /** ISO date ("2026-12-14") the prices were last checked against real ones. */
   pricesCheckedOn: string;
@@ -102,7 +102,7 @@ export type ExtraPlace = { name: string; feePerPerson: number; slot: number };
 export type PlanEdits = { skip: string[]; extras: ExtraPlace[] };
 
 export type TripForm = {
-  /** A Delhi zone key, "city:<key>" for another city, or HERE to start from lat/lng. */
+  /** A Delhi zone key, "city:<key>" for another city, HERE to start from lat/lng, or "" until one is picked. */
   zone: string;
   lat?: number;
   lng?: number;

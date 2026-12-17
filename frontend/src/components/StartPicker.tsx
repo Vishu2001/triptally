@@ -2,49 +2,53 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-import { matchStart, startGroups } from "@/lib/starts";
+import { matchStart, starts } from "@/lib/starts";
 import { HERE, type Catalog } from "@/lib/types";
 import Icon from "./Icon";
 
 const HERE_LABEL = "Use my current location";
 
+/** asked: opened because a trip was asked for before there was a place to start it from. */
+export type StartList = "closed" | "open" | "asked";
+
 // Where the trip starts: a list like any other dropdown, with a box on top to search it.
-export default function StartPicker({ catalog, value, onPick }: { catalog: Catalog; value: string; onPick: (value: string) => void }) {
-  const [open, setOpen] = useState(false);
+export default function StartPicker({ catalog, value, list, onList, onPick }: {
+  catalog: Catalog; value: string; list: StartList; onList: (list: StartList) => void; onPick: (value: string) => void;
+}) {
+  const open = list !== "closed";
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const label = value === HERE ? HERE_LABEL
-    : startGroups(catalog).flatMap((g) => g.starts).find((s) => s.value === value)?.label ?? "Pick a place";
+  const label = value === HERE ? HERE_LABEL : starts(catalog).find((s) => s.value === value)?.label;
 
   useEffect(() => {
     if (!open) return;
-    const outside = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const outside = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) onList("closed"); };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
-  }, [open]);
+  }, [open, onList]);
 
   const close = () => {
-    setOpen(false);
+    onList("closed");
     button.current?.focus({ preventScroll: true });
   };
 
   return (
-    <div ref={box} className="relative"
+    <div ref={box} id="start" className="relative scroll-mt-24"
       // Tabbed on to the next field.
-      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-      <button ref={button} type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`From: ${label}`}
-        onClick={() => setOpen(!open)}
-        onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); setOpen(true); } }}
+      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) onList("closed"); }}>
+      <button ref={button} type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={label ? `From: ${label}` : "From: choose your city"}
+        onClick={() => onList(open ? "closed" : "open")}
+        onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); onList("open"); } }}
         className="entry entry-picker w-full px-3 py-2.5 text-left text-base leading-6 font-semibold text-ink">
-        {label}
+        {label ?? <span className="text-muted">Choose your city</span>}
       </button>
-      {open && <StartList catalog={catalog} value={value} onClose={close} onPick={(v) => { close(); onPick(v); }} />}
+      {open && <Places catalog={catalog} value={value} asked={list === "asked"} onClose={close} onPick={(v) => { close(); onPick(v); }} />}
     </div>
   );
 }
 
-function StartList({ catalog, value, onPick, onClose }: {
-  catalog: Catalog; value: string; onPick: (value: string) => void; onClose: () => void;
+function Places({ catalog, value, asked, onPick, onClose }: {
+  catalog: Catalog; value: string; asked: boolean; onPick: (value: string) => void; onClose: () => void;
 }) {
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
@@ -52,13 +56,16 @@ function StartList({ catalog, value, onPick, onClose }: {
   const [typed, setTyped] = useState("");
   const [active, setActive] = useState(value);
 
-  const groups = startGroups(catalog)
-    .map((g) => ({ name: g.name, starts: g.starts.flatMap((s) => { const also = matchStart(s, typed); return also === null ? [] : [{ ...s, also }]; }) }))
-    .filter((g) => g.starts.length > 0);
-  const found = groups.flatMap((g) => g.starts.map((s) => s.value));
+  const searching = typed.trim() !== "";
+  const matches = starts(catalog).flatMap((s) => {
+    const also = matchStart(s, typed);
+    // One of Delhi's areas stays visible once it's the one picked.
+    return also === null || (s.hidden && !searching && s.value !== value) ? [] : [{ ...s, also }];
+  });
+  const found = matches.map((s) => s.value);
   const nothing = found.length === 0;
   // While searching, the location only comes back when nothing matches: it can still find the nearest city.
-  const values = typed.trim() && !nothing ? found : [HERE, ...found];
+  const values = searching && !nothing ? found : [HERE, ...found];
   const current = values.includes(active) ? active : values[0];
 
   const rowOf = (v: string) => list.current?.querySelector<HTMLElement>(`[data-start="${CSS.escape(v)}"]`);
@@ -98,6 +105,7 @@ function StartList({ catalog, value, onPick, onClose }: {
   return (
     <div role="dialog" aria-label="Where do you start from?" onKeyDown={onKeyDown}
       className="absolute inset-x-0 top-full z-20 mt-1.5 rounded-xl border-[1.5px] border-line bg-field p-2 text-base text-ink shadow-[0_14px_30px_rgb(0_0_0/0.28)]">
+      {asked && <p className="px-2 pt-1 pb-2 font-semibold">First, where are you starting from?</p>}
       <div className="entry flex items-center gap-2 px-3">
         <Icon name="search" className="size-5 text-muted" />
         <input ref={search} type="text" value={typed} onChange={(e) => { setTyped(e.target.value); setActive(""); list.current?.scrollTo(0, 0); }}
@@ -121,12 +129,7 @@ function StartList({ catalog, value, onPick, onClose }: {
             {row(HERE, <span className="flex items-center gap-2"><Icon name="pin" className="size-5 text-hero-accent" />{HERE_LABEL}</span>)}
           </div>
         )}
-        {groups.map((g) => (
-          <div key={g.name} role="group" aria-label={g.name}>
-            <p aria-hidden className="px-3 pt-2.5 pb-1 text-sm font-semibold text-muted">{g.name}</p>
-            {g.starts.map((s) => row(s.value, <>{s.label}{s.also && <span className="font-normal text-muted"> · {s.also}</span>}</>))}
-          </div>
-        ))}
+        {matches.map((s) => row(s.value, <>{s.label}{s.also && <span className="font-normal text-muted"> · {s.also}</span>}</>))}
       </div>
     </div>
   );

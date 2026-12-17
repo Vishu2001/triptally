@@ -17,10 +17,11 @@ import PlannerForm, { type LocationStatus } from "./PlannerForm";
 import Photo from "./Photo";
 import PlanResult from "./PlanResult";
 import StartHere from "./StartHere";
+import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
 
 const DEFAULT_FORM: TripForm = {
-  zone: "central", destination: FIRST_DESTINATION, people: 4, days: 3, tier: "standard", mode: "any", vibe: "", budgetPerPerson: "", startDate: "", oneStop: false, skip: [], extras: [],
+  zone: "", destination: FIRST_DESTINATION, people: 4, days: 3, tier: "standard", mode: "any", vibe: "", budgetPerPerson: "", startDate: "", oneStop: false, skip: [], extras: [],
 };
 
 const MODES: TripForm["mode"][] = ["any", "train", "bus", "flight", "cab"];
@@ -64,7 +65,7 @@ function placeFromUrl(value: string): ExtraPlace | null {
 
 /** The share link holds the plan, with the area or city (never the exact GPS point) as the start. */
 function writeUrl(form: TripForm, plan: Plan) {
-  const start: Record<string, string> = plan.startCity ? { city: plan.startCity } : { zone: plan.startZone ?? DEFAULT_FORM.zone };
+  const start: Record<string, string> = plan.startCity ? { city: plan.startCity } : { zone: plan.startZone ?? "" };
   const q = new URLSearchParams({
     ...start, destination: form.destination, people: String(form.people), days: String(form.days), tier: form.tier, mode: form.mode,
   });
@@ -88,6 +89,9 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [form, setForm] = useState<TripForm>(DEFAULT_FORM);
   const [location, setLocation] = useState<LocationStatus>({ state: "idle" });
+  const [startList, setStartList] = useState<StartList>("closed");
+  // A trip was asked for before its start was picked: it's planned as soon as there is one.
+  const asked = useRef(false);
   const [result, setResult] = useState<Result>(null);
   // The opened days of the day plan. Kept here so they stay open while the plan is recalculated.
   const [openDays, setOpenDays] = useState<number[]>([]);
@@ -176,11 +180,29 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
         const shared = formFromUrl(c);
         if (shared) {
           setForm(shared);
-          run(shared, { fromLink: true });
+          if (shared.zone) run(shared, { fromLink: true });
         }
       })
       .catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load the planner."));
   }, [run]);
+
+  useEffect(() => {
+    if (!asked.current || !form.zone) return;
+    asked.current = false;
+    run(form);
+  }, [form, run]);
+
+  function go(next: TripForm) {
+    if (next.zone) {
+      run(next);
+      return;
+    }
+    asked.current = true;
+    setStartList("asked");
+    requestAnimationFrame(() => document.getElementById("start")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start",
+    }));
+  }
 
   const plan = result?.kind === "plan" ? result.plan : null;
 
@@ -225,7 +247,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     setNotice(null);
     setOpenDays([]);
     setForm(next);
-    run(next);
+    go(next);
   }
 
   const blocked = catalog ? blockedModes(catalog, form, plan) : {};
@@ -236,8 +258,8 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       <section aria-label="Plan your trip" className="trip-tag relative">
         <div className="paper trip-tag-card">
         {catalog ? (
-          <PlannerForm catalog={catalog} form={form} location={location} busy={busy} planned={hasResult && !error} blocked={blocked} notice={notice}
-            onChange={changeForm} onPickZone={pickZone} onSubmit={() => run(form)} />
+          <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult && !error} blocked={blocked} notice={notice}
+            onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => go(form)} />
         ) : (
           <div className="grid min-h-60 place-items-center py-6">{!error && <Waiting text="Getting your planner ready…" />}</div>
         )}

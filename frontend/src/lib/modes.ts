@@ -1,4 +1,4 @@
-import { CITY_PREFIX, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
+import { CITY_PREFIX, HERE, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
 
 const NAME: Record<Mode, string> = { train: "train", bus: "bus", flight: "flight", cab: "road trip" };
 const NONE: Record<Mode, string> = { train: "There's no train to", bus: "There's no bus to", flight: "There are no flights to", cab: "There's no road trip to" };
@@ -11,19 +11,21 @@ export const daysNeeded = (o: TravelOption) => Number(o.reason?.match(/needs at 
 
 /**
  * Why each way of travelling can't be picked for this trip; modes that work aren't in it.
- * Known up front: no route there, or only trains from this city. Once a plan is on screen it also
+ * Known up front: no way there from this city. Once a plan is on screen it also
  * knows which ones need more days.
  */
 export function blockedModes(catalog: Catalog, form: TripForm, plan: Plan | null): Partial<Record<Mode, string>> {
   const dest = catalog.destinations.find((d) => d.key === form.destination);
   const blocked: Partial<Record<Mode, string>> = {};
-  if (form.zone.startsWith(CITY_PREFIX)) {
-    const city = catalog.cities.find((c) => CITY_PREFIX + c.key === form.zone)?.label ?? "this city";
-    for (const m of ALL) if (m !== "train") blocked[m] = `From ${city} we only have trains for now. More is coming.`;
-  }
   if (!dest) return blocked;
+  const city = catalog.cities.find((c) => CITY_PREFIX + c.key === form.zone);
+  // No start yet, or a GPS point: the ways there aren't known before there's a plan.
+  const modes = city ? city.modes?.[dest.key] ?? ALL : form.zone && form.zone !== HERE ? dest.modes : ALL;
   for (const m of ALL) {
-    if (!blocked[m] && !dest.modes.includes(m)) blocked[m] = `${NONE[m]} ${dest.name}. Go by ${list(dest.modes.map((x) => NAME[x]))}.`;
+    if (!modes.includes(m)) {
+      blocked[m] = modes.length === 0 ? `You're already in ${dest.name}.`
+        : `${NONE[m]} ${dest.name}${city ? ` from ${city.label}` : ""}. Go by ${list(modes.map((x) => NAME[x]))}.`;
+    }
   }
   const current = plan?.destination.key === dest.key && plan.days === form.days && plan.tier === catalog.tiers.find((t) => t.key === form.tier)?.label;
   for (const o of current ? plan.options : []) {
