@@ -9,7 +9,7 @@ const label = Barlow_Condensed({ variable: "--nf-label", subsets: ["latin"], wei
 
 const title = "TripTally · Know your trip's real cost before you pack";
 const description =
-  "Plan a trip from Delhi NCR or 20 more cities and see every rupee, door to door: tickets, cabs, stays and food, split per person for your travel group.";
+  "Plan a trip from Delhi NCR or 36 more cities and see every rupee, door to door: tickets, cabs, stays and food, split per person for your travel group.";
 
 // The preview WhatsApp and others show with a link. Its picture is opengraph-image.jpg, next to this file.
 export const metadata: Metadata = {

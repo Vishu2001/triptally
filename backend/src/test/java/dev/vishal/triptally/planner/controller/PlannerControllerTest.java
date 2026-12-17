@@ -263,6 +263,17 @@ class PlannerControllerTest {
     }
 
     @Test
+    void gpsInVadodaraStartsFromVadodaraNotAhmedabad() throws Exception {
+        postJson("/api/plans", """
+                {"lat":22.3072,"lng":73.1812,"destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.from").value("Your current location (near Vadodara)"))
+                .andExpect(jsonPath("$.startCity").value("vadodara"))
+                .andExpect(jsonPath("$.options[0].lines[1].label").value("Train: Vadodara Junction → Madgaon"));
+    }
+
+    @Test
     void noTrainWhenYouAreAlreadyThere() throws Exception {
         postJson("/api/plans", """
                 {"city":"jaipur","destination":"jaipur","people":2,"days":3,"tier":"standard","mode":"train"}

@@ -98,6 +98,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   const [planning, setPlanning] = useState<TripForm | null>(null);
   const [error, setError] = useState("");
   const resultsRef = useRef<HTMLDivElement>(null);
+  const errorRef = useRef<HTMLParagraphElement>(null);
   // The form the result on screen was calculated for, and a counter so only the latest request wins.
   const plannedFor = useRef("");
   const latestRequest = useRef(0);
@@ -145,6 +146,12 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       setPlanning(null);
     }
   }, []);
+
+  // On phones the message is below the form: bring it into view, or it looks like nothing happened.
+  useEffect(() => {
+    const box = error && errorRef.current?.getBoundingClientRect();
+    if (box && (box.top < 0 || box.bottom > window.innerHeight)) errorRef.current?.scrollIntoView({ block: "center" });
+  }, [error]);
 
   useEffect(() => {
     // Wait for the catalog: until then the form holds defaults, not the destination from the link.
@@ -242,7 +249,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       </section>
 
       <div className="grid min-w-0 gap-6">
-        {error && <p role="alert" className="paper slip font-medium">{error}</p>}
+        {error && <p ref={errorRef} role="alert" className="paper slip font-medium">{error}</p>}
 
         {/* On phones the form sits right above: leave the pass-by a gap to cross. */}
         <div className={`relative ${plan ? "max-lg:mt-12" : ""}`}>

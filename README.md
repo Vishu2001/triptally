@@ -41,7 +41,7 @@ Without a token all of this is off and the catalog's prices are used.
 ## Features
 
 - **Start from your current location:** the browser shares GPS once; the API estimates road km to each station/airport with the haversine formula × 1.3 road factor (no maps API). Locations outside Delhi NCR get a friendly 422. Coordinates are never stored, and share links carry only the nearest area
-- **Train fares for any city:** an Indian Railways fare calculator (telescopic base fare by distance + reservation + superfast + GST, rounded up to ₹5) driven by a fare table in `catalog.json`, calibrated to published fares (within 5%). Trips can start from Delhi NCR or 20 other cities; outside Delhi NCR, trains are priced and other modes are marked "coming soon"
+- **Train fares for any city:** an Indian Railways fare calculator (telescopic base fare by distance + reservation + superfast + GST, rounded up to ₹5) driven by a fare table in `catalog.json`, calibrated to published fares (within 5%). Trips can start from Delhi NCR or 36 other cities; outside Delhi NCR, trains are priced and other modes are marked "coming soon"
 - **Live results:** once a trip is shown, every change in the form recalculates it, so the form and the result always match
 - **Door-to-door cost, round trip:** home ↔ hub, main journey, last mile, meals on the way, hotel, food, local travel, entry fees, 7% buffer
 - **Compares travel modes:** train vs bus vs flight vs road trip, marks the cheapest and fastest, and says why a mode doesn't work ("needs at least 4 days")
