@@ -9,12 +9,14 @@ import { shortDate, TIER_STAYS } from "@/lib/format";
 import { locate } from "@/lib/location";
 import { blockedModes } from "@/lib/modes";
 import { FIRST_DESTINATION } from "@/lib/places";
-import { CITY_PREFIX, HERE, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
+import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
+import { CITY_PREFIX, HERE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
 import DateBanner from "./DateBanner";
 import PassBy from "./PassBy";
 import Planning, { PLANNING_TIME, Waiting } from "./Planning";
 import PlannerForm, { type LocationStatus } from "./PlannerForm";
 import Photo from "./Photo";
+import { PHOTOS } from "./photos";
 import PlanResult from "./PlanResult";
 import StartHere from "./StartHere";
 import type { StartList } from "./StartPicker";
@@ -36,9 +38,11 @@ function formFromUrl(catalog: Catalog): TripForm | null {
   const pick = (value: string | null, allowed: string[], fallback: string) => (value && allowed.includes(value) ? value : fallback);
   const destination = q.get("destination");
   if (!destination || !catalog.destinations.some((d) => d.key === destination)) return null;
+  const town = townFromUrl(q);
   const form: TripForm = {
     ...DEFAULT_FORM,
-    zone: q.get("city") && catalog.cities.some((c) => c.key === q.get("city"))
+    town,
+    zone: town ? TOWN : q.get("city") && catalog.cities.some((c) => c.key === q.get("city"))
       ? CITY_PREFIX + q.get("city")
       : pick(q.get("zone"), catalog.zones.map((z) => z.key), DEFAULT_FORM.zone),
     destination,
@@ -63,9 +67,11 @@ function placeFromUrl(value: string): ExtraPlace | null {
   return { slot: Math.min(14, Number(m[1])), feePerPerson: Math.min(20000, Number(m[2])), name: m[3].trim() };
 }
 
-/** The share link holds the plan, with the area or city (never the exact GPS point) as the start. */
+/** The share link holds the plan, with the area, city or town (never the exact GPS point) as the start. */
 function writeUrl(form: TripForm, plan: Plan) {
-  const start: Record<string, string> = plan.startCity ? { city: plan.startCity } : { zone: plan.startZone ?? "" };
+  const start: Record<string, string> =
+    form.town && (form.zone === TOWN || (form.zone === HERE && !plan.startZone)) ? townToUrl(form.town)
+    : plan.startCity ? { city: plan.startCity } : { zone: plan.startZone ?? "" };
   const q = new URLSearchParams({
     ...start, destination: form.destination, people: String(form.people), days: String(form.days), tier: form.tier, mode: form.mode,
   });
@@ -78,7 +84,10 @@ function writeUrl(form: TripForm, plan: Plan) {
 
 /** Remount the result whenever anything about the plan changes, so no stale selection survives. */
 const planKey = (p: Plan) =>
-  [p.startZone, p.startCity, p.destination.name, p.tier, p.people, p.days, p.startDate, p.requestedMode, p.selected, ...p.options.map((o) => o.total)].join("|");
+  [p.startZone, p.startCity, p.from, p.destination.name, p.tier, p.people, p.days, p.startDate, p.requestedMode, p.selected, ...p.options.map((o) => o.total)].join("|");
+
+/** Where the trip on screen starts and where it goes: when either changes, it's another trip. */
+const ends = (f: TripForm) => [f.zone, f.lat, f.lng, f.town?.lat, f.town?.lng].join("|");
 
 type Result = { kind: "plan"; plan: Plan } | { kind: "suggestions"; list: Suggestion[] } | null;
 
@@ -106,15 +115,27 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   // The form the result on screen was calculated for, and a counter so only the latest request wins.
   const plannedFor = useRef("");
   const latestRequest = useRef(0);
-  /** The destination on screen; null before the first result. */
-  const shown = useRef<string | null>(null);
+  const latestPick = useRef(0);
+  /** The trip on screen; null when there's none. */
+  const shown = useRef<{ destination: string; start: string } | null>(null);
+
+  /** Takes the trip off the screen: one that isn't what was asked for looks like a random answer. */
+  const clearTrip = useCallback(() => {
+    latestRequest.current++;
+    shown.current = null;
+    setResult(null);
+    setPlanning(null);
+    setBusy(false);
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
 
   const run = useCallback(async (f: TripForm, { scroll = true, fromLink = false } = {}) => {
     const request = ++latestRequest.current;
     plannedFor.current = JSON.stringify(f);
     setBusy(true);
     setError("");
-    const fresh = shown.current !== f.destination;
+    const newPlace = shown.current?.destination !== f.destination;
+    const fresh = newPlace || shown.current?.start !== ends(f);
     setPlanning(fresh ? f : null);
     const toResult = () => {
       if (!scroll) return;
@@ -125,7 +146,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     };
     const ask = async (): Promise<Result> => f.destination
       ? { kind: "plan", plan: await api.plan(f) }
-      : { kind: "suggestions", list: await api.suggest(f) };
+      : { kind: "suggestions", list: (await api.suggest(f)).filter((s) => s.key in PHOTOS) };
     const started = Date.now();
     try {
       const next = await ask();
@@ -133,23 +154,25 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       if (fresh) await new Promise((done) => setTimeout(done, PLANNING_TIME - (Date.now() - started)));
       if (request !== latestRequest.current) return; // a newer change already replaced this one
       setResult(next);
-      shown.current = f.destination;
+      shown.current = { destination: f.destination, start: ends(f) };
       if (next?.kind === "plan") {
         writeUrl(f, next.plan);
-        if (fresh) track(fromLink ? "open_plan_link" : "plan_trip", {
+        if (newPlace) track(fromLink ? "open_plan_link" : "plan_trip", {
           place: next.plan.destination.name, travel_by: next.plan.selected ?? "none", people: f.people, days: f.days,
         });
       }
       toResult();
     } catch (e) {
       if (request !== latestRequest.current) return;
+      clearTrip();
       setError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
     } finally {
-      if (request !== latestRequest.current) return;
-      setBusy(false);
-      setPlanning(null);
+      if (request === latestRequest.current) {
+        setBusy(false);
+        setPlanning(null);
+      }
     }
-  }, []);
+  }, [clearTrip]);
 
   // On phones the message is below the form: bring it into view, or it looks like nothing happened.
   useEffect(() => {
@@ -167,14 +190,15 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   const hasResult = result !== null;
   useEffect(() => {
     if (!hasResult || JSON.stringify(form) === plannedFor.current) return;
-    if (form.zone === HERE && form.lat === undefined) return; // still waiting for the location
     const timer = setTimeout(() => run(form, { scroll: false }), 350);
     return () => clearTimeout(timer);
   }, [form, hasResult, run]);
 
   useEffect(() => {
     api.catalog()
-      .then((c) => {
+      .then((all) => {
+        // The API may know a new place before this version of the website has its photo: it waits till both do.
+        const c = { ...all, destinations: all.destinations.filter((d) => d.key in PHOTOS) };
         setCatalog(c);
         // Opened from a shared link? Show that plan straight away.
         const shared = formFromUrl(c);
@@ -206,18 +230,27 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
 
   const plan = result?.kind === "plan" ? result.plan : null;
 
-  async function pickZone(zone: string) {
+  async function pickZone(zone: string, town?: Town) {
+    const pick = ++latestPick.current;
     if (zone !== HERE) {
-      changeForm({ ...form, zone, lat: undefined, lng: undefined });
+      changeForm({ ...form, zone, town, lat: undefined, lng: undefined });
       setLocation({ state: "idle" });
       return;
     }
+    // They aren't where the trip on screen starts: it goes now, and comes back once we know where they are.
+    if (result || busy) asked.current = true;
+    clearTrip();
+    setError("");
+    setForm((f) => ({ ...f, zone: "", town: undefined, lat: undefined, lng: undefined }));
     setLocation({ state: "locating" });
     try {
       const here = await locate();
-      setForm((f) => ({ ...f, zone: HERE, lat: here.lat, lng: here.lng }));
+      const near = await nearestTown(here.lat, here.lng);
+      if (pick !== latestPick.current) return; // another place was picked while we were looking
+      setForm((f) => ({ ...f, zone: HERE, lat: here.lat, lng: here.lng, town: near }));
       setLocation({ state: "found" });
     } catch (e) {
+      if (pick !== latestPick.current) return;
       setLocation({ state: "failed", message: e instanceof Error ? e.message : "Couldn't find you." });
     }
   }
@@ -258,7 +291,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       <section aria-label="Plan your trip" className="trip-tag relative">
         <div className="paper trip-tag-card">
         {catalog ? (
-          <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult && !error} blocked={blocked} notice={notice}
+          <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} notice={notice}
             onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => go(form)} />
         ) : (
           <div className="grid min-h-60 place-items-center py-6">{!error && <Waiting text="Getting your planner ready…" />}</div>

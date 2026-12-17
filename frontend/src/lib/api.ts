@@ -1,4 +1,4 @@
-import { CITY_PREFIX, HERE, type Catalog, type Plan, type Suggestion, type TripForm } from "./types";
+import { CITY_PREFIX, HERE, TOWN, type Catalog, type Plan, type Suggestion, type TripForm } from "./types";
 
 // Where the Spring Boot API lives. Locally: http://localhost:8080.
 // Set at build time: on Cloudflare Pages it's the backend's https address.
@@ -26,9 +26,10 @@ async function call<T = void>(path: string, body?: unknown): Promise<T> {
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
-/** Exactly one starting point: GPS coordinates, another city, or a Delhi zone. */
+/** Exactly one starting point: a point on the map (GPS or a town), another city, or a Delhi zone. */
 const start = (f: TripForm) =>
-  f.zone === HERE ? { zone: null, city: null, lat: f.lat, lng: f.lng }
+  f.zone === HERE ? { zone: null, city: null, lat: f.lat, lng: f.lng, near: f.town?.name ?? null }
+  : f.zone === TOWN ? { zone: null, city: null, lat: f.town?.lat, lng: f.town?.lng, town: f.town?.name }
   : f.zone.startsWith(CITY_PREFIX) ? { zone: null, city: f.zone.slice(CITY_PREFIX.length), lat: null, lng: null }
   : { zone: f.zone, city: null, lat: null, lng: null };
 

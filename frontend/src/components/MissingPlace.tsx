@@ -5,12 +5,14 @@ import { useState } from "react";
 import { api, ApiError } from "@/lib/api";
 
 // "My place isn't listed": one box, one tap. Each wish is counted, and the most wanted place is added next.
-export default function MissingPlace({ places, onFound, onClose }: {
+export default function MissingPlace({ places, typed, onFound, onClose }: {
   places: { key: string; name: string }[];
+  /** What they were already searching for. */
+  typed: string;
   onFound: (key: string) => void;
   onClose: () => void;
 }) {
-  const [name, setName] = useState("");
+  const [name, setName] = useState(typed);
   const [state, setState] = useState<"typing" | "sending" | "sent">("typing");
   const [error, setError] = useState("");
 
@@ -42,7 +44,7 @@ export default function MissingPlace({ places, onFound, onClose }: {
         <>
           <label htmlFor="missing-place" className="block font-semibold">Which place should we add?</label>
           <div className="mt-2 flex gap-2">
-            <input id="missing-place" autoFocus value={name} maxLength={60} placeholder="e.g. Ooty" autoComplete="off"
+            <input id="missing-place" autoFocus value={name} maxLength={60} placeholder="e.g. Orchha" autoComplete="off"
               onChange={(e) => setName(e.target.value)}
               // It sits inside the planner's form: Enter sends the place, not the plan.
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); send(); } if (e.key === "Escape") onClose(); }}

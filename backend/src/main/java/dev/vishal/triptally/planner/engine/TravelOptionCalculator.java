@@ -58,6 +58,9 @@ public class TravelOptionCalculator {
     static final double LONGEST_FLIGHT_DAY_HOURS = 14;
     /** Outstation cabs charge at least this much road, however short the trip. */
     static final int MIN_CAB_KM = 180;
+    /** Ordinary buses between towns, per person: how backpackers reach a station or airport that isn't in theirs. */
+    static final double LOCAL_BUS_BASE = 10;
+    static final double LOCAL_BUS_PER_KM = 1.5;
     /** A "recent fare" outside this range of the usual one is more likely a mistake than a price. */
     static final double LEAST_BELIEVABLE = 0.4;
     static final double MOST_BELIEVABLE = 4;
@@ -114,7 +117,9 @@ public class TravelOptionCalculator {
         }
 
         double mainHours = leg.hours();
-        double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + mainHours + leg.lastMile().hours() : mainHours;
+        // Delhi's own distances are all in town.
+        double hoursToHub = publicTransport && !q.origin().isDelhi() ? LegFinder.hoursToHub(q.origin().distanceTo(leg.hubKey())) : 0;
+        double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + hoursToHub + mainHours + leg.lastMile().hours() : mainHours;
         int travelNights = travelNights(mode, hoursOneWay);
         int nights = q.days() - 1 - 2 * travelNights;
         if (nights < 1) {
@@ -147,6 +152,10 @@ public class TravelOptionCalculator {
             if (budget && q.origin().isDelhi()) {
                 int metro = catalog.metroFarePerPerson();
                 bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), "Delhi Metro · " + n + " × " + inr(metro) + " each way", metro * n * 2);
+            } else if (budget && kmToHub > LegFinder.IN_TOWN_KM) {
+                long fare = roundTo10(LOCAL_BUS_BASE + LOCAL_BUS_PER_KM * kmToHub);
+                bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(),
+                        "Local bus or train · " + n + " × " + inr(fare) + " each way · " + kmToHub + " km", (double) fare * n * 2);
             } else {
                 Combo ride = cityRide(n, kmToHub, tier);
                 bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), ride.description() + " · " + kmToHub + " km each way", ride.cost() * 2);

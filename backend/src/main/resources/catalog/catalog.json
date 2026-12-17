@@ -347,7 +347,267 @@
       "name": "Ludhiana",
       "code": "LUH",
       "station": "LDH"
-    }
+    },
+    {"key": "kannur", "name": "Kannur", "code": "CNN", "station": "CAN"},
+    {"key": "kozhikode", "name": "Kozhikode", "code": "CCJ", "station": "CLT"},
+    {"key": "thrissur", "name": "Thrissur", "code": "COK", "station": "TCR"},
+    {"key": "palakkad", "name": "Palakkad", "code": "CJB", "station": "PGT"},
+    {"key": "kollam", "name": "Kollam", "code": "TRV", "station": "QLN"},
+    {"key": "kottayam", "name": "Kottayam", "code": "COK", "station": "KTYM"},
+    {"key": "alappuzha", "name": "Alappuzha", "code": "COK", "station": "ALLP"},
+    {"key": "kasaragod", "name": "Kasaragod", "code": "IXE", "station": "KGQ"},
+    {"key": "tirur", "name": "Tirur", "code": "CCJ", "station": "TIR"},
+    {"key": "tiruchirappalli", "name": "Tiruchirappalli", "code": "TRZ", "station": "TPJ"},
+    {"key": "salem", "name": "Salem", "code": "BLR", "station": "SA"},
+    {"key": "tirunelveli", "name": "Tirunelveli", "code": "TRV", "station": "TEN"},
+    {"key": "erode", "name": "Erode", "code": "CJB", "station": "ED"},
+    {"key": "thanjavur", "name": "Thanjavur", "code": "TRZ", "station": "TJ"},
+    {"key": "thoothukudi", "name": "Thoothukudi", "code": "IXM", "station": "TN"},
+    {"key": "nagercoil", "name": "Nagercoil", "code": "TRV", "station": "NCJ"},
+    {"key": "tiruppur", "name": "Tiruppur", "code": "CJB", "station": "TUP"},
+    {"key": "dindigul", "name": "Dindigul", "code": "IXM", "station": "DG"},
+    {"key": "hosur", "name": "Hosur", "code": "BLR", "station": "HSRA"},
+    {"key": "puducherry", "name": "Puducherry", "code": "MAA", "station": "PDY"},
+    {"key": "cuddalore", "name": "Cuddalore", "code": "MAA", "station": "CUPJ"},
+    {"key": "karaikudi", "name": "Karaikudi", "code": "TRZ", "station": "KKDI"},
+    {"key": "mangaluru", "name": "Mangaluru", "code": "IXE", "station": "MAQ"},
+    {"key": "hubballi", "name": "Hubballi", "code": "HBX", "station": "UBL"},
+    {"key": "belagavi", "name": "Belagavi", "code": "IXG", "station": "BGM"},
+    {"key": "shivamogga", "name": "Shivamogga", "code": "BLR", "station": "SMET"},
+    {"key": "davanagere", "name": "Davanagere", "code": "BLR", "station": "DVG"},
+    {"key": "ballari", "name": "Ballari", "code": "BLR", "station": "BAY"},
+    {"key": "kalaburagi", "name": "Kalaburagi", "code": "HYD", "station": "KLBG"},
+    {"key": "vijayapura", "name": "Vijayapura", "code": "HYD", "station": "BJP"},
+    {"key": "hassan", "name": "Hassan", "code": "BLR", "station": "HAS"},
+    {"key": "tumakuru", "name": "Tumakuru", "code": "BLR", "station": "TK"},
+    {"key": "udupi", "name": "Udupi", "code": "IXE", "station": "UD"},
+    {"key": "bidar", "name": "Bidar", "code": "HYD", "station": "BIDR"},
+    {"key": "raichur", "name": "Raichur", "code": "HYD", "station": "RC"},
+    {"key": "tirupati", "name": "Tirupati", "code": "TIR", "station": "TPTY"},
+    {"key": "guntur", "name": "Guntur", "code": "VGA", "station": "GNT"},
+    {"key": "nellore", "name": "Nellore", "code": "MAA", "station": "NLR"},
+    {"key": "kurnool", "name": "Kurnool", "code": "HYD", "station": "KRNT"},
+    {"key": "rajahmundry", "name": "Rajahmundry", "code": "RJA", "station": "RJY"},
+    {"key": "kakinada", "name": "Kakinada", "code": "RJA", "station": "CCT"},
+    {"key": "anantapur", "name": "Anantapur", "code": "BLR", "station": "ATP"},
+    {"key": "kadapa", "name": "Kadapa", "code": "BLR", "station": "HX"},
+    {"key": "ongole", "name": "Ongole", "code": "VGA", "station": "OGL"},
+    {"key": "eluru", "name": "Eluru", "code": "VGA", "station": "EE"},
+    {"key": "srikakulam", "name": "Srikakulam", "code": "VTZ", "station": "CHE"},
+    {"key": "warangal", "name": "Warangal", "code": "HYD", "station": "WL"},
+    {"key": "karimnagar", "name": "Karimnagar", "code": "HYD", "station": "KRMR"},
+    {"key": "nizamabad", "name": "Nizamabad", "code": "HYD", "station": "NZB"},
+    {"key": "khammam", "name": "Khammam", "code": "HYD", "station": "KMT"},
+    {"key": "goa", "name": "Goa", "code": "GOI", "station": "MAO"},
+    {"key": "chhatrapatisambhajinagar", "name": "Chhatrapati Sambhajinagar", "code": "IXU", "station": "CPSN"},
+    {"key": "kolhapur", "name": "Kolhapur", "code": "KLH", "station": "KOP"},
+    {"key": "solapur", "name": "Solapur", "code": "HYD", "station": "SUR"},
+    {"key": "amravati", "name": "Amravati", "code": "NAG", "station": "AMI"},
+    {"key": "akola", "name": "Akola", "code": "NAG", "station": "AK"},
+    {"key": "jalgaon", "name": "Jalgaon", "code": "IXU", "station": "JL"},
+    {"key": "nanded", "name": "Nanded", "code": "HYD", "station": "NED"},
+    {"key": "latur", "name": "Latur", "code": "HYD", "station": "LUR"},
+    {"key": "sangli", "name": "Sangli", "code": "IXG", "station": "SLI"},
+    {"key": "satara", "name": "Satara", "code": "PNQ", "station": "STR"},
+    {"key": "ahilyanagar", "name": "Ahilyanagar", "code": "PNQ", "station": "ANG"},
+    {"key": "chandrapur", "name": "Chandrapur", "code": "NAG", "station": "CD"},
+    {"key": "ratnagiri", "name": "Ratnagiri", "code": "BOM", "station": "RN"},
+    {"key": "dhule", "name": "Dhule", "code": "ISK", "station": "DHI"},
+    {"key": "bhavnagar", "name": "Bhavnagar", "code": "AMD", "station": "BVC"},
+    {"key": "jamnagar", "name": "Jamnagar", "code": "JGA", "station": "JAM"},
+    {"key": "bhuj", "name": "Bhuj", "code": "BHJ", "station": "BHUJ"},
+    {"key": "gandhidham", "name": "Gandhidham", "code": "BHJ", "station": "GIMB"},
+    {"key": "junagadh", "name": "Junagadh", "code": "HSR", "station": "JND"},
+    {"key": "vapi", "name": "Vapi", "code": "BOM", "station": "VAPI"},
+    {"key": "bharuch", "name": "Bharuch", "code": "BDQ", "station": "BH"},
+    {"key": "anand", "name": "Anand", "code": "BDQ", "station": "ANND"},
+    {"key": "mehsana", "name": "Mehsana", "code": "AMD", "station": "MSH"},
+    {"key": "porbandar", "name": "Porbandar", "code": "JGA", "station": "PBR"},
+    {"key": "veraval", "name": "Veraval", "code": "HSR", "station": "VRL"},
+    {"key": "palanpur", "name": "Palanpur", "code": "AMD", "station": "PNU"},
+    {"key": "godhra", "name": "Godhra", "code": "BDQ", "station": "GDA"},
+    {"key": "udaipur", "name": "Udaipur", "code": "UDR", "station": "UDZ"},
+    {"key": "kota", "name": "Kota", "code": "JAI", "station": "KOTA"},
+    {"key": "ajmer", "name": "Ajmer", "code": "JAI", "station": "AII"},
+    {"key": "bikaner", "name": "Bikaner", "code": "DEL", "station": "BKN"},
+    {"key": "alwar", "name": "Alwar", "code": "DEL", "station": "AWR"},
+    {"key": "sriganganagar", "name": "Sri Ganganagar", "code": "DEL", "station": "SGNR"},
+    {"key": "bhilwara", "name": "Bhilwara", "code": "UDR", "station": "BHL"},
+    {"key": "sikar", "name": "Sikar", "code": "JAI", "station": "SIKR"},
+    {"key": "bharatpur", "name": "Bharatpur", "code": "DEL", "station": "BTE"},
+    {"key": "ujjain", "name": "Ujjain", "code": "IDR", "station": "UJN"},
+    {"key": "sagar", "name": "Sagar", "code": "JLR", "station": "SGO"},
+    {"key": "satna", "name": "Satna", "code": "IXD", "station": "STA"},
+    {"key": "rewa", "name": "Rewa", "code": "IXD", "station": "REWA"},
+    {"key": "ratlam", "name": "Ratlam", "code": "IDR", "station": "RTM"},
+    {"key": "khandwa", "name": "Khandwa", "code": "IDR", "station": "KNW"},
+    {"key": "chhindwara", "name": "Chhindwara", "code": "NAG", "station": "CWA"},
+    {"key": "katni", "name": "Katni", "code": "JLR", "station": "KTE"},
+    {"key": "bilaspur", "name": "Bilaspur", "code": "RPR", "station": "BSP"},
+    {"key": "bhilai", "name": "Bhilai", "code": "RPR", "station": "DURG"},
+    {"key": "jagdalpur", "name": "Jagdalpur", "code": "VTZ", "station": "JDB"},
+    {"key": "raigarh", "name": "Raigarh", "code": "JRG", "station": "RIG"},
+    {"key": "korba", "name": "Korba", "code": "JRG", "station": "KRBA"},
+    {"key": "agra", "name": "Agra", "code": "DEL", "station": "AGC"},
+    {"key": "meerut", "name": "Meerut", "code": "DEL", "station": "MTC"},
+    {"key": "aligarh", "name": "Aligarh", "code": "DEL", "station": "ALJN"},
+    {"key": "bareilly", "name": "Bareilly", "code": "DEL", "station": "BE"},
+    {"key": "moradabad", "name": "Moradabad", "code": "DEL", "station": "MB"},
+    {"key": "gorakhpur", "name": "Gorakhpur", "code": "GOP", "station": "GKP"},
+    {"key": "jhansi", "name": "Jhansi", "code": "GWL", "station": "VGLJ"},
+    {"key": "ayodhya", "name": "Ayodhya", "code": "AYJ", "station": "AY"},
+    {"key": "mathura", "name": "Mathura", "code": "DEL", "station": "MTJ"},
+    {"key": "saharanpur", "name": "Saharanpur", "code": "DED", "station": "SRE"},
+    {"key": "azamgarh", "name": "Azamgarh", "code": "VNS", "station": "AMH"},
+    {"key": "etawah", "name": "Etawah", "code": "GWL", "station": "ETW"},
+    {"key": "basti", "name": "Basti", "code": "GOP", "station": "BST"},
+    {"key": "gonda", "name": "Gonda", "code": "AYJ", "station": "GD"},
+    {"key": "sultanpur", "name": "Sultanpur", "code": "AYJ", "station": "SLN"},
+    {"key": "muzaffarnagar", "name": "Muzaffarnagar", "code": "DEL", "station": "MOZ"},
+    {"key": "banda", "name": "Banda", "code": "KNU", "station": "BNDA"},
+    {"key": "ballia", "name": "Ballia", "code": "PAT", "station": "BUI"},
+    {"key": "dehradun", "name": "Dehradun", "code": "DED", "station": "DDN"},
+    {"key": "haridwar", "name": "Haridwar", "code": "DED", "station": "HW"},
+    {"key": "haldwani", "name": "Haldwani", "code": "DEL", "station": "HDW"},
+    {"key": "roorkee", "name": "Roorkee", "code": "DED", "station": "RK"},
+    {"key": "jalandhar", "name": "Jalandhar", "code": "ATQ", "station": "JUC"},
+    {"key": "patiala", "name": "Patiala", "code": "IXC", "station": "PTA"},
+    {"key": "bathinda", "name": "Bathinda", "code": "DEL", "station": "BTI"},
+    {"key": "pathankot", "name": "Pathankot", "code": "IXJ", "station": "PTKC"},
+    {"key": "jammu", "name": "Jammu", "code": "IXJ", "station": "JAT"},
+    {"key": "srinagar", "name": "Srinagar", "code": "SXR", "station": "SINA"},
+    {"key": "ambala", "name": "Ambala", "code": "IXC", "station": "UMB"},
+    {"key": "karnal", "name": "Karnal", "code": "DEL", "station": "KUN"},
+    {"key": "hisar", "name": "Hisar", "code": "DEL", "station": "HSR"},
+    {"key": "rohtak", "name": "Rohtak", "code": "DEL", "station": "ROK"},
+    {"key": "panipat", "name": "Panipat", "code": "DEL", "station": "PNP"},
+    {"key": "rewari", "name": "Rewari", "code": "DEL", "station": "RE"},
+    {"key": "kurukshetra", "name": "Kurukshetra", "code": "IXC", "station": "KKDE"},
+    {"key": "shimla", "name": "Shimla", "code": "IXC", "station": "KLK"},
+    {"key": "una", "name": "Una", "code": "IXC", "station": "UHL"},
+    {"key": "katra", "name": "Katra", "code": "IXJ", "station": "SVDK"},
+    {"key": "gaya", "name": "Gaya", "code": "PAT", "station": "GAYA"},
+    {"key": "muzaffarpur", "name": "Muzaffarpur", "code": "DBR", "station": "MFP"},
+    {"key": "bhagalpur", "name": "Bhagalpur", "code": "PAT", "station": "BGP"},
+    {"key": "darbhanga", "name": "Darbhanga", "code": "DBR", "station": "DBG"},
+    {"key": "purnia", "name": "Purnia", "code": "IXB", "station": "PRNA"},
+    {"key": "chhapra", "name": "Chhapra", "code": "PAT", "station": "CPR"},
+    {"key": "saharsa", "name": "Saharsa", "code": "DBR", "station": "SHC"},
+    {"key": "begusarai", "name": "Begusarai", "code": "DBR", "station": "BGS"},
+    {"key": "katihar", "name": "Katihar", "code": "IXB", "station": "KIR"},
+    {"key": "sasaram", "name": "Sasaram", "code": "VNS", "station": "SSM"},
+    {"key": "motihari", "name": "Motihari", "code": "PAT", "station": "BMKI"},
+    {"key": "jamshedpur", "name": "Jamshedpur", "code": "IXR", "station": "TATA"},
+    {"key": "dhanbad", "name": "Dhanbad", "code": "CCU", "station": "DHN"},
+    {"key": "bokaro", "name": "Bokaro", "code": "IXR", "station": "BKSC"},
+    {"key": "hazaribagh", "name": "Hazaribagh", "code": "IXR", "station": "HZBN"},
+    {"key": "deoghar", "name": "Deoghar", "code": "CCU", "station": "JSME"},
+    {"key": "daltonganj", "name": "Daltonganj", "code": "IXR", "station": "DTO"},
+    {"key": "siliguri", "name": "Siliguri", "code": "IXB", "station": "NJP"},
+    {"key": "asansol", "name": "Asansol", "code": "CCU", "station": "ASN"},
+    {"key": "durgapur", "name": "Durgapur", "code": "CCU", "station": "DGR"},
+    {"key": "kharagpur", "name": "Kharagpur", "code": "CCU", "station": "KGP"},
+    {"key": "malda", "name": "Malda", "code": "CCU", "station": "MLDT"},
+    {"key": "bardhaman", "name": "Bardhaman", "code": "CCU", "station": "BWN"},
+    {"key": "coochbehar", "name": "Cooch Behar", "code": "IXB", "station": "NCB"},
+    {"key": "berhampore", "name": "Berhampore", "code": "CCU", "station": "BPC"},
+    {"key": "cuttack", "name": "Cuttack", "code": "BBI", "station": "CTC"},
+    {"key": "rourkela", "name": "Rourkela", "code": "JRG", "station": "ROU"},
+    {"key": "sambalpur", "name": "Sambalpur", "code": "JRG", "station": "SBP"},
+    {"key": "brahmapur", "name": "Brahmapur", "code": "BBI", "station": "BAM"},
+    {"key": "puri", "name": "Puri", "code": "BBI", "station": "PURI"},
+    {"key": "balasore", "name": "Balasore", "code": "CCU", "station": "BLS"},
+    {"key": "jharsuguda", "name": "Jharsuguda", "code": "JRG", "station": "JSG"},
+    {"key": "koraput", "name": "Koraput", "code": "VTZ", "station": "KRPU"},
+    {"key": "dibrugarh", "name": "Dibrugarh", "code": "DIB", "station": "DBRG"},
+    {"key": "silchar", "name": "Silchar", "code": "IXS", "station": "SCL"},
+    {"key": "jorhat", "name": "Jorhat", "code": "DMU", "station": "JTTN"},
+    {"key": "tinsukia", "name": "Tinsukia", "code": "DIB", "station": "NTSK"},
+    {"key": "agartala", "name": "Agartala", "code": "IXA", "station": "AGTL"},
+    {"key": "dimapur", "name": "Dimapur", "code": "DMU", "station": "DMV"},
+    {"key": "itanagar", "name": "Itanagar", "code": "HGI", "station": "NHLN"},
+    {"key": "bongaigaon", "name": "Bongaigaon", "code": "GAU", "station": "BNGN"},
+    {"key": "shillong", "name": "Shillong", "code": "GAU", "station": "GHY"},
+    {"key": "imphal", "name": "Imphal", "code": "IMF", "station": "DMV"},
+    {"key": "aizawl", "name": "Aizawl", "code": "AJL", "station": "SCL"},
+    {"key": "gangtok", "name": "Gangtok", "code": "IXB", "station": "NJP"},
+    {"key": "vellore", "name": "Vellore", "code": "MAA", "station": "KPD"},
+    {"key": "mysuru", "name": "Mysuru", "code": "BLR", "station": "MYS"},
+    {"key": "siwan", "name": "Siwan", "code": "PAT", "station": "SV"},
+    {"key": "jaisalmer", "name": "Jaisalmer", "code": "JDH", "station": "JSM"},
+    {"key": "barmer", "name": "Barmer", "code": "JDH", "station": "BME"},
+    {"key": "jhalawar", "name": "Jhalawar", "code": "IDR", "station": "JLWC"},
+    {"key": "gondia", "name": "Gondia", "code": "NAG", "station": "G"},
+    {"key": "gangapurcity", "name": "Gangapur City", "code": "JAI", "station": "GGC"},
+    {"key": "nagaon", "name": "Nagaon", "code": "GAU", "station": "NGAN"},
+    {"key": "vidisha", "name": "Vidisha", "code": "BHO", "station": "BHS"},
+    {"key": "shahdol", "name": "Shahdol", "code": "JLR", "station": "SDL"},
+    {"key": "hardoi", "name": "Hardoi", "code": "LKO", "station": "HRI"},
+    {"key": "nagapattinam", "name": "Nagapattinam", "code": "TRZ", "station": "NGT"},
+    {"key": "sujangarh", "name": "Sujangarh", "code": "DEL", "station": "SUJH"},
+    {"key": "okha", "name": "Okha", "code": "JGA", "station": "OKHA"},
+    {"key": "guna", "name": "Guna", "code": "BHO", "station": "GUNA"},
+    {"key": "surendranagar", "name": "Surendranagar", "code": "HSR", "station": "SUNR"},
+    {"key": "mandsaur", "name": "Mandsaur", "code": "IDR", "station": "MDS"},
+    {"key": "nalgonda", "name": "Nalgonda", "code": "HYD", "station": "NLDA"},
+    {"key": "churu", "name": "Churu", "code": "DEL", "station": "CUR"},
+    {"key": "nandurbar", "name": "Nandurbar", "code": "STV", "station": "NDB"},
+    {"key": "nagaur", "name": "Nagaur", "code": "JDH", "station": "NGO"},
+    {"key": "singrauli", "name": "Singrauli", "code": "VNS", "station": "SGRL"},
+    {"key": "krishnanagar", "name": "Krishnanagar", "code": "CCU", "station": "KNJ"},
+    {"key": "orai", "name": "Orai", "code": "KNU", "station": "ORAI"},
+    {"key": "adilabad", "name": "Adilabad", "code": "NAG", "station": "ADB"},
+    {"key": "washim", "name": "Washim", "code": "IXU", "station": "WHM"},
+    {"key": "mahbubnagar", "name": "Mahbubnagar", "code": "HYD", "station": "MBNR"},
+    {"key": "lakhimpur", "name": "Lakhimpur", "code": "LKO", "station": "LMP"},
+    {"key": "damoh", "name": "Damoh", "code": "JLR", "station": "DMO"},
+    {"key": "amreli", "name": "Amreli", "code": "HSR", "station": "AE"},
+    {"key": "betul", "name": "Betul", "code": "NAG", "station": "BZU"},
+    {"key": "kendujhar", "name": "Kendujhar", "code": "BBI", "station": "KDJR"},
+    {"key": "raebareli", "name": "Raebareli", "code": "LKO", "station": "RBL"},
+    {"key": "suratgarh", "name": "Suratgarh", "code": "DEL", "station": "SOG"},
+    {"key": "tiruvannamalai", "name": "Tiruvannamalai", "code": "MAA", "station": "TNM"},
+    {"key": "lalitpur", "name": "Lalitpur", "code": "GWL", "station": "LAR"},
+    {"key": "sawaimadhopur", "name": "Sawai Madhopur", "code": "JAI", "station": "SWM"},
+    {"key": "barshi", "name": "Barshi", "code": "PNQ", "station": "BTW"},
+    {"key": "firozpur", "name": "Firozpur", "code": "ATQ", "station": "FZR"},
+    {"key": "titlagarh", "name": "Titlagarh", "code": "RPR", "station": "TIG"},
+    {"key": "rayagada", "name": "Rayagada", "code": "VTZ", "station": "RGDA"},
+    {"key": "balangir", "name": "Balangir", "code": "JRG", "station": "BLGR"},
+    {"key": "kumbakonam", "name": "Kumbakonam", "code": "TRZ", "station": "KMU"},
+    {"key": "shahjahanpur", "name": "Shahjahanpur", "code": "LKO", "station": "SPN"},
+    {"key": "itarsi", "name": "Itarsi", "code": "BHO", "station": "ET"},
+    {"key": "chitradurga", "name": "Chitradurga", "code": "BLR", "station": "CTA"},
+    {"key": "karwar", "name": "Karwar", "code": "GOI", "station": "KAWR"},
+    {"key": "balaghat", "name": "Balaghat", "code": "NAG", "station": "BTC"},
+    {"key": "wardha", "name": "Wardha", "code": "NAG", "station": "WR"},
+    {"key": "chittorgarh", "name": "Chittorgarh", "code": "UDR", "station": "COR"},
+    {"key": "aburoad", "name": "Abu Road", "code": "AMD", "station": "ABR"},
+    {"key": "bahraich", "name": "Bahraich", "code": "LKO", "station": "BRK"},
+    {"key": "mainpuri", "name": "Mainpuri", "code": "DEL", "station": "MNQ"},
+    {"key": "nandyal", "name": "Nandyal", "code": "HYD", "station": "NDL"},
+    {"key": "guntakal", "name": "Guntakal", "code": "BLR", "station": "GTL"},
+    {"key": "lumding", "name": "Lumding", "code": "DMU", "station": "LMG"},
+    {"key": "pudukkottai", "name": "Pudukkottai", "code": "TRZ", "station": "PDKT"},
+    {"key": "virudhunagar", "name": "Virudhunagar", "code": "IXM", "station": "VPT"},
+    {"key": "hindupur", "name": "Hindupur", "code": "BLR", "station": "HUP"},
+    {"key": "jind", "name": "Jind", "code": "DEL", "station": "JIND"},
+    {"key": "sirsa", "name": "Sirsa", "code": "DEL", "station": "SSA"},
+    {"key": "mahasamund", "name": "Mahasamund", "code": "RPR", "station": "MSMD"},
+    {"key": "ambikapur", "name": "Ambikapur", "code": "JRG", "station": "ABKP"},
+    {"key": "jalpaiguri", "name": "Jalpaiguri", "code": "IXB", "station": "JPG"},
+    {"key": "godda", "name": "Godda", "code": "CCU", "station": "GODA"},
+    {"key": "sitamarhi", "name": "Sitamarhi", "code": "DBR", "station": "SMI"},
+    {"key": "madhubani", "name": "Madhubani", "code": "DBR", "station": "MBI"},
+    {"key": "nagda", "name": "Nagda", "code": "IDR", "station": "NAD"},
+    {"key": "sangrur", "name": "Sangrur", "code": "IXC", "station": "SAG"},
+    {"key": "kalka", "name": "Kalka", "code": "IXC", "station": "KLK"},
+    {"key": "bagalkot", "name": "Bagalkot", "code": "IXG", "station": "BGK"},
+    {"key": "villupuram", "name": "Villupuram", "code": "MAA", "station": "VM"},
+    {"key": "gadag", "name": "Gadag", "code": "HBX", "station": "GDG"},
+    {"key": "parbhani", "name": "Parbhani", "code": "IXU", "station": "PBN"},
+    {"key": "leh", "name": "Leh", "code": "IXL", "station": null},
+    {"key": "portblair", "name": "Port Blair", "code": "IXZ", "station": null}
   ],
   "stations": [
     {
@@ -631,7 +891,257 @@
       "name": "Ludhiana Junction",
       "lat": 30.912,
       "lng": 75.848
-    }
+    },
+    {"code": "CAN", "name": "Kannur", "lat": 11.8718, "lng": 75.3676},
+    {"code": "CLT", "name": "Kozhikode", "lat": 11.2459, "lng": 75.7804},
+    {"code": "TCR", "name": "Thrissur", "lat": 10.5161, "lng": 76.2085},
+    {"code": "PGT", "name": "Palakkad Junction", "lat": 10.7993, "lng": 76.6376},
+    {"code": "QLN", "name": "Kollam Junction", "lat": 8.8862, "lng": 76.5955},
+    {"code": "KTYM", "name": "Kottayam", "lat": 9.5945, "lng": 76.5323},
+    {"code": "ALLP", "name": "Alappuzha", "lat": 9.4847, "lng": 76.3223},
+    {"code": "KGQ", "name": "Kasaragod", "lat": 12.4915, "lng": 74.9878},
+    {"code": "TIR", "name": "Tirur", "lat": 10.9178, "lng": 75.9217},
+    {"code": "TPJ", "name": "Tiruchirappalli Junction", "lat": 10.7943, "lng": 78.6853},
+    {"code": "SA", "name": "Salem Junction", "lat": 11.6708, "lng": 78.1135},
+    {"code": "TEN", "name": "Tirunelveli Junction", "lat": 8.7312, "lng": 77.7083},
+    {"code": "ED", "name": "Erode Junction", "lat": 11.3286, "lng": 77.7258},
+    {"code": "TJ", "name": "Thanjavur Junction", "lat": 10.7782, "lng": 79.1397},
+    {"code": "TN", "name": "Thoothukudi", "lat": 8.806, "lng": 78.1553},
+    {"code": "NCJ", "name": "Nagercoil Junction", "lat": 8.1745, "lng": 77.4439},
+    {"code": "TUP", "name": "Tiruppur", "lat": 11.1082, "lng": 77.3399},
+    {"code": "DG", "name": "Dindigul Junction", "lat": 10.3528, "lng": 77.9834},
+    {"code": "HSRA", "name": "Hosur", "lat": 12.7183, "lng": 77.8229},
+    {"code": "PDY", "name": "Puducherry", "lat": 11.925, "lng": 79.8282},
+    {"code": "CUPJ", "name": "Cuddalore Port Junction", "lat": 11.716, "lng": 79.7671},
+    {"code": "KKDI", "name": "Karaikudi Junction", "lat": 10.0697, "lng": 78.794},
+    {"code": "MAQ", "name": "Mangaluru Central", "lat": 12.8634, "lng": 74.8432},
+    {"code": "UBL", "name": "Hubballi", "lat": 15.3501, "lng": 75.1495},
+    {"code": "BGM", "name": "Belagavi", "lat": 15.8491, "lng": 74.5089},
+    {"code": "SMET", "name": "Shivamogga Town", "lat": 13.9438, "lng": 75.5836},
+    {"code": "DVG", "name": "Davanagere", "lat": 14.468, "lng": 75.9196},
+    {"code": "BAY", "name": "Ballari Junction", "lat": 15.1455, "lng": 76.9236},
+    {"code": "KLBG", "name": "Kalaburagi Junction", "lat": 17.3149, "lng": 76.8256},
+    {"code": "BJP", "name": "Vijayapura", "lat": 16.8304, "lng": 75.7395},
+    {"code": "HAS", "name": "Hassan Junction", "lat": 13.0034, "lng": 76.1174},
+    {"code": "TK", "name": "Tumakuru", "lat": 13.3339, "lng": 77.102},
+    {"code": "UD", "name": "Udupi", "lat": 13.3361, "lng": 74.7708},
+    {"code": "BIDR", "name": "Bidar", "lat": 17.9119, "lng": 77.5154},
+    {"code": "RC", "name": "Raichur", "lat": 16.1928, "lng": 77.339},
+    {"code": "TPTY", "name": "Tirupati", "lat": 13.6283, "lng": 79.4195},
+    {"code": "GNT", "name": "Guntur Junction", "lat": 16.3011, "lng": 80.4431},
+    {"code": "NLR", "name": "Nellore", "lat": 14.462, "lng": 79.9902},
+    {"code": "KRNT", "name": "Kurnool City", "lat": 15.8326, "lng": 78.0326},
+    {"code": "RJY", "name": "Rajahmundry", "lat": 16.984, "lng": 81.784},
+    {"code": "CCT", "name": "Kakinada Town Junction", "lat": 16.9673, "lng": 82.2335},
+    {"code": "ATP", "name": "Anantapur", "lat": 14.6863, "lng": 77.5952},
+    {"code": "HX", "name": "Kadapa", "lat": 14.4516, "lng": 78.8293},
+    {"code": "OGL", "name": "Ongole", "lat": 15.4978, "lng": 80.0571},
+    {"code": "EE", "name": "Eluru", "lat": 16.7181, "lng": 81.1195},
+    {"code": "CHE", "name": "Srikakulam Road", "lat": 18.409, "lng": 83.9039},
+    {"code": "WL", "name": "Warangal", "lat": 17.9733, "lng": 79.6056},
+    {"code": "KRMR", "name": "Karimnagar", "lat": 18.459, "lng": 79.1425},
+    {"code": "NZB", "name": "Nizamabad Junction", "lat": 18.6788, "lng": 78.1035},
+    {"code": "KMT", "name": "Khammam", "lat": 17.249, "lng": 80.1392},
+    {"code": "CPSN", "name": "Chhatrapati Sambhajinagar", "lat": 19.8598, "lng": 75.3114},
+    {"code": "KOP", "name": "Kolhapur (CSMT)", "lat": 16.7027, "lng": 74.2377},
+    {"code": "SUR", "name": "Solapur", "lat": 17.6645, "lng": 75.8935},
+    {"code": "AMI", "name": "Amravati", "lat": 20.9307, "lng": 77.7581},
+    {"code": "AK", "name": "Akola", "lat": 20.7228, "lng": 77.0053},
+    {"code": "JL", "name": "Jalgaon Junction", "lat": 21.018, "lng": 75.5633},
+    {"code": "NED", "name": "Hazur Sahib Nanded", "lat": 19.1602, "lng": 77.3099},
+    {"code": "LUR", "name": "Latur", "lat": 18.4295, "lng": 76.5558},
+    {"code": "SLI", "name": "Sangli", "lat": 16.8584, "lng": 74.5881},
+    {"code": "STR", "name": "Satara", "lat": 17.6883, "lng": 74.0632},
+    {"code": "ANG", "name": "Ahilyanagar", "lat": 19.0744, "lng": 74.722},
+    {"code": "CD", "name": "Chandrapur", "lat": 19.9603, "lng": 79.3001},
+    {"code": "RN", "name": "Ratnagiri", "lat": 17.0029, "lng": 73.3583},
+    {"code": "DHI", "name": "Dhule", "lat": 20.8878, "lng": 74.7682},
+    {"code": "BVC", "name": "Bhavnagar Terminus", "lat": 21.7809, "lng": 72.1413},
+    {"code": "JAM", "name": "Jamnagar", "lat": 22.493, "lng": 70.0535},
+    {"code": "BHUJ", "name": "Bhuj", "lat": 23.2658, "lng": 69.6784},
+    {"code": "GIMB", "name": "Gandhidham Junction", "lat": 23.0684, "lng": 70.1477},
+    {"code": "JND", "name": "Junagadh Junction", "lat": 21.5294, "lng": 70.4578},
+    {"code": "VAPI", "name": "Vapi", "lat": 20.3735, "lng": 72.9084},
+    {"code": "BH", "name": "Bharuch Junction", "lat": 21.7035, "lng": 72.9992},
+    {"code": "ANND", "name": "Anand Junction", "lat": 22.5617, "lng": 72.9659},
+    {"code": "MSH", "name": "Mehsana Junction", "lat": 23.6028, "lng": 72.389},
+    {"code": "PBR", "name": "Porbandar", "lat": 21.6429, "lng": 69.6147},
+    {"code": "VRL", "name": "Veraval Junction", "lat": 20.9115, "lng": 70.3709},
+    {"code": "PNU", "name": "Palanpur Junction", "lat": 24.1745, "lng": 72.4307},
+    {"code": "GDA", "name": "Godhra Junction", "lat": 22.7763, "lng": 73.6059},
+    {"code": "KOTA", "name": "Kota Junction", "lat": 25.224, "lng": 75.8809},
+    {"code": "AII", "name": "Ajmer Junction", "lat": 26.4563, "lng": 74.6373},
+    {"code": "BKN", "name": "Bikaner Junction", "lat": 28.0152, "lng": 73.3156},
+    {"code": "AWR", "name": "Alwar Junction", "lat": 27.5605, "lng": 76.6214},
+    {"code": "SGNR", "name": "Sriganganagar Junction", "lat": 29.932, "lng": 73.8723},
+    {"code": "BHL", "name": "Bhilwara", "lat": 25.3452, "lng": 74.6315},
+    {"code": "SIKR", "name": "Sikar Junction", "lat": 27.6169, "lng": 75.1528},
+    {"code": "BTE", "name": "Bharatpur Junction", "lat": 27.2365, "lng": 77.4876},
+    {"code": "UJN", "name": "Ujjain Junction", "lat": 23.1795, "lng": 75.782},
+    {"code": "SGO", "name": "Saugor", "lat": 23.8478, "lng": 78.7433},
+    {"code": "STA", "name": "Satna Junction", "lat": 24.5677, "lng": 80.8287},
+    {"code": "REWA", "name": "Rewa", "lat": 24.5378, "lng": 81.2515},
+    {"code": "RTM", "name": "Ratlam Junction", "lat": 23.3407, "lng": 75.051},
+    {"code": "KNW", "name": "Khandwa Junction", "lat": 21.8245, "lng": 76.3534},
+    {"code": "CWA", "name": "Chhindwara Junction", "lat": 22.0578, "lng": 78.9538},
+    {"code": "KTE", "name": "Katni Junction", "lat": 23.8348, "lng": 80.4007},
+    {"code": "BSP", "name": "Bilaspur Junction", "lat": 22.0561, "lng": 82.1708},
+    {"code": "DURG", "name": "Durg Junction", "lat": 21.2001, "lng": 81.2916},
+    {"code": "JDB", "name": "Jagdalpur", "lat": 19.0666, "lng": 82.0139},
+    {"code": "RIG", "name": "Raigarh", "lat": 21.8923, "lng": 83.3894},
+    {"code": "KRBA", "name": "Korba", "lat": 22.3376, "lng": 82.7131},
+    {"code": "MTC", "name": "Meerut City Junction", "lat": 28.979, "lng": 77.6757},
+    {"code": "ALJN", "name": "Aligarh Junction", "lat": 27.8888, "lng": 78.0747},
+    {"code": "BE", "name": "Bareilly Junction", "lat": 28.3381, "lng": 79.4103},
+    {"code": "MB", "name": "Moradabad Junction", "lat": 28.8314, "lng": 78.7654},
+    {"code": "GKP", "name": "Gorakhpur Junction", "lat": 26.7597, "lng": 83.382},
+    {"code": "VGLJ", "name": "Virangana Lakshmibai Jhansi Junction", "lat": 25.444, "lng": 78.5534},
+    {"code": "AY", "name": "Ayodhya Dham Junction", "lat": 26.7879, "lng": 82.201},
+    {"code": "MTJ", "name": "Mathura Junction", "lat": 27.4801, "lng": 77.6738},
+    {"code": "SRE", "name": "Saharanpur Junction", "lat": 29.9615, "lng": 77.5412},
+    {"code": "AMH", "name": "Azamgarh", "lat": 26.039, "lng": 83.1617},
+    {"code": "ETW", "name": "Etawah Junction", "lat": 26.7869, "lng": 79.0209},
+    {"code": "BST", "name": "Basti", "lat": 26.8154, "lng": 82.7699},
+    {"code": "GD", "name": "Gonda Junction", "lat": 27.1546, "lng": 81.9774},
+    {"code": "SLN", "name": "Sultanpur Junction", "lat": 26.2652, "lng": 82.067},
+    {"code": "MOZ", "name": "Muzaffarnagar", "lat": 29.47, "lng": 77.7082},
+    {"code": "BNDA", "name": "Banda", "lat": 25.4775, "lng": 80.3349},
+    {"code": "BUI", "name": "Ballia", "lat": 25.7594, "lng": 84.1489},
+    {"code": "HDW", "name": "Haldwani", "lat": 29.2157, "lng": 79.5334},
+    {"code": "RK", "name": "Roorkee", "lat": 29.8521, "lng": 77.8749},
+    {"code": "JUC", "name": "Jalandhar City Junction", "lat": 31.3312, "lng": 75.5907},
+    {"code": "PTA", "name": "Patiala", "lat": 30.3422, "lng": 76.4023},
+    {"code": "BTI", "name": "Bathinda Junction", "lat": 30.2128, "lng": 74.9331},
+    {"code": "JAT", "name": "Jammu Tawi", "lat": 32.706, "lng": 74.88},
+    {"code": "SINA", "name": "Srinagar", "lat": 34.0238, "lng": 74.8473},
+    {"code": "UMB", "name": "Ambala Cantt", "lat": 30.3382, "lng": 76.8287},
+    {"code": "KUN", "name": "Karnal", "lat": 29.6951, "lng": 76.9698},
+    {"code": "HSR", "name": "Hisar Junction", "lat": 29.1523, "lng": 75.7246},
+    {"code": "ROK", "name": "Rohtak Junction", "lat": 28.8909, "lng": 76.5796},
+    {"code": "PNP", "name": "Panipat Junction", "lat": 29.3903, "lng": 76.9641},
+    {"code": "RE", "name": "Rewari Junction", "lat": 28.2025, "lng": 76.6109},
+    {"code": "KKDE", "name": "Kurukshetra Junction", "lat": 29.9699, "lng": 76.8517},
+    {"code": "UHL", "name": "Una Himachal", "lat": 31.4787, "lng": 76.2751},
+    {"code": "SVDK", "name": "Katra (SMVD)", "lat": 32.983, "lng": 74.935},
+    {"code": "GAYA", "name": "Gaya Junction", "lat": 24.8035, "lng": 84.9994},
+    {"code": "MFP", "name": "Muzaffarpur Junction", "lat": 26.1224, "lng": 85.3784},
+    {"code": "BGP", "name": "Bhagalpur Junction", "lat": 25.2414, "lng": 86.9728},
+    {"code": "DBG", "name": "Darbhanga Junction", "lat": 26.1545, "lng": 85.9077},
+    {"code": "PRNA", "name": "Purnia Junction", "lat": 25.7894, "lng": 87.5189},
+    {"code": "CPR", "name": "Chhapra Junction", "lat": 25.7873, "lng": 84.7251},
+    {"code": "SHC", "name": "Saharsa Junction", "lat": 25.8734, "lng": 86.5947},
+    {"code": "BGS", "name": "Begusarai", "lat": 25.4251, "lng": 86.1345},
+    {"code": "KIR", "name": "Katihar Junction", "lat": 25.548, "lng": 87.5652},
+    {"code": "SSM", "name": "Sasaram Junction", "lat": 24.9565, "lng": 84.0189},
+    {"code": "BMKI", "name": "Bapudham Motihari", "lat": 26.6541, "lng": 84.9051},
+    {"code": "TATA", "name": "Tatanagar", "lat": 22.7683, "lng": 86.2011},
+    {"code": "DHN", "name": "Dhanbad Junction", "lat": 23.7913, "lng": 86.4295},
+    {"code": "BKSC", "name": "Bokaro Steel City", "lat": 23.658, "lng": 86.0839},
+    {"code": "HZBN", "name": "Hazaribagh Town", "lat": 23.9832, "lng": 85.3404},
+    {"code": "JSME", "name": "Jasidih (Deoghar)", "lat": 24.5152, "lng": 86.6442},
+    {"code": "DTO", "name": "Daltonganj", "lat": 24.034, "lng": 84.0744},
+    {"code": "ASN", "name": "Asansol Junction", "lat": 23.6913, "lng": 86.9748},
+    {"code": "DGR", "name": "Durgapur", "lat": 23.4949, "lng": 87.3182},
+    {"code": "KGP", "name": "Kharagpur Junction", "lat": 22.3399, "lng": 87.325},
+    {"code": "MLDT", "name": "Malda Town", "lat": 25.016, "lng": 88.1306},
+    {"code": "BWN", "name": "Bardhaman Junction", "lat": 23.2499, "lng": 87.8698},
+    {"code": "NCB", "name": "New Cooch Behar", "lat": 26.353, "lng": 89.4691},
+    {"code": "BPC", "name": "Berhampore Court", "lat": 24.0897, "lng": 88.2641},
+    {"code": "CTC", "name": "Cuttack Junction", "lat": 20.464, "lng": 85.9002},
+    {"code": "ROU", "name": "Rourkela Junction", "lat": 22.2277, "lng": 84.8632},
+    {"code": "SBP", "name": "Sambalpur Junction", "lat": 21.483, "lng": 83.9613},
+    {"code": "BAM", "name": "Brahmapur", "lat": 19.2968, "lng": 84.7974},
+    {"code": "PURI", "name": "Puri", "lat": 19.8079, "lng": 85.8378},
+    {"code": "BLS", "name": "Balasore", "lat": 21.5006, "lng": 86.9199},
+    {"code": "JSG", "name": "Jharsuguda Junction", "lat": 21.8632, "lng": 84.0189},
+    {"code": "KRPU", "name": "Koraput Junction", "lat": 18.792, "lng": 82.7189},
+    {"code": "DBRG", "name": "Dibrugarh", "lat": 27.4647, "lng": 94.9372},
+    {"code": "SCL", "name": "Silchar", "lat": 24.8303, "lng": 92.7876},
+    {"code": "JTTN", "name": "Jorhat Town", "lat": 26.7502, "lng": 94.2163},
+    {"code": "NTSK", "name": "New Tinsukia Junction", "lat": 27.4797, "lng": 95.3341},
+    {"code": "AGTL", "name": "Agartala", "lat": 23.7929, "lng": 91.2786},
+    {"code": "DMV", "name": "Dimapur", "lat": 25.9069, "lng": 93.7285},
+    {"code": "NHLN", "name": "Naharlagun", "lat": 27.1309, "lng": 93.7097},
+    {"code": "BNGN", "name": "Bongaigaon", "lat": 26.4785, "lng": 90.5603},
+    {"code": "KPD", "name": "Katpadi Junction", "lat": 12.9722, "lng": 79.1385},
+    {"code": "MYS", "name": "Mysuru Junction", "lat": 12.3163, "lng": 76.6453},
+    {"code": "SV", "name": "Siwan Junction", "lat": 26.227, "lng": 84.358},
+    {"code": "BME", "name": "Barmer", "lat": 25.746, "lng": 71.3973},
+    {"code": "JLWC", "name": "Jhalawar City", "lat": 24.5803, "lng": 76.1465},
+    {"code": "G", "name": "Gondia Junction", "lat": 21.4612, "lng": 80.1932},
+    {"code": "GGC", "name": "Gangapur City", "lat": 26.4682, "lng": 76.7267},
+    {"code": "NGAN", "name": "Nagaon", "lat": 26.3481, "lng": 92.698},
+    {"code": "BHS", "name": "Vidisha", "lat": 23.5226, "lng": 77.8148},
+    {"code": "SDL", "name": "Shahdol", "lat": 23.2859, "lng": 81.3648},
+    {"code": "HRI", "name": "Hardoi", "lat": 27.4001, "lng": 80.1475},
+    {"code": "NGT", "name": "Nagapattinam Junction", "lat": 10.7598, "lng": 79.8456},
+    {"code": "SUJH", "name": "Sujangarh", "lat": 27.7094, "lng": 74.4643},
+    {"code": "OKHA", "name": "Okha", "lat": 22.4716, "lng": 69.0765},
+    {"code": "GUNA", "name": "Guna Junction", "lat": 24.6409, "lng": 77.3143},
+    {"code": "SUNR", "name": "Surendranagar Junction", "lat": 22.7444, "lng": 71.6289},
+    {"code": "MDS", "name": "Mandsaur", "lat": 24.0753, "lng": 75.0763},
+    {"code": "NLDA", "name": "Nalgonda", "lat": 17.0606, "lng": 79.2833},
+    {"code": "CUR", "name": "Churu Junction", "lat": 28.2889, "lng": 74.9664},
+    {"code": "NDB", "name": "Nandurbar", "lat": 21.3738, "lng": 74.2446},
+    {"code": "NGO", "name": "Nagaur", "lat": 27.2, "lng": 73.7237},
+    {"code": "SGRL", "name": "Singrauli", "lat": 24.2049, "lng": 82.6429},
+    {"code": "KNJ", "name": "Krishnanagar City Junction", "lat": 23.3887, "lng": 88.4935},
+    {"code": "ORAI", "name": "Orai", "lat": 25.9828, "lng": 79.4598},
+    {"code": "ADB", "name": "Adilabad", "lat": 19.6808, "lng": 78.5361},
+    {"code": "WHM", "name": "Washim", "lat": 20.1029, "lng": 77.1481},
+    {"code": "MBNR", "name": "Mahbubnagar", "lat": 16.7575, "lng": 77.9997},
+    {"code": "LMP", "name": "Lakhimpur", "lat": 27.9471, "lng": 80.7773},
+    {"code": "DMO", "name": "Damoh", "lat": 23.8361, "lng": 79.4321},
+    {"code": "AE", "name": "Amreli", "lat": 21.6079, "lng": 71.2281},
+    {"code": "BZU", "name": "Betul", "lat": 21.8972, "lng": 77.9062},
+    {"code": "KDJR", "name": "Kendujhargarh", "lat": 21.6605, "lng": 85.6266},
+    {"code": "RBL", "name": "Raebareli Junction", "lat": 26.2313, "lng": 81.2403},
+    {"code": "SOG", "name": "Suratgarh Junction", "lat": 29.3234, "lng": 73.9071},
+    {"code": "TNM", "name": "Tiruvannamalai", "lat": 12.2385, "lng": 79.0779},
+    {"code": "LAR", "name": "Lalitpur Junction", "lat": 24.6879, "lng": 78.3957},
+    {"code": "SWM", "name": "Sawai Madhopur Junction", "lat": 26.018, "lng": 76.3565},
+    {"code": "BTW", "name": "Barshi Town", "lat": 18.241, "lng": 75.7181},
+    {"code": "FZR", "name": "Firozpur Cantt", "lat": 30.9417, "lng": 74.6173},
+    {"code": "TIG", "name": "Titlagarh Junction", "lat": 20.2853, "lng": 83.1536},
+    {"code": "RGDA", "name": "Rayagada", "lat": 19.1754, "lng": 83.4107},
+    {"code": "BLGR", "name": "Balangir Junction", "lat": 20.6892, "lng": 83.4943},
+    {"code": "KMU", "name": "Kumbakonam", "lat": 10.9542, "lng": 79.3901},
+    {"code": "SPN", "name": "Shahjahanpur", "lat": 27.8934, "lng": 79.9049},
+    {"code": "ET", "name": "Itarsi Junction", "lat": 22.6086, "lng": 77.7671},
+    {"code": "CTA", "name": "Chitradurga", "lat": 14.2308, "lng": 76.3865},
+    {"code": "KAWR", "name": "Karwar", "lat": 14.8202, "lng": 74.1826},
+    {"code": "BTC", "name": "Balaghat Junction", "lat": 21.8133, "lng": 80.1998},
+    {"code": "WR", "name": "Wardha Junction", "lat": 20.733, "lng": 78.5953},
+    {"code": "COR", "name": "Chittorgarh Junction", "lat": 24.876, "lng": 74.6233},
+    {"code": "ABR", "name": "Abu Road", "lat": 24.4813, "lng": 72.7853},
+    {"code": "BRK", "name": "Bahraich", "lat": 27.5821, "lng": 81.6074},
+    {"code": "MNQ", "name": "Mainpuri Junction", "lat": 27.2167, "lng": 79.0337},
+    {"code": "NDL", "name": "Nandyal", "lat": 15.4692, "lng": 78.4705},
+    {"code": "GTL", "name": "Guntakal Junction", "lat": 15.1737, "lng": 77.3699},
+    {"code": "LMG", "name": "Lumding Junction", "lat": 25.7502, "lng": 93.1766},
+    {"code": "PDKT", "name": "Pudukkottai", "lat": 10.3722, "lng": 78.802},
+    {"code": "VPT", "name": "Virudhunagar Junction", "lat": 9.5945, "lng": 77.9574},
+    {"code": "HUP", "name": "Hindupur", "lat": 13.8188, "lng": 77.4999},
+    {"code": "JIND", "name": "Jind Junction", "lat": 29.3296, "lng": 76.2895},
+    {"code": "SSA", "name": "Sirsa", "lat": 29.5389, "lng": 75.0357},
+    {"code": "MSMD", "name": "Mahasamund", "lat": 21.1133, "lng": 82.1044},
+    {"code": "ABKP", "name": "Ambikapur", "lat": 23.1368, "lng": 83.144},
+    {"code": "JPG", "name": "Jalpaiguri", "lat": 26.5186, "lng": 88.724},
+    {"code": "GODA", "name": "Godda", "lat": 24.8297, "lng": 87.1929},
+    {"code": "SMI", "name": "Sitamarhi", "lat": 26.5947, "lng": 85.5055},
+    {"code": "MBI", "name": "Madhubani", "lat": 26.3489, "lng": 86.077},
+    {"code": "NAD", "name": "Nagda Junction", "lat": 23.4561, "lng": 75.4129},
+    {"code": "SAG", "name": "Sangrur", "lat": 30.2424, "lng": 75.8304},
+    {"code": "BGK", "name": "Bagalkot", "lat": 16.1793, "lng": 75.6999},
+    {"code": "VM", "name": "Villupuram Junction", "lat": 11.9417, "lng": 79.4991},
+    {"code": "GDG", "name": "Gadag Junction", "lat": 15.4365, "lng": 75.6421},
+    {"code": "PBN", "name": "Parbhani Junction", "lat": 19.262, "lng": 76.778},
+    {"code": "HPT", "name": "Hosapete Junction", "lat": 15.2865, "lng": 76.3866},
+    {"code": "RMM", "name": "Rameswaram", "lat": 9.282, "lng": 79.309},
+    {"code": "LNL", "name": "Lonavala", "lat": 18.7504, "lng": 73.4069},
+    {"code": "DWK", "name": "Dwarka", "lat": 22.2505, "lng": 68.9802},
+    {"code": "KURJ", "name": "Khajuraho", "lat": 24.7964, "lng": 79.8893},
+    {"code": "VAK", "name": "Varkala Sivagiri", "lat": 8.7406, "lng": 76.7231}
   ],
   "tiers": [
     {
@@ -3061,6 +3571,2821 @@
         {
           "name": "Marayoor sandalwood forest & dolmens",
           "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "ooty",
+      "name": "Ooty",
+      "state": "Tamil Nadu",
+      "emoji": "🚂",
+      "vibes": [
+        "mountains",
+        "romantic",
+        "family"
+      ],
+      "minDays": 3,
+      "idealDays": 4,
+      "bestMonths": "Mar–Jun, Sep–Nov",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3200,
+        "luxury": 7500,
+        "premium": 20000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Coimbatore Junction",
+          "hours": 41,
+          "lastMile": {
+            "label": "Coimbatore → Ooty (bus)",
+            "km": 86,
+            "hours": 3.5,
+            "sharedFarePerPerson": 120
+          },
+          "station": "CBE"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Coimbatore Airport",
+          "hours": 3,
+          "fares": {
+            "budget": 10900,
+            "standard": 12900,
+            "luxury": 17400,
+            "premium": 37100
+          },
+          "lastMile": {
+            "label": "Airport → Ooty",
+            "km": 95,
+            "hours": 3.5,
+            "sharedFarePerPerson": 350
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1300,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Lake & gardens",
+          "items": [
+            "Government Botanical Garden",
+            "Ooty Lake boating",
+            "Rose Garden"
+          ],
+          "feePerPerson": 250
+        },
+        {
+          "title": "Toy train to Coonoor",
+          "items": [
+            "Nilgiri Mountain Railway ride",
+            "Sim's Park",
+            "Dolphin's Nose viewpoint"
+          ],
+          "feePerPerson": 250
+        },
+        {
+          "title": "Doddabetta & tea",
+          "items": [
+            "Doddabetta Peak",
+            "Tea factory & museum",
+            "Pykara lake & falls"
+          ],
+          "feePerPerson": 200
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Avalanche Lake eco-tour",
+          "feePerPerson": 250
+        },
+        {
+          "name": "Emerald Lake",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Lamb’s Rock viewpoint",
+          "feePerPerson": 10
+        },
+        {
+          "name": "Mudumalai safari",
+          "feePerPerson": 500
+        },
+        {
+          "name": "Kotagiri & Kodanad viewpoint",
+          "feePerPerson": 20
+        },
+        {
+          "name": "St Stephen’s Church",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "coorg",
+      "name": "Coorg",
+      "state": "Karnataka",
+      "emoji": "☕",
+      "vibes": [
+        "mountains",
+        "romantic",
+        "family"
+      ],
+      "minDays": 3,
+      "idealDays": 3,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3500,
+        "luxury": 8500,
+        "premium": 24000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Mysuru Junction",
+          "hours": 45,
+          "lastMile": {
+            "label": "Mysuru → Madikeri (bus)",
+            "km": 120,
+            "hours": 3,
+            "sharedFarePerPerson": 200
+          },
+          "station": "MYS"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Mangaluru Airport",
+          "hours": 3,
+          "fares": {
+            "budget": 9600,
+            "standard": 11300,
+            "luxury": 15400,
+            "premium": 32600
+          },
+          "lastMile": {
+            "label": "Mangaluru → Madikeri",
+            "km": 145,
+            "hours": 4,
+            "sharedFarePerPerson": 350
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1500,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Madikeri town",
+          "items": [
+            "Raja’s Seat at sunset",
+            "Madikeri Fort",
+            "Omkareshwara Temple"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Falls & coffee",
+          "items": [
+            "Abbey Falls",
+            "Coffee estate walk",
+            "Mandalpatti jeep ride"
+          ],
+          "feePerPerson": 600
+        },
+        {
+          "title": "Golden Temple & elephants",
+          "items": [
+            "Namdroling Monastery (Golden Temple)",
+            "Dubare Elephant Camp",
+            "Nisargadhama island"
+          ],
+          "feePerPerson": 250
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Talacauvery & Bhagamandala",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Iruppu Falls",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Chiklihole reservoir",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Tadiandamol trek",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Nagarahole safari",
+          "feePerPerson": 700
+        },
+        {
+          "name": "River rafting at Barapole (monsoon)",
+          "feePerPerson": 1200
+        }
+      ]
+    },
+    {
+      "key": "hampi",
+      "name": "Hampi",
+      "state": "Karnataka",
+      "emoji": "🛕",
+      "vibes": [
+        "heritage",
+        "friends",
+        "adventure"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Feb",
+      "foodMultiplier": 0.9,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 3000,
+        "luxury": 7500,
+        "premium": 25000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Hosapete Junction",
+          "hours": 38,
+          "lastMile": {
+            "label": "Hosapete → Hampi",
+            "km": 13,
+            "hours": 0.5,
+            "sharedFarePerPerson": 30
+          },
+          "station": "HPT"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Hubballi Airport",
+          "hours": 2.6,
+          "fares": {
+            "budget": 7900,
+            "standard": 9300,
+            "luxury": 12600,
+            "premium": 26900
+          },
+          "lastMile": {
+            "label": "Hubballi → Hampi",
+            "km": 165,
+            "hours": 3.5,
+            "sharedFarePerPerson": 350
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Scooty rental (2 people)",
+        "capacity": 2,
+        "perDay": 500,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Sacred centre",
+          "items": [
+            "Virupaksha Temple",
+            "Hemakuta Hill at sunset",
+            "Vittala Temple & Stone Chariot"
+          ],
+          "feePerPerson": 100
+        },
+        {
+          "title": "Royal centre",
+          "items": [
+            "Lotus Mahal & Elephant Stables",
+            "Hazara Rama Temple",
+            "Queen’s Bath"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Across the river",
+          "items": [
+            "Coracle ride on the Tungabhadra",
+            "Anjanadri Hill",
+            "Sanapur lake"
+          ],
+          "feePerPerson": 400
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Matanga Hill sunrise",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Archaeological Museum, Kamalapura",
+          "feePerPerson": 5
+        },
+        {
+          "name": "Tungabhadra Dam",
+          "feePerPerson": 20
+        },
+        {
+          "name": "Daroji Bear Sanctuary",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Badami cave temples day trip",
+          "feePerPerson": 30
+        },
+        {
+          "name": "Achyutaraya Temple",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "pondicherry",
+      "name": "Pondicherry",
+      "state": "Puducherry",
+      "emoji": "🥐",
+      "vibes": [
+        "beach",
+        "romantic",
+        "friends"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 1.1,
+      "hotelPerNight": {
+        "budget": 1200,
+        "standard": 3500,
+        "luxury": 8000,
+        "premium": 20000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Puducherry",
+          "hours": 40,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 2,
+            "hours": 0.2,
+            "sharedFarePerPerson": 40
+          },
+          "station": "PDY"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Chennai Airport",
+          "hours": 2.8,
+          "fares": {
+            "budget": 11000,
+            "standard": 13000,
+            "luxury": 17600,
+            "premium": 37400
+          },
+          "lastMile": {
+            "label": "Chennai Airport → Pondicherry (ECR bus)",
+            "km": 140,
+            "hours": 3,
+            "sharedFarePerPerson": 250
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Scooty rental (2 people)",
+        "capacity": 2,
+        "perDay": 450,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "White Town",
+          "items": [
+            "French Quarter walk",
+            "Promenade Beach",
+            "Sri Aurobindo Ashram"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Auroville & beaches",
+          "items": [
+            "Auroville & the Matrimandir viewpoint",
+            "Serenity Beach",
+            "Café evening in White Town"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Paradise Beach",
+          "items": [
+            "Boat to Paradise Beach",
+            "Chunnambar boat house",
+            "Basilica of the Sacred Heart"
+          ],
+          "feePerPerson": 350
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Scuba dive for beginners",
+          "feePerPerson": 6500
+        },
+        {
+          "name": "Arikamedu ruins",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Pondicherry Museum",
+          "feePerPerson": 10
+        },
+        {
+          "name": "Pichavaram mangrove boat ride",
+          "feePerPerson": 300
+        },
+        {
+          "name": "Mahabalipuram day trip",
+          "feePerPerson": 40
+        },
+        {
+          "name": "Goubert Market",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "alleppey",
+      "name": "Alleppey",
+      "state": "Kerala",
+      "emoji": "🛶",
+      "vibes": [
+        "romantic",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 1.1,
+      "hotelPerNight": {
+        "budget": 1200,
+        "standard": 3500,
+        "luxury": 8500,
+        "premium": 25000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Alappuzha",
+          "hours": 48,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 4,
+            "hours": 0.3,
+            "sharedFarePerPerson": 50
+          },
+          "station": "ALLP"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Kochi Airport",
+          "hours": 3.2,
+          "fares": {
+            "budget": 12400,
+            "standard": 14600,
+            "luxury": 19800,
+            "premium": 42200
+          },
+          "lastMile": {
+            "label": "Kochi Airport → Alleppey",
+            "km": 85,
+            "hours": 2.2,
+            "sharedFarePerPerson": 250
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1000,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Backwaters",
+          "items": [
+            "Shikara ride through the canals",
+            "Punnamada & Vembanad Lake",
+            "Village walk by the paddy fields"
+          ],
+          "feePerPerson": 700
+        },
+        {
+          "title": "Beach & lighthouse",
+          "items": [
+            "Alappuzha Beach & old pier",
+            "Lighthouse climb",
+            "Marari Beach"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Kuttanad",
+          "items": [
+            "Local ferry to Nedumudy",
+            "Lunch at a toddy-shop restaurant",
+            "Coir village visit"
+          ],
+          "feePerPerson": 400
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Houseboat for one night (share)",
+          "feePerPerson": 3000
+        },
+        {
+          "name": "Kumarakom Bird Sanctuary",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Ambalappuzha Temple payasam",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Krishnapuram Palace",
+          "feePerPerson": 30
+        },
+        {
+          "name": "Kayaking at sunrise",
+          "feePerPerson": 600
+        },
+        {
+          "name": "Revi Karunakaran Museum",
+          "feePerPerson": 150
+        }
+      ]
+    },
+    {
+      "key": "wayanad",
+      "name": "Wayanad",
+      "state": "Kerala",
+      "emoji": "🌳",
+      "vibes": [
+        "mountains",
+        "adventure",
+        "family"
+      ],
+      "minDays": 3,
+      "idealDays": 3,
+      "bestMonths": "Oct–May",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3500,
+        "luxury": 8500,
+        "premium": 24000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Kozhikode",
+          "hours": 43,
+          "lastMile": {
+            "label": "Kozhikode → Kalpetta (bus)",
+            "km": 72,
+            "hours": 2.5,
+            "sharedFarePerPerson": 110
+          },
+          "station": "CLT"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Kozhikode Airport",
+          "hours": 3.2,
+          "fares": {
+            "budget": 11200,
+            "standard": 13200,
+            "luxury": 17900,
+            "premium": 38100
+          },
+          "lastMile": {
+            "label": "Airport → Kalpetta",
+            "km": 95,
+            "hours": 3,
+            "sharedFarePerPerson": 350
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1500,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Caves & lakes",
+          "items": [
+            "Edakkal Caves",
+            "Pookode Lake boating",
+            "Lakkidi viewpoint"
+          ],
+          "feePerPerson": 200
+        },
+        {
+          "title": "Banasura & falls",
+          "items": [
+            "Banasura Sagar Dam",
+            "Soochipara Falls",
+            "Tea estate walk"
+          ],
+          "feePerPerson": 250
+        },
+        {
+          "title": "Forest & islands",
+          "items": [
+            "Muthanga safari",
+            "Kuruva Island river walk",
+            "Wayanad Heritage Museum"
+          ],
+          "feePerPerson": 450
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Chembra Peak trek (needs a permit)",
+          "feePerPerson": 400
+        },
+        {
+          "name": "En Ooru tribal village",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Thirunelli Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Karapuzha adventure park",
+          "feePerPerson": 300
+        },
+        {
+          "name": "Phantom Rock",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Meenmutty Falls",
+          "feePerPerson": 100
+        }
+      ]
+    },
+    {
+      "key": "kodaikanal",
+      "name": "Kodaikanal",
+      "state": "Tamil Nadu",
+      "emoji": "🌫️",
+      "vibes": [
+        "mountains",
+        "romantic",
+        "family"
+      ],
+      "minDays": 3,
+      "idealDays": 3,
+      "bestMonths": "Apr–Jun, Sep–Oct",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3200,
+        "luxury": 7500,
+        "premium": 18000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Dindigul Junction",
+          "hours": 41,
+          "lastMile": {
+            "label": "Dindigul → Kodaikanal (bus)",
+            "km": 95,
+            "hours": 3,
+            "sharedFarePerPerson": 110
+          },
+          "station": "DG"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Madurai Airport",
+          "hours": 3.1,
+          "fares": {
+            "budget": 14300,
+            "standard": 16900,
+            "luxury": 22900,
+            "premium": 48600
+          },
+          "lastMile": {
+            "label": "Madurai → Kodaikanal",
+            "km": 130,
+            "hours": 3.8,
+            "sharedFarePerPerson": 400
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1500,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Lake & town",
+          "items": [
+            "Kodai Lake cycling or boating",
+            "Bryant Park",
+            "Coaker's Walk"
+          ],
+          "feePerPerson": 200
+        },
+        {
+          "title": "Pillars & pines",
+          "items": [
+            "Pillar Rocks",
+            "Pine Forest",
+            "Guna Caves viewpoint"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Upper lake & villages",
+          "items": [
+            "Dolphin’s Nose walk",
+            "Vattakanal",
+            "Poombarai village view"
+          ],
+          "feePerPerson": 50
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Berijam Lake (forest permit)",
+          "feePerPerson": 300
+        },
+        {
+          "name": "Silver Cascade falls",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Mannavanur Lake",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Kurinji Andavar Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Solar Observatory",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Homemade chocolate shopping",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "mysuru",
+      "name": "Mysuru",
+      "state": "Karnataka",
+      "emoji": "👑",
+      "vibes": [
+        "heritage",
+        "family",
+        "food"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.9,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2800,
+        "luxury": 7000,
+        "premium": 22000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Mysuru Junction",
+          "hours": 44,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 3,
+            "hours": 0.3,
+            "sharedFarePerPerson": 40
+          },
+          "station": "MYS"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Bengaluru Airport",
+          "hours": 2.8,
+          "fares": {
+            "budget": 9800,
+            "standard": 11600,
+            "luxury": 15700,
+            "premium": 33300
+          },
+          "lastMile": {
+            "label": "Bengaluru Airport → Mysuru (Flybus)",
+            "km": 185,
+            "hours": 4.5,
+            "sharedFarePerPerson": 900
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 900,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Palace & hill",
+          "items": [
+            "Mysore Palace",
+            "Chamundi Hill temple",
+            "Devaraja Market"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Gardens & river",
+          "items": [
+            "Brindavan Gardens",
+            "Srirangapatna & Tipu’s summer palace",
+            "St Philomena’s Cathedral"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Zoo & art",
+          "items": [
+            "Mysuru Zoo",
+            "Jaganmohan Palace art gallery",
+            "Karanji Lake"
+          ],
+          "feePerPerson": 200
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Palace lights on Sunday evening",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Railway Museum",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Somanathapura Temple",
+          "feePerPerson": 25
+        },
+        {
+          "name": "Ranganathittu Bird Sanctuary boat ride",
+          "feePerPerson": 200
+        },
+        {
+          "name": "Sand Sculpture Museum",
+          "feePerPerson": 60
+        },
+        {
+          "name": "Talakadu",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "rameswaram",
+      "name": "Rameswaram",
+      "state": "Tamil Nadu",
+      "emoji": "🐚",
+      "vibes": [
+        "spiritual",
+        "beach",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.8,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2600,
+        "luxury": 5500,
+        "premium": 12000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Rameswaram",
+          "hours": 48,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 2,
+            "hours": 0.2,
+            "sharedFarePerPerson": 40
+          },
+          "station": "RMM"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Madurai Airport",
+          "hours": 3.1,
+          "fares": {
+            "budget": 14300,
+            "standard": 16900,
+            "luxury": 22900,
+            "premium": 48600
+          },
+          "lastMile": {
+            "label": "Madurai Airport → Rameswaram",
+            "km": 170,
+            "hours": 3.5,
+            "sharedFarePerPerson": 350
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 900,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Ramanathaswamy Temple",
+          "items": [
+            "Temple corridors & the 22 wells",
+            "Agni Theertham beach",
+            "Gandhamadhana Parvatham"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Dhanushkodi",
+          "items": [
+            "Dhanushkodi ghost town",
+            "Arichal Munai, where the road ends",
+            "Kothandaramaswamy Temple"
+          ],
+          "feePerPerson": 100
+        },
+        {
+          "title": "Pamban & Kalam",
+          "items": [
+            "Pamban Bridge view",
+            "Dr APJ Abdul Kalam Memorial",
+            "Kalam House museum"
+          ],
+          "feePerPerson": 20
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Panchmukhi Hanuman Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Villoondi Theertham",
+          "feePerPerson": 10
+        },
+        {
+          "name": "Ariyaman Beach",
+          "feePerPerson": 20
+        },
+        {
+          "name": "Jada Theertham",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Water sports at Pirappan Valasai",
+          "feePerPerson": 700
+        },
+        {
+          "name": "Lakshmana Theertham",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "tirupati",
+      "name": "Tirupati",
+      "state": "Andhra Pradesh",
+      "emoji": "🙏",
+      "vibes": [
+        "spiritual",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Sep–Feb",
+      "foodMultiplier": 0.8,
+      "hotelPerNight": {
+        "budget": 900,
+        "standard": 2600,
+        "luxury": 5500,
+        "premium": 12000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Tirupati",
+          "hours": 34,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 2,
+            "hours": 0.2,
+            "sharedFarePerPerson": 30
+          },
+          "station": "TPTY"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Tirupati Airport",
+          "hours": 2.6,
+          "fares": {
+            "budget": 6900,
+            "standard": 8100,
+            "luxury": 11000,
+            "premium": 23500
+          },
+          "lastMile": {
+            "label": "Airport → hotel",
+            "km": 15,
+            "hours": 0.5,
+            "sharedFarePerPerson": 200
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Shared jeeps, autos & local buses",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 200
+      },
+      "sights": [
+        {
+          "title": "Tirumala",
+          "items": [
+            "Sri Venkateswara Temple darshan",
+            "Akasaganga & Papavinasanam",
+            "Silathoranam rock arch"
+          ],
+          "feePerPerson": 300
+        },
+        {
+          "title": "Temples of Tirupati",
+          "items": [
+            "Padmavathi Temple, Tiruchanur",
+            "Kapila Theertham falls",
+            "Govindaraja Swamy Temple"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Chandragiri & Srikalahasti",
+          "items": [
+            "Chandragiri Fort",
+            "Srikalahasti Temple",
+            "ISKCON Temple"
+          ],
+          "feePerPerson": 50
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Sri Venkateswara Zoo",
+          "feePerPerson": 80
+        },
+        {
+          "name": "Talakona waterfall",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Kanipakam Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Regional Science Centre",
+          "feePerPerson": 60
+        },
+        {
+          "name": "Srivari Mettu walk up",
+          "feePerPerson": 0
+        },
+        {
+          "name": "TTD museum, Tirumala",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "mahabaleshwar",
+      "name": "Mahabaleshwar",
+      "state": "Maharashtra",
+      "emoji": "🍓",
+      "vibes": [
+        "mountains",
+        "romantic",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Jun",
+      "foodMultiplier": 1.1,
+      "hotelPerNight": {
+        "budget": 1500,
+        "standard": 3800,
+        "luxury": 8500,
+        "premium": 22000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Satara",
+          "hours": 29,
+          "lastMile": {
+            "label": "Satara → Mahabaleshwar (bus)",
+            "km": 60,
+            "hours": 2,
+            "sharedFarePerPerson": 110
+          },
+          "station": "STR"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Pune Airport",
+          "hours": 2.2,
+          "fares": {
+            "budget": 7600,
+            "standard": 9000,
+            "luxury": 12200,
+            "premium": 25800
+          },
+          "lastMile": {
+            "label": "Pune → Mahabaleshwar",
+            "km": 130,
+            "hours": 3.5,
+            "sharedFarePerPerson": 350
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1400,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "The viewpoints",
+          "items": [
+            "Arthur’s Seat",
+            "Elephant’s Head Point",
+            "Wilson Point at sunrise"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Lake & old town",
+          "items": [
+            "Venna Lake boating",
+            "Old Mahabaleshwar temples",
+            "Mapro Garden strawberries"
+          ],
+          "feePerPerson": 200
+        },
+        {
+          "title": "Panchgani & the fort",
+          "items": [
+            "Pratapgad Fort",
+            "Table Land, Panchgani",
+            "Parsi Point"
+          ],
+          "feePerPerson": 50
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Lingmala Falls",
+          "feePerPerson": 20
+        },
+        {
+          "name": "Tapola boat ride",
+          "feePerPerson": 400
+        },
+        {
+          "name": "Kaas Plateau flowers (Sep)",
+          "feePerPerson": 150
+        },
+        {
+          "name": "Mumbai Point sunset",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Rajpuri Caves",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Horse ride at Table Land",
+          "feePerPerson": 300
+        }
+      ]
+    },
+    {
+      "key": "lonavala",
+      "name": "Lonavala",
+      "state": "Maharashtra",
+      "emoji": "🌧️",
+      "vibes": [
+        "mountains",
+        "friends",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Jun–Feb",
+      "foodMultiplier": 1.1,
+      "hotelPerNight": {
+        "budget": 1500,
+        "standard": 3800,
+        "luxury": 8500,
+        "premium": 22000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Lonavala",
+          "hours": 24,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 3,
+            "hours": 0.3,
+            "sharedFarePerPerson": 40
+          },
+          "station": "LNL"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Pune Airport",
+          "hours": 2.2,
+          "fares": {
+            "budget": 7600,
+            "standard": 9000,
+            "luxury": 12200,
+            "premium": 25800
+          },
+          "lastMile": {
+            "label": "Pune Airport → Lonavala",
+            "km": 75,
+            "hours": 2,
+            "sharedFarePerPerson": 200
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1200,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Points & dams",
+          "items": [
+            "Tiger Point & Lion’s Point",
+            "Bhushi Dam",
+            "Chikki shopping"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Caves & forts",
+          "items": [
+            "Karla Caves",
+            "Bhaja Caves",
+            "Lohagad Fort climb"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Khandala & lakes",
+          "items": [
+            "Rajmachi viewpoint",
+            "Pawna Lake",
+            "Duke’s Nose viewpoint"
+          ],
+          "feePerPerson": 100
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Pawna lakeside camping",
+          "feePerPerson": 1200
+        },
+        {
+          "name": "Wax museum",
+          "feePerPerson": 250
+        },
+        {
+          "name": "Kune Falls viewpoint",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Visapur Fort trek",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Tikona Fort trek",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Della adventure park",
+          "feePerPerson": 2000
+        }
+      ]
+    },
+    {
+      "key": "mountabu",
+      "name": "Mount Abu",
+      "state": "Rajasthan",
+      "emoji": "⛰️",
+      "vibes": [
+        "mountains",
+        "family",
+        "romantic"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Oct–Jun",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1200,
+        "standard": 3000,
+        "luxury": 6500,
+        "premium": 15000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Abu Road",
+          "hours": 11,
+          "lastMile": {
+            "label": "Abu Road → Mount Abu",
+            "km": 28,
+            "hours": 1,
+            "sharedFarePerPerson": 60
+          },
+          "station": "ABR",
+          "railKm": 748
+        },
+        "bus": {
+          "hub": "ISBT",
+          "arrival": "Abu Road",
+          "hours": 14,
+          "fares": {
+            "budget": 950,
+            "standard": 1400,
+            "luxury": 1850,
+            "premium": null
+          },
+          "lastMile": {
+            "label": "Abu Road → Mount Abu",
+            "km": 28,
+            "hours": 1,
+            "sharedFarePerPerson": 60
+          }
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Udaipur Airport",
+          "hours": 1.3,
+          "fares": {
+            "budget": 5200,
+            "standard": 6100,
+            "luxury": 8300,
+            "premium": 17700
+          },
+          "lastMile": {
+            "label": "Udaipur → Mount Abu",
+            "km": 185,
+            "hours": 3.8,
+            "sharedFarePerPerson": 400
+          }
+        },
+        "cab": {
+          "km": 760,
+          "hours": 13.5
+        }
+      },
+      "localBudget": {
+        "label": "Shared jeeps, autos & local buses",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 250
+      },
+      "sights": [
+        {
+          "title": "Dilwara & the lake",
+          "items": [
+            "Dilwara Jain Temples",
+            "Nakki Lake boating",
+            "Sunset Point"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Guru Shikhar",
+          "items": [
+            "Guru Shikhar, the highest peak of the Aravallis",
+            "Achalgarh Fort",
+            "Brahma Kumaris Peace Park"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Forest day",
+          "items": [
+            "Trevor’s Tank",
+            "Honeymoon Point",
+            "Toad Rock walk"
+          ],
+          "feePerPerson": 150
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Mount Abu wildlife sanctuary",
+          "feePerPerson": 110
+        },
+        {
+          "name": "Gaumukh Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Arbuda Devi Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Wax museum",
+          "feePerPerson": 150
+        },
+        {
+          "name": "Universal Peace Hall",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Zipline & adventure park",
+          "feePerPerson": 500
+        }
+      ]
+    },
+    {
+      "key": "kutch",
+      "name": "Rann of Kutch",
+      "state": "Gujarat",
+      "emoji": "🧂",
+      "vibes": [
+        "adventure",
+        "family",
+        "heritage"
+      ],
+      "minDays": 3,
+      "idealDays": 4,
+      "bestMonths": "Nov–Feb",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1500,
+        "standard": 4500,
+        "luxury": 9500,
+        "premium": 20000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Bhuj",
+          "hours": 24,
+          "lastMile": {
+            "label": "Bhuj → Dhordo",
+            "km": 85,
+            "hours": 1.7,
+            "sharedFarePerPerson": 250
+          },
+          "station": "BHUJ"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Bhuj Airport",
+          "hours": 2,
+          "fares": {
+            "budget": 8000,
+            "standard": 9400,
+            "luxury": 12800,
+            "premium": 27200
+          },
+          "lastMile": {
+            "label": "Bhuj Airport → Dhordo",
+            "km": 88,
+            "hours": 1.7,
+            "sharedFarePerPerson": 300
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Shared jeeps, autos & local buses",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 350
+      },
+      "sights": [
+        {
+          "title": "White Rann",
+          "items": [
+            "White desert at sunset",
+            "Rann Utsav tent city (Nov–Feb)",
+            "Camel-cart ride"
+          ],
+          "feePerPerson": 350
+        },
+        {
+          "title": "Kala Dungar & crafts",
+          "items": [
+            "Kala Dungar, the highest point of Kutch",
+            "Gandhi nu Gam village",
+            "Nirona rogan art"
+          ],
+          "feePerPerson": 100
+        },
+        {
+          "title": "Bhuj",
+          "items": [
+            "Aina Mahal & Prag Mahal",
+            "Smritivan earthquake memorial",
+            "Bhujodi weavers"
+          ],
+          "feePerPerson": 350
+        },
+        {
+          "title": "Road to Heaven",
+          "items": [
+            "Road to Heaven drive",
+            "Dholavira, the Harappan city",
+            "Fossil park"
+          ],
+          "feePerPerson": 50
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Mandvi Beach & Vijay Vilas Palace",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Lakhpat Fort",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Narayan Sarovar & Koteshwar",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Full-moon night at the White Rann",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Kutch Museum",
+          "feePerPerson": 20
+        },
+        {
+          "name": "Ship-building yard, Mandvi",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "dwarka",
+      "name": "Dwarka",
+      "state": "Gujarat",
+      "emoji": "🛕",
+      "vibes": [
+        "spiritual",
+        "beach",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.8,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2600,
+        "luxury": 6000,
+        "premium": 14000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Dwarka",
+          "hours": 26,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 3,
+            "hours": 0.3,
+            "sharedFarePerPerson": 40
+          },
+          "station": "DWK"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Rajkot Airport",
+          "hours": 2,
+          "fares": {
+            "budget": 8400,
+            "standard": 9900,
+            "luxury": 13400,
+            "premium": 28600
+          },
+          "lastMile": {
+            "label": "Rajkot → Dwarka",
+            "km": 250,
+            "hours": 5,
+            "sharedFarePerPerson": 450
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1000,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Dwarkadhish",
+          "items": [
+            "Dwarkadhish Temple",
+            "Gomti Ghat & Sudama Setu",
+            "Evening aarti"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Bet Dwarka & Nageshwar",
+          "items": [
+            "Sudarshan Setu to Bet Dwarka",
+            "Nageshwar Jyotirlinga",
+            "Rukmini Temple"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Shivrajpur & lighthouse",
+          "items": [
+            "Shivrajpur Beach",
+            "Dwarka lighthouse",
+            "Bhadkeshwar Mahadev at sunset"
+          ],
+          "feePerPerson": 80
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Somnath Temple (a day trip)",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Scuba at Shivrajpur",
+          "feePerPerson": 2500
+        },
+        {
+          "name": "Gopi Talav",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Porbandar & Kirti Mandir",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Harsiddhi Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Okha Madhi beach",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "khajuraho",
+      "name": "Khajuraho",
+      "state": "Madhya Pradesh",
+      "emoji": "🏛️",
+      "vibes": [
+        "heritage",
+        "romantic"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.9,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2800,
+        "luxury": 6500,
+        "premium": 18000
+      },
+      "routes": {
+        "train": {
+          "hub": "NZM",
+          "arrival": "Khajuraho",
+          "hours": 11,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 8,
+            "hours": 0.4,
+            "sharedFarePerPerson": 60
+          },
+          "station": "KURJ"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Khajuraho Airport",
+          "hours": 1.4,
+          "fares": {
+            "budget": 3500,
+            "standard": 4100,
+            "luxury": 5600,
+            "premium": 11900
+          },
+          "lastMile": {
+            "label": "Airport → hotel",
+            "km": 6,
+            "hours": 0.3,
+            "sharedFarePerPerson": 100
+          }
+        },
+        "cab": {
+          "km": 620,
+          "hours": 11
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 800,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Western temples",
+          "items": [
+            "Kandariya Mahadeva Temple",
+            "Lakshmana Temple",
+            "Sound & light show"
+          ],
+          "feePerPerson": 400
+        },
+        {
+          "title": "Eastern & southern temples",
+          "items": [
+            "Parsvanatha Temple",
+            "Dulhadeo Temple",
+            "Archaeological Museum"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Nature day",
+          "items": [
+            "Raneh Falls canyon",
+            "Ken Gharial Sanctuary",
+            "Pandav Falls"
+          ],
+          "feePerPerson": 250
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Panna Tiger Reserve safari",
+          "feePerPerson": 1800
+        },
+        {
+          "name": "Ajaigarh Fort",
+          "feePerPerson": 25
+        },
+        {
+          "name": "Tribal & folk museum (Adivart)",
+          "feePerPerson": 20
+        },
+        {
+          "name": "Beni Sagar lake",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Kalinjar Fort",
+          "feePerPerson": 25
+        },
+        {
+          "name": "Evening folk dance show",
+          "feePerPerson": 500
+        }
+      ]
+    },
+    {
+      "key": "srinagar",
+      "name": "Srinagar & Gulmarg",
+      "state": "Jammu & Kashmir",
+      "emoji": "🏔️",
+      "vibes": [
+        "mountains",
+        "romantic",
+        "family",
+        "snow"
+      ],
+      "minDays": 4,
+      "idealDays": 5,
+      "bestMonths": "Mar–Oct, Dec–Feb (snow)",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3500,
+        "luxury": 8000,
+        "premium": 25000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Jammu Tawi",
+          "hours": 10,
+          "lastMile": {
+            "label": "Jammu → Srinagar (shared cab)",
+            "km": 250,
+            "hours": 6.5,
+            "sharedFarePerPerson": 900
+          },
+          "station": "JAT",
+          "railKm": 577
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Srinagar Airport",
+          "hours": 1.6,
+          "fares": {
+            "budget": 6200,
+            "standard": 7300,
+            "luxury": 9900,
+            "premium": 21100
+          },
+          "lastMile": {
+            "label": "Airport → hotel",
+            "km": 13,
+            "hours": 0.6,
+            "sharedFarePerPerson": 250
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Shared jeeps, autos & local buses",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 350
+      },
+      "sights": [
+        {
+          "title": "Dal Lake & gardens",
+          "items": [
+            "Shikara ride on Dal Lake",
+            "Nishat & Shalimar gardens",
+            "Shankaracharya Temple"
+          ],
+          "feePerPerson": 400
+        },
+        {
+          "title": "Gulmarg",
+          "items": [
+            "Gulmarg Gondola, phase 1",
+            "Apharwat views",
+            "Meadow walk"
+          ],
+          "feePerPerson": 1000
+        },
+        {
+          "title": "Pahalgam",
+          "items": [
+            "Betaab Valley",
+            "Aru Valley",
+            "Lidder riverside"
+          ],
+          "feePerPerson": 250
+        },
+        {
+          "title": "Old Srinagar",
+          "items": [
+            "Jamia Masjid & old city",
+            "Khanqah-e-Moula",
+            "Evening by the Jhelum"
+          ],
+          "feePerPerson": 0
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Sonamarg day trip",
+          "feePerPerson": 150
+        },
+        {
+          "name": "Doodhpathri meadows",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Tulip Garden (Mar–Apr)",
+          "feePerPerson": 75
+        },
+        {
+          "name": "One night on a houseboat (share)",
+          "feePerPerson": 1500
+        },
+        {
+          "name": "Pari Mahal",
+          "feePerPerson": 30
+        },
+        {
+          "name": "Dachigam National Park",
+          "feePerPerson": 100
+        }
+      ]
+    },
+    {
+      "key": "ayodhya",
+      "name": "Ayodhya",
+      "state": "Uttar Pradesh",
+      "emoji": "🪔",
+      "vibes": [
+        "spiritual",
+        "heritage",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.8,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2800,
+        "luxury": 6500,
+        "premium": 14000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Ayodhya Dham",
+          "hours": 10,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 2,
+            "hours": 0.2,
+            "sharedFarePerPerson": 30
+          },
+          "station": "AY"
+        },
+        "bus": {
+          "hub": "AVISBT",
+          "arrival": "Ayodhya bus stand",
+          "hours": 12,
+          "fares": {
+            "budget": 850,
+            "standard": 1300,
+            "luxury": 1700,
+            "premium": null
+          },
+          "lastMile": {
+            "label": "Bus stand → hotel",
+            "km": 4,
+            "hours": 0.3,
+            "sharedFarePerPerson": 40
+          }
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Ayodhya Airport",
+          "hours": 1.4,
+          "fares": {
+            "budget": 3400,
+            "standard": 4000,
+            "luxury": 5400,
+            "premium": 11600
+          },
+          "lastMile": {
+            "label": "Airport → hotel",
+            "km": 12,
+            "hours": 0.5,
+            "sharedFarePerPerson": 150
+          }
+        },
+        "cab": {
+          "km": 690,
+          "hours": 11
+        }
+      },
+      "localBudget": {
+        "label": "E-rickshaws & walking",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 150
+      },
+      "sights": [
+        {
+          "title": "Ram Mandir",
+          "items": [
+            "Shri Ram Janmabhoomi Temple",
+            "Hanuman Garhi",
+            "Kanak Bhawan"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Saryu",
+          "items": [
+            "Ram ki Paidi",
+            "Boat ride on the Saryu",
+            "Evening Saryu aarti"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Around town",
+          "items": [
+            "Dashrath Mahal",
+            "Nageshwarnath Temple",
+            "Gulab Bari, Faizabad"
+          ],
+          "feePerPerson": 25
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Guptar Ghat",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Mani Parvat",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Treta ke Thakur",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Surajkund light show",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Bahu Begum ka Maqbara",
+          "feePerPerson": 25
+        },
+        {
+          "name": "Ram Katha Museum",
+          "feePerPerson": 10
+        }
+      ]
+    },
+    {
+      "key": "pushkar",
+      "name": "Pushkar",
+      "state": "Rajasthan",
+      "emoji": "🐪",
+      "vibes": [
+        "spiritual",
+        "heritage",
+        "friends"
+      ],
+      "minDays": 2,
+      "idealDays": 2,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.8,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2800,
+        "luxury": 6500,
+        "premium": 18000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Ajmer Junction",
+          "hours": 7,
+          "lastMile": {
+            "label": "Ajmer → Pushkar",
+            "km": 15,
+            "hours": 0.6,
+            "sharedFarePerPerson": 30
+          },
+          "station": "AII",
+          "railKm": 443
+        },
+        "bus": {
+          "hub": "ISBT",
+          "arrival": "Ajmer bus stand",
+          "hours": 8.5,
+          "fares": {
+            "budget": 600,
+            "standard": 950,
+            "luxury": 1250,
+            "premium": null
+          },
+          "lastMile": {
+            "label": "Ajmer → Pushkar",
+            "km": 15,
+            "hours": 0.6,
+            "sharedFarePerPerson": 30
+          }
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Jaipur Airport",
+          "hours": 1,
+          "fares": {
+            "budget": 3800,
+            "standard": 4500,
+            "luxury": 6100,
+            "premium": 12900
+          },
+          "lastMile": {
+            "label": "Jaipur → Pushkar",
+            "km": 150,
+            "hours": 3,
+            "sharedFarePerPerson": 300
+          }
+        },
+        "cab": {
+          "km": 410,
+          "hours": 7.5
+        }
+      },
+      "localBudget": {
+        "label": "E-rickshaws & walking",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 150
+      },
+      "sights": [
+        {
+          "title": "Lake & temples",
+          "items": [
+            "Pushkar Lake & its ghats",
+            "Brahma Temple",
+            "Evening aarti at Varah Ghat"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Hill & desert",
+          "items": [
+            "Savitri Temple by ropeway",
+            "Camel ride in the dunes",
+            "Café evening by the lake"
+          ],
+          "feePerPerson": 500
+        },
+        {
+          "title": "Ajmer",
+          "items": [
+            "Ajmer Sharif Dargah",
+            "Ana Sagar Lake",
+            "Adhai Din ka Jhonpra"
+          ],
+          "feePerPerson": 25
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Pushkar Camel Fair (Nov)",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Rose garden visit",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Taragarh Fort, Ajmer",
+          "feePerPerson": 10
+        },
+        {
+          "name": "Hot-air balloon ride",
+          "feePerPerson": 9000
+        },
+        {
+          "name": "Man Mahal",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Kishangarh marble lake",
+          "feePerPerson": 50
+        }
+      ]
+    },
+    {
+      "key": "gangtok",
+      "name": "Gangtok",
+      "state": "Sikkim",
+      "emoji": "🏔️",
+      "vibes": [
+        "mountains",
+        "romantic",
+        "family",
+        "snow"
+      ],
+      "minDays": 4,
+      "idealDays": 5,
+      "bestMonths": "Mar–May, Oct–Dec",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3200,
+        "luxury": 7500,
+        "premium": 18000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "New Jalpaiguri (NJP)",
+          "hours": 21,
+          "lastMile": {
+            "label": "NJP → Gangtok (shared jeep)",
+            "km": 120,
+            "hours": 4.5,
+            "sharedFarePerPerson": 400
+          },
+          "station": "NJP",
+          "railKm": 1551
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Bagdogra Airport",
+          "hours": 2.1,
+          "fares": {
+            "budget": 5800,
+            "standard": 6800,
+            "luxury": 9300,
+            "premium": 19700
+          },
+          "lastMile": {
+            "label": "Bagdogra → Gangtok",
+            "km": 125,
+            "hours": 4.5,
+            "sharedFarePerPerson": 500
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Shared jeeps, autos & local buses",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 350
+      },
+      "sights": [
+        {
+          "title": "Monasteries & views",
+          "items": [
+            "Rumtek Monastery",
+            "Ganesh Tok & Tashi View Point",
+            "Enchey Monastery"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Tsomgo Lake",
+          "items": [
+            "Tsomgo (Changu) Lake",
+            "Baba Mandir",
+            "Yak ride by the lake"
+          ],
+          "feePerPerson": 900
+        },
+        {
+          "title": "In town",
+          "items": [
+            "MG Marg",
+            "Gangtok ropeway",
+            "Flower Exhibition Centre"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Namchi",
+          "items": [
+            "Char Dham, Namchi",
+            "Samdruptse statue",
+            "Temi Tea Garden"
+          ],
+          "feePerPerson": 150
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Nathula Pass (permit, Indians only)",
+          "feePerPerson": 1000
+        },
+        {
+          "name": "Lachung & Yumthang (2 days)",
+          "feePerPerson": 3500
+        },
+        {
+          "name": "Banjhakri Falls",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Namgyal Institute of Tibetology",
+          "feePerPerson": 20
+        },
+        {
+          "name": "Ravangla Buddha Park",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Paragliding",
+          "feePerPerson": 3000
+        }
+      ]
+    },
+    {
+      "key": "shillong",
+      "name": "Shillong",
+      "state": "Meghalaya",
+      "emoji": "🌦️",
+      "vibes": [
+        "mountains",
+        "friends",
+        "adventure"
+      ],
+      "minDays": 4,
+      "idealDays": 5,
+      "bestMonths": "Sep–May",
+      "foodMultiplier": 1,
+      "hotelPerNight": {
+        "budget": 1300,
+        "standard": 3200,
+        "luxury": 7500,
+        "premium": 18000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Guwahati",
+          "hours": 30,
+          "lastMile": {
+            "label": "Guwahati → Shillong (shared cab)",
+            "km": 100,
+            "hours": 3,
+            "sharedFarePerPerson": 300
+          },
+          "station": "GHY"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Guwahati Airport",
+          "hours": 2.5,
+          "fares": {
+            "budget": 8800,
+            "standard": 10400,
+            "luxury": 14100,
+            "premium": 29900
+          },
+          "lastMile": {
+            "label": "Guwahati Airport → Shillong",
+            "km": 120,
+            "hours": 3.3,
+            "sharedFarePerPerson": 450
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Shared jeeps, autos & local buses",
+        "capacity": null,
+        "perDay": null,
+        "perPerson": 350
+      },
+      "sights": [
+        {
+          "title": "Shillong town",
+          "items": [
+            "Ward’s Lake",
+            "Don Bosco Museum",
+            "Police Bazaar"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Cherrapunji",
+          "items": [
+            "Nohkalikai Falls",
+            "Seven Sisters Falls",
+            "Mawsmai Cave"
+          ],
+          "feePerPerson": 150
+        },
+        {
+          "title": "Dawki & Mawlynnong",
+          "items": [
+            "Boat ride on the Umngot at Dawki",
+            "Mawlynnong village",
+            "Riwai living root bridge"
+          ],
+          "feePerPerson": 500
+        },
+        {
+          "title": "Lakes & peaks",
+          "items": [
+            "Umiam Lake",
+            "Elephant Falls",
+            "Laitlum Canyon"
+          ],
+          "feePerPerson": 100
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Double-decker root bridge trek",
+          "feePerPerson": 100
+        },
+        {
+          "name": "Shillong Peak",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Krang Suri Falls",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Arwah Cave",
+          "feePerPerson": 40
+        },
+        {
+          "name": "Mawphlang Sacred Forest",
+          "feePerPerson": 150
+        },
+        {
+          "name": "Cathedral of Mary Help of Christians",
+          "feePerPerson": 0
+        }
+      ]
+    },
+    {
+      "key": "puri",
+      "name": "Puri",
+      "state": "Odisha",
+      "emoji": "🏖️",
+      "vibes": [
+        "spiritual",
+        "beach",
+        "family"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 0.9,
+      "hotelPerNight": {
+        "budget": 1000,
+        "standard": 2800,
+        "luxury": 6500,
+        "premium": 16000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Puri",
+          "hours": 31,
+          "lastMile": {
+            "label": "Station → hotel",
+            "km": 3,
+            "hours": 0.3,
+            "sharedFarePerPerson": 40
+          },
+          "station": "PURI"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Bhubaneswar Airport",
+          "hours": 2.3,
+          "fares": {
+            "budget": 10600,
+            "standard": 12500,
+            "luxury": 17000,
+            "premium": 36000
+          },
+          "lastMile": {
+            "label": "Airport → Puri",
+            "km": 60,
+            "hours": 1.5,
+            "sharedFarePerPerson": 200
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1000,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Jagannath & the beach",
+          "items": [
+            "Jagannath Temple",
+            "Golden Beach",
+            "Evening beach market"
+          ],
+          "feePerPerson": 20
+        },
+        {
+          "title": "Konark",
+          "items": [
+            "Konark Sun Temple",
+            "Chandrabhaga Beach",
+            "Raghurajpur artists’ village"
+          ],
+          "feePerPerson": 50
+        },
+        {
+          "title": "Chilika",
+          "items": [
+            "Boat ride on Chilika Lake at Satapada",
+            "Dolphin watching",
+            "Seafood lunch by the lake"
+          ],
+          "feePerPerson": 500
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Gundicha Temple",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Dhauli Peace Pagoda",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Lingaraj Temple, Bhubaneswar",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Udayagiri & Khandagiri caves",
+          "feePerPerson": 25
+        },
+        {
+          "name": "Pipli appliqué shops",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Sudarshan Crafts Museum",
+          "feePerPerson": 10
+        }
+      ]
+    },
+    {
+      "key": "andaman",
+      "name": "Andaman Islands",
+      "state": "Andaman & Nicobar",
+      "emoji": "🏝️",
+      "vibes": [
+        "beach",
+        "romantic",
+        "adventure"
+      ],
+      "minDays": 5,
+      "idealDays": 6,
+      "bestMonths": "Oct–May",
+      "foodMultiplier": 1.2,
+      "hotelPerNight": {
+        "budget": 1500,
+        "standard": 4000,
+        "luxury": 9000,
+        "premium": 25000
+      },
+      "routes": {
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Port Blair Airport",
+          "hours": 4,
+          "fares": {
+            "budget": 14700,
+            "standard": 17300,
+            "luxury": 23500,
+            "premium": 50000
+          },
+          "lastMile": {
+            "label": "Airport → hotel",
+            "km": 5,
+            "hours": 0.3,
+            "sharedFarePerPerson": 100
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Scooty rental (2 people)",
+        "capacity": 2,
+        "perDay": 600,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Port Blair",
+          "items": [
+            "Cellular Jail & the light show",
+            "Corbyn’s Cove Beach",
+            "Samudrika museum"
+          ],
+          "feePerPerson": 400
+        },
+        {
+          "title": "Havelock (Swaraj Dweep)",
+          "items": [
+            "Ferry to Havelock",
+            "Radhanagar Beach at sunset",
+            "Beach walk"
+          ],
+          "feePerPerson": 1500
+        },
+        {
+          "title": "Elephant Beach",
+          "items": [
+            "Boat to Elephant Beach",
+            "Snorkelling over the coral",
+            "Kalapathar Beach"
+          ],
+          "feePerPerson": 1200
+        },
+        {
+          "title": "Neil (Shaheed Dweep)",
+          "items": [
+            "Ferry to Neil",
+            "Natural Bridge",
+            "Laxmanpur Beach"
+          ],
+          "feePerPerson": 1500
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Scuba dive for beginners",
+          "feePerPerson": 3500
+        },
+        {
+          "name": "Ross Island (NSCB Dweep)",
+          "feePerPerson": 500
+        },
+        {
+          "name": "North Bay water sports",
+          "feePerPerson": 1000
+        },
+        {
+          "name": "Baratang limestone caves",
+          "feePerPerson": 1200
+        },
+        {
+          "name": "Chidiya Tapu sunset",
+          "feePerPerson": 50
+        },
+        {
+          "name": "Sea walk",
+          "feePerPerson": 3500
+        }
+      ]
+    },
+    {
+      "key": "varkala",
+      "name": "Varkala",
+      "state": "Kerala",
+      "emoji": "🌊",
+      "vibes": [
+        "beach",
+        "friends",
+        "romantic"
+      ],
+      "minDays": 2,
+      "idealDays": 3,
+      "bestMonths": "Oct–Mar",
+      "foodMultiplier": 1.1,
+      "hotelPerNight": {
+        "budget": 1100,
+        "standard": 3200,
+        "luxury": 7500,
+        "premium": 20000
+      },
+      "routes": {
+        "train": {
+          "hub": "NDLS",
+          "arrival": "Varkala Sivagiri",
+          "hours": 49,
+          "lastMile": {
+            "label": "Station → the cliff",
+            "km": 3,
+            "hours": 0.3,
+            "sharedFarePerPerson": 50
+          },
+          "station": "VAK"
+        },
+        "flight": {
+          "hub": "IGI",
+          "arrival": "Thiruvananthapuram Airport",
+          "hours": 3.4,
+          "fares": {
+            "budget": 12600,
+            "standard": 14900,
+            "luxury": 20200,
+            "premium": 42800
+          },
+          "lastMile": {
+            "label": "Airport → Varkala",
+            "km": 42,
+            "hours": 1.3,
+            "sharedFarePerPerson": 200
+          }
+        }
+      },
+      "localBudget": {
+        "label": "Auto-rickshaw for the day (3 seats)",
+        "capacity": 3,
+        "perDay": 1000,
+        "perPerson": null
+      },
+      "sights": [
+        {
+          "title": "Cliff & beach",
+          "items": [
+            "North Cliff walk",
+            "Papanasam Beach",
+            "Sunset from a cliff café"
+          ],
+          "feePerPerson": 0
+        },
+        {
+          "title": "Temple & backwaters",
+          "items": [
+            "Janardhanaswamy Temple",
+            "Kappil lake & beach",
+            "Boat ride at Kappil"
+          ],
+          "feePerPerson": 250
+        },
+        {
+          "title": "Jatayu & around",
+          "items": [
+            "Jatayu Earth’s Center",
+            "Anjengo Fort & lighthouse",
+            "Ponnumthuruthu island"
+          ],
+          "feePerPerson": 600
+        }
+      ],
+      "morePlaces": [
+        {
+          "name": "Surf lesson",
+          "feePerPerson": 1500
+        },
+        {
+          "name": "Paragliding over the cliff",
+          "feePerPerson": 3500
+        },
+        {
+          "name": "Sivagiri Mutt",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Kovalam Beach day trip",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Padmanabhaswamy Temple, Trivandrum",
+          "feePerPerson": 0
+        },
+        {
+          "name": "Ayurvedic massage",
+          "feePerPerson": 1500
         }
       ]
     }

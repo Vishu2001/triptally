@@ -16,7 +16,8 @@ import jakarta.validation.constraints.Size;
 
 /**
  * DTO: the JSON body of POST /api/plans.
- * Start from either a zone or the traveller's GPS location (lat + lng); location wins if both are sent.
+ * Start from a zone, a city, or a point on the map (lat + lng: a smaller town or the traveller's GPS location);
+ * the point wins if several are sent.
  *
  * @param mode "any" (or empty) = show the cheapest; otherwise train / bus / flight / cab
  */
@@ -33,6 +34,14 @@ public record PlanRequest(
         @DecimalMin(value = "-180", message = "Longitude must be between -180 and 180")
         @DecimalMax(value = "180", message = "Longitude must be between -180 and 180")
         Double lng,
+
+        /** The town at lat/lng, when a smaller town was picked from the list. Optional. */
+        @Size(max = 60, message = "That town's name is too long")
+        String town,
+
+        /** The town nearest to lat/lng, when that's where the traveller is. Optional. */
+        @Size(max = 60, message = "That town's name is too long")
+        String near,
 
         @NotBlank(message = "Pick a destination")
         String destination,

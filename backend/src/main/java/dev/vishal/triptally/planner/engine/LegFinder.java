@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import dev.vishal.triptally.catalog.model.City;
 import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.GeoPoint;
 import dev.vishal.triptally.catalog.model.Hub;
 import dev.vishal.triptally.catalog.model.LastMile;
 import dev.vishal.triptally.catalog.model.Places;
@@ -49,6 +50,10 @@ public class LegFinder {
     static final double AVG_CAB_KMPH = 57;
     static final double BUS_SLOWER = 1.15;
     static final String BUS_STAND = "bus stand";
+    /** Getting to a station or airport up to this far away fits in the hour allowed before departure. */
+    static final int IN_TOWN_KM = 30;
+    /** On ordinary roads, from a smaller town to its nearest station or airport. */
+    static final double TO_STATION_KMPH = 45;
 
     /** A way to go, or why there is none. */
     public record Found(Leg leg, String reason) {
@@ -91,8 +96,23 @@ public class LegFinder {
 
     /** The ways of travelling there are from a city, for the form. */
     public List<TravelMode> modes(City city, Destination dest) {
-        Origin origin = new Origin(city.name(), null, city, station(city.station()), Map.of(), false, null);
+        Origin origin = new Origin(city.name(), null, city, mainStation(city), Map.of(), false, null, null, null);
         return Arrays.stream(TravelMode.values()).filter(m -> find(origin, dest, m).leg() != null).toList();
+    }
+
+    /** The city's main station, or null where there are no trains. */
+    Station mainStation(City city) {
+        return city.station() == null ? null : station(city.station());
+    }
+
+    GeoPoint centre(City city) {
+        Places.CityFacts facts = places.cities().get(city.key());
+        return facts != null && facts.centre() != null ? facts.centre() : station(city.station()).location();
+    }
+
+    /** Extra hours on the way to a station or airport that isn't in town. */
+    static double hoursToHub(int km) {
+        return Math.max(0, km - IN_TOWN_KM) / TO_STATION_KMPH;
     }
 
     /** The airports a trip would use, when flying there is possible at all. */
@@ -129,6 +149,9 @@ public class LegFinder {
             return noRoute(dest, TravelMode.TRAIN);
         }
         Station home = origin.homeStation();
+        if (home == null) {
+            return Found.none("There are no trains from " + origin.city().name());
+        }
         int km = distances.railKm(home.location(), station(route.get().station()).location());
         if (km < TravelOptionCalculator.MIN_TRAIN_KM) {
             return Found.none("You're already close to " + route.get().arrival() + ": no train needed");
@@ -192,7 +215,7 @@ public class LegFinder {
         if (usual.stops() > 0 && roadKm(origin, dest).filter(km -> km < SHORTEST_FLIGHT_WITH_STOP_KM).isPresent()) {
             return Found.none("Too close to fly: there's no direct flight");
         }
-        double doorToDoor = TravelOptionCalculator.HUB_BUFFER_HOURS + usual.hours() + to.lastMile().hours();
+        double doorToDoor = TravelOptionCalculator.HUB_BUFFER_HOURS + hoursToHub(city.airportKm()) + usual.hours() + to.lastMile().hours();
         Leg cab = cab(origin, dest).leg();
         if (cab != null && cab.hours() <= doorToDoor) {
             return Found.none("Too close to fly: it's quicker by road");
@@ -228,21 +251,27 @@ public class LegFinder {
     }
 
     private boolean isThere(Origin origin, Destination dest) {
-        Places.CityFacts city = places.cities().get(origin.city().key());
-        return city != null && city.roadKm().getOrDefault(dest.key(), Integer.MAX_VALUE) < ALREADY_THERE_KM
-                && roadKm(origin, dest).filter(km -> km < ALREADY_THERE_KM).isPresent();
+        Places.DestinationFacts there = places.destinations().get(dest.key());
+        if (there != null && !there.byRoad()) { // islands: a straight line is all there is to go by
+            return distances.straightLineKm(origin.here() != null ? origin.here() : centre(origin.city()), there.location()) < ALREADY_THERE_KM;
+        }
+        return roadKm(origin, dest).filter(km -> km < ALREADY_THERE_KM).isPresent();
     }
 
-    /** Real road km from the city, corrected for where in (or near) it the traveller is. Empty when roads aren't a way there. */
+    /** Real road km from the city, corrected for where in it (or how far from it) the traveller is. Empty when roads aren't a way there. */
     private Optional<Integer> roadKm(Origin origin, Destination dest) {
         Places.CityFacts city = places.cities().get(origin.city().key());
         Places.DestinationFacts there = places.destinations().get(dest.key());
         if (city == null || there == null || !there.byRoad() || city.roadKm().get(dest.key()) == null) {
             return Optional.empty();
         }
+        if (origin.far() != null) {
+            return Optional.ofNullable(origin.far().roadKm().get(dest.key())).map(km -> Math.max(1, km));
+        }
         int km = city.roadKm().get(dest.key());
         if (origin.here() != null) {
-            km += distances.roadKm(origin.here(), there.location()) - distances.roadKm(origin.homeStation().location(), there.location());
+            km += distances.roadKm(origin.here(), there.location()) - distances.roadKm(centre(origin.city()), there.location());
+            km = Math.max(km, (int) Math.round(distances.straightLineKm(origin.here(), there.location())));
         }
         return Optional.of(Math.max(1, km));
     }

@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -42,7 +43,7 @@ class PlannerControllerTest {
     void catalogListsTheFormOptions() throws Exception {
         mvc.perform(get("/api/catalog"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.destinations", hasSize(18)))
+                .andExpect(jsonPath("$.destinations", hasSize(42)))
                 .andExpect(jsonPath("$.tiers[0].key").value("budget"))
                 // the form greys out ways that don't exist: no flights to Shimla
                 .andExpect(jsonPath("$.destinations[?(@.key == 'shimla')].modes").value(
@@ -224,13 +225,13 @@ class PlannerControllerTest {
 
     @Test
     void refusesLocationsFarFromEveryCity() throws Exception {
-        // Leh: the nearest city we know (Amritsar) is ~375 km away
+        // Kavaratti, in the sea 330 km from Kannur
         postJson("/api/plans", """
-                {"lat":34.1526,"lng":77.5771,"destination":"goa","people":2,"days":5,"tier":"standard"}
+                {"lat":10.566,"lng":72.642,"destination":"goa","people":2,"days":5,"tier":"standard"}
                 """)
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.title").value("Outside service area"))
-                .andExpect(jsonPath("$.errors.location").value(org.hamcrest.Matchers.containsString("Amritsar")));
+                .andExpect(jsonPath("$.errors.location").value(org.hamcrest.Matchers.containsString("Kannur")));
     }
 
     @Test
@@ -300,7 +301,7 @@ class PlannerControllerTest {
     void theFormKnowsWhichWaysWorkFromEachCity() throws Exception {
         mvc.perform(get("/api/catalog"))
                 .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.manali[*]").value(org.hamcrest.Matchers.contains("flight")))
-                .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.goa[*]").value(org.hamcrest.Matchers.contains("train", "bus", "flight", "cab")))
+                .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.goa").isEmpty()) // every way: not listed
                 .andExpect(jsonPath("$.cities[?(@.key=='jaipur')].modes.jaipur[*]").value(org.hamcrest.Matchers.empty()));
     }
 
@@ -325,6 +326,83 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.from").value("Your current location (near Vadodara)"))
                 .andExpect(jsonPath("$.startCity").value("vadodara"))
                 .andExpect(jsonPath("$.options[0].lines[1].label").value("Train: Vadodara Junction → Madgaon"));
+    }
+
+    @Test
+    void aSmallTownUsesTheStationsOfTheNearestCityAndItsOwnRoads() throws Exception {
+        postJson("/api/plans", """
+                {"lat":12.037,"lng":75.36,"town":"Taliparamba","destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.from").value("Taliparamba"))
+                .andExpect(jsonPath("$.startTown").value("Taliparamba"))
+                .andExpect(jsonPath("$.startName").value("Kannur"))
+                .andExpect(jsonPath("$.fromCode").value("CNN"))
+                .andExpect(jsonPath("$.fromLocation").value(false))
+                .andExpect(jsonPath("$.options[0].lines[1].label").value("Train: Kannur → Madgaon"))
+                .andExpect(jsonPath("$.options[0].lines[0].detail").value(org.hamcrest.Matchers.endsWith("24 km each way")));
+        // The traveller's own position: named after the nearest town, and never sent back.
+        postJson("/api/plans", """
+                {"lat":12.04,"lng":75.35,"near":"Taliparamba","destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.from").value("Your current location (near Taliparamba)"))
+                .andExpect(jsonPath("$.startTown").doesNotExist())
+                .andExpect(jsonPath("$.fromLocation").value(true))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("12.04"))));
+    }
+
+    @Test
+    void aTownFarFromItsStationPaysAndTakesTimeToGetThere() throws Exception {
+        // Barkot, in the hills 75 km (in a straight line) from Dehradun
+        postJson("/api/plans", """
+                {"lat":30.81,"lng":78.206,"town":"Barkot","destination":"goa","people":2,"days":8,"tier":"budget","mode":"train"}
+                """)
+                .andExpect(jsonPath("$.startName").value("Dehradun"))
+                .andExpect(jsonPath("$.options[0].lines[0].detail").value(org.hamcrest.Matchers.startsWith("Local bus or train · 2 × ")));
+        // Shimla's own little railway goes nowhere far: its trains leave from Kalka.
+        postJson("/api/plans", """
+                {"city":"shimla","destination":"goa","people":2,"days":8,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(jsonPath("$.options[0].lines[0].detail").value(org.hamcrest.Matchers.endsWith("88 km each way")));
+    }
+
+    @Test
+    void hillTownsUseTheRealRoadNotTheStraightLine() throws Exception {
+        // Tawang: 158 km from Guwahati on the map, about 400 km by road
+        postJson("/api/plans", """
+                {"lat":27.586,"lng":91.86,"town":"Tawang","destination":"goa","people":2,"days":12,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(jsonPath("$.startName").value("Nagaon"))
+                .andExpect(jsonPath("$.options[0].lines[0].detail").value(org.hamcrest.Matchers.endsWith("391 km each way")));
+        // Mandvi looks closest to Okha, but the sea is in between.
+        postJson("/api/plans", """
+                {"lat":22.835,"lng":69.355,"town":"Mandvi","destination":"kutch","people":2,"days":4,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.startName").value("Bhuj"));
+    }
+
+    @Test
+    void placesWithoutARailwayFlyOut() throws Exception {
+        postJson("/api/plans", """
+                {"city":"leh","destination":"goa","people":2,"days":6,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.selected").value("flight"))
+                .andExpect(jsonPath("$.options[0].reason").value("There are no trains from Leh"));
+        postJson("/api/plans", """
+                {"city":"portblair","destination":"andaman","people":2,"days":6,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.note").value("You're already in Andaman Islands. Pick another place to go."));
+    }
+
+    @Test
+    void everyCityCanReachMostPlaces() throws Exception {
+        for (String city : new String[] {"kannur", "bhuj", "agartala", "jammu", "leh", "portblair"}) {
+            postJson("/api/suggestions", """
+                    {"city":"%s","people":2,"days":8,"tier":"standard"}
+                    """.formatted(city))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$", hasSize(greaterThan(3))));
+        }
     }
 
     @Test

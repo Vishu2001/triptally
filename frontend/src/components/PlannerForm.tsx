@@ -3,8 +3,10 @@
 import { useState } from "react";
 
 import { TIER_STAYS } from "@/lib/format";
+import type { Town } from "@/lib/towns";
 import { HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
 import MissingPlace from "./MissingPlace";
+import DestinationPicker from "./DestinationPicker";
 import StartPicker, { type StartList } from "./StartPicker";
 import TravelDates from "./TravelDates";
 import Icon, { type IconName } from "./Icon";
@@ -25,9 +27,6 @@ const MODES: { value: ModeChoice; icon: IconName; label: string }[] = [
   { value: "cab", icon: "cab", label: "Road trip" },
 ];
 
-/** The list's last choice: not a place, it opens the box to ask for one. */
-const MISSING = "missing";
-
 const inputClass =
   "entry w-full px-3 py-2.5 text-base font-semibold text-ink";
 
@@ -44,7 +43,7 @@ type Props = {
   /** A blocked one was tapped, or stopped working after a change: which, and what to say about it. */
   notice: { mode: Mode; text: string } | null;
   onChange: (form: TripForm) => void;
-  onPickZone: (zone: string) => void;
+  onPickZone: (zone: string, town?: Town) => void;
   onStartList: (list: StartList) => void;
   onSubmit: () => void;
 };
@@ -54,7 +53,8 @@ type Props = {
 export default function PlannerForm({ catalog, form, location, startList, busy, planned, blocked, notice, onChange, onPickZone, onStartList, onSubmit }: Props) {
   const set = <K extends keyof TripForm>(key: K, value: TripForm[K]) => onChange({ ...form, [key]: value });
   const dest = catalog.destinations.find((d) => d.key === form.destination);
-  const [asking, setAsking] = useState(false);
+  /** The place they miss: "" until it's typed, null when they aren't asking for one. */
+  const [asking, setAsking] = useState<string | null>(null);
   const origin = location.state === "locating" ? HERE : form.zone;
   const suggesting = form.destination === "";
   const waitingForLocation = form.zone === HERE && form.lat === undefined;
@@ -69,26 +69,19 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
       <h2 className="mt-6 mb-3.5 text-center text-xl sm:text-2xl">Plan your trip</h2>
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
-        <Place label="From" list>
-          <StartPicker catalog={catalog} value={origin} list={startList} onList={onStartList} onPick={onPickZone} />
-          <LocationLine status={location} />
+        <Place label="From">
+          <StartPicker catalog={catalog} value={origin} town={form.town} list={startList} onList={onStartList} onPick={onPickZone} />
+          <LocationLine status={location} near={form.zone === HERE ? form.town?.name : undefined} />
         </Place>
         <Place label="To">
-          <select className={inputClass} value={form.destination}
-            onChange={(e) => {
-              setAsking(e.target.value === MISSING);
-              if (e.target.value !== MISSING) set("destination", e.target.value);
-            }}>
-            {catalog.destinations.map((d) => <option key={d.key} value={d.key}>{d.name}</option>)}
-            <option value="">Not sure, help me choose</option>
-            <option value={MISSING}>My place isn&rsquo;t listed…</option>
-          </select>
+          <DestinationPicker catalog={catalog} value={form.destination} onMissing={setAsking}
+            onPick={(key) => { setAsking(null); set("destination", key); }} />
         </Place>
       </div>
 
-      {asking && (
-        <MissingPlace places={catalog.destinations} onClose={() => setAsking(false)}
-          onFound={(key) => { setAsking(false); set("destination", key); }} />
+      {asking !== null && (
+        <MissingPlace places={catalog.destinations} typed={asking} onClose={() => setAsking(null)}
+          onFound={(key) => { setAsking(null); set("destination", key); }} />
       )}
 
       <div className="mt-4 grid grid-cols-2 gap-x-4">
@@ -158,23 +151,22 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
   );
 }
 
-function LocationLine({ status }: { status: LocationStatus }) {
+function LocationLine({ status, near }: { status: LocationStatus; near?: string }) {
   if (status.state === "idle") return null;
   const text =
     status.state === "locating" ? "Finding your location…"
-    : status.state === "found" ? "Using your current location"
+    : status.state === "found" ? (near ? `You're near ${near}` : "Using your current location")
     : status.message;
   return <span role="status" className={`text-xs font-medium ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>{text}</span>;
 }
 
 /** One end of the route. Not a <label> around our own list: clicking in it would also click its button. */
-function Place({ label, list = false, children }: { label: string; list?: boolean; children: React.ReactNode }) {
-  const Tag = list ? "div" : "label", Body = list ? "div" : "span";
+function Place({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <Tag className="route-place">
+    <div className="route-place">
       <span className="text-sm font-semibold text-muted">{label}</span>
-      <Body className="min-w-0">{children}</Body>
-    </Tag>
+      <div className="min-w-0">{children}</div>
+    </div>
   );
 }
 

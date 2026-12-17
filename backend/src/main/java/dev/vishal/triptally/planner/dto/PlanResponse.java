@@ -9,6 +9,8 @@ import java.util.List;
  *
  * @param startZone the Delhi zone to put in a share link (the nearest one when planning from GPS), or null
  * @param startCity the city to put in a share link when starting outside Delhi NCR, or null
+ * @param startName the city whose stations and airport the plan uses, e.g. "Kannur"
+ * @param startTown the smaller town it starts from, or null, e.g. "Taliparamba"
  * @param fromCode  short code for the start, e.g. DEL or BOM
  * @param startDate the day they leave, or null when the plan uses usual prices
  * @param endDate   the day they're back home, or null
@@ -19,6 +21,8 @@ public record PlanResponse(
         String from,
         String startZone,
         String startCity,
+        String startName,
+        String startTown,
         String fromCode,
         boolean fromLocation,
         String tier,

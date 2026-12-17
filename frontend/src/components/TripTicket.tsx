@@ -24,7 +24,7 @@ export default function TripTicket({ plan, option }: { plan: Plan; option: Trave
         </div>
 
         <TicketView mode={mode}>
-          <End label="From" name={flying ? plan.fromCode : startCity(plan)} detail={from} big={flying} />
+          <End label="From" name={flying ? plan.fromCode : mode === "cab" && plan.startTown ? plan.startTown : startCity(plan)} detail={from} big={flying} />
           <End label="To" name={flying ? placeCode(plan.destination.name) : plan.destination.name} detail={to} big={flying} right />
         </TicketView>
 
@@ -60,7 +60,7 @@ function journey(plan: Plan, option: TravelOption) {
   const line = option.lines.find((l) => /^(Train|Bus|Flight): |^Road trip/.test(l.label));
   const seat = line?.detail.split(" · ")[0] ?? plan.tier;
   const ends = line?.label.match(/^\w+: (.+) → (.+)$/);
-  return ends ? { from: ends[1], to: ends[2], seat } : { from: `${plan.from}, at your door`, to: plan.destination.state, seat };
+  return ends ? { from: ends[1], to: ends[2], seat } : { from: plan.startTown || plan.from === startCity(plan) ? "At your door" : `${plan.from}, at your door`, to: plan.destination.state, seat };
 }
 
 function End({ label, name, detail, big, right = false }: { label: string; name: string; detail: string; big: boolean; right?: boolean }) {

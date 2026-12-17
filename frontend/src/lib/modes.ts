@@ -1,4 +1,4 @@
-import { CITY_PREFIX, HERE, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
+import { CITY_PREFIX, HERE, TOWN, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
 
 const NAME: Record<Mode, string> = { train: "train", bus: "bus", flight: "flight", cab: "road trip" };
 const NONE: Record<Mode, string> = { train: "There's no train to", bus: "There's no bus to", flight: "There are no flights to", cab: "There's no road trip to" };
@@ -19,8 +19,8 @@ export function blockedModes(catalog: Catalog, form: TripForm, plan: Plan | null
   const blocked: Partial<Record<Mode, string>> = {};
   if (!dest) return blocked;
   const city = catalog.cities.find((c) => CITY_PREFIX + c.key === form.zone);
-  // No start yet, or a GPS point: the ways there aren't known before there's a plan.
-  const modes = city ? city.modes?.[dest.key] ?? ALL : form.zone && form.zone !== HERE ? dest.modes : ALL;
+  // No start yet, a town or a GPS point: the ways there aren't known before there's a plan.
+  const modes = city ? city.modes?.[dest.key] ?? ALL : form.zone && form.zone !== HERE && form.zone !== TOWN ? dest.modes : ALL;
   for (const m of ALL) {
     if (!modes.includes(m)) {
       blocked[m] = modes.length === 0 ? `You're already in ${dest.name}.`

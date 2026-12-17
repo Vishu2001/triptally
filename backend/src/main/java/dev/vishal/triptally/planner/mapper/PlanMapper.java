@@ -32,6 +32,8 @@ public class PlanMapper {
                 q.origin().label(),
                 q.origin().nearestZone(),
                 q.origin().isDelhi() ? null : q.origin().city().key(),
+                q.origin().isDelhi() ? "Delhi" : q.origin().city().name(),
+                q.origin().town(),
                 q.origin().isDelhi() ? "DEL" : airportOf(q.origin().city()),
                 q.origin().fromLocation(),
                 q.tier().label(),

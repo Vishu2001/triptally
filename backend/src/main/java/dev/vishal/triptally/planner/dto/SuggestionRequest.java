@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 /**
  * DTO: the JSON body of POST /api/suggestions ("not sure where to go?").
@@ -30,6 +31,14 @@ public record SuggestionRequest(
         @DecimalMin(value = "-180", message = "Longitude must be between -180 and 180")
         @DecimalMax(value = "180", message = "Longitude must be between -180 and 180")
         Double lng,
+
+        /** The town at lat/lng, when a smaller town was picked from the list. Optional. */
+        @Size(max = 60, message = "That town's name is too long")
+        String town,
+
+        /** The town nearest to lat/lng, when that's where the traveller is. Optional. */
+        @Size(max = 60, message = "That town's name is too long")
+        String near,
 
         @NotNull(message = "How many people are going?")
         @Min(value = 1, message = "At least 1 person")

@@ -35,8 +35,7 @@ const STARS: Record<string, number> = { Comfort: 3, Premium: 4, Luxury: 5 };
 const slug = (city: string) => city.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 
 /** The trip's starting city as booking sites know it. */
-export const startCity = (plan: Plan) =>
-  plan.startCity ? plan.startCity[0].toUpperCase() + plan.startCity.slice(1) : "Delhi";
+export const startCity = (plan: Plan) => plan.startName;
 
 /** Nights spent travelling, each way: what's left of the trip's nights after the hotel's. */
 const travelNights = (plan: Plan, option: TravelOption) => (plan.days - 1 - option.nights) / 2;

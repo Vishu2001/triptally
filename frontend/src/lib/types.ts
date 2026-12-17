@@ -1,11 +1,13 @@
 // Shapes of the Spring Boot API's JSON (mirror the backend DTOs in planner/dto and catalog/dto).
 
+import type { Town } from "./towns";
+
 export type Mode = "train" | "bus" | "flight" | "cab";
 export type ModeChoice = Mode | "any";
 
 export type Catalog = {
   zones: { key: string; label: string }[];
-  /** Every other city, with the ways to get to each destination from there. */
+  /** Every other city, with the ways to get to each destination from there (a destination that isn't in it: every way works). */
   cities: { key: string; label: string; modes: Record<string, Mode[]> }[];
   tiers: { key: string; label: string; hint: string }[];
   destinations: { key: string; name: string; emoji: string; idealDays: number; minDays: number; recommendedDays: number; /** From Delhi. */ modes: Mode[] }[];
@@ -54,6 +56,10 @@ export type Plan = {
   startZone: string | null;
   /** City for share links when the trip starts outside Delhi NCR. */
   startCity: string | null;
+  /** The city whose stations and airport the plan uses: "Delhi", "Kannur"... */
+  startName: string;
+  /** The smaller town it starts from, or null: "Taliparamba". */
+  startTown: string | null;
   /** Short code for the boarding pass: DEL, BOM, BLR... */
   fromCode: string;
   fromLocation: boolean;
@@ -91,7 +97,9 @@ export const HERE = "here";
 /** Start values for other cities look like "city:mumbai", so one dropdown holds areas and cities. */
 export const CITY_PREFIX = "city:";
 
-/** What the form holds. destination "" means "not sure, suggest for me". */
+/** Start value meaning "from a smaller town": which one is in the form's `town`. */
+export const TOWN = "town";
+
 /** A place worth adding beyond the suggested days, with a typical ticket per person (0 = free). */
 export type PlaceIdea = { name: string; feePerPerson: number };
 
@@ -101,9 +109,12 @@ export type ExtraPlace = { name: string; feePerPerson: number; slot: number };
 /** The traveller's own changes to the suggested days. */
 export type PlanEdits = { skip: string[]; extras: ExtraPlace[] };
 
+/** What the form holds. destination "" means "not sure, suggest for me". */
 export type TripForm = {
-  /** A Delhi zone key, "city:<key>" for another city, HERE to start from lat/lng, or "" until one is picked. */
+  /** A Delhi zone key, "city:<key>" for another city, TOWN, HERE to start from lat/lng, or "" until one is picked. */
   zone: string;
+  /** With TOWN, the one picked; with HERE, the nearest one (its name is nicer than a point on a map). */
+  town?: Town;
   lat?: number;
   lng?: number;
   destination: string;

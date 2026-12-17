@@ -12,6 +12,7 @@ public record Places(
         Map<String, Airport> airports,
         Map<String, CityFacts> cities,
         Map<String, DestinationFacts> destinations,
+        List<FarTown> farTowns,
         Map<String, List<Integer>> flights
 ) {
 
@@ -25,9 +26,11 @@ public record Places(
     /**
      * @param airport   code of the airport people fly from; not always in the city itself
      * @param airportKm road km from the city's centre
-     * @param roadKm    road km to each destination, by destination key
+     * @param centre    the city's centre, where that isn't simply its main station: hill towns and islands; else null
+     * @param stationKm road km from the centre to a main station in another town, else null
+     * @param roadKm    road km to each destination, by destination key; null where no road goes
      */
-    public record CityFacts(String airport, int airportKm, Map<String, Integer> roadKm) {
+    public record CityFacts(String airport, int airportKm, GeoPoint centre, Integer stationKm, Map<String, Integer> roadKm) {
     }
 
     /**
@@ -38,6 +41,21 @@ public record Places(
      * @param bus       the same for buses
      */
     public record DestinationFacts(double lat, double lng, double hillHours, boolean byRoad, String airport, Arrival fly, Arrival bus) {
+
+        public GeoPoint location() {
+            return new GeoPoint(lat, lng);
+        }
+    }
+
+    /**
+     * A town the roads reach the long way round, over mountains or around water, where an estimate from
+     * the map would be far too short. Places near it use its figures too.
+     *
+     * @param city   the city whose stations it uses: the quickest to reach, not always the nearest
+     * @param cityKm road km to that city
+     * @param roadKm road km to each destination, as in {@link CityFacts}
+     */
+    public record FarTown(double lat, double lng, String city, int cityKm, Map<String, Integer> roadKm) {
 
         public GeoPoint location() {
             return new GeoPoint(lat, lng);

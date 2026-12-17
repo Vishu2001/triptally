@@ -19,7 +19,7 @@ public record CatalogResponse(
     public record Option(String key, String label) {
     }
 
-    /** @param modes ways to get to each destination from this city, by destination key: train, bus, flight, cab */
+    /** @param modes ways to get to each destination from this city, by destination key: train, bus, flight, cab. Not listed = all of them */
     public record CityOption(String key, String label, Map<String, List<String>> modes) {
     }
 

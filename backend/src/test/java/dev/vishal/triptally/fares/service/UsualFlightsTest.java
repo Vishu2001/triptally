@@ -52,7 +52,7 @@ class UsualFlightsTest {
 
     private UsualFlight find(Map<String, List<Integer>> saved) {
         UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(), new DistanceCalculator(),
-                new Places(AIRPORTS, Map.of(), Map.of(), saved));
+                new Places(AIRPORTS, Map.of(), Map.of(), List.of(), saved));
         flights.refresh("BOM", "GOI");
         return flights.find("BOM", "GOI");
     }

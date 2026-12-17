@@ -28,7 +28,7 @@ export default function HomeView() {
         <div className="mx-auto flex min-h-[21rem] max-w-[1480px] flex-col justify-between px-5 pb-26 sm:px-8 lg:min-h-[clamp(28rem,57svh,40rem)] lg:px-10 lg:pb-28">
           <div className="flex items-center justify-between gap-2 pt-4 sm:pt-6">
             <Logo />
-            <span className="whitespace-nowrap rounded-full bg-black/50 px-2 py-1.5 text-[0.6875rem] font-semibold text-white sm:px-3 sm:text-sm">37 cities across India</span>
+            <span className="whitespace-nowrap rounded-full bg-black/50 px-2 py-1.5 text-[0.6875rem] font-semibold text-white sm:px-3 sm:text-sm">From any town in India</span>
           </div>
           <div className="flex flex-col justify-between gap-5 pt-8 lg:flex-row lg:items-end lg:gap-8">
             <div>
@@ -51,7 +51,10 @@ export default function HomeView() {
         </main>
         <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-2 px-5 py-8 text-sm text-muted lg:px-10">
           <span>TripTally · <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</Link></span>
-          <span>Prices are planning estimates, not live fares.</span>
+          <span>
+            Prices are planning estimates, not live fares. Towns and distances ©{" "}
+            <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2 hover:text-ink">OpenStreetMap</a> contributors.
+          </span>
         </footer>
       </div>
       <Analytics />

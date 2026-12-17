@@ -80,7 +80,7 @@ public class PlannerServiceImpl implements PlannerService {
     @Override
     public PlanResponse plan(PlanRequest request) {
         TripQuery asked = new TripQuery(
-                origins.resolve(request.zone(), request.city(), request.lat(), request.lng()),
+                origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near()),
                 catalog.findDestination(request.destination()).orElseThrow(() -> new UnknownOptionException("destination", request.destination())),
                 catalog.findTier(request.tier()).orElseThrow(() -> new UnknownOptionException("tier", request.tier())),
                 request.people(),
@@ -156,7 +156,7 @@ public class PlannerServiceImpl implements PlannerService {
     @Override
     public List<SuggestionResponse> suggest(SuggestionRequest request) {
         TripQuery base = new TripQuery(
-                origins.resolve(request.zone(), request.city(), request.lat(), request.lng()),
+                origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near()),
                 null,
                 catalog.findTier(request.tier()).orElseThrow(() -> new UnknownOptionException("tier", request.tier())),
                 request.people(),
