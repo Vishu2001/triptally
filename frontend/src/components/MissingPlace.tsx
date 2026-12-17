@@ -35,7 +35,7 @@ export default function MissingPlace({ places, onFound, onClose }: {
     <div className="mt-3 rounded-xl bg-brand-soft p-4">
       {state === "sent" ? (
         <div role="status" className="flex items-center justify-between gap-3">
-          <p><b className="font-semibold">Thanks! {name.trim()} is on our list.</b> <span className="text-muted">We add the most wanted places first.</span></p>
+          <p data-clarity-mask="true"><b className="font-semibold">Thanks! {name.trim()} is on our list.</b> <span className="text-muted">We add the most wanted places first.</span></p>
           <button type="button" onClick={onClose} className="shrink-0 font-semibold text-hero-accent underline underline-offset-2">Done</button>
         </div>
       ) : (

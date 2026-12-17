@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { FIRST_DESTINATION, PLACES } from "@/lib/places";
 import { applyMood } from "@/lib/themes";
 
+import Analytics from "./Analytics";
 import DestinationPhoto from "./DestinationPhoto";
 import Logo from "./Logo";
 import Planner from "./Planner";
@@ -48,10 +50,11 @@ export default function HomeView() {
           <Planner onDestinationChange={setDestination} />
         </main>
         <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-2 px-5 py-8 text-sm text-muted lg:px-10">
-          <span>TripTally</span>
+          <span>TripTally · <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</Link></span>
           <span>Prices are planning estimates, not live fares.</span>
         </footer>
       </div>
+      <Analytics />
     </div>
   );
 }

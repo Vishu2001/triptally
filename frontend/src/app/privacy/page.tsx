@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { AnalyticsChoice } from "@/components/Analytics";
+
+export const metadata: Metadata = {
+  title: "Privacy · TripTally",
+  description: "What TripTally does with your data, in plain words.",
+};
+
+const LINK = "text-hero-accent underline underline-offset-2";
+
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-9">
+      <h2 className="text-xl text-ink">{title}</h2>
+      <div className="mt-2 space-y-3 text-muted">{children}</div>
+    </section>
+  );
+}
+
+export default function PrivacyPage() {
+  return (
+    <main className="mx-auto w-full max-w-2xl px-5 py-10 leading-relaxed sm:py-16">
+      <Link href="/" className={LINK}>← Plan a trip</Link>
+      <h1 className="mt-6 text-4xl">Privacy</h1>
+      <p className="mt-4 text-lg">
+        There&rsquo;s no sign-up, and we never ask for your name, email or phone number. We don&rsquo;t sell data or show ads.
+      </p>
+
+      <Part title="Your trip">
+        <p>What you pick (places, people, days, dates) goes to our server to work out the cost. We don&rsquo;t save it there.</p>
+        <p>It&rsquo;s also in the page&rsquo;s address, so you can share the plan. Anyone with that link can see the plan.</p>
+      </Part>
+
+      <Part title="Your location">
+        <p>
+          Only if you choose &ldquo;Use my current location&rdquo;. It&rsquo;s used to work out your way to the station or airport,
+          and never saved. A shared link only shows your area or city.
+        </p>
+      </Part>
+
+      <Part title="Places you ask for">
+        <p>If you ask us to add a place, we save its name and how often it was asked for. Not who asked.</p>
+      </Part>
+
+      <Part title="Cookies and recordings">
+        <p>
+          If you accept, Microsoft Clarity records how the site is used: clicks, scrolling, the pages and plans you open, your type of
+          device and roughly where you are. It uses cookies to recognise a returning visitor. What you type into boxes is hidden. We watch
+          some recordings to find what&rsquo;s confusing. Most are deleted after 30 days, and a few are kept for up to 9 months.
+        </p>
+        <p>
+          Microsoft handles this data under{" "}
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className={LINK}>its privacy statement</a>.
+          If you don&rsquo;t accept, Clarity isn&rsquo;t loaded at all. Your answer is remembered in your browser.
+        </p>
+        <AnalyticsChoice />
+      </Part>
+
+      <Part title="Keeping the site running">
+        <p>
+          Like every website, our hosts (Cloudflare and Oracle) receive your IP address when you visit. Our server also keeps it in memory for
+          a short time, to stop anyone from flooding the site.
+        </p>
+        <p>Booking links open other companies&rsquo; websites, which have their own privacy rules.</p>
+      </Part>
+
+      <Part title="Questions">
+        <p>
+          <a href="https://github.com/Vishu2001/triptally/issues" target="_blank" rel="noopener noreferrer" className={LINK}>Ask on GitHub</a>.
+          Questions there are public, so please don&rsquo;t include anything private.
+        </p>
+        <p className="text-sm">Last changed on 17 December 2026.</p>
+      </Part>
+    </main>
+  );
+}
