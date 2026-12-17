@@ -107,21 +107,11 @@ input[type="number"].no-spin {
   .hero-band::after { background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 24%)); }
   .trip-tag .trip-tag-card { padding-inline: 1rem; }
   .route .route-place { grid-template-columns: 2.4rem minmax(0, 1fr); padding-left: 1.1rem; }
-  .route select.entry { padding-inline: 0.45rem 1.65rem; background-position: right 0.3rem center; }
+  .route select.entry, .route .entry-picker { padding-inline: 0.45rem 1.65rem; background-position: right 0.3rem center; }
   .trip-tag .stop { font-size: clamp(.69rem, 3.2vw, .81rem); }
 }
 @media (min-width: 1024px) and (min-height: 640px) {
   .trip-tag:not(:has(details[open], .speech, input[type="number"][placeholder])) { position: sticky; top: 1rem; }
-}
-/* The native select stays focusable and clickable across the entire label. */
-.zone-label { display: none; }
-@media (max-width: 639px) and (forced-colors: none) {
-  .route select:has(+ .zone-label) { position: absolute; inset: 0; height: 100%; color: transparent; }
-  .route .zone-label {
-    display: flex; align-items: center; position: relative; pointer-events: none;
-    min-height: 2.9rem; padding: .5rem 1.7rem .5rem .55rem;
-    font-size: .94rem; line-height: 1.25; font-weight: 600;
-  }
 }
 .trip-tag-card.paper { --card: #faf8f3; }
 .panel { background: var(--card); }
@@ -209,7 +199,7 @@ input[type="number"].no-spin {
 .entry { background: var(--field); border: 1.5px solid var(--line); border-radius: 0.75rem; outline: none; text-overflow: ellipsis; transition: border-color 0.2s, box-shadow 0.2s; }
 .entry:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
 .entry:focus, .entry:focus-within, summary.entry:focus-visible { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
-select.entry { appearance: none; padding-right: 2.4rem; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5d57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.75rem center / 1.2rem no-repeat var(--field); }
+select.entry, .entry-picker { appearance: none; padding-right: 2.4rem; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5d57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.75rem center / 1.2rem no-repeat var(--field); }
 .entry option, .entry optgroup { background: var(--field); color: var(--ink); }
 /* From and To, with the way between them drawn down the side. */
 .route { position: relative; display: grid; gap: 0.6rem; }

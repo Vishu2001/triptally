@@ -3,8 +3,9 @@
 import { useState } from "react";
 
 import { TIER_STAYS } from "@/lib/format";
-import { CITY_PREFIX, HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
+import { HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
 import MissingPlace from "./MissingPlace";
+import StartPicker from "./StartPicker";
 import TravelDates from "./TravelDates";
 import Icon, { type IconName } from "./Icon";
 
@@ -53,7 +54,6 @@ export default function PlannerForm({ catalog, form, location, busy, planned, bl
   const dest = catalog.destinations.find((d) => d.key === form.destination);
   const [asking, setAsking] = useState(false);
   const origin = location.state === "locating" ? HERE : form.zone;
-  const zone = catalog.zones.find((z) => z.key === origin);
   const suggesting = form.destination === "";
   const waitingForLocation = form.zone === HERE && form.lat === undefined;
 
@@ -67,20 +67,8 @@ export default function PlannerForm({ catalog, form, location, busy, planned, bl
       <h2 className="mt-6 mb-3.5 text-center text-xl sm:text-2xl">Plan your trip</h2>
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
-        <Place label="From">
-          <span className="relative block">
-            <select className={inputClass} value={origin} onChange={(e) => onPickZone(e.target.value)}>
-              <option value={HERE}>Use my current location</option>
-              <optgroup label="Delhi NCR">
-                {catalog.zones.map((z) => <option key={z.key} value={z.key}>{z.label}</option>)}
-              </optgroup>
-              <optgroup label="Other cities (trains for now)">
-                {catalog.cities.map((c) => <option key={c.key} value={CITY_PREFIX + c.key}>{c.label}</option>)}
-              </optgroup>
-            </select>
-            {/* Keep the full area in the picker and allow its closed label to wrap. */}
-            {zone && <span aria-hidden="true" className="zone-label">{zone.label}</span>}
-          </span>
+        <Place label="From" list>
+          <StartPicker catalog={catalog} value={origin} onPick={onPickZone} />
           <LocationLine status={location} />
         </Place>
         <Place label="To">
@@ -177,13 +165,14 @@ function LocationLine({ status }: { status: LocationStatus }) {
   return <span role="status" className={`text-xs font-medium ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>{text}</span>;
 }
 
-/** One end of the route. */
-function Place({ label, children }: { label: string; children: React.ReactNode }) {
+/** One end of the route. Not a <label> around our own list: clicking in it would also click its button. */
+function Place({ label, list = false, children }: { label: string; list?: boolean; children: React.ReactNode }) {
+  const Tag = list ? "div" : "label", Body = list ? "div" : "span";
   return (
-    <label className="route-place">
+    <Tag className="route-place">
       <span className="text-sm font-semibold text-muted">{label}</span>
-      <span className="min-w-0">{children}</span>
-    </label>
+      <Body className="min-w-0">{children}</Body>
+    </Tag>
   );
 }
 
