@@ -154,7 +154,7 @@ Three free services, none with an end date:
 
 On the server only Caddy can be reached, on ports 80 and 443. It gets the HTTPS certificate by itself.
 
-- **Updates:** every push runs the tests (`.github/workflows/ci.yml`). On `main` the server is then updated, once the four settings listed at the top of that file exist. Cloudflare builds the website by itself.
+- **Updates:** every push runs the tests (`.github/workflows/ci.yml`). On `main` the server is then updated if `backend/` or `deploy/` changed, once the four settings listed at the top of that file exist. Cloudflare builds the website by itself.
 - **Backups:** every night into `deploy/backups` on the server, 14 kept. The live data is at Neon, so losing the server loses nothing. How to restore one is in `deploy/backup.sh`.
 - **Is it up?** Point an uptime monitor at `https://<API_DOMAIN>/api/health`. It doesn't wake the database.
 - **Limits:** one address gets 240 requests a minute and 20 place requests an hour. Ten wrong admin tokens lock it out of `/admin` for 15 minutes.

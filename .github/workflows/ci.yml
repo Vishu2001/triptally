@@ -1,4 +1,5 @@
-# On every push and pull request: test everything. On main, when that passes, update the server.
+# On every push and pull request: test everything. On main, when that passes, update the server, if anything
+# in backend/ or deploy/ is different from what runs there.
 # The website isn't here: Cloudflare Pages builds it from GitHub by itself.
 #
 # Deploying is off until these are set (Settings > Secrets and variables > Actions):
@@ -53,8 +54,7 @@ jobs:
     concurrency: server   # one at a time
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -t triptally-server-api backend   # here, as the server has too little memory for it
-      - name: Send it and restart
+      - name: Update the server
         shell: bash   # stops if any part of a pipe fails
         env:
           KEY: ${{ secrets.SERVER_SSH_KEY }}
@@ -64,7 +64,17 @@ jobs:
           install -d -m 700 ~/.ssh
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           (umask 077; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519)
+
+          # These two change only when a file in the folder does. The server remembers the last ones that worked.
+          version="$(git rev-parse HEAD:backend)-$(git rev-parse HEAD:deploy)"
+          if [ "$(ssh "$SERVER" 'cat triptally/.deployed || true')" = "$version" ]; then
+            echo "The server already runs this version."
+            exit
+          fi
+
+          docker build -t triptally-server-api backend   # here, as the server has too little memory for it
           # The server's own settings and backups stay as they are.
           rsync -rlptz --delete --exclude=.env --exclude=backups deploy "$SERVER:triptally/"
           docker save triptally-server-api | gzip | ssh "$SERVER" 'docker load'
-          ssh "$SERVER" 'cd triptally/deploy && docker compose up -d --no-build --wait && docker image prune -f'
+          ssh "$SERVER" 'cd triptally/deploy && docker compose up -d --no-build --force-recreate --wait && docker image prune -f'
+          ssh "$SERVER" "echo $version > triptally/.deployed"
