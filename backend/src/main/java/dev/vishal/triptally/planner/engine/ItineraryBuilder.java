@@ -22,8 +22,16 @@ import dev.vishal.triptally.planner.model.ItineraryDay.Type;
 @Component
 public class ItineraryBuilder {
 
-    /** What the builder needs to know about the journey. */
-    public record Journey(String modeLabel, String fromName, String toName, double hoursOneWay, boolean overnight, int days) {
+    /**
+     * What the builder needs to know about the journey.
+     *
+     * @param travelNights nights spent travelling, each way
+     */
+    public record Journey(String modeLabel, String fromName, String toName, double hoursOneWay, int travelNights, int days) {
+
+        boolean overnight() {
+            return travelNights > 0;
+        }
     }
 
     /**
@@ -56,6 +64,9 @@ public class ItineraryBuilder {
                     "Leave home for " + j.fromName(),
                     j.modeLabel() + " towards " + j.toName() + " (~" + hours + " door to door)",
                     "Night on the move: carry snacks, water & a power bank")));
+            for (int i = 1; i < j.travelNights(); i++) {
+                first.add(onTheWay(j, "to " + dest.name()));
+            }
             first.add(new Draft("Arrive in " + dest.name(), Type.TRAVEL, List.of(
                     "Reach " + j.toName() + " and transfer to your hotel", "Check in and rest", "Easy evening walk near the hotel")));
         } else {
@@ -65,7 +76,7 @@ public class ItineraryBuilder {
                     "Check in, evening at leisure")));
         }
 
-        int returnDays = j.overnight() ? 2 : 1;
+        int returnDays = 1 + j.travelNights();
         int sightDays = Math.max(0, j.days() - first.size() - returnDays);
         List<Draft> middle = new ArrayList<>();
         double fee = 0;
@@ -86,7 +97,10 @@ public class ItineraryBuilder {
         List<Draft> last = new ArrayList<>();
         if (j.overnight()) {
             last.add(new Draft("Last morning & depart", Type.TRAVEL, List.of(
-                    "Check out after breakfast", "Souvenir shopping", "Evening " + j.modeLabel().toLowerCase() + " back towards Delhi")));
+                    "Check out after breakfast", "Souvenir shopping", j.modeLabel() + " back home")));
+            for (int i = 1; i < j.travelNights(); i++) {
+                last.add(onTheWay(j, "home"));
+            }
             last.add(new Draft("Back home", Type.TRAVEL, List.of("Arrive at " + j.fromName(), "Head home")));
         } else {
             List<String> items = new ArrayList<>(List.of("Check out after breakfast", j.modeLabel() + " back from " + j.toName(), "Home by night"));
@@ -121,6 +135,11 @@ public class ItineraryBuilder {
             }
         }
         return new Itinerary(days, fee, edits.extras());
+    }
+
+    /** A whole day of a journey that takes two nights or more. */
+    private static Draft onTheWay(Journey j, String where) {
+        return new Draft("On the way " + where, Type.TRAVEL, List.of("All day on the " + j.modeLabel().toLowerCase(), "Another night on the move"));
     }
 
     /** A day we have no recommendation for: the traveller can fill it with their own places. */

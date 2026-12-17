@@ -37,9 +37,12 @@ const slug = (city: string) => city.toLowerCase().replace(/[^a-z]+/g, "-").repla
 export const startCity = (plan: Plan) =>
   plan.startCity ? plan.startCity[0].toUpperCase() + plan.startCity.slice(1) : "Delhi";
 
+/** Nights spent travelling, each way: what's left of the trip's nights after the hotel's. */
+const travelNights = (plan: Plan, option: TravelOption) => (plan.days - 1 - option.nights) / 2;
+
 /** " on 2026-12-20 through 2026-12-24" once the traveller has picked dates. */
 const flightDates = (plan: Plan, option: TravelOption) =>
-  plan.startDate ? ` on ${plan.startDate} through ${addDays(plan.startDate, plan.days - (option.overnight ? 2 : 1))}` : "";
+  plan.startDate ? ` on ${plan.startDate} through ${addDays(plan.startDate, plan.days - 1 - travelNights(plan, option))}` : "";
 
 /** The booking link for one line of the bill, or null when it's paid on the spot (cabs to the station, food...). */
 export function linkFor(line: CostLine, plan: Plan, option: TravelOption): BookingLink | null {
@@ -69,7 +72,7 @@ export function linkFor(line: CostLine, plan: Plan, option: TravelOption): Booki
       no_rooms: String(rooms),
     });
     if (plan.startDate) {
-      const checkIn = addDays(plan.startDate, option.overnight ? 1 : 0);
+      const checkIn = addDays(plan.startDate, travelNights(plan, option));
       params.set("checkin", checkIn);
       params.set("checkout", addDays(checkIn, option.nights));
     }

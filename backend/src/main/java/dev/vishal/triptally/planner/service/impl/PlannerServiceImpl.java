@@ -102,7 +102,7 @@ public class PlannerServiceImpl implements PlannerService {
 
         String note = null;
         if (selected == null) {
-            note = "None of the ways to get there fit in " + query.days() + " days. Try adding a day or two.";
+            note = whyNothingFits(query, options);
         } else if (requested != null && preferred.isEmpty()) {
             TravelOption wanted = options.stream().filter(o -> o.mode() == requested).findFirst().orElseThrow();
             note = "%s doesn't work for this trip (%s). Showing the cheapest option instead.".formatted(requested.label(), wanted.reason());
@@ -111,6 +111,14 @@ public class PlannerServiceImpl implements PlannerService {
         return mapper.toResponse(new TripPlan(query, options, requested,
                 mode(selected), cheapest.map(TravelOption::mode).orElse(null), fastest.map(TravelOption::mode).orElse(null),
                 note, groupSizeTip(query, selected)));
+    }
+
+    /** Only a trip that's too short has hours: the other reasons (no route, already there) aren't about the days. */
+    private static String whyNothingFits(TripQuery query, List<TravelOption> options) {
+        return options.stream().filter(o -> o.hoursOneWay() > 0).min(Comparator.comparingDouble(TravelOption::hoursOneWay))
+                .map(o -> "It's about %d hours each way by %s, so %d days is too short."
+                        .formatted(Math.round(o.hoursOneWay()), o.mode() == TravelMode.CAB ? "road" : o.mode().label().toLowerCase(), query.days()))
+                .orElse("We can't price this trip yet.");
     }
 
     /** No date picked: null, and the plan uses the usual prices. */

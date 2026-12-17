@@ -274,13 +274,47 @@ class PlannerControllerTest {
     }
 
     @Test
+    void aTripThatIsTooShortSaysHowManyDaysItNeeds() throws Exception {
+        postJson("/api/plans", """
+                {"city":"vadodara","destination":"mussoorie","people":4,"days":3,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.selected").doesNotExist())
+                .andExpect(jsonPath("$.note").value("It's about 26 hours each way by train, so 3 days is too short."))
+                .andExpect(jsonPath("$.options[0].reason").value("~26h each way: needs at least 4 days"));
+        postJson("/api/plans", """
+                {"city":"vadodara","destination":"mussoorie","people":4,"days":4,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(jsonPath("$.selected").value("train"))
+                .andExpect(jsonPath("$.options[0].nights").value(1));
+    }
+
+    @Test
+    void veryLongJourneysTakeTwoNightsEachWay() throws Exception {
+        // ~58 hours each way: 4 days wouldn't even cover the travelling
+        postJson("/api/plans", """
+                {"city":"thiruvananthapuram","destination":"mussoorie","people":4,"days":5,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(jsonPath("$.options[0].reason").value("~58h each way: needs at least 6 days"));
+        postJson("/api/plans", """
+                {"city":"thiruvananthapuram","destination":"mussoorie","people":4,"days":7,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(jsonPath("$.options[0].nights").value(2))
+                .andExpect(jsonPath("$.options[0].itinerary", hasSize(7)))
+                .andExpect(jsonPath("$.options[0].itinerary[1].title").value("On the way to Mussoorie"))
+                .andExpect(jsonPath("$.options[0].itinerary[3].type").value("sight"))
+                .andExpect(jsonPath("$.options[0].itinerary[5].title").value("On the way home"));
+    }
+
+    @Test
     void noTrainWhenYouAreAlreadyThere() throws Exception {
         postJson("/api/plans", """
                 {"city":"jaipur","destination":"jaipur","people":2,"days":3,"tier":"standard","mode":"train"}
                 """)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.options[0].available").value(false))
-                .andExpect(jsonPath("$.options[0].reason").value(org.hamcrest.Matchers.containsString("already close")));
+                .andExpect(jsonPath("$.options[0].reason").value(org.hamcrest.Matchers.containsString("already close")))
+                .andExpect(jsonPath("$.note").value("We can't price this trip yet."));
     }
 
     @Test

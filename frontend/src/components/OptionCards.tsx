@@ -1,4 +1,5 @@
 import { inr, travelTime } from "@/lib/format";
+import { daysNeeded } from "@/lib/modes";
 import type { Mode, Plan, TravelOption } from "@/lib/types";
 import Icon from "./Icon";
 
@@ -12,7 +13,7 @@ export default function OptionCards({ plan, selected, onSelect }: { plan: Plan; 
   const ordered = [...plan.options].sort((a, b) => MODE_ORDER.indexOf(a.mode) - MODE_ORDER.indexOf(b.mode));
   const impossible = ordered.filter((o) => !o.available);
   const why = (o: TravelOption) => {
-    const days = o.reason?.match(/needs at least (\d+) days/)?.[1];
+    const days = daysNeeded(o);
     return days ? `${NAME[o.mode]}: needs ${days} days or more.` : `${o.reason}.`;
   };
 
@@ -45,7 +46,7 @@ export default function OptionCards({ plan, selected, onSelect }: { plan: Plan; 
         })}
       </div>
       {impossible.length > 0 && (
-        <p className="on-veil mt-3 text-sm">{impossible.map(why).join(" ")}</p>
+        <p className="on-veil mt-3 text-sm">{[...new Set(impossible.map(why))].join(" ")}</p>
       )}
     </section>
   );

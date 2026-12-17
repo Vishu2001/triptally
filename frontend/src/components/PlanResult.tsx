@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { holdInPlace } from "@/lib/holdInPlace";
+import { daysNeeded } from "@/lib/modes";
 import type { Mode, Plan, PlanEdits } from "@/lib/types";
 import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
@@ -18,7 +19,7 @@ import TripTicket from "./TripTicket";
 // One plan: its ticket, a ticket per way to travel, the bill, and the road through the days.
 // Switching modes is instant: the API already returned every option.
 // Picking a card also updates the form's "How would you like to travel?", so both always agree.
-export default function PlanResult({ plan, edits, openDays, onToggleDay, onEditsChange, onOneStopChange, onModeChange }: {
+export default function PlanResult({ plan, edits, openDays, onToggleDay, onEditsChange, onOneStopChange, onModeChange, onDaysChange }: {
   plan: Plan;
   edits: PlanEdits;
   openDays: number[];
@@ -26,6 +27,7 @@ export default function PlanResult({ plan, edits, openDays, onToggleDay, onEdits
   onEditsChange: (edits: PlanEdits) => void;
   onOneStopChange: (oneStop: boolean) => void;
   onModeChange: (mode: Mode) => void;
+  onDaysChange: (days: number) => void;
 }) {
   const [mode, setMode] = useState<Mode | null>(plan.selected);
   const pick = (m: Mode) => {
@@ -35,9 +37,23 @@ export default function PlanResult({ plan, edits, openDays, onToggleDay, onEdits
   };
   const option = plan.options.find((o) => o.mode === mode && o.available);
 
+  // Nothing fits the days picked: the fewest days that would, one tap away.
+  const enough = plan.selected ? [] : plan.options.map(daysNeeded).filter((d) => d !== null);
+  const days = enough.length > 0 ? Math.min(...enough) : null;
+
   return (
     <>
-      {plan.note && <p className="paper slip">{plan.note}</p>}
+      {plan.note && (
+        <div className="paper slip">
+          <p>{plan.note}</p>
+          {days && (
+            <button type="button" onClick={() => onDaysChange(days)}
+              className="mt-3 mb-1 ticket-button w-full bg-brand px-8 py-2.5 text-lg font-semibold text-white transition hover:bg-brand-dark active:translate-y-px sm:w-auto">
+              Plan it for {days} days
+            </button>
+          )}
+        </div>
+      )}
 
       {option && (
         <div>

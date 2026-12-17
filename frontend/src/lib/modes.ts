@@ -1,10 +1,13 @@
-import { CITY_PREFIX, type Catalog, type Mode, type Plan, type TripForm } from "./types";
+import { CITY_PREFIX, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
 
 const NAME: Record<Mode, string> = { train: "train", bus: "bus", flight: "flight", cab: "road trip" };
 const NONE: Record<Mode, string> = { train: "There's no train to", bus: "There's no bus to", flight: "There are no flights to", cab: "There's no road trip to" };
 const ALL = Object.keys(NAME) as Mode[];
 
 const list = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} or ${words.at(-1)}`);
+
+/** How many days this way of travelling needs, when the trip is too short for it. */
+export const daysNeeded = (o: TravelOption) => Number(o.reason?.match(/needs at least (\d+) days/)?.[1]) || null;
 
 /**
  * Why each way of travelling can't be picked for this trip; modes that work aren't in it.
@@ -24,7 +27,7 @@ export function blockedModes(catalog: Catalog, form: TripForm, plan: Plan | null
   }
   const current = plan?.destination.key === dest.key && plan.days === form.days && plan.tier === catalog.tiers.find((t) => t.key === form.tier)?.label;
   for (const o of current ? plan.options : []) {
-    const days = o.reason?.match(/needs at least (\d+) days/)?.[1];
+    const days = daysNeeded(o);
     if (!o.available && !blocked[o.mode] && o.reason) {
       blocked[o.mode] = days ? `${dest.name} by ${NAME[o.mode]} takes about ${Math.round(o.hoursOneWay)} hours each way. Pick ${days} days or more.` : `${o.reason}.`;
     }

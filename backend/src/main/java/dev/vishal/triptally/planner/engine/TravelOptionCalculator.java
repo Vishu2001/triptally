@@ -48,6 +48,8 @@ public class TravelOptionCalculator {
 
     /** A journey this long (door to door) eats a night each way. */
     static final double OVERNIGHT_HOURS = 10;
+    /** The longest journey that takes only one night: leave in the morning, arrive by the next evening. */
+    static final double ONE_NIGHT_HOURS = 36;
     /** Time to reach the station/airport and wait there. */
     static final double HUB_BUFFER_HOURS = 1;
     static final double EXTRA_BED_FACTOR = 1.3;
@@ -127,11 +129,11 @@ public class TravelOptionCalculator {
 
         double mainHours = train != null ? train.hours() : route.hours();
         double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + mainHours + route.lastMile().hours() : route.hours();
-        boolean overnight = hoursOneWay >= OVERNIGHT_HOURS;
-        int nights = q.days() - 1 - (overnight ? 2 : 0);
+        int travelNights = travelNights(hoursOneWay);
+        int nights = q.days() - 1 - 2 * travelNights;
         if (nights < 1) {
             return TravelOption.unavailable(mode, "~%dh each way: needs at least %d days"
-                    .formatted(Math.round(hoursOneWay), overnight ? 4 : 2), hoursOneWay);
+                    .formatted(Math.round(hoursOneWay), 2 + 2 * travelNights), hoursOneWay);
         }
 
         boolean budget = BUDGET_TIER.equals(tier.key());
@@ -176,7 +178,7 @@ public class TravelOptionCalculator {
                 }
             } else if (dates != null) {
                 // Leaving and coming back are two tickets on two days, so each has its own price.
-                LocalDate backOn = dates.start().plusDays(q.days() - (overnight ? 2 : 1));
+                LocalDate backOn = dates.start().plusDays(q.days() - 1 - travelNights);
                 int usual = route.fareFor(tier.key());
                 Ride out = ride(q, mode, Direction.GOING, dates.start(), route, usual);
                 Ride back = ride(q, mode, Direction.BACK, backOn, route, usual);
@@ -228,7 +230,7 @@ public class TravelOptionCalculator {
         double perNight = rooms.cost();
         String average = "";
         if (dates != null) {
-            DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(overnight ? 1 : 0), nights, dest.bestMonths());
+            DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(travelNights), nights, dest.bestMonths());
             perNight = roundTo10(perNight * stay.value());
             average = " on average";
             changes.add(new PriceChange("Hotel", stay.percent(), stay.reason()));
@@ -261,7 +263,7 @@ public class TravelOptionCalculator {
         // ---- Itinerary + sightseeing fees for the places it includes
         ItineraryBuilder.Itinerary itinerary = itineraries.build(dest, new ItineraryBuilder.Journey(
                 mode.label(), departure != null ? departure.name() : "your home", publicTransport ? route.arrival() : dest.name(),
-                hoursOneWay, overnight, q.days()), q.edits());
+                hoursOneWay, travelNights, q.days()), q.edits());
         double feePerPerson = Math.round(itinerary.sightFeePerPerson() * tier.feeMultiplier());
         if (feePerPerson > 0) {
             bill.add(CostLine.SIGHTSEEING, "Entry tickets & activities",
@@ -278,8 +280,16 @@ public class TravelOptionCalculator {
         bill.add(CostLine.BUFFER, "Tips, water & small extras", "7% safety margin", bill.total() * BUFFER_RATE);
 
         int total = bill.total();
-        return new TravelOption(mode, true, null, total, Math.round((float) total / n), hoursOneWay, mainHours, nights, overnight,
+        return new TravelOption(mode, true, null, total, Math.round((float) total / n), hoursOneWay, mainHours, nights, travelNights > 0,
                 List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null);
+    }
+
+    /** Nights spent travelling, each way: one up to {@link #ONE_NIGHT_HOURS}, and one more for every day after that. */
+    static int travelNights(double hoursOneWay) {
+        if (hoursOneWay < OVERNIGHT_HOURS) {
+            return 0;
+        }
+        return 1 + (int) Math.ceil(Math.max(0, hoursOneWay - ONE_NIGHT_HOURS) / 24);
     }
 
     private Ride ride(TripQuery q, TravelMode mode, Direction direction, LocalDate day, Route route, int usual) {

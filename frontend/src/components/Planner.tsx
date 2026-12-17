@@ -277,6 +277,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
                 onEditsChange={changeEdits}
                 onOneStopChange={(oneStop) => setForm((f) => ({ ...f, oneStop, mode: "flight" }))}
                 onModeChange={(mode) => setForm((f) => (f.mode === mode ? f : { ...f, mode }))}
+                onDaysChange={(days) => setForm((f) => ({ ...f, days }))}
               />
             )}
             {!planning && result?.kind === "suggestions" && (
