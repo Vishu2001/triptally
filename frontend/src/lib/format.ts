@@ -7,7 +7,7 @@ export const inr = (amount: number) => "₹" + Math.round(amount).toLocaleString
 export const STAY_PHOTOS: Record<string, PhotoName> = { Backpacker: "homestay", Comfort: "hotel", Premium: "pool", Luxury: "palace" };
 
 /** Where each style sleeps, the quickest way to tell them apart. */
-export const TIER_STAYS: Record<string, string> = { budget: "Homestays", standard: "3★ hotels", luxury: "4★ hotels", premium: "5★ resorts" };
+export const TIER_STAYS: Record<string, string> = { budget: "Homestays", standard: "3-star hotels", luxury: "4-star hotels", premium: "5-star resorts" };
 
 /** Three-letter code for the boarding pass, e.g. Mussoorie → MUS. */
 export const placeCode = (name: string) => name.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();

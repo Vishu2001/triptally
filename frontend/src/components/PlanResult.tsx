@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { holdInPlace } from "@/lib/holdInPlace";
 import { daysNeeded } from "@/lib/modes";
+import { hasChildren } from "@/lib/party";
 import type { Mode, Plan, PlanEdits } from "@/lib/types";
 import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
@@ -15,6 +16,7 @@ import OptionCards from "./OptionCards";
 import PriceChanges from "./PriceChanges";
 import ShareButton from "./ShareButton";
 import TripTicket from "./TripTicket";
+import WithChildren from "./WithChildren";
 
 // One plan: its ticket, a ticket per way to travel, the bill, and the road through the days.
 // Switching modes is instant: the API already returned every option.
@@ -60,7 +62,7 @@ export default function PlanResult({ plan, edits, openDays, onToggleDay, onEdits
           <TripTicket plan={plan} option={option} />
           {/* Slips tucked under the ticket. */}
           <PriceChanges changes={option.priceChanges} />
-          {option.oneStop && <OneStop offer={option.oneStop} onChoose={onOneStopChange} />}
+          {option.oneStop && <OneStop offer={option.oneStop} who={hasChildren(plan) ? "per adult" : "each"} onChoose={onOneStopChange} />}
           {plan.tip && mode === plan.selected && (
             <p className="paper slip slip-tucked"><b className="font-semibold">Room for one more?</b> {plan.tip}</p>
           )}
@@ -75,10 +77,11 @@ export default function PlanResult({ plan, edits, openDays, onToggleDay, onEdits
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-2">
             {/* The bill stays in view beside a long day plan, so dropping a place shows what it saves. */}
             <div className="xl:sticky xl:top-5"><CostBreakdown plan={plan} option={option} /></div>
-            <Card title="Your trip, day by day" subtitle="Tap a day to see or change what&rsquo;s planned.">
+            <Card id="itinerary" title="Your trip, day by day" subtitle="Tap a day to see or change what&rsquo;s planned.">
               <Itinerary days={option.itinerary} ideas={plan.destination.morePlaces} edits={edits} openDays={openDays} onToggleDay={onToggleDay} onChange={onEditsChange} />
             </Card>
           </div>
+          {hasChildren(plan) && <WithChildren option={option} />}
           {/* Once the plan is settled: book it, then tell the group. Each gets a full-width row. */}
           <BookTrip plan={plan} option={option} />
           <ShareButton plan={plan} option={option} />

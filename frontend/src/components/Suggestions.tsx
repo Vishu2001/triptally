@@ -1,11 +1,12 @@
 import Image from "next/image";
 
 import { inr } from "@/lib/format";
-import type { Suggestion } from "@/lib/types";
+import { hasChildren, party } from "@/lib/party";
+import type { Group, Suggestion } from "@/lib/types";
 
 // "Help me choose" results: ranked destinations with their best-value price per person.
-export default function Suggestions({ list, people, days, when, onPick }: {
-  list: Suggestion[]; people: number; days: number; when: string; onPick: (destination: string) => void;
+export default function Suggestions({ list, group, days, when, onPick }: {
+  list: Suggestion[]; group: Group; days: number; when: string; onPick: (destination: string) => void;
 }) {
   if (list.length === 0) {
     return <p className="paper slip">Nothing fits in {days} days. Try adding a day or two.</p>;
@@ -13,7 +14,7 @@ export default function Suggestions({ list, people, days, when, onPick }: {
   return (
     <section>
       <h2 className="on-veil text-3xl">Places that fit your trip</h2>
-      <p className="on-veil mt-2">{`For ${people} traveller${people > 1 ? "s" : ""}, ${days} days${when ? ` (${when})` : ""}, ranked by fit and price.`}</p>
+      <p className="on-veil mt-2">{`For ${hasChildren(group) ? party(group) : `${group.people} traveller${group.people > 1 ? "s" : ""}`}, ${days} days${when ? ` (${when})` : ""}, ranked by fit and price.`}</p>
       <div className="mt-5 grid gap-5 sm:grid-cols-2 2xl:grid-cols-4">
         {list.map((s) => (
           <div key={s.key} className="flex flex-col paper rounded-[3px] bg-field p-2.5 shadow-xl shadow-black/40">
@@ -23,7 +24,7 @@ export default function Suggestions({ list, people, days, when, onPick }: {
             <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
               <h3 className="text-xl font-bold">{s.name}</h3>
               <p className="text-sm text-muted">{s.state}</p>
-              <p className="mt-2"><b className="text-xl font-semibold">{inr(s.perPerson)}</b> <small className="text-muted">/ person by {s.via.toLowerCase()}</small></p>
+              <p className="mt-2"><b className="text-xl font-semibold">{inr(s.perPerson)}</b> <small className="text-muted">/ {hasChildren(group) ? "adult" : "person"} by {s.via.toLowerCase()}</small></p>
               <p className="mt-2 mb-4 flex-1 text-sm text-muted">
                 {s.reasons.join(" · ") || "A solid option"}<br />Best season: {s.bestMonths}
               </p>

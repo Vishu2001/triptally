@@ -28,7 +28,12 @@ export type TravelOption = {
   available: boolean;
   reason: string | null;
   total: number;
+  /** Each person's share; with children along, each adult's. */
   perPerson: number;
+  /** Each child's, toddler's and infant's share; 0 when there are none. */
+  perChild: number;
+  perToddler: number;
+  perInfant: number;
   /** Door to door: getting to the station or airport, waiting, the journey, and the last mile. */
   hoursOneWay: number;
   /** On the train, bus or plane itself (for a cab, the whole drive). */
@@ -41,6 +46,8 @@ export type TravelOption = {
   priceChanges: PriceChange[];
   /** Cheaper flights with a short layover, offered on longer trips with dates. */
   oneStop: OneStopOffer | null;
+  /** The rules behind the children's prices; empty without children. source and url are null for our own assumptions. */
+  childNotes: { text: string; source: string | null; url: string | null }[];
 };
 
 /** savingPerPerson is on the whole trip; chosen = this plan already uses them. */
@@ -49,7 +56,10 @@ export type OneStopOffer = { savingPerPerson: number; chosen: boolean; layovers:
 /** percent is against the usual price: 35 = 35% more, -20 = 20% less. */
 export type PriceChange = { what: string; percent: number; reason: string };
 
-export type Plan = {
+/** Who's going: everyone, and how many of them are 5 to 11, 2 to 4 and under 2. The rest are adults. */
+export type Group = { people: number; children: number; toddlers: number; infants: number };
+
+export type Plan = Group & {
   destination: { key: string; name: string; state: string; emoji: string; bestMonths: string; idealDays: number; morePlaces: PlaceIdea[] };
   from: string;
   /** Delhi zone for share links (the nearest one when planned from GPS: exact coordinates are never shared). */
@@ -64,7 +74,6 @@ export type Plan = {
   fromCode: string;
   fromLocation: boolean;
   tier: string;
-  people: number;
   days: number;
   /** First and last day ("2026-12-20"), or null when the plan uses usual prices. */
   startDate: string | null;
@@ -91,6 +100,9 @@ export type Suggestion = {
   via: string;
 };
 
+/** The biggest group we plan for. */
+export const MAX_PEOPLE = 20;
+
 /** Start value meaning "use my GPS location". */
 export const HERE = "here";
 
@@ -110,7 +122,7 @@ export type ExtraPlace = { name: string; feePerPerson: number; slot: number };
 export type PlanEdits = { skip: string[]; extras: ExtraPlace[] };
 
 /** What the form holds. destination "" means "not sure, suggest for me". */
-export type TripForm = {
+export type TripForm = Group & {
   /** A Delhi zone key, "city:<key>" for another city, TOWN, HERE to start from lat/lng, or "" until one is picked. */
   zone: string;
   /** With TOWN, the one picked; with HERE, the nearest one (its name is nicer than a point on a map). */
@@ -118,7 +130,6 @@ export type TripForm = {
   lat?: number;
   lng?: number;
   destination: string;
-  people: number;
   days: number;
   tier: string;
   mode: ModeChoice;

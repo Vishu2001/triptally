@@ -51,7 +51,7 @@ export default function PlacePicker(props: Props) {
       <button ref={button} type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`${end}: ${label ?? hint}`}
         onClick={() => onOpen(!open)}
         onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); onOpen(true); } }}
-        className="entry entry-picker w-full px-3 py-2.5 text-left text-base leading-6 font-semibold text-ink">
+        className="entry-picker w-full py-2.5 pl-2 text-left text-[1.0625rem] leading-6 font-bold text-ink">
         {label ?? <span className="text-muted">{hint}</span>}
       </button>
       {open && <List {...props} onClose={close} onPick={(v, typed) => { close(); onPick(v, typed); }} />}

@@ -4,12 +4,12 @@ import type { OneStopOffer } from "@/lib/types";
 const wait = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`);
 
 // Longer trips only: flights with a short layover that save real money, and a switch to use them.
-export default function OneStop({ offer, onChoose }: { offer: OneStopOffer; onChoose: (oneStop: boolean) => void }) {
+export default function OneStop({ offer, who, onChoose }: { offer: OneStopOffer; who: "each" | "per adult"; onChoose: (oneStop: boolean) => void }) {
   return (
     <section aria-label="Flights with a stop" className="paper slip slip-tucked flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 flex-1 basis-64">
         <h2 className="text-lg">
-          {offer.chosen ? `You're saving ${inr(offer.savingPerPerson)} each with a stop` : `Save ${inr(offer.savingPerPerson)} each with one stop`}
+          {offer.chosen ? `You're saving ${inr(offer.savingPerPerson)} ${who} with a stop` : `Save ${inr(offer.savingPerPerson)} ${who} with one stop`}
         </h2>
         <p className="mt-0.5 text-sm text-muted">
           Layover: {offer.layovers.map((l) => `${wait(l.minutes)} ${l.direction}`).join(", ")}.

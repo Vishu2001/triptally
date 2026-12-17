@@ -1,5 +1,6 @@
 import { inr, travelTime } from "@/lib/format";
 import { daysNeeded } from "@/lib/modes";
+import { hasChildren } from "@/lib/party";
 import type { Mode, Plan, TravelOption } from "@/lib/types";
 import Icon from "./Icon";
 
@@ -38,7 +39,7 @@ export default function OptionCards({ plan, selected, onSelect }: { plan: Plan; 
               </span>
               <span className="mode-ticket-price">
                 <span className="text-[1.75rem] leading-none font-semibold tracking-tight">{inr(o.perPerson)}</span>
-                <span className="mt-1.5 text-sm text-muted">per person</span>
+                <span className="mt-1.5 text-sm text-muted">{hasChildren(plan) ? "per adult" : "per person"}</span>
                 <span className={`mt-3 text-sm font-semibold ${on ? "" : "text-hero-accent"}`}>{on ? "✓ Selected" : "Choose"}</span>
               </span>
             </button>

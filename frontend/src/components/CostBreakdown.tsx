@@ -1,6 +1,7 @@
 import { track } from "@/lib/analytics";
 import { linkFor } from "@/lib/booking";
 import { inr } from "@/lib/format";
+import { hasChildren, party } from "@/lib/party";
 import type { CostLine, Plan, TravelOption } from "@/lib/types";
 import Icon, { type IconName } from "./Icon";
 
@@ -27,7 +28,7 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
   return (
     <section aria-labelledby="costs" className="paper bill">
       <h2 id="costs" className="text-2xl">Where your money goes</h2>
-      <p className="mt-1 text-sm text-muted">Group totals for {plan.people} {plan.people === 1 ? "traveller" : "travellers"}.</p>
+      <p className="mt-1 text-sm text-muted">Group totals for {hasChildren(plan) ? party(plan) : `${plan.people} ${plan.people === 1 ? "traveller" : "travellers"}`}.</p>
       <div className="mt-4">
         {totals.map((t) => (
           <details key={t.group} className="group border-b border-dashed border-ink/25">

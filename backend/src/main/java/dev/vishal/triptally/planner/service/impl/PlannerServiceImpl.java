@@ -28,6 +28,7 @@ import dev.vishal.triptally.planner.engine.OriginResolver;
 import dev.vishal.triptally.planner.engine.TravelOptionCalculator;
 import dev.vishal.triptally.planner.mapper.PlanMapper;
 import dev.vishal.triptally.planner.model.OneStopOffer;
+import dev.vishal.triptally.planner.model.Party;
 import dev.vishal.triptally.planner.model.PlanEdits;
 import dev.vishal.triptally.planner.model.Suggestion;
 import dev.vishal.triptally.planner.model.TravelOption;
@@ -83,7 +84,7 @@ public class PlannerServiceImpl implements PlannerService {
                 origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near()),
                 catalog.findDestination(request.destination()).orElseThrow(() -> new UnknownOptionException("destination", request.destination())),
                 catalog.findTier(request.tier()).orElseThrow(() -> new UnknownOptionException("tier", request.tier())),
-                request.people(),
+                Party.of(request.people(), request.children(), request.toddlers(), request.infants()),
                 request.days(),
                 dates(request.startDate()),
                 edits(request),
@@ -159,7 +160,7 @@ public class PlannerServiceImpl implements PlannerService {
                 origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near()),
                 null,
                 catalog.findTier(request.tier()).orElseThrow(() -> new UnknownOptionException("tier", request.tier())),
-                request.people(),
+                Party.of(request.people(), request.children(), request.toddlers(), request.infants()),
                 request.days(),
                 dates(request.startDate()));
         String vibe = request.vibe() == null || request.vibe().isBlank() ? null : request.vibe();
@@ -241,10 +242,14 @@ public class PlannerServiceImpl implements PlannerService {
         if (selected == null || query.people() >= MAX_PEOPLE) {
             return null;
         }
-        TravelOption withOneMore = calculator.calculate(query.withPeople(query.people() + 1), selected.mode());
+        TravelOption withOneMore = calculator.calculate(query.withOneMoreAdult(), selected.mode());
         int saving = selected.perPerson() - withOneMore.perPerson();
         if (!withOneMore.available() || saving < MIN_TIP_SAVING) {
             return null;
+        }
+        if (query.party().hasChildren()) {
+            return "Cabs and rooms are shared, so with one more adult each adult would pay %s instead of %s (save %s each)."
+                    .formatted(inr(withOneMore.perPerson()), inr(selected.perPerson()), inr(saving));
         }
         return "Cabs and rooms are shared, so with %d people each person would pay %s instead of %s (save %s each)."
                 .formatted(query.people() + 1, inr(withOneMore.perPerson()), inr(selected.perPerson()), inr(saving));

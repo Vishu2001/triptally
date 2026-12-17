@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 
+import dev.vishal.triptally.catalog.model.ChildFares;
 import dev.vishal.triptally.catalog.model.Places;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -18,6 +19,13 @@ class PlacesConfig {
     Places places(JsonMapper json, @Value("classpath:catalog/places.json") Resource file) throws IOException {
         try (InputStream in = file.getInputStream()) {
             return json.readValue(in, Places.class);
+        }
+    }
+
+    @Bean
+    ChildFares childFares(JsonMapper json, @Value("classpath:catalog/child-fares.json") Resource file) throws IOException {
+        try (InputStream in = file.getInputStream()) {
+            return json.readValue(in, ChildFares.class);
         }
     }
 }

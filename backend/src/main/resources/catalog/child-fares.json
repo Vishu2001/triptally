@@ -1,0 +1,27 @@
+{
+  "about": "What children pay, read on each company's own page on the day below unless marked reported. ordinaryShare and acShare are parts of the adult fare.",
+  "checkedOn": "2026-12-17",
+  "lapFlight": {"economy": 3000, "business": 5000},
+  "sources": {
+    "train": {"name": "Ministry of Railways", "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=3&relid=132573"},
+    "childFlight": {"name": "Air India", "url": "https://www.airindia.com/in/en/book/exclusive-deals/flight-ticket-for-kids.html"},
+    "privateBus": {"name": "IntrCity", "url": "https://www.intrcity.com/policy"},
+    "monuments": {"name": "Taj Mahal tickets", "url": "https://tajmahal.gov.in/ticketing.aspx"}
+  },
+  "stateBuses": [
+    {"state": "Himachal Pradesh", "operator": "HRTC", "ordinaryShare": 0.5, "acShare": 1, "reported": false,
+     "rule": "free under 5 without a seat, half fare from 5 to 11, but full fare on AC buses", "url": "https://online.hrtchp.com/hrtc_info/Child-Fare-Criteria.html"},
+    {"state": "Karnataka", "operator": "KSRTC", "ordinaryShare": 0.5, "acShare": 0.75, "reported": false,
+     "rule": "free up to 6 (or under 117 cm), then up to 12 (or under 140 cm) half fare on ordinary buses and 75% on Airavat, Ambari and sleeper buses", "url": "https://m.ksrtc.in/reservation-terms"},
+    {"state": "Andhra Pradesh", "operator": "APSRTC", "ordinaryShare": 0.5, "acShare": 0.5, "reported": false,
+     "rule": "half ticket from 5 to 11, full fare from the 12th birthday", "url": "https://www.apsrtc.ap.gov.in/On_Reservations.php"},
+    {"state": "Gujarat", "operator": "GSRTC", "ordinaryShare": 0.5, "acShare": 0.5, "reported": false,
+     "rule": "free up to 5, half fare up to 12", "url": "https://www.gsrtc.in/site/downloads/innerPages/faq.html"},
+    {"state": "Tamil Nadu", "operator": "TNSTC", "ordinaryShare": 0.5, "acShare": 0.5, "reported": false,
+     "rule": "half ticket from 5 to 11. Over 130 cm, carry proof of age or pay full fare", "url": "https://www.tnstc.in/android/rules_regulations_Eng_app.html"},
+    {"state": "Kerala", "operator": "KSRTC", "ordinaryShare": 0.5, "acShare": 1, "reported": true,
+     "rule": "half ticket from 5 to 11 on ordinary buses, full fare from 12", "url": "https://www.onmanorama.com/travel/travel-news/2026/06/16/ksrtc-clarifies-free-travel-scheme-for-ordinary-services.amp.html"},
+    {"state": "Uttar Pradesh", "operator": "UPSRTC", "ordinaryShare": 0.5, "acShare": 0.5, "reported": true,
+     "rule": "free up to 5, half fare up to 12, on AC buses too", "url": "https://timesbull.com/up-roadways-ac-bus-fares-cut-by-15-free-travel-for-kids"}
+  ]
+}

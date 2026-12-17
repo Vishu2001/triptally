@@ -3,12 +3,15 @@
 import { useState } from "react";
 
 import { TIER_STAYS } from "@/lib/format";
+import { hasChildren } from "@/lib/party";
 import type { Town } from "@/lib/towns";
 import { HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
 import MissingPlace from "./MissingPlace";
 import DestinationPicker from "./DestinationPicker";
 import StartPicker, { type StartList } from "./StartPicker";
 import TravelDates from "./TravelDates";
+import StepButton from "./StepButton";
+import Travellers from "./Travellers";
 import Icon, { type IconName } from "./Icon";
 
 export type LocationStatus =
@@ -66,7 +69,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
         onSubmit();
       }}
     >
-      <h2 className="mt-6 mb-3.5 text-center text-xl sm:text-2xl">Plan your trip</h2>
+      <h2 className="mt-6 mb-3 text-center text-2xl font-bold">Plan your trip</h2>
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
         <Place label="From">
@@ -84,14 +87,11 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
           onFound={(key) => { setAsking(null); set("destination", key); }} />
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-x-4">
-        <Stepper label="People" unit="travellers" value={form.people} min={1} max={20} onChange={(v) => set("people", v)} />
-        <Stepper label="Days" unit="days" value={form.days} min={2} max={15} onChange={(v) => set("days", v)} />
-      </div>
-
-      {dest?.recommendedDays && <DaysHint place={dest.name} days={form.days} min={dest.minDays} best={dest.recommendedDays} onUse={(d) => set("days", d)} />}
+      <Duration place={dest} days={form.days} onChange={(d) => set("days", d)} />
 
       <TravelDates start={form.startDate} days={form.days} onChange={(startDate, days) => onChange({ ...form, startDate, days })} />
+
+      <Travellers value={form} onChange={(group) => onChange({ ...form, ...group })} />
 
       {suggesting && (
         <div className="mt-4 grid grid-cols-2 items-end gap-x-4">
@@ -101,7 +101,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
               {catalog.vibes.map((v) => <option key={v} value={v}>{v[0].toUpperCase() + v.slice(1)}</option>)}
             </select>
           </Field>
-          <Field label="Budget each">
+          <Field label={hasChildren(form) ? "Budget per adult" : "Budget each"}>
             <input
               type="number" min={0} step={500} placeholder="Any" value={form.budgetPerPerson}
               onChange={(e) => set("budgetPerPerson", e.target.value)} className={inputClass}
@@ -110,21 +110,19 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
         </div>
       )}
 
-      <fieldset className="mt-4">
-        <legend className="mb-2 flex w-full items-baseline justify-between text-sm font-semibold text-muted">
-          Style <span className="font-medium">{TIER_STAYS[form.tier]}</span>
-        </legend>
-        <div className="grid grid-cols-4">
+      <fieldset className="mt-4 min-w-0 border-t border-line pt-3">
+        <Legend icon="hotel" aside={TIER_STAYS[form.tier]}>Travel style</Legend>
+        <div className="grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4 sm:gap-2">
           {catalog.tiers.map((t) => (
-            <Tile key={t.key} name="tier" value={t.key} icon={STAY_ICONS[t.label] ?? "hotel"} label={t.label} title={t.hint}
+            <Tile key={t.key} name="tier" value={t.key} icon={STAY_ICONS[t.label] ?? "hotel"} label={t.label} title={t.hint} boxed
               checked={form.tier === t.key} onPick={() => set("tier", t.key)} />
           ))}
         </div>
       </fieldset>
 
-      <fieldset className="mt-4">
-        <legend className="mb-2 text-sm font-semibold text-muted">Travel by</legend>
-        <div className="mode-line grid grid-cols-5">
+      <fieldset className="mt-3.5 min-w-0 border-t border-line pt-3">
+        <Legend icon="sign">Travel by</Legend>
+        <div className="modes grid grid-cols-5">
           {MODES.map((m) => (
             <Tile key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label}
               off={m.value !== "any" && blocked[m.value] !== undefined}
@@ -179,66 +177,62 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-/** One choice in a row: a stop with its name under it. */
-function Tile({ name, value, icon, label, title, checked, off = false, onPick }: {
-  name: string; value: string; icon: IconName; label: string; title?: string; checked: boolean; off?: boolean; onPick: () => void;
+/** Floated: a legend can't sit under its fieldset's top line by itself. */
+function Legend({ icon, aside, children }: { icon: IconName; aside?: string; children: React.ReactNode }) {
+  return (
+    <>
+      <legend className="float-left flex items-center gap-2.5 text-[1.0625rem] leading-6 font-bold"><Icon name={icon} className="size-6" />{children}</legend>
+      {aside && <p className="float-right text-sm leading-6 font-medium text-hero-accent">{aside}</p>}
+      <div className="clear-both h-2" />
+    </>
+  );
+}
+
+/** One choice in a row. */
+function Tile({ name, value, icon, label, title, checked, boxed = false, off = false, onPick }: {
+  name: string; value: string; icon: IconName; label: string; title?: string; checked: boolean; boxed?: boolean; off?: boolean; onPick: () => void;
 }) {
   return (
     <label className={off ? "cursor-not-allowed" : "cursor-pointer"} title={title}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onPick} aria-disabled={off} className="sr-only" />
-      <span className="stop" data-off={off || undefined}>
-        <span className="stop-dot"><Icon name={icon} className="size-6" /></span>{label}
+      <span className="choice" data-boxed={boxed || undefined} data-off={off || undefined}>
+        <Icon name={icon} className="size-7" />{label}
+        {boxed && checked && <span className="choice-tick"><Icon name="check" className="size-3" strokeWidth={3.5} /></span>}
       </span>
     </label>
   );
 }
 
-/** Only when the days don't suit the place: one tap sets the right number. */
-function DaysHint({ place, days, min, best, onUse }: {
-  place: string; days: number; min: number; best: number; onUse: (days: number) => void;
-}) {
-  if (days === best) return null;
-  return (
-    <p className="mt-2 text-sm text-muted">
-      {days < min ? <b className="font-semibold text-coral">Too rushed. </b> : `Best for ${place}: `}
-      <button type="button" onClick={() => onUse(best)} className="font-semibold text-hero-accent underline underline-offset-2">
-        {days < min ? `Try ${best} days` : `${best} days`}
-      </button>
-    </p>
-  );
-}
+const MIN_DAYS = 2;
+const MAX_DAYS = 15;
 
-/**
- * A number with big − / + buttons. It's a group (not a <label>), because clicking a label
- * "clicks" the first control inside it, which here would be the − button.
- */
-function Stepper({ label, unit, value, min, max, onChange }: {
-  label: string; unit: string; value: number; min: number; max: number; onChange: (value: number) => void;
-}) {
-  const clamp = (n: number) => Math.min(max, Math.max(min, n));
+/** How long, and how long the place deserves: one tap on that sets it. */
+function Duration({ place, days, onChange }: { place?: Catalog["destinations"][number]; days: number; onChange: (days: number) => void }) {
+  const clamp = (n: number) => Math.min(MAX_DAYS, Math.max(MIN_DAYS, n));
+  const best = place?.recommendedDays;
+  const rushed = place !== undefined && days < place.minDays;
   return (
-    <div role="group" aria-label={label} className="flex flex-col gap-1.5 text-sm font-semibold text-muted">
-      <span aria-hidden>{label}</span>
-      <div className="entry flex items-center gap-1 p-1">
-        <StepButton label={`Fewer ${unit}`} disabled={value <= min} onClick={() => onChange(clamp(value - 1))}>−</StepButton>
-        <input
-          type="number" min={min} max={max} value={value} aria-label={`Number of ${unit}`}
-          onChange={(e) => onChange(clamp(Number(e.target.value) || min))}
-          className="no-spin w-full min-w-0 bg-transparent text-center text-lg font-bold text-ink outline-none"
-        />
-        <StepButton label={`More ${unit}`} disabled={value >= max} onClick={() => onChange(clamp(value + 1))}>+</StepButton>
+    <div role="group" aria-label="Duration" className="mt-3 flex items-center gap-2.5 sm:gap-3">
+      <Icon name="calendar" className="size-6 text-hero-accent max-[359px]:hidden" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[1.0625rem] leading-snug font-bold">Duration</p>
+        {best && (best === days
+          ? <p className="text-[0.8125rem] leading-snug text-muted sm:text-sm">{best} days recommended</p>
+          : <button type="button" onClick={() => onChange(best)} className="block text-left text-[0.8125rem] leading-snug text-muted hover:text-ink sm:text-sm">
+              {rushed && <b className="font-semibold text-coral">Too rushed. </b>}
+              <span className="underline decoration-dotted underline-offset-3">{best} days recommended</span>
+            </button>)}
+      </div>
+      <div className="entry flex shrink-0 items-center gap-1 p-1">
+        <StepButton label="Fewer days" disabled={days <= MIN_DAYS} onClick={() => onChange(clamp(days - 1))}>−</StepButton>
+        <label className="flex w-16 items-baseline justify-center gap-1 text-base sm:w-[4.75rem] sm:gap-1.5 sm:text-[1.0625rem] font-bold">
+          <input type="number" min={MIN_DAYS} max={MAX_DAYS} value={days} aria-label="Number of days"
+            onChange={(e) => onChange(clamp(Number(e.target.value) || MIN_DAYS))}
+            style={{ width: `${String(days).length}ch` }} className="no-spin bg-transparent text-right outline-none" />
+          <span aria-hidden>days</span>
+        </label>
+        <StepButton label="More days" disabled={days >= MAX_DAYS} onClick={() => onChange(clamp(days + 1))}>+</StepButton>
       </div>
     </div>
-  );
-}
-
-function StepButton({ label, disabled, onClick, children }: {
-  label: string; disabled: boolean; onClick: () => void; children: React.ReactNode;
-}) {
-  return (
-    <button type="button" aria-label={label} disabled={disabled} onClick={onClick}
-      className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-2xl leading-none font-bold text-hero-accent transition hover:bg-brand hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-brand-soft disabled:hover:text-hero-accent">
-      {children}
-    </button>
   );
 }

@@ -55,4 +55,16 @@ class PlacesTest {
             assertThat(f.get(2)).as(route + " minutes").isBetween(40, 720);
         });
     }
+
+    /** The bus rules are found by state name, so a misspelt one would quietly go missing. */
+    @Test
+    void everyStateBusRuleBelongsToAStateWeKnow() throws Exception {
+        try (InputStream in = PlacesTest.class.getResourceAsStream("/catalog/child-fares.json")) {
+            ChildFares fares = JsonMapper.builder().build().readerFor(ChildFares.class)
+                    .without(tools.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).readValue(in);
+            assertThat(places.cities().values()).extracting(Places.CityFacts::state).doesNotContainNull()
+                    .containsAll(fares.stateBuses().stream().map(ChildFares.StateBus::state).toList());
+            assertThat(fares.sources()).containsKeys("train", "childFlight", "privateBus", "monuments");
+        }
+    }
 }

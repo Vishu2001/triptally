@@ -3,6 +3,8 @@ package dev.vishal.triptally.planner.dto;
 import java.time.LocalDate;
 import java.util.List;
 
+import dev.vishal.triptally.planner.model.Party;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMax;
@@ -51,6 +53,18 @@ public record PlanRequest(
         @Max(value = 20, message = "At most 20 people")
         Integer people,
 
+        /** How many of them are 5 to 11. Optional. */
+        @Min(value = 0, message = "Children can't be negative")
+        Integer children,
+
+        /** How many of them are 2 to 4. Optional. */
+        @Min(value = 0, message = "Children can't be negative")
+        Integer toddlers,
+
+        /** How many of them are under 2: they fly on a lap. Optional. */
+        @Min(value = 0, message = "Children can't be negative")
+        Integer infants,
+
         @NotNull(message = "How many days?")
         @Min(value = 2, message = "A trip needs at least 2 days")
         @Max(value = 15, message = "At most 15 days")
@@ -81,6 +95,12 @@ public record PlanRequest(
     @AssertTrue(message = "Pick where you're starting from or share your location")
     public boolean isStart() {
         return (lat != null && lng != null) || (zone != null && !zone.isBlank()) || (city != null && !city.isBlank());
+    }
+
+    /** Children travel with someone of 12 or older. */
+    @AssertTrue(message = "At least one traveller has to be 12 or older")
+    public boolean isSomeoneOlder() {
+        return people == null || Party.isPossible(people, children, toddlers, infants);
     }
 
     /** Airlines sell about a year ahead, so a later date couldn't be priced. */

@@ -24,13 +24,14 @@ public record Places(
     }
 
     /**
+     * @param state     the state it's in: each state's buses have their own rules
      * @param airport   code of the airport people fly from; not always in the city itself
      * @param airportKm road km from the city's centre
      * @param centre    the city's centre, where that isn't simply its main station: hill towns and islands; else null
      * @param stationKm road km from the centre to a main station in another town, else null
      * @param roadKm    road km to each destination, by destination key; null where no road goes
      */
-    public record CityFacts(String airport, int airportKm, GeoPoint centre, Integer stationKm, Map<String, Integer> roadKm) {
+    public record CityFacts(String state, String airport, int airportKm, GeoPoint centre, Integer stationKm, Map<String, Integer> roadKm) {
     }
 
     /**

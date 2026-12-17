@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { inr } from "@/lib/format";
+import { hasChildren } from "@/lib/party";
 import Photo from "./Photo";
 import type { Mode, Plan, TravelOption } from "@/lib/types";
 
@@ -24,7 +25,7 @@ export default function PassBy({ plan, option }: { plan: Plan; option: TravelOpt
   const place = plan.destination.name;
   const noRoute = asked !== "any" && asked !== mode;
   const headline = noRoute ? `Alas, no ${NOUN[asked]} to ${place}` : `${plan.days} days in ${place} ${BY[mode]}`;
-  const detail = noRoute ? `Try ${BY[mode]} instead` : `${inr(option.perPerson)} each`;
+  const detail = noRoute ? `Try ${BY[mode]} instead` : `${inr(option.perPerson)} ${hasChildren(plan) ? "per adult" : "each"}`;
   const marker = useRef<HTMLSpanElement>(null);
   const [spot, setSpot] = useState<Spot>("edge");
 

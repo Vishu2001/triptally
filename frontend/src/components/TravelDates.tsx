@@ -27,10 +27,11 @@ export default function TravelDates({ start, days, onChange }: {
   }
 
   return (
-    <details className="group mt-4" open={start !== "" || undefined}>
-      <summary className="entry flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 font-semibold text-ink group-open:hidden [&::-webkit-details-marker]:hidden">
-        <Icon name="calendar" className="size-6 text-hero-accent" />
-        <span>Add travel dates <span className="font-normal text-muted">(optional)</span></span>
+    <details className="group mt-3 border-y border-line py-2.5" open={start !== "" || undefined}>
+      <summary className="flex cursor-pointer list-none items-center gap-3 group-open:hidden [&::-webkit-details-marker]:hidden">
+        <Icon name="calendarPlus" className="size-6 text-hero-accent" />
+        <span className="font-semibold text-hero-accent underline underline-offset-4">Add travel dates</span>
+        <span className="text-sm text-muted">Optional</span>
       </summary>
       <div className="grid gap-x-4 gap-y-3 min-[430px]:grid-cols-2">
         <DateField id={FROM_DATE_ID} label="Leaving" value={start} min={min} max={max}

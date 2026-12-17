@@ -33,11 +33,13 @@ const start = (f: TripForm) =>
   : f.zone.startsWith(CITY_PREFIX) ? { zone: null, city: f.zone.slice(CITY_PREFIX.length), lat: null, lng: null }
   : { zone: f.zone, city: null, lat: null, lng: null };
 
+const group = (f: TripForm) => ({ people: f.people, children: f.children, toddlers: f.toddlers, infants: f.infants });
+
 export const api = {
   catalog: () => call<Catalog>("/api/catalog"),
 
   plan: (f: TripForm) =>
-    call<Plan>("/api/plans", { ...start(f), destination: f.destination, people: f.people, days: f.days, tier: f.tier, mode: f.mode,
+    call<Plan>("/api/plans", { ...start(f), destination: f.destination, ...group(f), days: f.days, tier: f.tier, mode: f.mode,
       skip: f.skip, extras: f.extras, startDate: f.startDate || null, oneStop: f.oneStop }),
 
   /** Ask for a place that isn't in the list. */
@@ -45,7 +47,7 @@ export const api = {
 
   suggest: (f: TripForm) =>
     call<Suggestion[]>("/api/suggestions", {
-      ...start(f), people: f.people, days: f.days, tier: f.tier,
+      ...start(f), ...group(f), days: f.days, tier: f.tier,
       vibe: f.vibe || null, budgetPerPerson: f.budgetPerPerson ? Number(f.budgetPerPerson) : null,
       startDate: f.startDate || null,
     }),

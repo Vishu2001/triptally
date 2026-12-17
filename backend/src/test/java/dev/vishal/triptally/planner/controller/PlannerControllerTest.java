@@ -1,5 +1,6 @@
 package dev.vishal.triptally.planner.controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
@@ -552,5 +553,69 @@ class PlannerControllerTest {
                 """.formatted(aMonday()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].perPerson").value(greaterThan(0)));
+    }
+
+    @Test
+    void childrenPayTheirOwnFares() throws Exception {
+        String body = postJson("/api/plans", """
+                {"city":"bengaluru","destination":"goa","people":5,"children":1,"toddlers":1,"infants":1,"days":5,"tier":"budget"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.people").value(5))
+                .andExpect(jsonPath("$.children").value(1))
+                .andExpect(jsonPath("$.toddlers").value(1))
+                .andExpect(jsonPath("$.infants").value(1))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        for (String mode : new String[]{"train", "bus", "flight", "cab"}) {
+            java.util.List<java.util.Map<String, Object>> found = com.jayway.jsonpath.JsonPath.read(body, "$.options[?(@.mode == '" + mode + "' && @.available == true)]");
+            if (found.isEmpty()) {
+                continue;
+            }
+            java.util.Map<String, Object> o = found.getFirst();
+            int adult = (int) o.get("perPerson");
+            int child = (int) o.get("perChild");
+            int toddler = (int) o.get("perToddler");
+            int infant = (int) o.get("perInfant");
+            assertThat(child).as(mode).isPositive().isLessThan(adult);
+            assertThat(toddler).as(mode).isPositive().isLessThan(child);
+            // only a flight charges them differently: a seat, or a lap
+            assertThat(infant).as(mode).isPositive().isLessThanOrEqualTo(toddler);
+            // the shares add up to the bill, give or take rounding
+            assertThat(2 * adult + child + toddler + infant).as(mode).isCloseTo((int) o.get("total"), org.assertj.core.data.Offset.offset(10));
+            assertThat((java.util.List<?>) o.get("childNotes")).as(mode).isNotEmpty();
+        }
+    }
+
+    @Test
+    void ordinaryBusesFollowTheStateOperatorsRule() throws Exception {
+        // Bengaluru → Coorg: KSRTC's half fare on ordinary buses, 75% on its AC ones.
+        postJson("/api/plans", """
+                {"city":"bengaluru","destination":"coorg","people":3,"children":1,"days":4,"tier":"budget","mode":"bus"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[?(@.mode == 'bus')].childNotes[0].source").value(org.hamcrest.Matchers.contains("KSRTC")))
+                .andExpect(jsonPath("$.options[?(@.mode == 'bus')].childNotes[0].text").value(
+                        org.hamcrest.Matchers.contains(org.hamcrest.Matchers.containsString("This plan counts"))));
+    }
+
+    @Test
+    void plansWithoutChildrenStayAsTheyWere() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"mussoorie","people":3,"days":3,"tier":"standard"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[*].perChild").value(everyItem(org.hamcrest.Matchers.is(0))))
+                .andExpect(jsonPath("$.options[*].childNotes[*]").isEmpty());
+    }
+
+    @Test
+    void childrenCantTravelAlone() throws Exception {
+        for (String path : new String[]{"/api/plans", "/api/suggestions"}) {
+            postJson(path, """
+                    {"zone":"central","destination":"goa","people":2,"children":1,"infants":1,"days":5,"tier":"standard"}
+                    """)
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errors.someoneOlder").value("At least one traveller has to be 12 or older"));
+        }
     }
 }

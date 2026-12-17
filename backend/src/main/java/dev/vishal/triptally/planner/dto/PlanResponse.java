@@ -12,6 +12,10 @@ import java.util.List;
  * @param startName the city whose stations and airport the plan uses, e.g. "Kannur"
  * @param startTown the smaller town it starts from, or null, e.g. "Taliparamba"
  * @param fromCode  short code for the start, e.g. DEL or BOM
+ * @param people    everyone, children included
+ * @param children  how many of them are 5 to 11
+ * @param toddlers  how many are 2 to 4
+ * @param infants   how many are under 2: they fly on a lap
  * @param startDate the day they leave, or null when the plan uses usual prices
  * @param endDate   the day they're back home, or null
  * @param selected  mode to show first; null when no option fits the number of days
@@ -27,6 +31,9 @@ public record PlanResponse(
         boolean fromLocation,
         String tier,
         int people,
+        int children,
+        int toddlers,
+        int infants,
         int days,
         LocalDate startDate,
         LocalDate endDate,
@@ -50,6 +57,9 @@ public record PlanResponse(
             String reason,
             int total,
             int perPerson,
+            int perChild,
+            int perToddler,
+            int perInfant,
             double hoursOneWay,
             double travelHours,
             int nights,
@@ -57,8 +67,13 @@ public record PlanResponse(
             List<CostLineDto> lines,
             List<ItineraryDayDto> itinerary,
             List<PriceChangeDto> priceChanges,
-            OneStopDto oneStop
+            OneStopDto oneStop,
+            List<ChildNoteDto> childNotes
     ) {
+    }
+
+    /** One rule about children's fares; source and url say where it was read, and are null for our own assumptions. */
+    public record ChildNoteDto(String text, String source, String url) {
     }
 
     /** Cheaper flights with a stop, offered on longer trips (null when there are none). */

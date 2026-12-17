@@ -38,6 +38,9 @@ public class PlanMapper {
                 q.origin().fromLocation(),
                 q.tier().label(),
                 q.people(),
+                q.party().children(),
+                q.party().toddlers(),
+                q.party().infants(),
                 q.days(),
                 q.dates() == null ? null : q.dates().start(),
                 q.dates() == null ? null : q.dates().start().plusDays(q.days() - 1),
@@ -64,6 +67,9 @@ public class PlanMapper {
                 o.reason(),
                 o.total(),
                 o.perPerson(),
+                o.perChild(),
+                o.perToddler(),
+                o.perInfant(),
                 Math.round(o.hoursOneWay() * 2) / 2.0,
                 Math.round(o.travelHours() * 2) / 2.0,
                 o.nights(),
@@ -73,7 +79,8 @@ public class PlanMapper {
                         .map(day -> new PlanResponse.ItineraryDayDto(day.day(), day.title(), day.type().name().toLowerCase(), day.items()))
                         .toList(),
                 o.priceChanges().stream().map(c -> new PlanResponse.PriceChangeDto(c.what(), c.percent(), c.reason())).toList(),
-                toDto(o.oneStop()));
+                toDto(o.oneStop()),
+                o.childNotes().stream().map(c -> new PlanResponse.ChildNoteDto(c.text(), c.source(), c.url())).toList());
     }
 
     private static PlanResponse.OneStopDto toDto(OneStopOffer offer) {

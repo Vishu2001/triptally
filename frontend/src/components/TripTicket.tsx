@@ -1,5 +1,6 @@
 import { startCity } from "@/lib/booking";
 import { inr, placeCode } from "@/lib/format";
+import { childShares, hasChildren, party } from "@/lib/party";
 import type { Mode, Plan, TravelOption } from "@/lib/types";
 import RollingPrice from "./RollingPrice";
 import TicketView from "./TicketView";
@@ -13,6 +14,7 @@ const SEAT: Record<Mode, string> = { flight: "Seat", train: "Seat", bus: "Seat",
 export default function TripTicket({ plan, option }: { plan: Plan; option: TravelOption }) {
   const { mode } = option;
   const { from, to, seat } = journey(plan, option);
+  const family = hasChildren(plan);
   const flying = mode === "flight";
 
   return (
@@ -30,7 +32,7 @@ export default function TripTicket({ plan, option }: { plan: Plan; option: Trave
 
         <div className="px-6 py-5 sm:px-7">
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <Info label="Travellers" value={String(plan.people)} />
+            <Info label="Travellers" value={family ? party(plan) : String(plan.people)} />
             <Info label="Duration" value={`${plan.days} days, ${option.nights} night${option.nights > 1 ? "s" : ""}`} />
             <Info label={SEAT[mode]} value={seat} />
             <Info label="Best season" value={plan.destination.bestMonths} />
@@ -40,9 +42,10 @@ export default function TripTicket({ plan, option }: { plan: Plan; option: Trave
 
       <div className="stub flex flex-col justify-between gap-4 border-t-2 border-dashed border-line p-6 md:max-lg:border-t-0 md:max-lg:border-l-2 xl:border-t-0 xl:border-l-2">
         <div>
-          <p className="text-sm text-muted">Your share</p>
+          <p className="text-sm text-muted">{family ? "Each adult" : "Your share"}</p>
           <p className={`mt-1 leading-none font-semibold tracking-tight ${option.perPerson >= 100000 ? "text-[2.5rem]" : "text-5xl"} ${mode === "cab" ? "text-[#ffc247]" : ""}`}><RollingPrice amount={option.perPerson} /></p>
-          <p className="mt-2 text-sm text-muted">per person, door to door</p>
+          <p className="mt-2 text-sm text-muted">{family ? "door to door" : "per person, door to door"}</p>
+          {childShares(plan, option).map((s) => <ChildShare key={s.who} who={`Each ${s.who}, ${s.ages}`} amount={s.amount} />)}
         </div>
         <div>
           <p className="text-sm"><span className="text-muted">Group total</span> <b className="font-semibold">{inr(option.total)}</b></p>
@@ -70,6 +73,15 @@ function End({ label, name, detail, big, right = false }: { label: string; name:
       <p className={`mt-2 font-label leading-none font-bold uppercase [overflow-wrap:anywhere] ${big ? "text-[clamp(2.25rem,13cqi,3.75rem)]" : "text-[clamp(1.25rem,8.5cqi,2.5rem)]"}`}>{name}</p>
       <p className="mt-1.5 max-w-[24ch] text-sm text-muted">{detail}</p>
     </div>
+  );
+}
+
+function ChildShare({ who, amount }: { who: string; amount: number }) {
+  return (
+    <p className="mt-2 flex items-baseline justify-between gap-3 border-t border-dashed border-line pt-2">
+      <span className="text-sm text-muted">{who}</span>
+      <b className="text-lg font-semibold whitespace-nowrap tabular-nums">{inr(amount)}</b>
+    </p>
   );
 }
 

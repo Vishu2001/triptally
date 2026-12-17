@@ -10,8 +10,9 @@ import { locate } from "@/lib/location";
 import { blockedModes } from "@/lib/modes";
 import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
-import { CITY_PREFIX, HERE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
+import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
 import DateBanner from "./DateBanner";
+import MobileNav from "./MobileNav";
 import PassBy from "./PassBy";
 import Planning, { PLANNING_TIME, Waiting } from "./Planning";
 import PlannerForm, { type LocationStatus } from "./PlannerForm";
@@ -23,7 +24,7 @@ import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
 
 const DEFAULT_FORM: TripForm = {
-  zone: "", destination: FIRST_DESTINATION, people: 4, days: 3, tier: "standard", mode: "any", vibe: "", budgetPerPerson: "", startDate: "", oneStop: false, skip: [], extras: [],
+  zone: "", destination: FIRST_DESTINATION, people: 4, children: 0, toddlers: 0, infants: 0, days: 3, tier: "standard", mode: "any", vibe: "", budgetPerPerson: "", startDate: "", oneStop: false, skip: [], extras: [],
 };
 
 const MODES: TripForm["mode"][] = ["any", "train", "bus", "flight", "cab"];
@@ -46,7 +47,7 @@ function formFromUrl(catalog: Catalog): TripForm | null {
       ? CITY_PREFIX + q.get("city")
       : pick(q.get("zone"), catalog.zones.map((z) => z.key), DEFAULT_FORM.zone),
     destination,
-    people: clamp(Number(q.get("people")), 1, 20, DEFAULT_FORM.people),
+    ...groupFromUrl(q),
     days: clamp(Number(q.get("days")), 2, 15, DEFAULT_FORM.days),
     tier: pick(q.get("tier"), catalog.tiers.map((t) => t.key), DEFAULT_FORM.tier),
     mode: pick(q.get("mode"), MODES, "any") as TripForm["mode"],
@@ -57,6 +58,15 @@ function formFromUrl(catalog: Catalog): TripForm | null {
     extras: q.getAll("add").map(placeFromUrl).filter((p): p is ExtraPlace => p !== null).slice(0, 20),
   };
   return form.mode !== "any" && blockedModes(catalog, form, null)[form.mode] ? { ...form, mode: "any" } : form;
+}
+
+/** A link from before children were counted has none: everyone pays as an adult, as they did. */
+function groupFromUrl(q: URLSearchParams) {
+  const people = clamp(Number(q.get("people")), 1, MAX_PEOPLE, DEFAULT_FORM.people);
+  // Each one fits in what's left, so there's always someone of 12 or older.
+  const children = clamp(Number(q.get("children")), 0, people - 1, 0);
+  const toddlers = clamp(Number(q.get("toddlers")), 0, people - 1 - children, 0);
+  return { people, children, toddlers, infants: clamp(Number(q.get("infants")), 0, people - 1 - children - toddlers, 0) };
 }
 
 /** An added place in a link: "slot~fee~name", e.g. "3~300~Dhanaulti day trip". */
@@ -75,6 +85,9 @@ function writeUrl(form: TripForm, plan: Plan) {
   const q = new URLSearchParams({
     ...start, destination: form.destination, people: String(form.people), days: String(form.days), tier: form.tier, mode: form.mode,
   });
+  if (form.children) q.set("children", String(form.children));
+  if (form.toddlers) q.set("toddlers", String(form.toddlers));
+  if (form.infants) q.set("infants", String(form.infants));
   if (form.startDate) q.set("date", form.startDate);
   if (form.oneStop) q.set("stops", "1");
   form.skip.forEach((s) => q.append("skip", s));
@@ -84,7 +97,7 @@ function writeUrl(form: TripForm, plan: Plan) {
 
 /** Remount the result whenever anything about the plan changes, so no stale selection survives. */
 const planKey = (p: Plan) =>
-  [p.startZone, p.startCity, p.from, p.destination.name, p.tier, p.people, p.days, p.startDate, p.requestedMode, p.selected, ...p.options.map((o) => o.total)].join("|");
+  [p.startZone, p.startCity, p.from, p.destination.name, p.tier, p.people, p.children, p.toddlers, p.infants, p.days, p.startDate, p.requestedMode, p.selected, ...p.options.map((o) => o.total)].join("|");
 
 /** Where the trip on screen starts and where it goes: when either changes, it's another trip. */
 const ends = (f: TripForm) => [f.zone, f.lat, f.lng, f.town?.lat, f.town?.lng].join("|");
@@ -288,6 +301,8 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
 
   return (
     <div id="plan" className="grid scroll-mt-5 items-start gap-6 lg:grid-cols-[minmax(360px,430px)_1fr] xl:gap-8">
+      <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
+        busy={busy || !!error} suggestions={result?.kind === "suggestions"} />
       <section aria-label="Plan your trip" className="trip-tag relative">
         <div className="paper trip-tag-card">
         {catalog ? (
@@ -307,14 +322,14 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
         {error && <p ref={errorRef} role="alert" className="paper slip font-medium">{error}</p>}
 
         {/* On phones the form sits right above: leave the pass-by a gap to cross. */}
-        <div className={`relative ${plan ? "max-lg:mt-12" : ""}`}>
-          {plan && option && !planning && <PassBy plan={plan} option={option} />}
+        <div className="relative">
+          {plan && option && !planning && <div className="hidden lg:contents"><PassBy plan={plan} option={option} /></div>}
           {busy && result && !planning && (
             <p role="status" className="updating">
               <Photo name="money" className="updating-coin size-6" /> Reworking your budget…
             </p>
           )}
-          <div ref={resultsRef} aria-busy={busy}
+          <div id="trip-results" ref={resultsRef} aria-busy={busy}
             className={`relative grid scroll-mt-18 gap-6 transition-opacity duration-200 ${busy && result && !planning ? "opacity-50" : ""}`}>
             {planning && (
               <Planning place={catalog?.destinations.find((d) => d.key === planning.destination) ?? null} people={planning.people}
@@ -336,7 +351,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
               />
             )}
             {!planning && result?.kind === "suggestions" && (
-              <Suggestions list={result.list} people={form.people} days={form.days} when={form.startDate && tripRange(form.startDate, form.days)} onPick={planSuggested} />
+              <Suggestions list={result.list} group={form} days={form.days} when={form.startDate && tripRange(form.startDate, form.days)} onPick={planSuggested} />
             )}
           </div>
           {result && !planning && catalog?.pricesCheckedOn && (

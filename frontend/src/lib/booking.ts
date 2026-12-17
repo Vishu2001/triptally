@@ -1,6 +1,7 @@
 import type { PhotoName } from "@/components/Photo";
 import { addDays } from "./dates";
 import { STAY_PHOTOS } from "./format";
+import { hasChildren } from "./party";
 import type { CostLine, Plan, TravelOption } from "./types";
 
 // Where to book each part of a plan. Every link opens a public search page (checked by hand),
@@ -69,9 +70,15 @@ export function linkFor(line: CostLine, plan: Plan, option: TravelOption): Booki
     const rooms = [...line.detail.split(" · ")[0].matchAll(/(\d+) ×/g)].reduce((n, m) => n + Number(m[1]), 0) || 1;
     const params = new URLSearchParams({
       ss: STAY_SEARCH[plan.destination.key] ?? plan.destination.name,
-      group_adults: String(plan.people),
+      group_adults: String(plan.people - plan.children - plan.toddlers - plan.infants),
       no_rooms: String(rooms),
     });
+    if (hasChildren(plan)) {
+      params.set("group_children", String(plan.children + plan.toddlers + plan.infants));
+      // It asks for each child's age: the middle of ours.
+      const ages = [[plan.children, 8], [plan.toddlers, 3], [plan.infants, 1]];
+      for (const [count, age] of ages) for (let i = 0; i < count; i++) params.append("age", String(age));
+    }
     if (plan.startDate) {
       const checkIn = addDays(plan.startDate, travelNights(plan, option));
       params.set("checkin", checkIn);

@@ -21,6 +21,8 @@ import dev.vishal.triptally.fares.service.DatedFares;
 import dev.vishal.triptally.planner.model.CostLine;
 import dev.vishal.triptally.planner.model.Leg;
 import dev.vishal.triptally.planner.model.OneStopOffer;
+import dev.vishal.triptally.planner.model.Party;
+import dev.vishal.triptally.planner.model.PerHead;
 import dev.vishal.triptally.planner.model.PlanEdits;
 import dev.vishal.triptally.planner.model.PriceChange;
 import dev.vishal.triptally.planner.model.TrainFare;
@@ -51,6 +53,8 @@ public class TravelOptionCalculator {
     static final double HUB_BUFFER_HOURS = 1;
     static final double EXTRA_BED_FACTOR = 1.3;
     static final double BUFFER_RATE = 0.07;
+    /** An extra bed costs 30% of the room, about 0.6 of what each of two adults pays for it. */
+    private static final PerHead BED_SHARES = new PerHead(1, 0.6, 0, 0);
     static final String BUDGET_TIER = "budget";
     /** Below this rail distance a train isn't worth it (you're basically there). */
     static final int MIN_TRAIN_KM = 75;
@@ -74,9 +78,12 @@ public class TravelOptionCalculator {
     private final LegFinder legs;
     private final DatePricing datePricing;
     private final DatedFares datedFares;
+    private final ChildPricing children;
+    private final RoomFinder rooms;
 
     public TravelOptionCalculator(CatalogRepository catalog, CheapestComboCalculator combos, ItineraryBuilder itineraries,
-                                  TrainFareCalculator trainFares, LegFinder legs, DatePricing datePricing, DatedFares datedFares) {
+                                  TrainFareCalculator trainFares, LegFinder legs, DatePricing datePricing, DatedFares datedFares,
+                                  ChildPricing children, RoomFinder rooms) {
         this.catalog = catalog;
         this.combos = combos;
         this.itineraries = itineraries;
@@ -84,6 +91,8 @@ public class TravelOptionCalculator {
         this.legs = legs;
         this.datePricing = datePricing;
         this.datedFares = datedFares;
+        this.children = children;
+        this.rooms = rooms;
     }
 
     private enum Direction { GOING, BACK }
@@ -99,6 +108,7 @@ public class TravelOptionCalculator {
     public TravelOption calculate(TripQuery q, TravelMode mode) {
         Destination dest = q.destination();
         ComfortTier tier = q.tier();
+        Party party = q.party();
         int n = q.people();
 
         LegFinder.Found found = legs.find(q.origin(), dest, mode);
@@ -129,7 +139,8 @@ public class TravelOptionCalculator {
 
         boolean budget = BUDGET_TIER.equals(tier.key());
         Vehicles vehicles = catalog.vehicles();
-        Bill bill = new Bill();
+        Bill bill = new Bill(party);
+        long adultFare = 0;
         TripDates dates = q.dates();
         List<PriceChange> changes = new ArrayList<>();
         List<OneStopOffer.Layover> layovers = new ArrayList<>();
@@ -140,7 +151,7 @@ public class TravelOptionCalculator {
             Combo fleet = combos.cheapest(n, vehicles.outstation().stream()
                     .map(v -> new SeatUnit(v.label(), v.capacity(), (v.perKm() * billedKm + v.allowance()) * tier.cabMultiplier()))
                     .toList());
-            bill.add(CostLine.GETTING_THERE, "Road trip by cab, both ways",
+            bill.split(CostLine.GETTING_THERE, "Road trip by cab, both ways",
                     fleet.description() + " · " + leg.km() + " km each way, picks you up at home"
                             + (billedKm > leg.km() ? " · cabs charge at least " + billedKm + " km" : ""), fleet.cost() * 2);
             if (dates != null) {
@@ -151,14 +162,15 @@ public class TravelOptionCalculator {
             String journey = mode.label() + ": " + leg.hubName() + " → " + leg.arrival();
             if (budget && q.origin().isDelhi()) {
                 int metro = catalog.metroFarePerPerson();
-                bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), "Delhi Metro · " + n + " × " + inr(metro) + " each way", metro * n * 2);
+                bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), "Delhi Metro · " + party.times(PerHead.lapFree(metro)) + " each way",
+                        PerHead.lapFree(metro * 2));
             } else if (budget && kmToHub > LegFinder.IN_TOWN_KM) {
                 long fare = roundTo10(LOCAL_BUS_BASE + LOCAL_BUS_PER_KM * kmToHub);
                 bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(),
-                        "Local bus or train · " + n + " × " + inr(fare) + " each way · " + kmToHub + " km", (double) fare * n * 2);
+                        "Local bus or train · " + party.times(PerHead.lapFree(fare)) + " each way · " + kmToHub + " km", PerHead.lapFree(fare * 2));
             } else {
                 Combo ride = cityRide(n, kmToHub, tier);
-                bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), ride.description() + " · " + kmToHub + " km each way", ride.cost() * 2);
+                bill.split(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), ride.description() + " · " + kmToHub + " km each way", ride.cost() * 2);
             }
 
             if (mode == TravelMode.TRAIN) {
@@ -166,9 +178,10 @@ public class TravelOptionCalculator {
                 String distance = (leg.estimated() ? "~%,d km (estimated)" : "%,d km").formatted(leg.km());
                 String breakdown = "fare = base " + inr(fare.baseFare()) + " + reservation " + inr(fare.reservation())
                         + " + superfast " + inr(fare.superfast()) + (fare.gst() > 0 ? " + GST " + inr(fare.gst()) : "");
+                PerHead ticket = children.train(fare.total(), travelNights > 0);
+                adultFare = fare.total();
                 bill.add(CostLine.GETTING_THERE, journey,
-                        fare.classLabel() + " · " + n + " × " + inr(fare.total()) + " each way · " + distance + " · " + breakdown,
-                        fare.total() * n * 2);
+                        fare.classLabel() + " · " + party.times(ticket) + " each way · " + distance + " · " + breakdown, ticket.times(2));
                 if (dates != null) {
                     changes.add(new PriceChange("Train", 0, "fares are fixed by distance, whatever the date"));
                 }
@@ -189,40 +202,45 @@ public class TravelOptionCalculator {
                 // The two tickets can take different times: show the longer of them.
                 mainHours = Math.max(out.hours(), back.hours());
                 hoursOneWay += mainHours - leg.hours();
+                PerHead ticketOut = ticket(q, mode, fareOut);
+                PerHead ticketBack = ticket(q, mode, fareBack);
+                adultFare = Math.max(fareOut, fareBack);
                 bill.add(CostLine.GETTING_THERE, journey,
-                        tier.travelClass(mode) + " · " + n + " × " + inr(fareOut) + " going, " + inr(fareBack) + " coming back"
+                        tier.travelClass(mode) + " · " + party.times(ticketOut) + " going, "
+                                + (party.hasChildren() ? party.times(ticketBack) : inr(fareBack)) + " coming back"
                                 + out.note("going") + back.note("coming back")
                                 + (layovers.isEmpty() ? about(leg) : ""),
-                        (double) (fareOut + fareBack) * n);
+                        ticketOut.plus(ticketBack));
                 changes.add(new PriceChange(mode.label() + " there", out.price().percent(), out.price().reason()));
                 changes.add(new PriceChange(mode.label() + " back", back.price().percent(), back.price().reason()));
             } else {
                 int fare = leg.fareFor(tier.key());
+                PerHead ticket = ticket(q, mode, fare);
+                adultFare = fare;
                 bill.add(CostLine.GETTING_THERE, journey,
-                        tier.travelClass(mode) + " · " + n + " × " + inr(fare) + " each way" + about(leg), fare * n * 2);
+                        tier.travelClass(mode) + " · " + party.times(ticket) + " each way" + about(leg), ticket.times(2));
             }
 
             LastMile lm = leg.lastMile();
             if (budget) {
                 bill.add(CostLine.GETTING_THERE, lm.label(),
-                        "Shared taxi / bus · " + n + " × " + inr(lm.sharedFarePerPerson()) + " each way", lm.sharedFarePerPerson() * n * 2);
+                        "Shared taxi / bus · " + party.times(PerHead.lapFree(lm.sharedFarePerPerson())) + " each way",
+                        PerHead.lapFree(lm.sharedFarePerPerson() * 2));
             } else {
                 Combo ride = cityRide(n, lm.km(), tier);
-                bill.add(CostLine.GETTING_THERE, lm.label(), ride.description() + " · " + lm.km() + " km each way", ride.cost() * 2);
+                bill.split(CostLine.GETTING_THERE, lm.label(), ride.description() + " · " + lm.km() + " km each way", ride.cost() * 2);
             }
         }
         int mealsEachWay = Math.max(1, (int) Math.ceil(hoursOneWay / 6));
         bill.add(CostLine.GETTING_THERE, "Meals & snacks on the way",
-                mealsEachWay + " meal(s) each way · " + inr(tier.travelMeal()) + " per person", mealsEachWay * tier.travelMeal() * n * 2);
+                mealsEachWay + " meal(s) each way · "
+                        + (party.hasChildren() ? party.times(PerHead.meals(tier.travelMeal())) : inr(tier.travelMeal()) + " per person"),
+                PerHead.meals(tier.travelMeal()).times(mealsEachWay * 2));
 
         // ---- Stay
         int rate = dest.hotelRate(tier.key());
-        List<SeatUnit> roomTypes = new ArrayList<>(List.of(new SeatUnit("double room", 2, rate)));
-        if (tier.allowsExtraBed()) {
-            roomTypes.add(new SeatUnit("room with extra bed (3 people)", 3, rate * EXTRA_BED_FACTOR));
-        }
-        Combo rooms = combos.cheapest(n, roomTypes);
-        double perNight = rooms.cost();
+        Combo beds = beds(party, rate, tier.allowsExtraBed());
+        double perNight = beds.cost();
         String average = "";
         if (dates != null) {
             DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(travelNights), nights, dest.bestMonths());
@@ -230,29 +248,31 @@ public class TravelOptionCalculator {
             average = " on average";
             changes.add(new PriceChange("Hotel", stay.percent(), stay.reason()));
         }
-        bill.add(CostLine.STAY, tier.hotelLabel(),
-                rooms.description() + " · " + nights + " night(s) × " + inr(perNight) + "/night" + average, perNight * nights);
+        bill.split(CostLine.STAY, tier.hotelLabel(),
+                beds.description() + " · " + nights + " night(s) × " + inr(perNight) + "/night" + average, perNight * nights, BED_SHARES);
 
         // ---- Food
         long foodPerPerson = Math.round(tier.foodPerDay() * dest.foodMultiplier() / 50.0) * 50;
         bill.add(CostLine.FOOD, "Meals at the destination",
-                n + " people × " + nights + " day(s) × " + inr(foodPerPerson) + " per day", foodPerPerson * n * nights);
+                party.hasChildren() ? party.times(PerHead.meals(foodPerPerson)) + " per day × " + nights + " day(s)"
+                        : n + " people × " + nights + " day(s) × " + inr(foodPerPerson) + " per day",
+                PerHead.meals(foodPerPerson).times(nights));
 
         // ---- Local travel
         if (budget) {
             LocalBudget lb = dest.localBudget();
             if (lb.isPerPerson()) {
                 bill.add(CostLine.LOCAL_TRAVEL, lb.label(),
-                        n + " × " + inr(lb.perPerson()) + " per day × " + nights + " day(s)", lb.perPerson() * n * nights);
+                        party.times(PerHead.lapFree(lb.perPerson())) + " per day × " + nights + " day(s)", PerHead.lapFree(lb.perPerson()).times(nights));
             } else {
                 Combo c = combos.cheapest(n, List.of(new SeatUnit(lb.label(), lb.capacity(), lb.perDay())));
-                bill.add(CostLine.LOCAL_TRAVEL, "Getting around", c.description() + " · " + nights + " day(s)", c.cost() * nights);
+                bill.split(CostLine.LOCAL_TRAVEL, "Getting around", c.description() + " · " + nights + " day(s)", c.cost() * nights);
             }
         } else {
             Combo c = combos.cheapest(n, vehicles.localDay().stream()
                     .map(v -> new SeatUnit(v.label(), v.capacity(), v.perDay() * tier.cabMultiplier()))
                     .toList());
-            bill.add(CostLine.LOCAL_TRAVEL, "Cab with driver for sightseeing", c.description() + " · " + nights + " day(s)", c.cost() * nights);
+            bill.split(CostLine.LOCAL_TRAVEL, "Cab with driver for sightseeing", c.description() + " · " + nights + " day(s)", c.cost() * nights);
         }
 
         // ---- Itinerary + sightseeing fees for the places it includes
@@ -262,21 +282,38 @@ public class TravelOptionCalculator {
         double feePerPerson = Math.round(itinerary.sightFeePerPerson() * tier.feeMultiplier());
         if (feePerPerson > 0) {
             bill.add(CostLine.SIGHTSEEING, "Entry tickets & activities",
-                    n + " × " + inr(feePerPerson) + " for the places in your plan", feePerPerson * n);
+                    party.times(PerHead.entry(feePerPerson)) + " for the places in your plan", PerHead.entry(feePerPerson));
         }
         int ownFee = itinerary.extrasFeePerPerson();
         if (ownFee > 0) {
             String names = itinerary.extras().stream().filter(p -> p.feePerPerson() > 0).map(PlanEdits.ExtraPlace::name)
                     .collect(java.util.stream.Collectors.joining(", "));
-            bill.add(CostLine.SIGHTSEEING, "Your own places", n + " × " + inr(ownFee) + " · " + names, (double) ownFee * n);
+            bill.add(CostLine.SIGHTSEEING, "Your own places", party.times(PerHead.entry(ownFee)) + " · " + names, PerHead.entry(ownFee));
         }
 
         // ---- Buffer
-        bill.add(CostLine.BUFFER, "Tips, water & small extras", "7% safety margin", bill.total() * BUFFER_RATE);
+        bill.addBuffer("Tips, water & small extras", "7% safety margin");
 
         int total = bill.total();
-        return new TravelOption(mode, true, null, total, Math.round((float) total / n), hoursOneWay, mainHours, nights, travelNights > 0,
-                List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null);
+        return new TravelOption(mode, true, null, total,
+                party.hasChildren() ? (int) Math.round(bill.shares.adult()) : Math.round((float) total / n), bill.perChild(), bill.perToddler(), bill.perInfant(), hoursOneWay, mainHours, nights, travelNights > 0,
+                List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null,
+                children.notes(q, mode, adultFare, travelNights > 0));
+    }
+
+    private PerHead ticket(TripQuery q, TravelMode mode, long fare) {
+        return mode == TravelMode.FLIGHT ? children.flight(q, fare) : children.bus(q, fare);
+    }
+
+    private Combo beds(Party party, int rate, boolean extraBeds) {
+        if (party.hasChildren()) {
+            return rooms.cheapest(party, rate, EXTRA_BED_FACTOR, extraBeds);
+        }
+        List<SeatUnit> roomTypes = new ArrayList<>(List.of(new SeatUnit("double room", 2, rate)));
+        if (extraBeds) {
+            roomTypes.add(new SeatUnit("room with extra bed (3 people)", 3, rate * EXTRA_BED_FACTOR));
+        }
+        return combos.cheapest(party.people(), roomTypes);
     }
 
     /** What a worked-out bus or flight has to say about itself. The hand-checked ones from Delhi need nothing. */
@@ -348,12 +385,47 @@ public class TravelOptionCalculator {
                 .toList());
     }
 
-    /** Collects the cost lines, rounding each to whole rupees. */
+    /** Collects the cost lines, rounding each to whole rupees, and keeps count of each age group's share. */
     private static final class Bill {
+        private final Party party;
         private final List<CostLine> lines = new ArrayList<>();
+        private PerHead shares = PerHead.same(0);
 
-        void add(String group, String label, String detail, double amount) {
+        Bill(Party party) {
+            this.party = party;
+        }
+
+        /** Something each person pays for. */
+        void add(String group, String label, String detail, PerHead each) {
+            lines.add(new CostLine(group, label, detail, (int) Math.round(party.total(each))));
+            shares = shares.plus(each);
+        }
+
+        /** Something everyone shares equally, like a cab. */
+        void split(String group, String label, String detail, double amount) {
+            split(group, label, detail, amount, PerHead.same(1));
+        }
+
+        void split(String group, String label, String detail, double amount, PerHead parts) {
             lines.add(new CostLine(group, label, detail, (int) Math.round(amount)));
+            shares = shares.plus(parts.times(amount / party.total(parts)));
+        }
+
+        void addBuffer(String label, String detail) {
+            lines.add(new CostLine(CostLine.BUFFER, label, detail, (int) Math.round(total() * BUFFER_RATE)));
+            shares = shares.times(1 + BUFFER_RATE);
+        }
+
+        int perChild() {
+            return party.children() == 0 ? 0 : (int) Math.round(shares.child());
+        }
+
+        int perToddler() {
+            return party.toddlers() == 0 ? 0 : (int) Math.round(shares.toddler());
+        }
+
+        int perInfant() {
+            return party.infants() == 0 ? 0 : (int) Math.round(shares.infant());
         }
 
         int total() {
