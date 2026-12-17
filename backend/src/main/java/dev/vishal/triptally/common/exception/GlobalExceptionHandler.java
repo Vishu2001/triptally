@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
         return invalid(ex.getMessage(), Map.of(ex.field(), ex.getMessage()));
     }
 
-    /** GPS location outside Delhi NCR → 422: valid request, but we can't plan from there yet. */
+    /** GPS location far from every city we start from → 422: valid request, but we can't plan from there yet. */
     @ExceptionHandler(OutsideServiceAreaException.class)
     ProblemDetail handleOutsideArea(OutsideServiceAreaException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage());

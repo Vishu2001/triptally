@@ -234,7 +234,7 @@ class PlannerControllerTest {
     }
 
     @Test
-    void plansATrainTripFromAnotherCity() throws Exception {
+    void plansATripFromAnotherCityByEveryWay() throws Exception {
         postJson("/api/plans", """
                 {"city":"mumbai","destination":"goa","people":2,"days":5,"tier":"standard"}
                 """)
@@ -246,8 +246,62 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.selected").value("train"))
                 .andExpect(jsonPath("$.options[0].lines[1].label").value("Train: Mumbai CSMT → Madgaon"))
                 .andExpect(jsonPath("$.options[0].lines[1].detail").value(org.hamcrest.Matchers.containsString("(estimated)")))
-                .andExpect(jsonPath("$.options[1].available").value(false))
-                .andExpect(jsonPath("$.options[1].reason").value("Coming soon from Mumbai: trains only for now"));
+                .andExpect(jsonPath("$.options[*].available").value(org.hamcrest.Matchers.contains(true, true, true, true)))
+                .andExpect(jsonPath("$.options[1].lines[1].label").value("Bus: Mumbai bus stand → Panaji (Goa) bus stand"))
+                .andExpect(jsonPath("$.options[1].lines[1].detail").value(org.hamcrest.Matchers.containsString("estimated fare")))
+                .andExpect(jsonPath("$.options[2].lines[0].detail").value(org.hamcrest.Matchers.containsString("19 km each way")))
+                .andExpect(jsonPath("$.options[2].lines[1].label").value("Flight: Mumbai Airport → Goa Airport"))
+                .andExpect(jsonPath("$.options[3].lines[0].detail").value(org.hamcrest.Matchers.containsString("535 km each way")));
+    }
+
+    @Test
+    void placesWithoutATrainCanBeReachedFromFarAway() throws Exception {
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"manali","people":4,"days":5,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.selected").value("flight"))
+                .andExpect(jsonPath("$.options[2].nights").value(4))
+                .andExpect(jsonPath("$.options[2].lines[1].label").value("Flight: Mumbai Airport → Chandigarh Airport"))
+                .andExpect(jsonPath("$.options[3].reason").value("Too far by road: about 1,870 km each way"));
+        // Shimla has no flights from Delhi, but from the south the way there is through Chandigarh.
+        postJson("/api/plans", """
+                {"city":"chennai","destination":"shimla","people":4,"days":6,"tier":"standard","mode":"flight"}
+                """)
+                .andExpect(jsonPath("$.selected").value("flight"))
+                .andExpect(jsonPath("$.options[2].lines[2].label").value("Chandigarh → Shimla"));
+    }
+
+    @Test
+    void aShortRoadTripIsChargedTheCabsMinimum() throws Exception {
+        postJson("/api/plans", """
+                {"city":"chandigarh","destination":"shimla","people":4,"days":3,"tier":"standard","mode":"cab"}
+                """)
+                .andExpect(jsonPath("$.options[3].lines[0].detail").value(org.hamcrest.Matchers.containsString("118 km each way")))
+                .andExpect(jsonPath("$.options[3].lines[0].detail").value(org.hamcrest.Matchers.containsString("charge at least 180 km")))
+                .andExpect(jsonPath("$.options[3].lines[0].amount").value((180 * 14 + 400) * 2))
+                .andExpect(jsonPath("$.options[2].reason").value("Too close to fly"));
+        // Gwalior has flights to Delhi, but nobody flies there to drive 215 km back to Agra.
+        postJson("/api/plans", """
+                {"city":"gwalior","destination":"agra","people":4,"days":3,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.options[2].reason").value("Too close to fly"));
+    }
+
+    @Test
+    void aSplitCityFliesFromTheAirportPeopleUse() throws Exception {
+        postJson("/api/plans", """
+                {"city":"ludhiana","destination":"goa","people":2,"days":5,"tier":"standard","mode":"flight"}
+                """)
+                .andExpect(jsonPath("$.fromCode").value("IXC"))
+                .andExpect(jsonPath("$.options[2].lines[0].label").value("Home ↔ Chandigarh Airport"));
+    }
+
+    @Test
+    void theFormKnowsWhichWaysWorkFromEachCity() throws Exception {
+        mvc.perform(get("/api/catalog"))
+                .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.manali[*]").value(org.hamcrest.Matchers.contains("flight")))
+                .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.goa[*]").value(org.hamcrest.Matchers.contains("train", "bus", "flight", "cab")))
+                .andExpect(jsonPath("$.cities[?(@.key=='jaipur')].modes.jaipur[*]").value(org.hamcrest.Matchers.empty()));
     }
 
     @Test
@@ -279,8 +333,7 @@ class PlannerControllerTest {
                 {"city":"vadodara","destination":"mussoorie","people":4,"days":3,"tier":"standard","mode":"any"}
                 """)
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.selected").doesNotExist())
-                .andExpect(jsonPath("$.note").value("It's about 26 hours each way by train, so 3 days is too short."))
+                .andExpect(jsonPath("$.selected").value("flight"))
                 .andExpect(jsonPath("$.options[0].reason").value("~26h each way: needs at least 4 days"));
         postJson("/api/plans", """
                 {"city":"vadodara","destination":"mussoorie","people":4,"days":4,"tier":"standard","mode":"any"}
@@ -313,8 +366,8 @@ class PlannerControllerTest {
                 """)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.options[0].available").value(false))
-                .andExpect(jsonPath("$.options[0].reason").value(org.hamcrest.Matchers.containsString("already close")))
-                .andExpect(jsonPath("$.note").value("We can't price this trip yet."));
+                .andExpect(jsonPath("$.options[0].reason").value("You're already in Jaipur"))
+                .andExpect(jsonPath("$.note").value("You're already in Jaipur. Pick another place to go."));
     }
 
     @Test

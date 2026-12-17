@@ -17,11 +17,13 @@ import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
 import dev.vishal.triptally.common.exception.UnknownOptionException;
 import dev.vishal.triptally.fares.service.DatedFares;
+import dev.vishal.triptally.fares.service.UsualFlights;
 import dev.vishal.triptally.planner.dto.PlanRequest;
 import dev.vishal.triptally.planner.dto.PlanResponse;
 import dev.vishal.triptally.planner.dto.SuggestionRequest;
 import dev.vishal.triptally.planner.dto.SuggestionResponse;
 import dev.vishal.triptally.planner.dto.TripDay;
+import dev.vishal.triptally.planner.engine.LegFinder;
 import dev.vishal.triptally.planner.engine.OriginResolver;
 import dev.vishal.triptally.planner.engine.TravelOptionCalculator;
 import dev.vishal.triptally.planner.mapper.PlanMapper;
@@ -61,14 +63,18 @@ public class PlannerServiceImpl implements PlannerService {
     private final TravelOptionCalculator calculator;
     private final PlanMapper mapper;
     private final DatedFares datedFares;
+    private final UsualFlights usualFlights;
+    private final LegFinder legs;
 
     public PlannerServiceImpl(CatalogRepository catalog, OriginResolver origins, TravelOptionCalculator calculator, PlanMapper mapper,
-                              DatedFares datedFares) {
+                              DatedFares datedFares, UsualFlights usualFlights, LegFinder legs) {
         this.catalog = catalog;
         this.origins = origins;
         this.calculator = calculator;
         this.mapper = mapper;
         this.datedFares = datedFares;
+        this.usualFlights = usualFlights;
+        this.legs = legs;
     }
 
     @Override
@@ -85,10 +91,7 @@ public class PlannerServiceImpl implements PlannerService {
         TravelMode requested = request.mode() == null ? null : TravelMode.fromKey(request.mode()).orElse(null);
 
         boolean stopsFit = stopsFit(asked);
-        if (asked.dates() != null && asked.origin().isDelhi() && asked.destination().route(TravelMode.FLIGHT).isPresent()) {
-            LocalDate start = asked.dates().start();
-            datedFares.refresh(asked.destination().key(), start, start.plusDays(asked.days() - 1), stopsFit);
-        }
+        fetchFlightFares(asked, stopsFit);
         List<TravelOption> direct = priceAllModes(asked);
         Optional<TravelOption> withStop = stopsFit ? cheaperWithStop(asked, direct, Boolean.TRUE.equals(request.oneStop())) : Optional.empty();
         List<TravelOption> options = direct.stream()
@@ -113,12 +116,27 @@ public class PlannerServiceImpl implements PlannerService {
                 note, groupSizeTip(query, selected)));
     }
 
+    /** The one step that asks the internet, before any pricing: the engine then reads what was found. */
+    private void fetchFlightFares(TripQuery query, boolean stopsFit) {
+        legs.airports(query.origin(), query.destination()).ifPresent(airports -> {
+            boolean delhi = query.origin().isDelhi();
+            if (!delhi) { // Delhi's usual fares are in the catalog, checked every night
+                usualFlights.refresh(airports.from(), airports.to());
+            }
+            if (query.dates() != null) {
+                LocalDate start = query.dates().start();
+                datedFares.refresh(airports.from(), airports.to(), start, start.plusDays(query.days() - 1), stopsFit || !delhi);
+            }
+        });
+    }
+
     /** Only a trip that's too short has hours: the other reasons (no route, already there) aren't about the days. */
     private static String whyNothingFits(TripQuery query, List<TravelOption> options) {
         return options.stream().filter(o -> o.hoursOneWay() > 0).min(Comparator.comparingDouble(TravelOption::hoursOneWay))
                 .map(o -> "It's about %d hours each way by %s, so %d days is too short."
                         .formatted(Math.round(o.hoursOneWay()), o.mode() == TravelMode.CAB ? "road" : o.mode().label().toLowerCase(), query.days()))
-                .orElse("We can't price this trip yet.");
+                .orElseGet(() -> options.stream().map(TravelOption::reason).distinct().count() == 1
+                        ? options.getFirst().reason() + ". Pick another place to go." : "We can't price this trip yet.");
     }
 
     /** No date picked: null, and the plan uses the usual prices. */

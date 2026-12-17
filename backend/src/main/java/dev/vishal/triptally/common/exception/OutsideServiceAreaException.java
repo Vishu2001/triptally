@@ -7,7 +7,7 @@ package dev.vishal.triptally.common.exception;
 public class OutsideServiceAreaException extends RuntimeException {
 
     public OutsideServiceAreaException(String nearestCity, long kmAway) {
-        super("TripTally plans trips from Delhi NCR and a few big cities for now. The nearest one, " + nearestCity
-                + ", is about " + kmAway + " km from you: pick a starting point instead.");
+        super("We don't start trips from your area yet. The nearest city on our list, " + nearestCity
+                + ", is about " + kmAway + " km from you: pick a starting city instead.");
     }
 }

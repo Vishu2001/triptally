@@ -20,7 +20,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 public record SuggestionRequest(
         /** A Delhi NCR zone key, or null when a city or lat/lng is sent. */
         String zone,
-        /** A city outside Delhi NCR (trains only for now), or null. */
+        /** A city outside Delhi NCR, or null. */
         String city,
 
         @DecimalMin(value = "-90", message = "Latitude must be between -90 and 90")

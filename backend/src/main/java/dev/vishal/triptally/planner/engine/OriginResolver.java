@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import dev.vishal.triptally.catalog.model.City;
 import dev.vishal.triptally.catalog.model.GeoPoint;
 import dev.vishal.triptally.catalog.model.Hub;
+import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.ServiceArea;
 import dev.vishal.triptally.catalog.model.Station;
 import dev.vishal.triptally.catalog.model.Zone;
@@ -21,7 +22,7 @@ import dev.vishal.triptally.planner.model.Origin;
  * Turns the request's starting point into an {@link Origin}:
  * <ul>
  *   <li>zone → a Delhi NCR area, with the hand-checked km table from catalog.json</li>
- *   <li>city → another city, departing from its main railway station</li>
+ *   <li>city → another city: its main railway station, its airport and its bus stand</li>
  *   <li>GPS → inside Delhi NCR: estimated road km to every hub, plus the nearest area for
  *       share links; elsewhere: the nearest city, if one is within {@link #CITY_RADIUS_KM}</li>
  * </ul>
@@ -35,10 +36,12 @@ public class OriginResolver {
 
     private final CatalogRepository catalog;
     private final DistanceCalculator distances;
+    private final Places places;
 
-    public OriginResolver(CatalogRepository catalog, DistanceCalculator distances) {
+    public OriginResolver(CatalogRepository catalog, DistanceCalculator distances, Places places) {
         this.catalog = catalog;
         this.distances = distances;
+        this.places = places;
     }
 
     public Origin resolve(String zoneKey, String cityKey, Double lat, Double lng) {
@@ -47,10 +50,10 @@ public class OriginResolver {
         }
         if (cityKey != null && !cityKey.isBlank()) {
             City city = catalog.findCity(cityKey).orElseThrow(() -> new UnknownOptionException("city", cityKey));
-            return fromCity(city, city.name(), Map.of(), false);
+            return fromCity(city, null);
         }
         Zone zone = catalog.findZone(zoneKey).orElseThrow(() -> new UnknownOptionException("zone", zoneKey));
-        return new Origin(zone.label(), zone.key(), null, null, zone.distanceKm(), false);
+        return new Origin(zone.label(), zone.key(), null, null, zone.distanceKm(), false, null);
     }
 
     private Origin fromLocation(GeoPoint here) {
@@ -70,8 +73,7 @@ public class OriginResolver {
         if (nearest.km() > CITY_RADIUS_KM) {
             throw new OutsideServiceAreaException(nearest.city().name(), Math.round(nearest.km()));
         }
-        return fromCity(nearest.city(), "Your current location (near " + nearest.city().name() + ")",
-                Map.of(nearest.station().code(), distances.roadKm(here, nearest.station().location())), true);
+        return fromCity(nearest.city(), here);
     }
 
     private Origin inDelhi(GeoPoint here) {
@@ -82,11 +84,25 @@ public class OriginResolver {
         Zone nearest = catalog.findZones().stream()
                 .min(Comparator.comparingDouble(z -> distances.straightLineKm(here, z.centre())))
                 .orElseThrow();
-        return new Origin("Your current location (near " + nearest.label() + ")", nearest.key(), null, null, kmToHub, true);
+        return new Origin("Your current location (near " + nearest.label() + ")", nearest.key(), null, null, kmToHub, true, here);
     }
 
-    private Origin fromCity(City city, String label, Map<String, Integer> kmToStation, boolean fromLocation) {
-        return new Origin(label, null, city, mainStation(city), kmToStation, fromLocation);
+    /** @param here the GPS point, or null when the city was picked from the list */
+    private Origin fromCity(City city, GeoPoint here) {
+        Station station = mainStation(city);
+        Map<String, Integer> kmToHub = new LinkedHashMap<>();
+        Places.CityFacts facts = places.cities().get(city.key());
+        if (facts != null) {
+            GeoPoint airport = places.airports().get(facts.airport()).location();
+            kmToHub.put(facts.airport(), here == null ? facts.airportKm() : distances.roadKm(here, airport));
+        }
+        if (here == null) {
+            return new Origin(city.name(), null, city, station, kmToHub, false, null);
+        }
+        kmToHub.put(station.code(), distances.roadKm(here, station.location()));
+        // Bus stands aren't listed one by one: they're in the middle of the city, like the station.
+        kmToHub.put(LegFinder.BUS_STAND, distances.roadKm(here, station.location()));
+        return new Origin("Your current location (near " + city.name() + ")", null, city, station, kmToHub, true, here);
     }
 
     private Station mainStation(City city) {

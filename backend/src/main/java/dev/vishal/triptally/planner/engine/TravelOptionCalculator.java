@@ -11,18 +11,15 @@ import org.springframework.stereotype.Component;
 
 import dev.vishal.triptally.catalog.model.ComfortTier;
 import dev.vishal.triptally.catalog.model.Destination;
-import dev.vishal.triptally.catalog.model.Hub;
 import dev.vishal.triptally.catalog.model.LastMile;
 import dev.vishal.triptally.catalog.model.LocalBudget;
-import dev.vishal.triptally.catalog.model.Route;
-import dev.vishal.triptally.catalog.model.Station;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.model.Vehicles;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
 import dev.vishal.triptally.fares.model.Ticket;
 import dev.vishal.triptally.fares.service.DatedFares;
-import dev.vishal.triptally.fares.service.DatedFares.Direction;
 import dev.vishal.triptally.planner.model.CostLine;
+import dev.vishal.triptally.planner.model.Leg;
 import dev.vishal.triptally.planner.model.OneStopOffer;
 import dev.vishal.triptally.planner.model.PlanEdits;
 import dev.vishal.triptally.planner.model.PriceChange;
@@ -57,8 +54,10 @@ public class TravelOptionCalculator {
     static final String BUDGET_TIER = "budget";
     /** Below this rail distance a train isn't worth it (you're basically there). */
     static final int MIN_TRAIN_KM = 75;
-    /** Average Mail/Express speed including stops, for journeys without a known timing. */
-    static final double AVG_TRAIN_KMPH = 55;
+    /** A flight with a stop fills a day. Only longer ones (door to door) need a night on the way. */
+    static final double LONGEST_FLIGHT_DAY_HOURS = 14;
+    /** Outstation cabs charge at least this much road, however short the trip. */
+    static final int MIN_CAB_KM = 180;
     /** A "recent fare" outside this range of the usual one is more likely a mistake than a price. */
     static final double LEAST_BELIEVABLE = 0.4;
     static final double MOST_BELIEVABLE = 4;
@@ -69,31 +68,25 @@ public class TravelOptionCalculator {
     private final CheapestComboCalculator combos;
     private final ItineraryBuilder itineraries;
     private final TrainFareCalculator trainFares;
-    private final DistanceCalculator distances;
+    private final LegFinder legs;
     private final DatePricing datePricing;
     private final DatedFares datedFares;
 
     public TravelOptionCalculator(CatalogRepository catalog, CheapestComboCalculator combos, ItineraryBuilder itineraries,
-                                  TrainFareCalculator trainFares, DistanceCalculator distances, DatePricing datePricing, DatedFares datedFares) {
+                                  TrainFareCalculator trainFares, LegFinder legs, DatePricing datePricing, DatedFares datedFares) {
         this.catalog = catalog;
         this.combos = combos;
         this.itineraries = itineraries;
         this.trainFares = trainFares;
-        this.distances = distances;
+        this.legs = legs;
         this.datePricing = datePricing;
         this.datedFares = datedFares;
     }
 
-    /** Where the main journey leaves from: a Delhi hub, or another city's main station. */
-    private record Departure(String key, String name) {
-    }
+    private enum Direction { GOING, BACK }
 
-    /** A train journey: where from, how far by rail, whether that distance is estimated, and how long. */
-    private record TrainLeg(Departure from, int railKm, boolean estimated, double hours) {
-    }
-
-    /** One flight or bus ride: its price against the usual one, and the stop it makes (null = direct). */
-    private record Ride(DatePricing.Factor price, Ticket stop) {
+    /** One flight or bus ride: its price against the usual one, its hours, and the stop it makes (null = direct, or no ticket known). */
+    private record Ride(DatePricing.Factor price, double hours, Ticket stop) {
 
         String note(String direction) {
             return stop == null ? "" : " · 1 stop " + direction + ", " + duration(stop.layoverMinutes()) + " layover";
@@ -105,31 +98,24 @@ public class TravelOptionCalculator {
         ComfortTier tier = q.tier();
         int n = q.people();
 
-        if (!q.origin().isDelhi() && mode != TravelMode.TRAIN) {
-            return TravelOption.unavailable(mode, "Coming soon from " + q.origin().city().name() + ": trains only for now", 0);
+        LegFinder.Found found = legs.find(q.origin(), dest, mode);
+        if (found.leg() == null) {
+            return TravelOption.unavailable(mode, found.reason(), 0);
         }
-        Optional<Route> maybeRoute = dest.route(mode);
-        if (maybeRoute.isEmpty()) {
-            return TravelOption.unavailable(mode, "No practical " + mode.label().toLowerCase() + " route to " + dest.name(), 0);
-        }
-        Route route = maybeRoute.get();
+        Leg leg = found.leg();
         boolean publicTransport = mode != TravelMode.CAB;
-        TrainLeg train = null;
-        if (mode == TravelMode.TRAIN) {
-            if (tier.trainClassCode() == null) {
-                return TravelOption.unavailable(mode, "Not offered at " + tier.label() + " comfort", 0);
-            }
-            train = trainLeg(q, route);
-            if (train.railKm() < MIN_TRAIN_KM) {
-                return TravelOption.unavailable(mode, "You're already close to " + route.arrival() + ": no train needed", 0);
-            }
-        } else if (publicTransport && (tier.travelClass(mode) == null || route.fareFor(tier.key()) == null)) {
+        boolean notOffered = switch (mode) {
+            case TRAIN -> tier.trainClassCode() == null;
+            case BUS, FLIGHT -> tier.travelClass(mode) == null || leg.fareFor(tier.key()) == null;
+            case CAB -> false;
+        };
+        if (notOffered) {
             return TravelOption.unavailable(mode, "Not offered at " + tier.label() + " comfort", 0);
         }
 
-        double mainHours = train != null ? train.hours() : route.hours();
-        double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + mainHours + route.lastMile().hours() : route.hours();
-        int travelNights = travelNights(hoursOneWay);
+        double mainHours = leg.hours();
+        double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + mainHours + leg.lastMile().hours() : mainHours;
+        int travelNights = travelNights(mode, hoursOneWay);
         int nights = q.days() - 1 - 2 * travelNights;
         if (nights < 1) {
             return TravelOption.unavailable(mode, "~%dh each way: needs at least %d days"
@@ -142,35 +128,36 @@ public class TravelOptionCalculator {
         TripDates dates = q.dates();
         List<PriceChange> changes = new ArrayList<>();
         List<OneStopOffer.Layover> layovers = new ArrayList<>();
-        Departure departure = null;
 
         // ---- Getting there & back (every leg × 2)
         if (!publicTransport) {
+            int billedKm = leg.stored() ? leg.km() : Math.max(MIN_CAB_KM, leg.km());
             Combo fleet = combos.cheapest(n, vehicles.outstation().stream()
-                    .map(v -> new SeatUnit(v.label(), v.capacity(), (v.perKm() * route.km() + v.allowance()) * tier.cabMultiplier()))
+                    .map(v -> new SeatUnit(v.label(), v.capacity(), (v.perKm() * billedKm + v.allowance()) * tier.cabMultiplier()))
                     .toList());
             bill.add(CostLine.GETTING_THERE, "Road trip by cab, both ways",
-                    fleet.description() + " · " + route.km() + " km each way, picks you up at home", fleet.cost() * 2);
+                    fleet.description() + " · " + leg.km() + " km each way, picks you up at home"
+                            + (billedKm > leg.km() ? " · cabs charge at least " + billedKm + " km" : ""), fleet.cost() * 2);
             if (dates != null) {
                 changes.add(new PriceChange("Road trip", 0, "same rate per km all year"));
             }
         } else {
-            departure = train != null ? train.from() : delhiHub(route.hub());
-            int kmToHub = q.origin().distanceTo(departure.key());
+            int kmToHub = q.origin().distanceTo(leg.hubKey());
+            String journey = mode.label() + ": " + leg.hubName() + " → " + leg.arrival();
             if (budget && q.origin().isDelhi()) {
                 int metro = catalog.metroFarePerPerson();
-                bill.add(CostLine.GETTING_THERE, "Home ↔ " + departure.name(), "Delhi Metro · " + n + " × " + inr(metro) + " each way", metro * n * 2);
+                bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), "Delhi Metro · " + n + " × " + inr(metro) + " each way", metro * n * 2);
             } else {
                 Combo ride = cityRide(n, kmToHub, tier);
-                bill.add(CostLine.GETTING_THERE, "Home ↔ " + departure.name(), ride.description() + " · " + kmToHub + " km each way", ride.cost() * 2);
+                bill.add(CostLine.GETTING_THERE, "Home ↔ " + leg.hubName(), ride.description() + " · " + kmToHub + " km each way", ride.cost() * 2);
             }
 
-            if (train != null) {
-                TrainFare fare = trainFares.fare(tier.trainClassCode(), train.railKm());
-                String distance = (train.estimated() ? "~%,d km (estimated)" : "%,d km").formatted(train.railKm());
+            if (mode == TravelMode.TRAIN) {
+                TrainFare fare = trainFares.fare(tier.trainClassCode(), leg.km());
+                String distance = (leg.estimated() ? "~%,d km (estimated)" : "%,d km").formatted(leg.km());
                 String breakdown = "fare = base " + inr(fare.baseFare()) + " + reservation " + inr(fare.reservation())
                         + " + superfast " + inr(fare.superfast()) + (fare.gst() > 0 ? " + GST " + inr(fare.gst()) : "");
-                bill.add(CostLine.GETTING_THERE, mode.label() + ": " + departure.name() + " → " + route.arrival(),
+                bill.add(CostLine.GETTING_THERE, journey,
                         fare.classLabel() + " · " + n + " × " + inr(fare.total()) + " each way · " + distance + " · " + breakdown,
                         fare.total() * n * 2);
                 if (dates != null) {
@@ -179,35 +166,34 @@ public class TravelOptionCalculator {
             } else if (dates != null) {
                 // Leaving and coming back are two tickets on two days, so each has its own price.
                 LocalDate backOn = dates.start().plusDays(q.days() - 1 - travelNights);
-                int usual = route.fareFor(tier.key());
-                Ride out = ride(q, mode, Direction.GOING, dates.start(), route, usual);
-                Ride back = ride(q, mode, Direction.BACK, backOn, route, usual);
+                int usual = leg.fareFor(tier.key());
+                Ride out = ride(q, leg, Direction.GOING, dates.start(), usual);
+                Ride back = ride(q, leg, Direction.BACK, backOn, usual);
                 long fareOut = roundTo10(usual * out.price().value());
                 long fareBack = roundTo10(usual * back.price().value());
-                // A stop makes the journey longer: show the longer of the two.
-                double flown = mainHours;
                 if (out.stop() != null) {
                     layovers.add(new OneStopOffer.Layover("going", out.stop().layoverMinutes()));
-                    mainHours = Math.max(mainHours, out.stop().totalMinutes() / 60.0);
                 }
                 if (back.stop() != null) {
                     layovers.add(new OneStopOffer.Layover("coming back", back.stop().layoverMinutes()));
-                    mainHours = Math.max(mainHours, back.stop().totalMinutes() / 60.0);
                 }
-                hoursOneWay += mainHours - flown;
-                bill.add(CostLine.GETTING_THERE, mode.label() + ": " + departure.name() + " → " + route.arrival(),
+                // The two tickets can take different times: show the longer of them.
+                mainHours = Math.max(out.hours(), back.hours());
+                hoursOneWay += mainHours - leg.hours();
+                bill.add(CostLine.GETTING_THERE, journey,
                         tier.travelClass(mode) + " · " + n + " × " + inr(fareOut) + " going, " + inr(fareBack) + " coming back"
-                                + out.note("going") + back.note("coming back"),
+                                + out.note("going") + back.note("coming back")
+                                + (layovers.isEmpty() ? about(leg) : ""),
                         (double) (fareOut + fareBack) * n);
                 changes.add(new PriceChange(mode.label() + " there", out.price().percent(), out.price().reason()));
                 changes.add(new PriceChange(mode.label() + " back", back.price().percent(), back.price().reason()));
             } else {
-                int fare = route.fareFor(tier.key());
-                bill.add(CostLine.GETTING_THERE, mode.label() + ": " + departure.name() + " → " + route.arrival(),
-                        tier.travelClass(mode) + " · " + n + " × " + inr(fare) + " each way", fare * n * 2);
+                int fare = leg.fareFor(tier.key());
+                bill.add(CostLine.GETTING_THERE, journey,
+                        tier.travelClass(mode) + " · " + n + " × " + inr(fare) + " each way" + about(leg), fare * n * 2);
             }
 
-            LastMile lm = route.lastMile();
+            LastMile lm = leg.lastMile();
             if (budget) {
                 bill.add(CostLine.GETTING_THERE, lm.label(),
                         "Shared taxi / bus · " + n + " × " + inr(lm.sharedFarePerPerson()) + " each way", lm.sharedFarePerPerson() * n * 2);
@@ -262,7 +248,7 @@ public class TravelOptionCalculator {
 
         // ---- Itinerary + sightseeing fees for the places it includes
         ItineraryBuilder.Itinerary itinerary = itineraries.build(dest, new ItineraryBuilder.Journey(
-                mode.label(), departure != null ? departure.name() : "your home", publicTransport ? route.arrival() : dest.name(),
+                mode.label(), publicTransport ? leg.hubName() : "your home", leg.arrival(),
                 hoursOneWay, travelNights, q.days()), q.edits());
         double feePerPerson = Math.round(itinerary.sightFeePerPerson() * tier.feeMultiplier());
         if (feePerPerson > 0) {
@@ -284,6 +270,21 @@ public class TravelOptionCalculator {
                 List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null);
     }
 
+    /** What a worked-out bus or flight has to say about itself. The hand-checked ones from Delhi need nothing. */
+    private static String about(Leg leg) {
+        if (leg.stored()) {
+            return "";
+        }
+        if (leg.flight() == null) {
+            return " · estimated fare: check that a bus runs on your day";
+        }
+        return leg.estimated() ? " · estimated fare, may have a stop" : leg.stops() > 0 ? " · usually 1 stop" : " · direct";
+    }
+
+    static int travelNights(TravelMode mode, double hoursOneWay) {
+        return mode == TravelMode.FLIGHT && hoursOneWay <= LONGEST_FLIGHT_DAY_HOURS ? 0 : travelNights(hoursOneWay);
+    }
+
     /** Nights spent travelling, each way: one up to {@link #ONE_NIGHT_HOURS}, and one more for every day after that. */
     static int travelNights(double hoursOneWay) {
         if (hoursOneWay < OVERNIGHT_HOURS) {
@@ -292,30 +293,32 @@ public class TravelOptionCalculator {
         return 1 + (int) Math.ceil(Math.max(0, hoursOneWay - ONE_NIGHT_HOURS) / 24);
     }
 
-    private Ride ride(TripQuery q, TravelMode mode, Direction direction, LocalDate day, Route route, int usual) {
-        if (mode != TravelMode.FLIGHT) {
-            return new Ride(datePricing.bus(day), null);
+    private Ride ride(TripQuery q, Leg leg, Direction direction, LocalDate day, int usual) {
+        if (leg.flight() == null) {
+            return new Ride(datePricing.bus(day), leg.hours(), null);
         }
-        String dest = q.destination().key();
-        Optional<DatePricing.Factor> direct = datedFares.on(dest, direction, day).flatMap(t -> recent(t, route, "recent fares for this day"));
-        if (direct.isEmpty()) {
-            return new Ride(datePricing.flight(day, q.dates().today()), null);
-        }
-        if (q.oneStop()) {
+        String from = direction == Direction.GOING ? leg.flight().from() : leg.flight().to();
+        String to = direction == Direction.GOING ? leg.flight().to() : leg.flight().from();
+        Optional<Ticket> direct = datedFares.on(from, to, day);
+        Optional<Ticket> stop = datedFares.oneStopOn(from, to, day);
+        Optional<DatePricing.Factor> directFare = direct.flatMap(t -> recent(t, leg, "recent fares for this day"));
+        Optional<DatePricing.Factor> stopFare = stop.flatMap(t -> recent(t, leg, "recent fares for this day, with 1 stop"));
+        if (directFare.isPresent()) {
             // Only against a real direct fare for the same day: a saving on a guess isn't a saving.
-            Optional<Ticket> stop = datedFares.oneStopOn(dest, direction, day);
-            Optional<DatePricing.Factor> cheaper = stop.flatMap(t -> recent(t, route, "recent fares for this day, with 1 stop"))
-                    .filter(f -> usual * (direct.get().value() - f.value()) >= MIN_STOP_SAVING);
-            if (cheaper.isPresent()) {
-                return new Ride(cheaper.get(), stop.get());
+            if (q.oneStop() && stopFare.filter(f -> usual * (directFare.get().value() - f.value()) >= MIN_STOP_SAVING).isPresent()) {
+                return new Ride(stopFare.get(), Math.max(leg.hours(), stop.get().totalMinutes() / 60.0), stop.get());
             }
+            return new Ride(directFare.get(), leg.stops() == 0 ? leg.hours() : direct.get().totalMinutes() / 60.0, null);
         }
-        return new Ride(direct.get(), null);
+        if (leg.stops() > 0 && stopFare.isPresent()) {
+            return new Ride(stopFare.get(), stop.get().totalMinutes() / 60.0, stop.get());
+        }
+        return new Ride(datePricing.flight(day, q.dates().today()), leg.hours(), null);
     }
 
     /** Recent fares are for the cheapest seat; dearer travel styles move by the same share. */
-    private static Optional<DatePricing.Factor> recent(Ticket ticket, Route route, String reason) {
-        double share = (double) ticket.price() / route.lowestFare();
+    private static Optional<DatePricing.Factor> recent(Ticket ticket, Leg leg, String reason) {
+        double share = (double) ticket.price() / leg.lowestFare();
         return share < LEAST_BELIEVABLE || share > MOST_BELIEVABLE
                 ? Optional.empty() : Optional.of(new DatePricing.Factor(share, List.of(reason)));
     }
@@ -328,30 +331,6 @@ public class TravelOptionCalculator {
     /** An adjusted price is an estimate: ₹5,370, not ₹5,367. */
     private static long roundTo10(double amount) {
         return Math.round(amount / 10) * 10;
-    }
-
-    private Departure delhiHub(String hubKey) {
-        Hub hub = catalog.findHub(hubKey).orElseThrow(() -> new IllegalStateException("Catalog has no hub " + hubKey));
-        return new Departure(hub.key(), hub.name());
-    }
-
-    /**
-     * From Delhi: the route's hub, its known rail distance and timetable hours.
-     * From another city: its main station, an estimated rail distance and an average speed.
-     */
-    private TrainLeg trainLeg(TripQuery q, Route route) {
-        Station arrival = catalog.findStation(route.station())
-                .orElseThrow(() -> new IllegalStateException("Catalog has no station " + route.station()));
-        if (q.origin().isDelhi()) {
-            Hub hub = catalog.findHub(route.hub()).orElseThrow(() -> new IllegalStateException("Catalog has no hub " + route.hub()));
-            boolean known = route.railKm() != null;
-            int km = known ? route.railKm() : distances.railKm(hub.location(), arrival.location());
-            return new TrainLeg(new Departure(hub.key(), hub.name()), km, !known, route.hours());
-        }
-        Station home = q.origin().homeStation();
-        int km = distances.railKm(home.location(), arrival.location());
-        double hours = Math.round(km / AVG_TRAIN_KMPH * 2) / 2.0;
-        return new TrainLeg(new Departure(home.code(), home.name()), km, true, hours);
     }
 
     private Combo cityRide(int people, int km, ComfortTier tier) {

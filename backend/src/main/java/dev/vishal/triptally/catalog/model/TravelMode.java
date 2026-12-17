@@ -3,7 +3,7 @@ package dev.vishal.triptally.catalog.model;
 import java.util.Arrays;
 import java.util.Optional;
 
-/** The ways to get from Delhi to a destination. {@link #key()} is the lowercase name used in JSON. */
+/** The ways to get to a destination. {@link #key()} is the lowercase name used in JSON. */
 public enum TravelMode {
     TRAIN("Train"),
     BUS("Bus"),

@@ -1,0 +1,58 @@
+package dev.vishal.triptally.catalog.model;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.InputStream;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import tools.jackson.databind.json.JsonMapper;
+
+/** Every city and destination in the catalog needs its facts in places.json: adding one without them should fail here. */
+class PlacesTest {
+
+    private static Catalog catalog;
+    private static Places places;
+
+    @BeforeAll
+    static void read() throws Exception {
+        JsonMapper json = JsonMapper.builder().build();
+        try (InputStream c = PlacesTest.class.getResourceAsStream("/catalog/catalog.json");
+             InputStream p = PlacesTest.class.getResourceAsStream("/catalog/places.json")) {
+            catalog = json.readerFor(Catalog.class).without(tools.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).readValue(c);
+            places = json.readerFor(Places.class).without(tools.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).readValue(p);
+        }
+    }
+
+    @Test
+    void everyCityHasAnAirportAndDistances() {
+        assertThat(catalog.cities()).isNotEmpty().allSatisfy(city -> {
+            Places.CityFacts facts = places.cities().get(city.key());
+            assertThat(facts).as(city.name()).isNotNull();
+            assertThat(places.airports()).containsKey(facts.airport());
+            assertThat(facts.roadKm().keySet()).containsAll(catalog.destinations().stream().map(Destination::key).toList());
+        });
+    }
+
+    @Test
+    void everyDestinationHasAnAirportToFlyInto() {
+        assertThat(catalog.destinations()).isNotEmpty().allSatisfy(dest -> {
+            Places.DestinationFacts facts = places.destinations().get(dest.key());
+            assertThat(facts).as(dest.name()).isNotNull();
+            assertThat(places.airports()).containsKey(facts.airport());
+            assertThat(dest.route(TravelMode.FLIGHT).isPresent() || facts.fly() != null).as(dest.name() + " by air").isTrue();
+            assertThat(!facts.byRoad() || dest.route(TravelMode.BUS).isPresent() || facts.bus() != null).as(dest.name() + " by bus").isTrue();
+        });
+    }
+
+    @Test
+    void savedFlightsAreBelievable() {
+        assertThat(places.flights()).allSatisfy((route, f) -> {
+            assertThat(places.airports()).containsKeys(route.split("-"));
+            assertThat(f.get(0)).as(route + " fare").isBetween(1500, 25000);
+            assertThat(f.get(1)).as(route + " stops").isBetween(0, 1);
+            assertThat(f.get(2)).as(route + " minutes").isBetween(40, 720);
+        });
+    }
+}

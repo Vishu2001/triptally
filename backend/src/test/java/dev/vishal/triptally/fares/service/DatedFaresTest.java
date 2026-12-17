@@ -18,7 +18,6 @@ import org.junit.jupiter.api.Test;
 import dev.vishal.triptally.fares.client.FareSource;
 import dev.vishal.triptally.fares.client.FareSourceException;
 import dev.vishal.triptally.fares.model.Ticket;
-import dev.vishal.triptally.fares.service.DatedFares.Direction;
 
 class DatedFaresTest {
 
@@ -68,18 +67,18 @@ class DatedFaresTest {
     });
 
     private void refresh() {
-        fares.refresh("goa", LEAVING, RETURNING, false);
+        fares.refresh("DEL", "GOI", LEAVING, RETURNING, false);
     }
 
     private Optional<Integer> going(LocalDate day) {
-        return fares.on("goa", Direction.GOING, day).map(Ticket::price);
+        return fares.on("DEL", "GOI", day).map(Ticket::price);
     }
 
     @Test
     void offersAStopOnlyWithABearableLayover() {
-        fares.refresh("goa", LEAVING, RETURNING, true);
-        assertThat(fares.oneStopOn("goa", Direction.GOING, LEAVING).map(Ticket::layoverMinutes)).contains(120);
-        assertThat(fares.oneStopOn("goa", Direction.BACK, RETURNING)).isEmpty();
+        fares.refresh("DEL", "GOI", LEAVING, RETURNING, true);
+        assertThat(fares.oneStopOn("DEL", "GOI", LEAVING).map(Ticket::layoverMinutes)).contains(120);
+        assertThat(fares.oneStopOn("GOI", "DEL", RETURNING)).isEmpty();
         assertThat(going(LEAVING)).contains(6100); // the direct fare is still there
     }
 
@@ -87,7 +86,7 @@ class DatedFaresTest {
     void knowsEachDirectionForItsOwnDay() {
         refresh();
         assertThat(going(LEAVING)).contains(6100);
-        assertThat(fares.on("goa", Direction.BACK, RETURNING).map(Ticket::price)).contains(7300);
+        assertThat(fares.on("GOI", "DEL", RETURNING).map(Ticket::price)).contains(7300);
         assertThat(going(LEAVING.minusDays(1))).isEmpty();
     }
 
@@ -116,8 +115,7 @@ class DatedFaresTest {
     }
 
     @Test
-    void neverAsksWithoutATokenOrForAPlaceWithoutAnAirport() {
-        fares.refresh("shimla", LEAVING, RETURNING, false);
+    void neverAsksWithoutAToken() {
         on = false;
         refresh();
         assertThat(calls).hasValue(0);

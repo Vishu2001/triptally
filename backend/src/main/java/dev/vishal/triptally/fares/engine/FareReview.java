@@ -64,7 +64,8 @@ public class FareReview {
         return Math.abs(fare / to - 1) <= SUDDEN;
     }
 
-    static double median(Collection<? extends Number> values) {
+    /** The middle value; the list must not be empty. */
+    public static double median(Collection<? extends Number> values) {
         double[] sorted = values.stream().mapToDouble(Number::doubleValue).sorted().toArray();
         int mid = sorted.length / 2;
         return sorted.length % 2 == 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;

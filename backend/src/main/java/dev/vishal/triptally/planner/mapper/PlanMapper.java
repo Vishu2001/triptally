@@ -2,7 +2,9 @@ package dev.vishal.triptally.planner.mapper;
 
 import org.springframework.stereotype.Component;
 
+import dev.vishal.triptally.catalog.model.City;
 import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.planner.dto.PlanResponse;
 import dev.vishal.triptally.planner.dto.SuggestionResponse;
@@ -16,6 +18,12 @@ import dev.vishal.triptally.planner.model.TripQuery;
 @Component
 public class PlanMapper {
 
+    private final Places places;
+
+    public PlanMapper(Places places) {
+        this.places = places;
+    }
+
     public PlanResponse toResponse(TripPlan plan) {
         TripQuery q = plan.query();
         Destination d = q.destination();
@@ -24,7 +32,7 @@ public class PlanMapper {
                 q.origin().label(),
                 q.origin().nearestZone(),
                 q.origin().isDelhi() ? null : q.origin().city().key(),
-                q.origin().isDelhi() ? "DEL" : q.origin().city().code(),
+                q.origin().isDelhi() ? "DEL" : airportOf(q.origin().city()),
                 q.origin().fromLocation(),
                 q.tier().label(),
                 q.people(),
@@ -69,6 +77,12 @@ public class PlanMapper {
     private static PlanResponse.OneStopDto toDto(OneStopOffer offer) {
         return offer == null ? null : new PlanResponse.OneStopDto(offer.savingPerPerson(), offer.chosen(),
                 offer.layovers().stream().map(l -> new PlanResponse.LayoverDto(l.direction(), l.minutes())).toList());
+    }
+
+    /** Not always the city's own: from Ludhiana people fly out of Chandigarh. */
+    private String airportOf(City city) {
+        Places.CityFacts facts = places.cities().get(city.key());
+        return facts == null ? city.code() : facts.airport();
     }
 
     private static String key(TravelMode mode) {

@@ -3,7 +3,7 @@ package dev.vishal.triptally.fares.model;
 import java.util.Map;
 import java.util.Optional;
 
-/** Which airport serves each destination, as fare sources know it. City codes cover all of a city's airports. */
+/** Which airport serves each destination that has flights from Delhi, as fare sources know it. City codes cover all of a city's airports. */
 public final class Airports {
 
     public static final String DELHI = "DEL";

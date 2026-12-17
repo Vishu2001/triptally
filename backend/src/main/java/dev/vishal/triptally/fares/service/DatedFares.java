@@ -20,7 +20,6 @@ import org.springframework.stereotype.Service;
 
 import dev.vishal.triptally.fares.client.FareSource;
 import dev.vishal.triptally.fares.client.FareSourceException;
-import dev.vishal.triptally.fares.model.Airports;
 import dev.vishal.triptally.fares.model.Ticket;
 
 /**
@@ -41,18 +40,16 @@ public class DatedFares {
     /** Older than this isn't "recent" any more. */
     static final Duration USABLE = Duration.ofHours(24);
 
-    public enum Direction { GOING, BACK }
+    /** A usual price moves slowly, so it doesn't need fares from this very hour. */
+    static final Duration FRESH_ENOUGH = Duration.ofHours(12);
+    /** Keeps a small server's memory in check: about 5 MB when full. */
+    static final int MOST_KEPT = 1500;
 
     private record Key(String from, String to, YearMonth month, boolean directOnly) {
-
-        static Key of(Direction direction, String airport, LocalDate day, boolean directOnly) {
-            return direction == Direction.GOING
-                    ? new Key(Airports.DELHI, airport, YearMonth.from(day), directOnly)
-                    : new Key(airport, Airports.DELHI, YearMonth.from(day), directOnly);
-        }
     }
 
-    private record Entry(Map<LocalDate, Ticket> fares, Instant fetchedAt, Instant refreshAfter) {
+    /** @param retryAt set after a failure: when to try again */
+    private record Entry(Map<LocalDate, Ticket> fares, Instant fetchedAt, Instant retryAt) {
     }
 
     private final FareSource source;
@@ -72,52 +69,81 @@ public class DatedFares {
     /**
      * Fetches both directions at once, unless they were fetched within the hour. Never throws.
      *
-     * @param withStops also look for cheaper tickets with a stop
+     * @param from     airport the trip leaves from, e.g. DEL
+     * @param withStops also look for tickets with a stop
      */
-    public void refresh(String destination, LocalDate leaving, LocalDate returning, boolean withStops) {
-        String airport = Airports.of(destination).orElse(null);
-        if (airport == null || !source.enabled()) {
-            return;
-        }
+    public void refresh(String from, String to, LocalDate leaving, LocalDate returning, boolean withStops) {
         List<Key> keys = new ArrayList<>(List.of(
-                Key.of(Direction.GOING, airport, leaving, true), Key.of(Direction.BACK, airport, returning, true)));
+                new Key(from, to, YearMonth.from(leaving), true), new Key(to, from, YearMonth.from(returning), true)));
         if (withStops) {
-            keys.add(Key.of(Direction.GOING, airport, leaving, false));
-            keys.add(Key.of(Direction.BACK, airport, returning, false));
+            keys.add(new Key(from, to, YearMonth.from(leaving), false));
+            keys.add(new Key(to, from, YearMonth.from(returning), false));
         }
-        try (ExecutorService threads = Executors.newVirtualThreadPerTaskExecutor()) { // close() waits for all of them
-            keys.forEach(key -> threads.submit(() -> load(key)));
-        }
+        load(keys, FRESH);
+    }
+
+    /** Fetches whole months of one direction, unless that was done in the last half day. Never throws. */
+    void refreshMonths(String from, String to, List<YearMonth> months, boolean directOnly) {
+        load(months.stream().map(m -> new Key(from, to, m, directOnly)).toList(), FRESH_ENOUGH);
     }
 
     /** The cheapest recent direct flight on this day. */
-    public Optional<Ticket> on(String destination, Direction direction, LocalDate day) {
-        return read(destination, direction, day, true);
+    public Optional<Ticket> on(String from, String to, LocalDate day) {
+        return Optional.ofNullable(month(from, to, YearMonth.from(day), true).get(day));
     }
 
     /** That day's cheapest ticket, if it has one stop and a layover worth accepting. */
-    public Optional<Ticket> oneStopOn(String destination, Direction direction, LocalDate day) {
-        return read(destination, direction, day, false).filter(Ticket::easyOneStop);
+    public Optional<Ticket> oneStopOn(String from, String to, LocalDate day) {
+        return Optional.ofNullable(month(from, to, YearMonth.from(day), false).get(day)).filter(Ticket::easyOneStop);
     }
 
-    private Optional<Ticket> read(String destination, Direction direction, LocalDate day, boolean directOnly) {
-        return Airports.of(destination)
-                .map(airport -> cache.get(Key.of(direction, airport, day, directOnly)))
-                .filter(entry -> !entry.fetchedAt().plus(USABLE).isBefore(clock.instant()))
-                .map(entry -> entry.fares().get(day));
+    /** The cheapest recent ticket for each day of a month; empty when nothing recent is known. */
+    Map<LocalDate, Ticket> month(String from, String to, YearMonth month, boolean directOnly) {
+        Entry entry = cache.get(new Key(from, to, month, directOnly));
+        return entry == null || !usable(entry) ? Map.of() : entry.fares();
+    }
+
+    private boolean usable(Entry entry) {
+        return !entry.fetchedAt().plus(USABLE).isBefore(clock.instant());
+    }
+
+    private void load(List<Key> keys, Duration freshFor) {
+        if (!source.enabled()) {
+            return;
+        }
+        List<Key> needed = keys.stream().filter(key -> needed(key, freshFor)).toList();
+        if (needed.isEmpty()) {
+            return;
+        }
+        makeRoom();
+        try (ExecutorService threads = Executors.newVirtualThreadPerTaskExecutor()) { // close() waits for all of them
+            needed.forEach(key -> threads.submit(() -> load(key)));
+        }
+    }
+
+    private boolean needed(Key key, Duration freshFor) {
+        Entry known = cache.get(key);
+        return known == null || !clock.instant().isBefore(known.retryAt() != null ? known.retryAt() : known.fetchedAt().plus(freshFor));
+    }
+
+    private void makeRoom() {
+        if (cache.size() < MOST_KEPT) {
+            return;
+        }
+        cache.values().removeIf(entry -> !usable(entry));
+        if (cache.size() >= MOST_KEPT) {
+            cache.clear(); // busier than ever: start over instead of growing
+        }
     }
 
     private void load(Key key) {
         Instant now = clock.instant();
-        Entry known = cache.get(key);
-        if (known != null && now.isBefore(known.refreshAfter())) {
-            return;
-        }
         try {
-            cache.put(key, new Entry(source.cheapestByDay(key.from(), key.to(), key.month(), key.directOnly()), now, now.plus(FRESH)));
+            cache.put(key, new Entry(source.cheapestByDay(key.from(), key.to(), key.month(), key.directOnly()), now, null));
         } catch (FareSourceException e) {
             log.warn("Using the usual price instead: {}", e.getMessage());
             // Keep what we had, and don't make every visitor wait for a source that's down.
+            Entry known = cache.get(key);
             cache.put(key, new Entry(known == null ? Map.of() : known.fares(), known == null ? now : known.fetchedAt(),
                     now.plus(RETRY_AFTER_FAILURE)));
         }
