@@ -45,15 +45,23 @@ export default function PrivacyPage() {
       </Part>
 
       <Part title="Cookies and recordings">
+        <p>If you accept, two tools show us how the site is used. Both use cookies to recognise a returning visitor.</p>
         <p>
-          If you accept, Microsoft Clarity records how the site is used: clicks, scrolling, the pages and plans you open, your type of
-          device and roughly where you are. It uses cookies to recognise a returning visitor. What you type into boxes is hidden. We watch
-          some recordings to find what&rsquo;s confusing. Most are deleted after 30 days, and a few are kept for up to 9 months.
+          <b className="font-semibold text-ink">Microsoft Clarity</b> records clicks, scrolling, the pages and plans you open, your type
+          of device and roughly where you are. What you type into boxes is hidden, but a place you add to your plan can be seen, because
+          it&rsquo;s in the plan&rsquo;s address. We watch some recordings to find what&rsquo;s confusing. Most are deleted after 30 days,
+          and a few are kept for up to 9 months.
         </p>
         <p>
-          Microsoft handles this data under{" "}
-          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className={LINK}>its privacy statement</a>.
-          If you don&rsquo;t accept, Clarity isn&rsquo;t loaded at all. Your answer is remembered in your browser.
+          <b className="font-semibold text-ink">Google Analytics</b> counts visits, where they came from, the type of device, and the city
+          they&rsquo;re roughly from. It also counts which places are planned, for how many people and days, and when a plan is shared or a
+          booking link is opened. It isn&rsquo;t used for ads. What it keeps about a visitor is deleted 14 months after their last visit.
+        </p>
+        <p>
+          They handle this data under the privacy rules of{" "}
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className={LINK}>Microsoft</a> and{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={LINK}>Google</a>.
+          If you don&rsquo;t accept, neither is loaded at all. Your answer is remembered in your browser.
         </p>
         <AnalyticsChoice />
       </Part>

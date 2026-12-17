@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { api, ApiError } from "@/lib/api";
 import { isPlannable, tripRange } from "@/lib/dates";
 import { shortDate, TIER_STAYS } from "@/lib/format";
@@ -103,7 +104,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   /** The destination on screen; null before the first result. */
   const shown = useRef<string | null>(null);
 
-  const run = useCallback(async (f: TripForm, scroll = true) => {
+  const run = useCallback(async (f: TripForm, { scroll = true, fromLink = false } = {}) => {
     const request = ++latestRequest.current;
     plannedFor.current = JSON.stringify(f);
     setBusy(true);
@@ -128,7 +129,12 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       if (request !== latestRequest.current) return; // a newer change already replaced this one
       setResult(next);
       shown.current = f.destination;
-      if (next?.kind === "plan") writeUrl(f, next.plan);
+      if (next?.kind === "plan") {
+        writeUrl(f, next.plan);
+        if (fresh) track(fromLink ? "open_plan_link" : "plan_trip", {
+          place: next.plan.destination.name, travel_by: next.plan.selected ?? "none", people: f.people, days: f.days,
+        });
+      }
       toResult();
     } catch (e) {
       if (request !== latestRequest.current) return;
@@ -151,7 +157,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   useEffect(() => {
     if (!hasResult || JSON.stringify(form) === plannedFor.current) return;
     if (form.zone === HERE && form.lat === undefined) return; // still waiting for the location
-    const timer = setTimeout(() => run(form, false), 350);
+    const timer = setTimeout(() => run(form, { scroll: false }), 350);
     return () => clearTimeout(timer);
   }, [form, hasResult, run]);
 
@@ -163,7 +169,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
         const shared = formFromUrl(c);
         if (shared) {
           setForm(shared);
-          run(shared);
+          run(shared, { fromLink: true });
         }
       })
       .catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load the planner."));

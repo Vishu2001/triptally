@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { inr } from "@/lib/format";
 import type { Plan, TravelOption } from "@/lib/types";
 
@@ -20,6 +21,7 @@ export default function ShareButton({ plan, option }: { plan: Plan; option: Trav
     try {
       await navigator.clipboard.writeText(link());
       setCopied(true);
+      track("share", { method: "copy link", place: plan.destination.name });
     } catch {
       window.prompt("Copy this link:", link());
     }
@@ -28,6 +30,7 @@ export default function ShareButton({ plan, option }: { plan: Plan; option: Trav
   function whatsapp() {
     const text = `${plan.destination.name} trip for ${plan.people}: ${inr(option.perPerson)} per person, door to door. Full plan: ${link()}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    track("share", { method: "whatsapp", place: plan.destination.name });
   }
 
   return (

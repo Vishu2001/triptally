@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { bookingLinks } from "@/lib/booking";
 import type { Plan, TravelOption } from "@/lib/types";
 import Photo from "./Photo";
@@ -16,7 +17,7 @@ export default function BookTrip({ plan, option }: { plan: Plan; option: TravelO
       <ul className="mt-5 grid gap-3 md:auto-cols-fr md:grid-flow-col">
         {links.map((l) => (
           <li key={l.url}>
-            <a href={l.url} target="_blank" rel="noopener noreferrer"
+            <a href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => track("book_click", { site: l.site, place: plan.destination.name })}
               className="flex h-full items-center gap-3 rounded-2xl bg-field px-4 py-3.5 transition hover:bg-white/15">
               <Photo name={l.photo} className="size-11" />
               <span className="min-w-0 flex-1">

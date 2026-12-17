@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { linkFor } from "@/lib/booking";
 import { inr } from "@/lib/format";
 import type { CostLine, Plan, TravelOption } from "@/lib/types";
@@ -45,7 +46,8 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
                       {l.label}
                       <small className="mt-1 block text-[0.8125rem] leading-relaxed text-muted">{l.detail}</small>
                       {book && (
-                        <a href={book.url} target="_blank" rel="noopener noreferrer" className="mt-0.5 inline-block text-xs font-semibold text-hero-accent hover:underline">
+                        <a href={book.url} target="_blank" rel="noopener noreferrer" onClick={() => track("book_click", { site: book.site, place: plan.destination.name })}
+                          className="mt-0.5 inline-block text-xs font-semibold text-hero-accent hover:underline">
                           Book on {book.site} ↗
                         </a>
                       )}

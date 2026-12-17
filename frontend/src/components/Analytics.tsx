@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
-import { choose, startClarity, useChoice } from "@/lib/analytics";
+import { choose, startAnalytics, useChoice } from "@/lib/analytics";
 
 const BUTTON = "rounded-full border border-line bg-field px-4 py-2 font-semibold transition hover:bg-white/15";
 
 // Asks once, in a corner, without blocking the planner. Both answers are equally easy to give.
 export default function Analytics() {
   const choice = useChoice();
-  useEffect(() => { if (choice === "yes") startClarity(); }, [choice]);
+  useEffect(() => { if (choice === "yes") startAnalytics(); }, [choice]);
   if (choice !== null) return null;
 
   return (
     <section aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-line panel p-4 text-sm shadow-2xl sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-sm">
       <p>
-        Can we record how you use this site, with cookies? It shows us what to fix. What you type stays hidden.{" "}
+        Can we record how you use this site, with cookies? It shows us what to fix, and we never ask who you are.{" "}
         <Link href="/privacy" className="whitespace-nowrap text-hero-accent underline underline-offset-2">How it works</Link>
       </p>
       <div className="mt-3 flex gap-2">
