@@ -53,7 +53,9 @@ jobs:
     concurrency: server   # one at a time
     steps:
       - uses: actions/checkout@v7
-      - name: Send the code and restart
+      - run: docker build -t triptally-server-api backend   # here, as the server has too little memory for it
+      - name: Send it and restart
+        shell: bash   # stops if any part of a pipe fails
         env:
           KEY: ${{ secrets.SERVER_SSH_KEY }}
           KNOWN_HOSTS: ${{ vars.SERVER_KNOWN_HOSTS }}
@@ -63,6 +65,6 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           (umask 077; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519)
           # The server's own settings and backups stay as they are.
-          rsync -rlptz --delete --exclude=.env --exclude=backups backend deploy "$SERVER:triptally/"
-          # If the new version doesn't build, the old one keeps running.
-          ssh "$SERVER" 'cd triptally/deploy && docker compose up -d --build --wait && docker image prune -f'
+          rsync -rlptz --delete --exclude=.env --exclude=backups deploy "$SERVER:triptally/"
+          docker save triptally-server-api | gzip | ssh "$SERVER" 'docker load'
+          ssh "$SERVER" 'cd triptally/deploy && docker compose up -d --no-build --wait && docker image prune -f'

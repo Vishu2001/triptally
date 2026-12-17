@@ -1,12 +1,15 @@
 # TripTally's backend on a server. The website is on Cloudflare Pages and the database on Neon.
 #
 #   First time:      cp .env.example .env, and fill it in
-#   Start / update:  docker compose up -d --build        (in this folder)
+#   Start:           docker compose up -d                (in this folder)
 #   Logs:            docker compose logs -f api
 #   Back up now:     docker compose exec backup sh /backup.sh now      (it also runs every night)
 #
 # Only Caddy can be reached from outside. It gets the HTTPS certificate by itself.
-# A missing setting stops the start, with its name. Runs on Intel/AMD and ARM.
+# A missing setting stops the start, with its name.
+#
+# Made to fit a server with 1 GB of memory and some swap. Building the app needs more than that, so GitHub
+# builds it and sends it over (.github/workflows/ci.yml). With more memory, `up -d --build` builds it here.
 
 name: triptally-server
 
@@ -32,8 +35,11 @@ services:
 
   api:
     <<: *defaults
+    image: triptally-server-api
     build: ../backend
     environment:
+      # Set by hand: the default for a container this small would leave Java too little room next to its heap.
+      JAVA_TOOL_OPTIONS: -Xmx256m -XX:+UseSerialGC
       DATABASE_URL: ${DATABASE_URL:?set it in .env}
       DATABASE_USERNAME: ${DATABASE_USERNAME:?set it in .env}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:?set it in .env}
@@ -49,13 +55,13 @@ services:
       SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT: 60000
       SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 5
       APP_CATALOG_REFRESH_EVERY: PT12H
-    mem_limit: 1g
+    mem_limit: 600m
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/liveness"]
       interval: 30s
-      timeout: 5s
-      start_period: 90s
-      start_interval: 2s
+      timeout: 10s
+      start_period: 300s   # a small server's processor takes its time
+      start_interval: 5s
 
   # A copy of the database every night, in deploy/backups.
   backup:
