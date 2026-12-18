@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Neutral panels over the destination photo. Accent colours come from lib/themes.ts. */
+/* Neutral panels over the destination photo, with one deep teal accent on every destination. */
 :root {
   color-scheme: dark;
   --sand: #151515;                      /* page */
@@ -9,8 +9,8 @@
   --line: color-mix(in srgb, var(--hero-accent) 36%, transparent);  /* box borders: the mood */
   --ink: #f5f5f3;
   --muted: #b1b1ad;
-  --brand: #2f6b5e;                     /* accent as a fill, under white text */
-  --hero-accent: #a6e3d4;               /* accent as text or an outline, on dark */
+  --brand: #1f6b66;                     /* accent as a fill, under white text (6.3:1) */
+  --hero-accent: #8edbd0;               /* accent as text or an outline, on dark (10.5:1 on panels) */
   --mood: color-mix(in srgb, var(--brand) 16%, #17181a);  /* the page behind the plan */
   --brand-dark: color-mix(in srgb, var(--brand) 82%, black);
   --brand-soft: color-mix(in srgb, var(--hero-accent) 13%, transparent);
@@ -35,10 +35,6 @@
   color: var(--ink);
 }
 
-/* Registered as colours so the browser can fade from one destination's accent to the next. */
-@property --brand { syntax: "<color>"; inherits: true; initial-value: #2f6b5e; }
-@property --hero-accent { syntax: "<color>"; inherits: true; initial-value: #a6e3d4; }
-:root { transition: --brand 0.9s ease, --hero-accent 0.9s ease; }
 
 /* Expose the tokens to Tailwind, so classes like bg-brand and text-muted work. */
 @theme inline {
