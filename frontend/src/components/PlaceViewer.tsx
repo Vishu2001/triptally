@@ -8,14 +8,14 @@ import Icon from "./Icon";
 /** How far a finger has to pull the photo down to close the viewer. */
 const PULL = 90;
 
-// A day's photos, large: the whole screen on a phone, a window on a laptop. The photos stand side by
+// One stop's photos, large: the whole screen on a phone, a window on a laptop. The photos stand side by
 // side in a row that scrolls and snaps, so swiping is the browser's own. The arrows and the keyboard
 // scroll the same row. Each large photo only loads when it's next in line.
-export default function PlaceViewer({ photos, start, onClose }: { photos: DayPhoto[]; start: number; onClose: () => void }) {
+export default function PlaceViewer({ photos, day, destination, onClose }: { photos: DayPhoto[]; day: number; destination: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number; pulling: boolean } | null>(null);
-  const [at, setAt] = useState(start);
+  const [at, setAt] = useState(0);
   const photo = photos[at];
   const terms = licenseUrl(photo.license);
 
@@ -24,10 +24,9 @@ export default function PlaceViewer({ photos, start, onClose }: { photos: DayPho
     const strip = row.current;
     if (!box || !strip) return;
     if (!box.open) box.showModal();
-    strip.scrollTo({ left: start * strip.clientWidth, behavior: "instant" });
     // Turning the phone changes the width of every photo: stay on the same one.
     let width = strip.clientWidth;
-    let shown = start;
+    let shown = 0;
     const onScroll = () => {
       if (strip.clientWidth !== width) return;
       shown = Math.min(photos.length - 1, Math.max(0, Math.round(strip.scrollLeft / width)));
@@ -44,7 +43,7 @@ export default function PlaceViewer({ photos, start, onClose }: { photos: DayPho
       strip.removeEventListener("scroll", onScroll);
       resized.disconnect();
     };
-  }, [start, photos.length]);
+  }, [photos.length]);
 
   const go = (to: number) => {
     const strip = row.current;
@@ -72,8 +71,8 @@ export default function PlaceViewer({ photos, start, onClose }: { photos: DayPho
       <div className="viewer-box">
         <div className="flex items-center gap-3 py-2 pr-2 pl-4">
           <p className="min-w-0 flex-1" aria-live="polite">
-            <b className="block truncate text-lg leading-snug font-semibold">{photo.place}</b>
-            <span className="block truncate text-sm text-white/75 tabular-nums">{at + 1} of {photos.length} · {photo.alt}</span>
+            <b className="block text-lg leading-snug font-semibold">{photo.place}</b>
+            <span className="block truncate text-sm text-white/75 tabular-nums">Day {day} · {destination} &nbsp; / &nbsp; {at + 1} of {photos.length}</span>
           </p>
           <button type="button" autoFocus aria-label="Close photos" onClick={close} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
             <Icon name="close" className="size-6" />
@@ -115,7 +114,21 @@ export default function PlaceViewer({ photos, start, onClose }: { photos: DayPho
           )}
         </div>
 
-        <p className="truncate px-4 pt-2 pb-3 text-xs text-white/70">
+        <p className="px-4 pt-2 text-center text-sm">{photo.alt}</p>
+        {photos.length > 1 && (
+          <div className="flex shrink-0 items-center justify-center sm:gap-2" role="group" aria-label="Choose a photo">
+            {photos.map((p, i) => (
+              <button key={p.file} type="button" aria-label={`Show photo ${i + 1}`} aria-current={i === at} onClick={() => go(i)}
+                className="group grid size-10 place-items-center sm:h-16 sm:w-20">
+                <span className="size-2 rounded-full bg-white/40 group-aria-[current=true]:bg-hero-accent sm:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local WebP */}
+                <img alt="" src={photoUrl(p, "thumb")} className="hidden h-12 w-full rounded-lg object-cover opacity-60 group-aria-[current=true]:opacity-100 group-aria-[current=true]:ring-2 group-aria-[current=true]:ring-hero-accent sm:block" />
+              </button>
+            ))}
+          </div>
+        )}
+        {photos.length > 1 && <p className="text-center text-xs text-white/75 sm:hidden">Swipe for more</p>}
+        <p className="px-4 pt-2 pb-3 text-center text-xs text-white/70">
           Photo: <a href={photoPage(photo)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{photo.by}</a>
           {", "}{terms ? <a href={terms} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{photo.license}</a> : photo.license}, resized
         </p>

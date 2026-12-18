@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-import { TIER_STAYS } from "@/lib/format";
 import { tripRange } from "@/lib/dates";
+import { inr, TIER_STAYS } from "@/lib/format";
 import { hasChildren } from "@/lib/party";
 import type { Town } from "@/lib/towns";
-import { HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
+import { HERE, type Catalog, type Mode, type ModeChoice, type Plan, type TripForm } from "@/lib/types";
 import MissingPlace from "./MissingPlace";
 import { OPEN_DATES } from "./DateBanner";
 import DestinationPicker from "./DestinationPicker";
@@ -45,6 +45,8 @@ type Props = {
   planned: boolean;
   /** Ways of travelling that don't work for this trip, and why. */
   blocked: Partial<Record<Mode, string>>;
+  /** The trip on screen: what it costs by each way of travelling. */
+  plan: Plan | null;
   /** A blocked one was tapped, or stopped working after a change: which, and what to say about it. */
   notice: { mode: Mode; text: string } | null;
   onChange: (form: TripForm) => void;
@@ -55,9 +57,15 @@ type Props = {
 
 // As few words as possible: one-word labels, and anything optional stays folded until it's wanted.
 // On a laptop the whole form fits beside the result, so every change can be seen taking effect.
-export default function PlannerForm({ catalog, form, location, startList, busy, planned, blocked, notice, onChange, onPickZone, onStartList, onSubmit }: Props) {
+export default function PlannerForm({ catalog, form, location, startList, busy, planned, blocked, plan, notice, onChange, onPickZone, onStartList, onSubmit }: Props) {
   const set = <K extends keyof TripForm>(key: K, value: TripForm[K]) => onChange({ ...form, [key]: value });
   const dest = catalog.destinations.find((d) => d.key === form.destination);
+  // Each way of travelling says what the whole trip costs by it, and how long it takes.
+  const priced = plan?.selected && plan.destination.key === form.destination ? plan : null;
+  const priceOf = (m: ModeChoice) => {
+    const o = priced?.options.find((x) => x.available && x.mode === (m === "any" ? priced.cheapest : m));
+    return o && { price: inr(o.perPerson), time: m === "any" ? undefined : `${o.hoursOneWay} h` };
+  };
   /** The place they miss: "" until it's typed, null when they aren't asking for one. */
   const [asking, setAsking] = useState<string | null>(null);
   const origin = location.state === "locating" ? HERE : form.zone;
@@ -146,11 +154,11 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
           </div>
         </fieldset>
 
-        <fieldset className="mt-3.5 min-w-0 border-t border-line pt-3">
-          <Legend icon="sign">Travel by</Legend>
+        <fieldset id="ways" className="mt-3.5 min-w-0 scroll-mt-20 border-t border-line pt-3">
+          <Legend icon="sign" aside={priced && (hasChildren(priced) ? "Price per adult" : "Price per person")}>Travel by</Legend>
           <div className="modes grid grid-cols-5">
             {MODES.map((m) => (
-              <Tile key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label}
+              <Tile key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label} {...priceOf(m.value)}
                 off={m.value !== "any" && blocked[m.value] !== undefined}
                 checked={form.mode === m.value} onPick={() => set("mode", m.value)} />
             ))}
@@ -205,7 +213,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 /** Floated: a legend can't sit under its fieldset's top line by itself. */
-function Legend({ icon, aside, children }: { icon: IconName; aside?: string; children: React.ReactNode }) {
+function Legend({ icon, aside, children }: { icon: IconName; aside?: string | null; children: React.ReactNode }) {
   return (
     <>
       <legend className="float-left flex items-center gap-2.5 text-[1.0625rem] leading-6 font-bold"><Icon name={icon} className="size-6" />{children}</legend>
@@ -216,14 +224,15 @@ function Legend({ icon, aside, children }: { icon: IconName; aside?: string; chi
 }
 
 /** One choice in a row. */
-function Tile({ name, value, icon, label, title, checked, boxed = false, off = false, onPick }: {
-  name: string; value: string; icon: IconName; label: string; title?: string; checked: boolean; boxed?: boolean; off?: boolean; onPick: () => void;
+function Tile({ name, value, icon, label, price, time, title, checked, boxed = false, off = false, onPick }: {
+  name: string; value: string; icon: IconName; label: string; price?: string; time?: string; title?: string; checked: boolean; boxed?: boolean; off?: boolean; onPick: () => void;
 }) {
   return (
     <label className={off ? "cursor-not-allowed" : "cursor-pointer"} title={title}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onPick} aria-disabled={off} className="sr-only" />
       <span className="choice" data-boxed={boxed || undefined} data-off={off || undefined}>
         <Icon name={icon} className="size-7" />{label}
+        {price && <span className="choice-price"><b>{price}</b>{time && <small>{time}</small>}</span>}
         {boxed && checked && <span className="choice-tick"><Icon name="check" className="size-3" strokeWidth={3.5} /></span>}
       </span>
     </label>

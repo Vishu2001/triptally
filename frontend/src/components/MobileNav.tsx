@@ -6,6 +6,7 @@ import { bookingLinks } from "@/lib/booking";
 import { inr } from "@/lib/format";
 import { hasChildren } from "@/lib/party";
 import type { Plan, TravelOption } from "@/lib/types";
+import { OPEN_DATES } from "./DateBanner";
 import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
 import { WhatsAppButton } from "./ShareButton";
@@ -33,6 +34,16 @@ export default function MobileNav({ plan, option, busy, suggestions, tier, onEdi
   function jump(id: string) {
     menu.current?.close();
     if (id === "plan" && plan) return onEdit();
+    if (id === "ways") {
+      // The ways to travel are in the form, which is folded away: unfold it first.
+      window.dispatchEvent(new Event(OPEN_DATES));
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(id)));
+      return;
+    }
+    scrollTo(id);
+  }
+
+  function scrollTo(id: string) {
     const target = document.getElementById(id);
     if (!target) return;
     target.tabIndex = -1;
@@ -46,7 +57,7 @@ export default function MobileNav({ plan, option, busy, suggestions, tier, onEdi
   ];
   if (plan) links.push(["ways", "Compare transport", "train"]);
   if (plan && option) {
-    links.push(["costs", "Cost breakdown", "receipt"], ["itinerary", "Day-by-day itinerary", "calendar"]);
+    links.push(["itinerary", "Day-by-day itinerary", "calendar"], ["costs", "Cost breakdown", "receipt"]);
     if (hasChildren(plan)) links.push(["children", "Child fares", "users"]);
     if (bookingLinks(plan, option).length) links.push(["book", "Book this trip", "sign"]);
     links.push(["share", "Share or copy link", "share"]);

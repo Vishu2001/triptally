@@ -13,7 +13,7 @@ const GROUP_ICONS: Record<string, IconName> = {
   Buffer: "reserve",
 };
 
-// The trip's bill: one line per kind of cost, biggest first, and the total at the bottom. Tap a
+// The trip's bill: one line per kind of cost, biggest first, the total at the top. Tap a
 // line for what's behind it (which cab, how many nights...).
 export default function CostBreakdown({ plan, option }: { plan: Plan; option: TravelOption }) {
   const groups = new Map<string, CostLine[]>();
@@ -27,15 +27,23 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
 
   return (
     <section aria-labelledby="costs" className="paper bill">
-      <h2 id="costs" className="text-2xl">Where your money goes</h2>
-      <p className="mt-1 text-sm text-muted">Group totals for {hasChildren(plan) ? party(plan) : `${plan.people} ${plan.people === 1 ? "traveller" : "travellers"}`}.</p>
-      <div className="mt-4">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h2 id="costs" className="text-2xl">Where your money goes</h2>
+          <p className="mt-0.5 text-sm text-muted">Tap a cost to see what&rsquo;s in it.</p>
+        </div>
+        <p className="shrink-0 text-right">
+          <span className="block text-2xl leading-8 font-semibold tracking-tight">{inr(option.total)}</span>
+          <span className="block text-sm text-muted">for {hasChildren(plan) ? party(plan) : plan.people === 1 ? "1 person" : `${plan.people} people`}</span>
+        </p>
+      </div>
+      <div className="mt-2 grid items-start sm:grid-cols-2 sm:gap-x-10">
         {totals.map((t) => (
           <details key={t.group} className="group border-b border-dashed border-ink/25">
-            <summary className="flex cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
-              <Icon name={iconOf(t.group)} className="size-6 text-hero-accent" />
-              <span className="min-w-0 flex-1 text-[1.0625rem] leading-snug font-medium">{t.group}</span>
-              <span className="text-lg font-semibold whitespace-nowrap tabular-nums">{inr(t.sum)}</span>
+            <summary className="flex cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden">
+              <Icon name={iconOf(t.group)} className="size-5 text-hero-accent" />
+              <span className="min-w-0 flex-1 leading-snug font-medium">{t.group}</span>
+              <span className="font-semibold whitespace-nowrap tabular-nums">{inr(t.sum)}</span>
               <span className="text-muted transition group-open:rotate-180" aria-hidden>▾</span>
             </summary>
             <ul className="pb-3 sm:pl-9">
@@ -61,10 +69,6 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
           </details>
         ))}
       </div>
-      <p className="mt-4 flex items-baseline justify-between gap-3">
-        <span className="font-medium">Total for {plan.people === 1 ? "1 person" : `${plan.people} people`}</span>
-        <span className="text-2xl font-semibold tracking-tight">{inr(option.total)}</span>
-      </p>
     </section>
   );
 }

@@ -45,3 +45,6 @@ next-env.d.ts
 
 # made by scripts/scene-sizes.mjs
 /public/scenes/*/
+
+# photos of places: kept in the R2 bucket, see scripts/upload-photos.mjs
+/public/places/

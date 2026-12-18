@@ -1,8 +1,7 @@
 // Photos of the places in the day plans, by destination and by the place's name in the plan. All from
 // Wikimedia Commons, where each one is free to use as long as the photographer and the licence are
 // named (the viewer does). Each was checked by eye to be the right place.
-// Files are in public/places: <file>.webp for the viewer, card/<file>.webp for the day's slider,
-// thumb/<file>.webp for a closed day.
+// Files are in public/places: <file>.webp for the viewer, thumb/<file>.webp for stop previews and the filmstrip.
 
 export type PlacePhoto = {
   file: string;
@@ -20,7 +19,7 @@ export type DayPhoto = PlacePhoto & { place: string };
 export const photosOf = (destination: string, place: string): DayPhoto[] =>
   (PLACES[destination]?.[place] ?? []).map((p) => ({ ...p, place }));
 
-export const photoUrl = (photo: PlacePhoto, size: "thumb" | "card" | "large") => `/places/${size === "large" ? "" : `${size}/`}${photo.file}.webp`;
+export const photoUrl = (photo: PlacePhoto, size: "thumb" | "large") => `/places/${size === "thumb" ? "thumb/" : ""}${photo.file}.webp`;
 
 /** The photo's own page, with the original. */
 export const photoPage = (photo: PlacePhoto) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.page)}`;
@@ -213,6 +212,679 @@ const PLACES: Record<string, Record<string, PlacePhoto[]>> = {
     "Sisodia Rani garden": [
       { file: "jaipur/sisodia-5", alt: "The garden and its pavilion", by: "কুমুদ ঘোষ", license: "CC BY 4.0", page: "Sisodia_Rani_Bagh,_Jaipur,_Rajasthan_(DSCN4758).jpg" },
       { file: "jaipur/sisodia-1", alt: "The garden below the hills", by: "Slyronit", license: "CC BY-SA 4.0", page: "Sisodia_Rani_Palace_and_Garden_04.jpg" },
+    ],
+  },
+  shimla: {
+    "The Ridge & Christ Church": [
+      { file: "shimla/christ-0", alt: "Christ Church in the snow", by: "ShashankSharma2511", license: "CC BY 3.0", page: "Christ_Church,_Shimla.jpg" },
+      { file: "shimla/christ-3", alt: "Christ Church on a misty day", by: "Arpit Srivastava", license: "CC BY-SA 4.0", page: "Christ_Church_(Shimla)(434).jpg" },
+      { file: "shimla/ridge-4", alt: "The Ridge at sunset", by: "Virusism", license: "CC BY-SA 4.0", page: "The_Ridge_Shimla_6.jpg" },
+    ],
+    "Mall Road & Lakkar Bazaar": [
+      { file: "shimla/mall-1", alt: "Mall Road after fresh snow", by: "UnpetitproleX", license: "CC BY-SA 4.0", page: "Shimla_Mall.jpg" },
+      { file: "shimla/mall-0", alt: "A quiet stretch of Mall Road", by: "Slyronit", license: "CC BY-SA 4.0", page: "Mall_Road,_Shimla_2.jpg" },
+      { file: "shimla/mall-3", alt: "Shops on Mall Road in the evening", by: "Virusism", license: "CC BY-SA 4.0", page: "Mall_Road_Shimla_1.jpg" },
+    ],
+    "Sunset at Scandal Point": [
+      { file: "shimla/scandal-0", alt: "Scandal Point, where the Ridge begins", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "Ridge_-_Scandal_Point_-_Shimla_2014-05-07_1215.JPG" },
+      { file: "shimla/scandal-2", alt: "Scandal Point on a clear day", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "The_Scandal_Point_-_Shimla_2014-05-08_1580.JPG" },
+    ],
+    "Jakhoo temple by ropeway": [
+      { file: "shimla/jakhoo-0", alt: "The temple on Jakhoo Hill", by: "Minaxi choudhary", license: "CC BY-SA 3.0", page: "Jakhoo_temple,shimla.jpg" },
+    ],
+    "Kufri: pony ride to Mahasu Peak": [
+      { file: "shimla/kufri-6", alt: "A yak on the road to Kufri", by: "Rajudbg", license: "CC BY-SA 4.0", page: "Road_to_Kufri,_Shimla.jpg" },
+    ],
+    "Himalayan Nature Park": [
+      { file: "shimla/naturepark-1", alt: "A Himalayan brown bear", by: "Ganesh Mohan T", license: "CC BY-SA 4.0", page: "Himalayan_brown_bear_at_Kufri_Zoo_02.jpg" },
+      { file: "shimla/naturepark-3", alt: "A brown bear in its enclosure", by: "Ganesh Mohan T", license: "CC BY-SA 4.0", page: "Himalayan_brown_bear_at_Kufri_Zoo_04.jpg" },
+    ],
+    "Viceregal Lodge guided tour": [
+      { file: "shimla/viceregal-1", alt: "The lodge and its lawn", by: "Manisha jahi", license: "CC BY-SA 4.0", page: "Rashtrapati_Niwas_-_Shimla_-_IMG_20160816_145621_HDR-01.jpg" },
+      { file: "shimla/viceregal-7", alt: "The lodge in evening light", by: "ptwo", license: "CC BY 2.0", page: "Rashtrapati_Niwas,_Shimla,_former_Viceregal_Lodge,_built_1888.jpg" },
+      { file: "shimla/viceregal-4", alt: "The teak-panelled hall", by: "Siddharthpandey87", license: "CC BY-SA 4.0", page: "1_The_interiors_at_Viceregal_Lodge_(IIAS),_Shimla,_Himachal_Pradesh,_India.jpg" },
+    ],
+    "Annandale & Army Heritage Museum": [
+      { file: "shimla/annandale-6", alt: "The Army Heritage Museum", by: "Rishabh sharma007", license: "CC BY-SA 4.0", page: "Army_Heritage_Museum.jpg" },
+      { file: "shimla/annandale-1", alt: "The Annandale ground", by: "Shyamal", license: "CC BY-SA 3.0", page: "Annandale_Shimla1.jpg" },
+    ],
+    "Tara Devi temple": [
+      { file: "shimla/tara-0", alt: "The wooden temple", by: "Sapna Sony", license: "CC BY-SA 4.0", page: "Tara_Devi_Temple,_Shimla_District.jpg" },
+      { file: "shimla/tara-3", alt: "The carved roofs up close", by: "Pankajkukreti03", license: "CC BY-SA 4.0", page: "Tara_Devi_temple_Shimla.jpg" },
+      { file: "shimla/tara-2", alt: "The temple on its hill", by: "Geet Arts", license: "CC BY-SA 4.0", page: "Tara_Devi,_Temple.jpg" },
+    ],
+    "Mashobra & Naldehra": [
+      { file: "shimla/naldehra-2", alt: "Naldehra golf course", by: "Greenpenguin3459", license: "CC BY 4.0", page: "Naldehra_Golf_Course,_Shimla.jpg" },
+      { file: "shimla/mashobra-1", alt: "Terraced fields at Mashobra", by: "Supreet", license: "CC BY-SA 4.0", page: "Mashobra_1.jpg" },
+      { file: "shimla/naldehra-3", alt: "The woods at Naldehra", by: "Dinesh Valke", license: "CC BY-SA 2.0", page: "..._woods_at_Naldehra_(2558360967).jpg" },
+    ],
+    "Himachal State Museum": [
+      { file: "shimla/museum-4", alt: "The museum and its garden", by: "Anamika.004*21", license: "CC0", page: "Himachal_state_museum.jpg" },
+      { file: "shimla/museum-3", alt: "The museum from the lawn", by: "SpeakingArch", license: "CC BY-SA 4.0", page: "Himachal_State_Museum,_Shimla.jpg" },
+    ],
+    "Green Valley viewpoint": [
+      { file: "shimla/green-3", alt: "Forested hills, ridge after ridge", by: "Amandeep619316", license: "CC BY-SA 4.0", page: "Green_Valley1.jpg" },
+      { file: "shimla/green-0", alt: "The valley in the sun", by: "Neerajchan29", license: "CC BY-SA 4.0", page: "Green_Valley_(Shimla).jpg" },
+      { file: "shimla/green-5", alt: "The valley on a clear day", by: "Sarmistha samanta", license: "CC BY-SA 3.0", page: "Green_valley.jpg" },
+    ],
+    "Chail day trip": [
+      { file: "shimla/chail-6", alt: "Sunrise at Chail", by: "Sameer Kumar", license: "CC BY-SA 4.0", page: "Sunrsie_in_Chail,_Himachal_Pradesh.jpg" },
+      { file: "shimla/chail-8", alt: "The view from Kali Tibba temple", by: "Kavittaa", license: "CC BY-SA 4.0", page: "View_from_the_backside_of_Kali_Tibba_Temple,_Chail,_Himachal_Pradesh_2.jpg" },
+    ],
+  },
+  manali: {
+    "Hadimba Devi temple & Van Vihar": [
+      { file: "manali/hadimba-4", alt: "The temple among the deodars", by: "Shriniwas Deshmukh", license: "CC BY-SA 3.0", page: "Hadimba_Temple,_Manali.JPG" },
+      { file: "manali/hadimba-1", alt: "The temple in the morning", by: "Chennai Passangai", license: "CC BY-SA 4.0", page: "Hadimba_Devi_Temple_-Manali_-Himachal_Pradhesh_-GOPR1352.jpg" },
+    ],
+    "Old Manali cafés": [
+      { file: "manali/oldmanali-2", alt: "The bridge to Old Manali", by: "Michael Goodine", license: "CC BY 4.0", page: "Michael_Goodine,_Bridge_in_Old_Manali_DSC01270.jpg" },
+      { file: "manali/oldmanali-5", alt: "The river by Old Manali at dusk", by: "Nrr1729", license: "CC BY-SA 4.0", page: "Old_manali.jpg" },
+    ],
+    "Mall Road in the evening": [
+      { file: "manali/mall-2", alt: "Mall Road after rain", by: "Ivishalbhutani", license: "CC BY-SA 4.0", page: "Mall_Road,_Manali.jpg" },
+      { file: "manali/mall-4", alt: "Mall Road below the hills", by: "Ashish Gupta", license: "CC BY 2.0", page: "Manali_Mall_road_(17363588372).jpg" },
+    ],
+    "Paragliding or ropeway at Solang": [
+      { file: "manali/paraglide-7", alt: "A paraglider landing at Solang", by: "Madhumita Das", license: "CC BY-SA 4.0", page: "Paragliders_at_Solang_Valley,_Manali.jpg" },
+      { file: "manali/paraglide-1", alt: "Gliding low over Solang", by: "Anil1956", license: "Public domain", page: "Paragliding_in_Solang_valley.jpg" },
+      { file: "manali/paraglide-2", alt: "High above the valley", by: "Jayasree Sengupta", license: "CC BY-SA 4.0", page: "Paragliding_Solang_Valley_2014.jpg" },
+    ],
+    "Anjani Mahadev": [
+      { file: "manali/anjani-0", alt: "The gate on the Solang road", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "Signage_-_Anjani_Mahadev_Mandir_-_Solang_Valley_Road_-_Kullu_2014-05-10_2565.JPG" },
+      { file: "manali/anjani-1", alt: "The valley near the temple", by: "Trippysoul", license: "CC BY-SA 4.0", page: "Anjani_Mahadev_Kugti_Wildlife_Sanctuary,_Manali,_Kullu,_175131,_Himachal_Pradesh,_India_IMG_0263.jpg" },
+    ],
+    "Snow activities (in season)": [
+      { file: "manali/solang-0", alt: "Solang under snow", by: "Bleezebub", license: "CC BY-SA 4.0", page: "Solang_valley_under_snow,_2015.jpg" },
+      { file: "manali/solang-3", alt: "Solang in February", by: "Vikas Choudhary", license: "CC BY-SA 4.0", page: "Solang_Valley,_Manali.jpg" },
+      { file: "manali/paraglide-4", alt: "The snow slopes at Solang", by: "Astajyoti1", license: "CC BY-SA 4.0", page: "Paragliding_at_Solang_Pass.jpg" },
+    ],
+    "Drive through Atal Tunnel": [
+      { file: "manali/atal-0", alt: "The road at the tunnel", by: "Jagseer S Sidhu", license: "CC BY-SA 4.0", page: "Atal_Tunnel_01_(cropped).jpg" },
+      { file: "manali/atal-2", alt: "The tunnel's entrance", by: "Jagseer S Sidhu", license: "CC BY-SA 4.0", page: "Atal_Tunnel_02.jpg" },
+    ],
+    "Sissu waterfall & Chandra river": [
+      { file: "manali/sissu-0", alt: "Ghepan peak, seen from Sissu", by: "Avantikac98", license: "CC BY-SA 4.0", page: "Ghepan_Goh_Peak_visible_from_Plm_dhara_waterfall,_Sissu_(Lahaul).jpg" },
+      { file: "manali/sissu-1", alt: "Pea fields at Sissu", by: "Bleezebub", license: "CC BY-SA 4.0", page: "Farming_in_lahaul.jpg" },
+    ],
+    "Naggar Castle": [
+      { file: "manali/naggar-3", alt: "The castle's stone and timber front", by: "Schwiki", license: "CC BY-SA 4.0", page: "Naggar_Castle_Kullu_WLM22-4062.jpg" },
+      { file: "manali/naggar-1", alt: "The courtyard balconies", by: "Pratishkhedekar", license: "CC BY-SA 4.0", page: "Naggar_Castle_-_2.jpg" },
+      { file: "manali/naggar-5", alt: "The valley from the castle", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Naggar_Castle_and_around_vrtmrgmpksk_(98).jpg" },
+    ],
+    "Nicholas Roerich art gallery": [
+      { file: "manali/roerich-0", alt: "The gallery in the trees", by: "Debashritaiitmandi", license: "CC BY-SA 4.0", page: "Roerich_Art_Gallery_Naggar_DSC01335.jpg" },
+      { file: "manali/roerich-1", alt: "The Roerich family's old car", by: "Ashish Gupta", license: "CC BY 2.0", page: "Roerich_memorial_(16857750394).jpg" },
+    ],
+    "Kullu shawl outlets": [
+      { file: "manali/manu-5", alt: "Threads on a loom in Old Manali", by: "Igor Ovsyannykov", license: "CC0", page: "Unfinished_Business_(Unsplash).jpg" },
+      { file: "manali/manu-6", alt: "A weaver at work in Old Manali", by: "Igor Ovsyannykov", license: "CC0", page: "Factory_Worker_Making_Clothes_(Unsplash).jpg" },
+    ],
+    "Jogini waterfall walk": [
+      { file: "manali/jogini-3", alt: "The waterfall from the trail", by: "Jon Evans", license: "CC BY 4.0", page: "Jon_Evans,_Jogini_Waterfall_near_Manali.jpg" },
+      { file: "manali/jogini-7", alt: "Water over the boulders", by: "Aditya verma", license: "CC BY-SA 4.0", page: "Jogini_falls.jpg" },
+    ],
+    "Vashisht hot springs & temple": [
+      { file: "manali/vashisht-0", alt: "The carved wooden temple", by: "Sharvipul", license: "CC BY-SA 4.0", page: "Vashisht_temple_near_manali.jpg" },
+      { file: "manali/vashisht-1", alt: "The temple in the snow", by: "Guptaele", license: "CC BY-SA 4.0", page: "Kullu_manali_(101).JPG" },
+    ],
+    "Manu temple": [
+      { file: "manali/manu-0", alt: "The temple's wooden tower", by: "Birte Fritsch", license: "CC BY 4.0", page: "Birte_Fritsch,_Manu_Temple_in_Old_Manali_(45).jpg" },
+    ],
+    "River rafting near Kullu": [
+      { file: "manali/rafting-1", alt: "The Beas at the rafting point", by: "Dr.himshree", license: "CC BY-SA 4.0", page: "MANALIDIARIES1.jpg" },
+    ],
+  },
+  srinagar: {
+    "Shikara ride on Dal Lake": [
+      { file: "srinagar/shikara-0", alt: "A shikara among the lotus leaves", by: "Fulvio Spada", license: "CC BY-SA 2.0", page: "Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg" },
+      { file: "srinagar/shikara-7", alt: "A shikara on the open lake", by: "Jyoti Chiring", license: "CC0", page: "A_traditional_Kashmiri_shikara._Dal_Lake_in_Srinagar,_Jammu_and_Kashmir,_India.jpg" },
+      { file: "srinagar/shikara-3", alt: "Dal Lake below snowy hills", by: "Suhail Skindar Sofi", license: "CC BY-SA 4.0", page: "Dal_Lake_Hazratbal_Srinagar.jpg" },
+    ],
+    "Nishat & Shalimar gardens": [
+      { file: "srinagar/nishat-2", alt: "The terraces of Nishat Bagh", by: "McKay Savage", license: "CC BY 2.0", page: "India_-_Srinagar_-_023_-_Nishat_Bagh_Mughal_Gardens.jpg" },
+      { file: "srinagar/nishat-4", alt: "Fountains at Nishat Bagh", by: "Mike Prince", license: "CC BY 2.0", page: "Nishat_Bagh_(14362717638).jpg" },
+      { file: "srinagar/nishat-0", alt: "Nishat Bagh from above", by: "Nishkamrazdan", license: "CC BY-SA 4.0", page: "Nishat_Bagh.JPG" },
+    ],
+    "Shankaracharya Temple": [
+      { file: "srinagar/shankar-1", alt: "Srinagar, seen from the temple hill", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Shankaracharya_Temple,_Srinagar_and_views_around_-_vrvvkbjk2k23iph_(67).jpg" },
+      { file: "srinagar/shankar-7", alt: "The city and the hills beyond", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Shankaracharya_Temple,_Srinagar_and_views_around_-_vrvvkbjk2k23iph_(58).jpg" },
+    ],
+    "Gulmarg Gondola, phase 1": [
+      { file: "srinagar/gondola-1", alt: "A cabin above the meadows", by: "Vinayaraj", license: "CC BY-SA 3.0", page: "Gulmarg_-_Srinagar_views_106.JPG" },
+      { file: "srinagar/gondola-0", alt: "Snowy huts below the cable car", by: "Skywayman9", license: "CC BY-SA 3.0", page: "Gulmarg_Gondola,_Cable_Car.JPG" },
+      { file: "srinagar/gondola-5", alt: "The cable line through the pines", by: "Maheshkumarrathi", license: "CC BY-SA 4.0", page: "Gulmarg_Gondola_Seen108.jpg" },
+    ],
+    "Apharwat views": [
+      { file: "srinagar/apharwat-1", alt: "The snowy slopes of Apharwat", by: "Malikjavid", license: "CC BY-SA 4.0", page: "Apharwat_Peak_Gulmarg.jpg" },
+      { file: "srinagar/apharwat-2", alt: "Snow near Kongdori", by: "Malikjavid", license: "CC BY-SA 4.0", page: "Apharwat_Peak_Gulmarg_Kashmir.jpg" },
+      { file: "srinagar/apharwat-5", alt: "Apharwat in the green season", by: "Shabir Dar", license: "CC BY-SA 4.0", page: "Apharwat_Right_Wing.jpg" },
+    ],
+    "Meadow walk": [
+      { file: "srinagar/gulmarg-4", alt: "The temple on the Gulmarg meadow", by: "Tej2306", license: "CC BY-SA 4.0", page: "Devi_Temple,_Gulmarg,_Jammu_and_Kashmir.jpg" },
+      { file: "srinagar/gulmarg-3", alt: "The meadow under big clouds", by: "Tipofan", license: "CC BY-SA 4.0", page: "Meadows_of_Gulmarg.jpg" },
+    ],
+    "Betaab Valley": [
+      { file: "srinagar/betaab-1", alt: "The river through the valley", by: "Sauood07", license: "CC BY-SA 4.0", page: "Betaab_Valley_Pahalgam_Anantnag.jpg" },
+      { file: "srinagar/betaab-0", alt: "Lawns below the pines", by: "Nandanupadhyay", license: "CC BY-SA 3.0", page: "Betaab_Valley.jpg" },
+      { file: "srinagar/betaab-3", alt: "The valley's hills in snow", by: "Hums4r", license: "CC BY-SA 4.0", page: "Betaab_Valley_Pahalgam.jpg" },
+    ],
+    "Aru Valley": [
+      { file: "srinagar/aru-2", alt: "Snowy peaks above Aru", by: "Irfanaru", license: "CC BY-SA 3.0", page: "View_of_Aru_Village_enclosed_by_snow_clad_mountains_from_top_of_Birzamal.jpg" },
+      { file: "srinagar/aru-4", alt: "Aru village", by: "Nandanupadhyay", license: "CC BY-SA 3.0", page: "Aru_Valley,_Jammu_%26_Kashmir.jpg" },
+      { file: "srinagar/aru-7", alt: "Aru in winter", by: "Irfanaru", license: "CC0", page: "Aru_Valley_Kashmir.jpg" },
+    ],
+    "Lidder riverside": [
+      { file: "srinagar/lidder-4", alt: "The Lidder at Pahalgam", by: "Slyronit", license: "CC BY-SA 4.0", page: "Lidder_at_Pahalgam.jpg" },
+      { file: "srinagar/lidder-6", alt: "The river in full flow", by: "Akshey25", license: "CC BY 3.0", page: "Lidder_river_in_pahalgam.jpg" },
+      { file: "srinagar/lidder-0", alt: "The Pahalgam valley", by: "KennyOMG", license: "CC BY-SA 3.0", page: "Pahalgam_Valley.jpg" },
+    ],
+    "Jamia Masjid & old city": [
+      { file: "srinagar/jamia-0", alt: "The mosque from its garden", by: "Mike Prince", license: "CC BY 2.0", page: "Jama_Masjid,_Srinagar_(14363005587).jpg" },
+      { file: "srinagar/jamia-5", alt: "The hall of wooden pillars", by: "Indrajit Das", license: "CC BY-SA 3.0", page: "Jamia_Masjid_Srinagar_02.jpg" },
+      { file: "srinagar/jamia-4", alt: "The great arch", by: "Indrajit Das", license: "CC BY-SA 3.0", page: "Jamia_Masjid_Srinagar_06.jpg" },
+    ],
+    "Khanqah-e-Moula": [
+      { file: "srinagar/khanqah-1", alt: "The shrine by the Jhelum", by: "Indrajit Das", license: "CC BY-SA 3.0", page: "Khanqah-e-Moula_02.jpg" },
+      { file: "srinagar/khanqah-5", alt: "The shrine's carved wooden front", by: "Indrajit Das", license: "CC BY-SA 3.0", page: "Khanqah-e-Moula_Inside_View_03.jpg" },
+    ],
+    "Evening by the Jhelum": [
+      { file: "srinagar/jhelum-7", alt: "The Jhelum in evening light", by: "Dr. Basharat Alam Shah", license: "CC BY 3.0", page: "River_Jhelum.JPG" },
+      { file: "srinagar/jhelum-0", alt: "City lights on the river", by: "Niranjan Ramamurthy", license: "CC BY-SA 4.0", page: "Jhelum_River_at_night,_Srinagar.jpg" },
+    ],
+    "Sonamarg day trip": [
+      { file: "srinagar/sonamarg-1", alt: "Horses on the meadow", by: "Mike Prince", license: "CC BY 2.0", page: "Sonamarg_\"Meadow_of_Gold\"_(14592437483).jpg" },
+      { file: "srinagar/sonamarg-5", alt: "A stream below the snow", by: "Mohammad Iliyas khanday", license: "CC BY-SA 4.0", page: "Sonmarg_-_Paradise.jpg" },
+      { file: "srinagar/sonamarg-3", alt: "Sonamarg in October", by: "Tony Gladvin George", license: "CC BY 2.0", page: "Sonamarg,_Kashmir,_October_2007.jpg" },
+    ],
+    "Doodhpathri meadows": [
+      { file: "srinagar/doodh-0", alt: "A bench facing the meadow", by: "Ankur P", license: "CC BY-SA 2.0", page: "A_bench_with_scenic_view_Doodhpathri_southwest_Jammu_Kashmir_India.jpg" },
+      { file: "srinagar/doodh-2", alt: "Meadows below the snow line", by: "Ankur P", license: "CC BY-SA 2.0", page: "Doodhpathri_southwest_Jammu_Kashmir_India_(8).jpg" },
+      { file: "srinagar/doodh-5", alt: "The forests of Doodhpathri", by: "R-yn", license: "CC BY-SA 4.0", page: "Forests_of_Doodhpathri,Jammu_%26_Kashmir.jpg" },
+    ],
+    "Tulip Garden (Mar–Apr)": [
+      { file: "srinagar/tulip-8", alt: "Rows of red and yellow tulips", by: "JyotiPN", license: "CC BY-SA 4.0", page: "Indira_Gandhi_Memorial_Tulip_Garden,_Srinagar.jpg" },
+      { file: "srinagar/tulip-1", alt: "The long tulip beds", by: "Harvinder Chandigarh", license: "CC BY 4.0", page: "Tulip_Garden_,Srinagar_,India.jpg" },
+      { file: "srinagar/tulip-5", alt: "Tulips below the hills", by: "Aman Sachan", license: "CC BY-SA 4.0", page: "Tulip_Garden,_Srinagar,_J%26K.jpg" },
+    ],
+    "One night on a houseboat (share)": [
+      { file: "srinagar/houseboat-7", alt: "A houseboat on Dal Lake", by: "Slyronit", license: "CC BY-SA 4.0", page: "House_Boats_on_Dal_Lake,_Srinagar_6.jpg" },
+      { file: "srinagar/houseboat-2", alt: "Houseboats at twilight", by: "Nilesh Keshri", license: "CC BY-SA 4.0", page: "Houseboat_at_Dal_Lake,_Srinagar.jpg" },
+    ],
+    "Pari Mahal": [
+      { file: "srinagar/pari-8", alt: "The stone palace", by: "Tamjeed Ahmed", license: "CC BY-SA 4.0", page: "Pari_Mahal_in_Srinagar,_J%26K.jpg" },
+      { file: "srinagar/pari-4", alt: "The front, across the garden", by: "Tamjeed Ahmed", license: "CC BY-SA 4.0", page: "Pari_Mahal,_Srinagar,_Jammu_and_Kashmir.jpg" },
+      { file: "srinagar/pari-6", alt: "The garden and its arch", by: "Deepank Ranka", license: "CC BY-SA 4.0", page: "Pari_Mahal_Srinagar_J%26K_02.jpg" },
+    ],
+    "Dachigam National Park": [
+      { file: "srinagar/dachigam-4", alt: "Lower Dachigam, home of the hangul deer", by: "A. J. T. Johnsingh, WWF-India and NCF", license: "CC BY-SA 4.0", page: "A_view_of_Lower_Dachigam_where_most_of_the_hangul_get_confined_in_winter,_AJT_Johnsingh.jpg" },
+      { file: "srinagar/dachigam-1", alt: "A stream in the park", by: "Jyoti Chaurasia", license: "CC BY-SA 4.0", page: "Dachigam_National_Park-_Jammu_%26_Kashmir.jpg" },
+    ],
+  },
+  leh: {
+    "Shanti Stupa at sunset": [
+      { file: "leh/shanti-0", alt: "The stupa under dark clouds", by: "Yann Forget, Trougnouf", license: "CC BY-SA 4.0", page: "Shanti_Stupa,_Leh,_20180814.jpg" },
+      { file: "leh/shanti-5", alt: "The stupa on its hilltop", by: "ClickAR89", license: "CC BY-SA 4.0", page: "Shanti_Stupa_Ladakh.jpg" },
+      { file: "leh/shanti-6", alt: "Painted panels on the stupa", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Shanti_Stupa_(Ladakh).jpg" },
+    ],
+    "Leh market": [
+      { file: "leh/market-0", alt: "Dried apricots and nuts for sale", by: "Rajani Gairshail", license: "CC BY-SA 4.0", page: "Dried_Fruits_for_Sale_in_a_Market,_Leh,_Ladakh.jpg" },
+      { file: "leh/market-4", alt: "An alley in the market", by: "Ktoya", license: "CC BY-SA 3.0", page: "Ktoya,_Alley_in_Leh_Market,_Ladakh_11.jpg" },
+    ],
+    "Leh Palace": [
+      { file: "leh/palace-1", alt: "The palace above the old town", by: "Ingo Mehling", license: "CC BY-SA 3.0", page: "Leh_Palace_from_Central_Asian_Museum.jpg" },
+      { file: "leh/palace-3", alt: "The palace in the morning", by: "RPSkokie", license: "CC BY-SA 4.0", page: "Leh_Palace_Morning_View.jpg" },
+    ],
+    "Thiksey Monastery": [
+      { file: "leh/thiksey-3", alt: "The monastery on its hill", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Thiksey_Monastery,_Ladakh_01.jpg" },
+      { file: "leh/thiksey-4", alt: "The monastery from the road", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Thiksey_Monastery,_Ladakh_02.jpg" },
+      { file: "leh/thiksey-1", alt: "The Maitreya Buddha inside", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Thiksey_Monastery,_Ladakh_16.jpg" },
+    ],
+    "Hall of Fame museum": [
+      { file: "leh/hall-0", alt: "Guns at the museum entrance", by: "Chris Hunkeler", license: "CC BY-SA 2.0", page: "Hall_of_Fame_Entrance_(48979441198).jpg" },
+      { file: "leh/hall-1", alt: "The museum under a big sky", by: "Jagseer S Sidhu", license: "CC BY-SA 4.0", page: "Hall_of_Fame,_Leh_03.jpg" },
+    ],
+    "Khardung La pass": [
+      { file: "leh/khardung-0", alt: "The road near the pass", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Khardung_La_(mountain_pass),_Ladakh,_North_India.jpg" },
+      { file: "leh/khardung-8", alt: "Bare ridges at the pass", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Khardung_La_(pass),_Ladakh_Range,_North_India,_Himalaya.jpg" },
+      { file: "leh/khardung-4", alt: "The Indus valley from the pass", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Khardung_La_(pass),_Indus_Valley,_Ladakh,_North_India.jpg" },
+    ],
+    "Diskit Monastery": [
+      { file: "leh/diskit-0", alt: "The monastery on the mountainside", by: "Specialsharp87", license: "CC BY-SA 4.0", page: "Diskit_Monastery_JP.jpg" },
+      { file: "leh/diskit-3", alt: "The giant Maitreya Buddha", by: "Wingedtree", license: "CC BY-SA 4.0", page: "Maitreya_Buddha_-_Diskit_Monastery_-_Ladakh_India.jpg" },
+      { file: "leh/diskit-2", alt: "The monastery on its rock", by: "Hynek Moravec", license: "CC BY 2.5", page: "Diskit_gompa_nubra1.jpg" },
+    ],
+    "Double-humped camels at Hunder (shared taxi)": [
+      { file: "leh/hunder-0", alt: "Camels resting on the dunes", by: "Lianguanlun", license: "CC BY 4.0", page: "Bactrian_camels_at_Hunder_sand_dunes_Ladakh.jpg" },
+      { file: "leh/hunder-3", alt: "A camel ride at the dunes", by: "Saurabh-ganguli", license: "CC BY-SA 4.0", page: "Mackenna's_Gold.jpg" },
+      { file: "leh/hunder-1", alt: "The stream by the dunes", by: "Rupak Sarkar", license: "CC BY-SA 4.0", page: "Hunder,_Nubra_valley.jpg" },
+    ],
+    "Drive via Chang La": [
+      { file: "leh/chang-7", alt: "The marker at the top", by: "Siddharth Mallya", license: "CC BY-SA 4.0", page: "Chang_La.jpg" },
+      { file: "leh/chang-6", alt: "On the way up to the pass", by: "Jagseer S Sidhu", license: "CC BY-SA 4.0", page: "On_the_way_to_Chang_La_pass.jpg" },
+      { file: "leh/chang-8", alt: "Prayer flags in the snow", by: "SlartibErtfass der bertige", license: "CC BY-SA 3.0", page: "Chang_La_prayer_flag.jpg" },
+    ],
+    "Pangong Tso lakeside": [
+      { file: "leh/pangong-0", alt: "The lake and its bare hills", by: "KennyOMG", license: "CC BY-SA 4.0", page: "Pangong_Tso_2.jpg" },
+      { file: "leh/pangong-2", alt: "The deep blue of the lake", by: "Stanzin1945", license: "CC BY-SA 4.0", page: "Pangong_Tso_in_eastern_Ladakh(Changthang).jpg" },
+      { file: "leh/pangong-3", alt: "Late afternoon by the water", by: "Fulvio Spada", license: "CC BY-SA 2.0", page: "Late_afternoon_at_the_Pangong_Tso_(10035239163).jpg" },
+    ],
+    "Magnetic Hill": [
+      { file: "leh/magnetic-1", alt: "The road at Magnetic Hill", by: "AKS.9955", license: "CC BY-SA 4.0", page: "Magnetic_Hill,_Leh.jpg" },
+      { file: "leh/magnetic-8", alt: "The sign that tells you where to park", by: "Ashwin Kumar", license: "CC BY-SA 2.0", page: "Magnetic_Hill_(27988784174).jpg" },
+    ],
+    "Gurudwara Pathar Sahib": [
+      { file: "leh/pathar-4", alt: "The gurudwara's gate", by: "Goutam1962", license: "CC BY-SA 4.0", page: "Pathar_sahib_Gurudwara_1.jpg" },
+      { file: "leh/pathar-1", alt: "A painted door at the gurudwara", by: "Goutam1962", license: "CC BY-SA 4.0", page: "Pathar_sahib_Gurudwara_2.jpg" },
+    ],
+    "Hemis Monastery": [
+      { file: "leh/hemis-0", alt: "The monastery courtyard", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Hemis_Monastery_02.jpg" },
+      { file: "leh/hemis-3", alt: "Painted galleries on the courtyard", by: "Prof Ranga Sai", license: "CC BY-SA 4.0", page: "Hemis_Monastery_courtyard.jpg" },
+      { file: "leh/hemis-8", alt: "The monastery in its valley", by: "Stanzin1945", license: "CC BY-SA 4.0", page: "17th_century_Hemis_Monastery_in_Ladakh.jpg" },
+    ],
+    "Indus–Zanskar confluence at Sangam": [
+      { file: "leh/sangam-3", alt: "Where the two rivers meet", by: "Sundeep bhardwaj", license: "CC BY 3.0", page: "13-10-08_217_CONFLUENCE_OF_INDUS_RIVER_N.jpg" },
+      { file: "leh/sangam-4", alt: "The meeting point from the road", by: "Narender9", license: "CC BY-SA 4.0", page: "Confluence_of_Zansakr_and_Indus_River.jpg" },
+      { file: "leh/sangam-1", alt: "The Indus on the left, the Zanskar on the right", by: "Didini Tochhawng", license: "CC BY-SA 4.0", page: "Confluence_of_the_Indus_and_Zanskar_rivers_at_Nimmu_valley,_Ladakh,_J%26K.jpg" },
+    ],
+    "Rafting at Sangam": [
+      { file: "leh/rafting-0", alt: "A raft near the confluence", by: "CA ANAND V KAKU", license: "CC BY-SA 4.0", page: "Zanskar_Indus_Confluence_Rafting.jpg" },
+      { file: "leh/rafting-1", alt: "The rafting point from above", by: "Drdeepakkochar77", license: "CC BY-SA 4.0", page: "Rafting_point_at_confluence_of_indus_%26_zanskar_river.jpg" },
+    ],
+    "Stok Palace museum": [
+      { file: "leh/stok-0", alt: "The palace on its hill", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Stok_Palace_01.jpg" },
+      { file: "leh/stok-8", alt: "Last light on the hills behind Stok", by: "Deepank Ranka", license: "CC BY-SA 4.0", page: "Stok_Palace,_Ladakh_06.jpg" },
+      { file: "leh/stok-6", alt: "The palace on a cloudy day", by: "Deepank Ranka", license: "CC BY-SA 4.0", page: "Stok_Palace,_Ladakh_03.jpg" },
+    ],
+  },
+  munnar: {
+    "Tea Museum (KDHP)": [
+      { file: "munnar/teamuseum-1", alt: "Machines in the model tea factory", by: "Ingo Mehling", license: "CC BY-SA 4.0", page: "Munnar_Tea_Museum_-_Model_Tea_Factory_-_4.jpg" },
+      { file: "munnar/teamuseum-3", alt: "An old tea machine", by: "Ingo Mehling", license: "CC BY-SA 4.0", page: "Munnar_Tea_Museum_-_Model_Tea_Factory_-_1.jpg" },
+      { file: "munnar/teamuseum-4", alt: "The museum building", by: "Jean-Pierre Dalbéra", license: "CC BY 2.0", page: "Le_musée_du_thé_(Munnar,_Inde)_(13694719014).jpg" },
+    ],
+    "Walk through the tea estates": [
+      { file: "munnar/tea-0", alt: "Rows of tea bushes", by: "Nikolas Becker", license: "CC BY-SA 3.0", page: "Tea_Estate_Munnar.jpg" },
+      { file: "munnar/top-3", alt: "Tea gardens on the Top Station road", by: "Rainer Halama", license: "CC BY-SA 4.0", page: "Munnar_-_Top_Station_Highway-WUS07293.jpg" },
+    ],
+    "Mattupetty Dam & Echo Point": [
+      { file: "munnar/mattupetty-0", alt: "The lake behind the dam", by: "കാക്കര", license: "CC BY-SA 3.0", page: "Mattupetty_Dam_-_മാട്ടുപ്പെട്ടി_അണക്കെട്ട്_-6.jpg" },
+      { file: "munnar/mattupetty-4", alt: "Mattupetty Dam", by: "Rameshng", license: "CC BY-SA 3.0", page: "Mattupetty_Dam_Area_6144.jpg" },
+      { file: "munnar/echo-5", alt: "The water at Echo Point", by: "Ruben Joseph", license: "CC BY-SA 3.0", page: "Echo_Point_in_Munnar.jpg" },
+    ],
+    "Eravikulam National Park (Nilgiri tahr)": [
+      { file: "munnar/tahr-4", alt: "A Nilgiri tahr", by: "Vd89", license: "CC BY-SA 4.0", page: "Nilgiri_Tahr_Eravikulam_1.jpg" },
+      { file: "munnar/tahr-8", alt: "A tahr on the green slopes", by: "Asheen Anoop", license: "CC BY-SA 4.0", page: "Nilgiri_Tahr_Eravikulam_National_Park.jpg" },
+      { file: "munnar/eravikulam-0", alt: "Tea and hills by the park", by: "Rainer Halama", license: "CC BY-SA 4.0", page: "Eravikulam_National_Park-WUS07189.jpg" },
+    ],
+    "Top Station viewpoint": [
+      { file: "munnar/top-6", alt: "Hills from the viewpoint", by: "THANKACHAN NELLIKKUNNEL", license: "CC BY-SA 4.0", page: "TOP_STATION-MUNNAR.jpg" },
+      { file: "munnar/top-8", alt: "Clouds over the valley", by: "Solom09", license: "CC BY-SA 3.0", page: "Top_Station,_Munnar_2010.jpg" },
+      { file: "munnar/top-5", alt: "A path along the ridge", by: "BinoBose", license: "CC BY-SA 4.0", page: "Munnar_Top_Station.jpg" },
+    ],
+    "Kundala Lake": [
+      { file: "munnar/kundala-0", alt: "The lake on a clear day", by: "Ashwin Kumar", license: "CC BY-SA 2.0", page: "Kundala_Lake_(23989612990).jpg" },
+      { file: "munnar/kundala-1", alt: "The lake at sunset", by: "Cegramprasad", license: "CC BY-SA 4.0", page: "Kundala_Lake_-_Ramprasad_T.jpg" },
+      { file: "munnar/kundala-5", alt: "The lake through the trees", by: "Mousumipriya", license: "CC BY-SA 4.0", page: "Lakeview_in_God's_Own_Country2.jpg" },
+    ],
+    "Attukad waterfalls": [
+      { file: "munnar/attukad-1", alt: "The falls in full flow", by: "Hari K Patibanda", license: "CC BY 2.0", page: "Attukadu_Waterfalls_(28145870673).jpg" },
+      { file: "munnar/attukad-0", alt: "The falls across the valley", by: "Amal94nath", license: "CC BY-SA 4.0", page: "Attukad_Waterfalls1.jpg" },
+    ],
+    "Spice plantation tour": [
+      { file: "munnar/spice-4", alt: "White blossom at a spice garden", by: "Rainer Halama", license: "CC BY-SA 4.0", page: "Green_Park_Spices_plantation-WUS07389.jpg" },
+      { file: "munnar/spice-2", alt: "A red chilli on the plant", by: "Rainer Halama", license: "CC BY-SA 4.0", page: "Green_Park_Spices_plantation-WUS07410.jpg" },
+      { file: "munnar/spice-8", alt: "Fruit on the vine", by: "Rainer Halama", license: "CC BY-SA 4.0", page: "Green_Park_Spices_plantation-WUS07390.jpg" },
+    ],
+    "Kathakali or Kalaripayattu show": [
+      { file: "munnar/kathakali-4", alt: "Kathakali dancers in costume", by: "JP Vets", license: "CC BY-SA 4.0", page: "Kathakali_dance_02.jpg" },
+      { file: "munnar/kathakali-5", alt: "A scene from a Kathakali play", by: "JP Vets", license: "CC BY-SA 4.0", page: "Kathakali_dance_01.jpg" },
+      { file: "munnar/kalari-8", alt: "Kalaripayattu fighters in Munnar", by: "Rajib.hyderabad", license: "CC BY-SA 4.0", page: "Kalaripayattu_DSC_1046.jpg" },
+    ],
+    "Lakkam waterfalls": [
+      { file: "munnar/lakkam-4", alt: "The rocky stream", by: "SijiR", license: "CC BY-SA 4.0", page: "Lakkam_Waterfalls_IMG20260627113059.jpg" },
+      { file: "munnar/lakkam-0", alt: "Boulders at Lakkam", by: "Ranjithsiji", license: "CC BY 4.0", page: "Lakkam_Waterfalls_IMG_20260627_112743225.jpg" },
+    ],
+    "Rose gardens": [
+      { file: "munnar/rose-0", alt: "Flower beds in the garden", by: "Harvinder Chandigarh", license: "CC BY-SA 4.0", page: "Flower_garden_Munnar_02.jpg" },
+      { file: "munnar/rose-7", alt: "Hanging baskets in bloom", by: "IM3847", license: "CC BY-SA 4.0", page: "Flora_at_Munnar_Rose_Gardens_11.jpg" },
+      { file: "munnar/rose-3", alt: "A rose in the garden", by: "Soumendra Kumar Sahoo", license: "CC BY-SA 4.0", page: "A_flower_in_the_Rose_garden_in_Munnar_02.jpg" },
+    ],
+    "Anayirangal Dam boating": [
+      { file: "munnar/anayirangal-1", alt: "The lake below the tea hills", by: "Arun K.S", license: "CC0", page: "Anayirankal_Dam_Reservoir.jpg" },
+      { file: "munnar/anayirangal-2", alt: "The lake under the clouds", by: "Eldho T Jai", license: "CC BY-SA 4.0", page: "Anayirangal.jpg" },
+    ],
+    "Kolukkumalai sunrise jeep trip": [
+      { file: "munnar/kolukku-0", alt: "Sunrise beside the rocky peak", by: "Musheer1999", license: "CC BY-SA 4.0", page: "Sunrise_over_the_peak_at_Kolukkumalai,_Kerala.jpg" },
+      { file: "munnar/kolukku-4", alt: "The sun coming up", by: "Yahya", license: "CC BY-SA 4.0", page: "Kolukkumalai_sunrise_view_point_55.jpg" },
+      { file: "munnar/kolukku-1", alt: "The sky just before sunrise", by: "Jan J George", license: "CC BY-SA 4.0", page: "The_Stary_Sunrise_View_from_Kolukkumalai,_Munnar.jpg" },
+    ],
+    "Marayoor sandalwood forest & dolmens": [
+      { file: "munnar/marayoor-4", alt: "An ancient dolmen on the rock", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Dolmen,_Marayoor_ksrtmun2k24_(65).jpg" },
+      { file: "munnar/marayoor-1", alt: "A dolmen and its visitors", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Dolmen,_Marayoor_ksrtmun2k24_(58).jpg" },
+    ],
+  },
+  udaipur: {
+    "City Palace museum": [
+      { file: "udaipur/city-0", alt: "Balconies of the palace", by: "Hirumon", license: "CC BY 3.0", page: "City_Palace_Udaipur_Rajasthan_India.JPG" },
+      { file: "udaipur/city-1", alt: "The palace along Lake Pichola", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191207_City_Palace,_Udaipur_1701_7325.jpg" },
+      { file: "udaipur/city-3", alt: "The palace from the water", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191207_City_Palace,_Udaipur,_1422_7187.jpg" },
+    ],
+    "Boat ride on Lake Pichola": [
+      { file: "udaipur/pichola-4", alt: "A boat below the City Palace", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "Lake_Pichola,_Udaipur,_20191207_1353_7136.jpg" },
+      { file: "udaipur/pichola-2", alt: "The old houses on the shore", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191207_Lake_Pichola,_Udaipur,_1531_7276.jpg" },
+      { file: "udaipur/pichola-1", alt: "A tour boat on the lake", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191207_Łódź_turystyczna_na_Jeziorze_Pichola_1406_7139.jpg" },
+    ],
+    "Sunset at Ambrai Ghat": [
+      { file: "udaipur/ambrai-3", alt: "The City Palace across the water", by: "Meenal2107", license: "CC BY-SA 3.0", page: "City_of_lakes.jpeg" },
+      { file: "udaipur/ambrai-0", alt: "Moonlight over the palace", by: "Imsourabh1996", license: "CC BY-SA 4.0", page: "Ambrai_Ghat_Night_Life.jpg" },
+    ],
+    "Jagdish Temple & old-city lanes": [
+      { file: "udaipur/jagdish-4", alt: "The temple's carved tower", by: "Jmadhu", license: "CC BY-SA 4.0", page: "JagdishTemple-Udaipur-Rajasthan_JM34.jpg" },
+      { file: "udaipur/jagdish-7", alt: "Stone elephants on the wall", by: "Daniel VILLAFRUELA", license: "CC BY-SA 3.0", page: "Udaipur-Jagdish_Temple-16-Faced_elephants-20131013.jpg" },
+      { file: "udaipur/jagdish-1", alt: "Carved figures on the wall", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191207_Jagdish_Temple,_Udaipur,_0608_7004.jpg" },
+    ],
+    "Saheliyon ki Bari": [
+      { file: "udaipur/saheli-6", alt: "The fountain pool", by: "Hellohappy", license: "CC BY-SA 4.0", page: "Saheliyon_ki_bari_(25173).jpg" },
+      { file: "udaipur/saheli-0", alt: "A marble pavilion in the pool", by: "Kshitiz Sikka", license: "CC BY-SA 4.0", page: "Saheliyon-ki-Bari_(Udaipur).jpg" },
+      { file: "udaipur/saheli-7", alt: "The lotus pool and stone elephant", by: "Hellohappy", license: "CC BY-SA 4.0", page: "Saheliyon_ki_bari_(96963).jpg" },
+    ],
+    "Bagore ki Haveli dance show": [
+      { file: "udaipur/bagore-1", alt: "The haveli's courtyard", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191207_Bagore_Ki_Haveli,_Udaipur,_0647_7056.jpg" },
+      { file: "udaipur/bagore-4", alt: "The front of the haveli", by: "Pallav.journo", license: "CC BY-SA 4.0", page: "Udaipur_Bagore_ki_Haveli_Front_View.jpg" },
+      { file: "udaipur/bagore-7", alt: "An old painted wall", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "Fresco,_Bagore_Ki_Haveli,_Udaipur,_20191207_0651_7067.jpg" },
+    ],
+    "Fateh Sagar lake promenade": [
+      { file: "udaipur/fateh-2", alt: "The lake and the hills", by: "Hellohappy", license: "CC BY-SA 4.0", page: "Fateh_Sagar_Lake_(38623).jpg" },
+      { file: "udaipur/fateh-8", alt: "A pavilion on the lake", by: "LIPIKA1704", license: "CC BY 3.0", page: "Fateh_Sagar_Lake,_Udaipur,_Rajasthan.jpg" },
+      { file: "udaipur/fateh-5", alt: "Evening sun on the water", by: "Im pyadav", license: "CC BY-SA 4.0", page: "Fateh_Sagar_Lake_Udaipur.jpg" },
+    ],
+    "Sajjangarh (Monsoon Palace) at sunset": [
+      { file: "udaipur/sajjan-6", alt: "The palace at dusk", by: "UnpetitproleX", license: "CC BY-SA 4.0", page: "Sajjangarh_Monsoon_Palace_at_dusk,_Udaipur,_Rajasthan,_India.jpg" },
+      { file: "udaipur/sajjan-7", alt: "The palace on its green hill", by: "Roshan Kumar (Photomylife)", license: "CC BY-SA 4.0", page: "Monsoon_Palace_(cropped).jpg" },
+      { file: "udaipur/sajjan-8", alt: "The palace up close", by: "Abhay Sharma754", license: "CC BY-SA 4.0", page: "Sajjangarh_palace.jpg" },
+    ],
+    "Rooftop dinner by the lake": [
+      { file: "udaipur/rooftop-5", alt: "The City Palace lit up", by: "Ssteaj", license: "CC BY-SA 4.0", page: "City_Palace,_Udaipur,_Rajasthan_india.jpg" },
+      { file: "udaipur/rooftop-7", alt: "Palace lights on the lake", by: "Arnav khorana", license: "CC BY-SA 3.0", page: "CityPalaceUdaipur.jpg" },
+      { file: "udaipur/rooftop-0", alt: "The palace at night", by: "Ashwin Geet Dsa", license: "CC BY-SA 4.0", page: "Udaipur_City_Palace_at_Night.jpg" },
+    ],
+    "Shilpgram crafts village": [
+      { file: "udaipur/shilp-0", alt: "A traditional hut in the village", by: "KHC Khushtar Heritage", license: "CC BY 4.0", page: "Shilpgram,_Udaipur_05.jpg" },
+      { file: "udaipur/shilp-5", alt: "Mandana art on a red wall", by: "Chinmayisk", license: "CC BY-SA 4.0", page: "Mandana_art_work_at_shilpgram.JPG" },
+      { file: "udaipur/shilp-6", alt: "A painted Mandana circle", by: "Chinmayisk", license: "CC BY-SA 4.0", page: "Mandana_art_work_at_shilpgram_,_udaipur.JPG" },
+    ],
+    "Vintage car museum": [
+      { file: "udaipur/vintage-1", alt: "A Rolls-Royce 20hp", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "Rolls_Royce_20hp,_Vintage_Collection_of_Classic_Cars_Museum,_Udaipur,_20191208_0959_7512.jpg" },
+      { file: "udaipur/vintage-0", alt: "An MG TC", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "MG_TC,_Vintage_Collection_of_Classic_Cars_Museum,_Udaipur,_20191208_0953_7496.jpg" },
+      { file: "udaipur/vintage-5", alt: "A Cadillac", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "Cadillac_39-61,_Vintage_Collection_of_Classic_Cars_Museum,_Udaipur,_20191208_1000_7516.jpg" },
+    ],
+    "Karni Mata ropeway": [
+      { file: "udaipur/karni-0", alt: "A ropeway cabin", by: "Gannu03", license: "CC BY-SA 4.0", page: "Karni_Mata_Ropeway_Udaipur_(1).jpg" },
+      { file: "udaipur/karni-1", alt: "Cabins passing on the line", by: "Gannu03", license: "CC BY-SA 4.0", page: "Karni_Mata_Ropeway_Udaipur_(2).jpg" },
+    ],
+    "Eklingji & Nagda temples": [
+      { file: "udaipur/ekling-0", alt: "The Eklingji temples from above", by: "Karora23", license: "CC BY-SA 4.0", page: "EklingJi_Temple.jpg" },
+      { file: "udaipur/ekling-2", alt: "The Sas Bahu temples at Nagda", by: "Dennis G. Jarvis", license: "CC BY-SA 2.0", page: "India-7386_-_Sas_Bahu_Temple_-_Flickr_-_archer10_(Dennis).jpg" },
+      { file: "udaipur/ekling-6", alt: "A carved temple at Nagda", by: "Dennis G. Jarvis", license: "CC BY-SA 2.0", page: "India-7381_-_Flickr_-_archer10_(Dennis).jpg" },
+    ],
+    "Kumbhalgarh Fort day trip": [
+      { file: "udaipur/kumbhal-1", alt: "The fort's main gate", by: "Kunche lakshmikumar", license: "CC BY-SA 4.0", page: "Kumbhalgarh-fort-udaipur-DSC0166-2.jpg" },
+      { file: "udaipur/kumbhal-4", alt: "The palace above the walls", by: "Harsh.barala", license: "CC BY-SA 3.0", page: "Kumbhalgarh_fort_overview.jpg" },
+      { file: "udaipur/kumbhal-7", alt: "The fort on its hill", by: "Pps pps", license: "CC BY-SA 4.0", page: "Kumbhalgarh_Fort_View.jpg" },
+    ],
+    "Puppet show at Lok Kala Mandal": [
+      { file: "udaipur/puppet-1", alt: "The Lok Kala Mandal building", by: "TNSE NEETHI VPM", license: "CC BY-SA 4.0", page: "பாரதிய_லோக்_கலா_மண்டல்_bharathiya_lok_kala_mandal_udaipur_rajasthan.jpg" },
+      { file: "udaipur/puppet-3", alt: "An old folk instrument in the museum", by: "Deepank Ranka", license: "CC BY 3.0", page: "Jantar_Instrument.jpg" },
+    ],
+  },
+  rishikesh: {
+    "Walk across Ram Jhula & Laxman Jhula": [
+      { file: "rishikesh/laxman-8", alt: "Laxman Jhula over the Ganga", by: "McKay Savage", license: "CC BY 2.0", page: "Rishikesh,_Lakshman_Jhula.jpg" },
+      { file: "rishikesh/laxman-6", alt: "The bridge from the bank", by: "Akhilpandey9796", license: "CC BY-SA 3.0", page: "Laxman_jhula.JPG" },
+      { file: "rishikesh/ram-0", alt: "Ram Jhula from above", by: "Paradise Chronicle", license: "CC BY-SA 4.0", page: "Ram_Jhula_footbridge_-_Rishikesh.jpg" },
+    ],
+    "Beatles Ashram": [
+      { file: "rishikesh/beatles-0", alt: "Painted meditation domes", by: "Chris Dyer Peru", license: "CC BY-SA 4.0", page: "I_am_the_Eggman,_Beatles_Ashram,_Rishikesh,_India.jpg" },
+      { file: "rishikesh/beatles-6", alt: "A stone meditation hut", by: "SnehaShrivastava", license: "CC BY-SA 4.0", page: "A_cave_at_Beatles_Ashram_at_Rishikesh.jpg" },
+      { file: "rishikesh/beatles-2", alt: "An old ashram building", by: "Athulvis", license: "CC BY-SA 4.0", page: "Beatles_Ashram_01.jpg" },
+    ],
+    "Ganga Aarti at Parmarth Niketan / Triveni Ghat": [
+      { file: "rishikesh/triveni-8", alt: "Aarti at Triveni Ghat", by: "ArmouredCyborg", license: "CC BY-SA 4.0", page: "Aarti_at_Triveni_Ghat_Rishikesh.jpg" },
+      { file: "rishikesh/triveni-0", alt: "Priests at the Triveni Ghat aarti", by: "Bhuvi Uniyal", license: "CC BY-SA 4.0", page: "Ganga_Arti_At_Triveni_Ghat_In_Rishikesh.jpg" },
+      { file: "rishikesh/parmarth-4", alt: "The gate at Parmarth Niketan", by: "आशीष_भटनागर", license: "CC BY-SA 3.0", page: "Ganga_Aarti,_Rishikesh_2.jpg" },
+    ],
+    "Rafting on the 16 km Shivpuri stretch": [
+      { file: "rishikesh/rafting-5", alt: "Rafting on the Ganga", by: "Amna Maurya", license: "CC BY-SA 4.0", page: "Rafting_in_Rishikesh.jpg" },
+      { file: "rishikesh/rafting-7", alt: "A rafting camp on the bank", by: "Vvnataraj", license: "CC BY-SA 3.0", page: "A_rafting_camp_on_the_banks_of_Ganga.JPG" },
+    ],
+    "Evening by the ghats": [
+      { file: "rishikesh/ram-5", alt: "Sunset near Ram Jhula", by: "Goutam1962", license: "CC BY-SA 4.0", page: "Devotees_and_Tourist_Enjoying_the_Sunset_at_Rishikesh_Ram_jhula_05.jpg" },
+      { file: "rishikesh/triveni-7", alt: "Triveni Ghat on a cloudy evening", by: "AverageGuyPU", license: "CC BY-SA 4.0", page: "Triveni_Ghat_Rishikesh_Side_View.jpg" },
+      { file: "rishikesh/tapovan-1", alt: "The ghat at Tapovan", by: "Roliwrites", license: "CC0", page: "Tapovan_ghat,_covering_Tryambakeshwar_Temple.jpg" },
+    ],
+    "Sunrise at Kunjapuri temple": [
+      { file: "rishikesh/kunja-0", alt: "The sun beside the temple", by: "Travel & Shit", license: "CC BY-SA 2.0", page: "Kunjapuri_Temple,_Rishikesh,_Uttarakhand,_India_(15110748073).jpg" },
+    ],
+    "Optional: Har Ki Pauri aarti in Haridwar": [
+      { file: "rishikesh/harki-0", alt: "Evening aarti at Har Ki Pauri", by: "Ramesh Lalwani", license: "CC BY 2.0", page: "Aarti_at_Har_ki_Pauri_on_Explore.jpg" },
+      { file: "rishikesh/harki-1", alt: "Har Ki Pauri by day", by: "आशीष_भटनागर", license: "CC BY-SA 3.0", page: "Har_ki_Pauri,_Haridwar_2.jpg" },
+      { file: "rishikesh/harki-5", alt: "Temples along the ghat", by: "आशीष_भटनागर", license: "CC BY-SA 3.0", page: "Har_ki_Pauri,_Haridwar_3.jpg" },
+    ],
+    "Tera Manzil temple": [
+      { file: "rishikesh/tera-0", alt: "The many floors of Tera Manzil", by: "VikramSingh Valera", license: "CC BY-SA 4.0", page: "13_Manzil_Temple_Rishikesh_2021.jpg" },
+      { file: "rishikesh/laxman-4", alt: "The temple from Laxman Jhula", by: "आशीष_भटनागर", license: "CC BY-SA 3.0", page: "Ganga_ghats,_Laxman_jhula,_Rishikesh_2.jpg" },
+    ],
+  },
+  varanasi: {
+    "Sunrise boat ride on the Ganga": [
+      { file: "varanasi/boat-0", alt: "Boats waiting at sunrise", by: "Schwiki", license: "CC BY-SA 4.0", page: "Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg" },
+      { file: "varanasi/boat-4", alt: "A boat below the rising sun", by: "Jay.Jarosz", license: "CC BY-SA 4.0", page: "Varanasi_Sunrise.jpg" },
+      { file: "varanasi/boat-1", alt: "A rowing boat at dawn", by: "hyougushi", license: "CC BY-SA 2.0", page: "Sunrise_boat_ride_on_the_Ganges,_Varanasi.jpg" },
+    ],
+    "Walk from Assi to Dashashwamedh Ghat": [
+      { file: "varanasi/ghats-0", alt: "Munshi Ghat from the river", by: "Marcin Białek", license: "CC BY-SA 3.0", page: "Varanasi_Munshi_Ghat3.jpg" },
+      { file: "varanasi/ghats-2", alt: "Prabhu Ghat from the river", by: "Marcin Białek", license: "CC BY-SA 3.0", page: "Varanasi_2010_ghats3.jpg" },
+      { file: "varanasi/dasa-3", alt: "Boats at Dashashwamedh Ghat", by: "Prashant Kharote", license: "CC BY 4.0", page: "Dashashwamedh_Ghat_in_Varanasi,_Uttar_Pradesh.jpg" },
+    ],
+    "Evening Ganga aarti": [
+      { file: "varanasi/aarti-0", alt: "The aarti in full swing", by: "Vimalinarc", license: "CC BY-SA 4.0", page: "Ganga_Aarti_at_Varanasi_in_the_evening.jpg" },
+      { file: "varanasi/aarti-6", alt: "Evening aarti at Assi Ghat", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Evening_Ganga_Aarti_Assi_Ghat,_Varanasi_5.jpg" },
+    ],
+    "Kashi Vishwanath temple": [
+      { file: "varanasi/vishwanath-3", alt: "The temple's big gate", by: "Gannu03", license: "CC BY-SA 4.0", page: "Shri_Kashi_Vishwanath_Temple_6.jpg" },
+    ],
+    "Food walk: kachori, lassi, banarasi paan": [
+      { file: "varanasi/lassi-0", alt: "Lassi in a clay cup", by: "Patrick Barry", license: "CC BY-SA 2.0", page: "Lassi_in_Varanasi.jpg" },
+      { file: "varanasi/lassi-2", alt: "A fruit lassi at Blue Lassi", by: "Adam Jones", license: "CC BY-SA 2.0", page: "World's_Best_Lassi_-_Blue_Lassi_-_Old_City_-_Varanasi_-_Uttar_Pradesh_-_India_(12498958194).jpg" },
+    ],
+    "Dhamek Stupa": [
+      { file: "varanasi/dhamek-0", alt: "The great brick stupa", by: "Preeti Prajapati", license: "CC BY-SA 4.0", page: "14._Dhamek_Stupa,_Sarnath.jpg" },
+      { file: "varanasi/dhamek-5", alt: "Monastery ruins around the stupa", by: "R. M. Calamar", license: "CC BY 2.0", page: "Monastery_around_Dhamek_stupa,_Sarnath.jpg" },
+      { file: "varanasi/dhamek-4", alt: "The stupa up close", by: "Ritzzz1234", license: "CC BY-SA 4.0", page: "Dhamek_Stupa_Sarnath1234.jpg" },
+    ],
+    "Sarnath Museum": [
+      { file: "varanasi/sarnathm-0", alt: "The museum and its garden", by: "सत्यम् मिश्र", license: "CC BY-SA 4.0", page: "Sarnath_Museum_Front.jpg" },
+      { file: "varanasi/sarnathm-5", alt: "The museum entrance", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Sarnath_Museum_1.jpg" },
+    ],
+    "Ramnagar Fort on the way back": [
+      { file: "varanasi/ramnagar-0", alt: "The fort from the river", by: "Paramanu Sarkar", license: "CC BY-SA 4.0", page: "Ramnagar_Fort,_Ramnagar,_Varanasi,_Uttar_Pradesh_05.jpg" },
+      { file: "varanasi/ramnagar-2", alt: "The main gate", by: "Sujay25", license: "CC BY-SA 4.0", page: "Main_Entrance_of_Ramnagar_Fort,_Varanasi.jpg" },
+      { file: "varanasi/ramnagar-6", alt: "Inside the fort", by: "Sidhiwasi", license: "CC BY-SA 4.0", page: "Entrance_area_of_Ramnagar_Fort.jpg" },
+    ],
+    "BHU & New Vishwanath temple": [
+      { file: "varanasi/bhu-0", alt: "New Vishwanath temple", by: "Hiroki Ogawa", license: "CC BY 3.0", page: "Vishwanath_Temple_Banaras_Hindu_University_Varanasi_India_-_panoramio.jpg" },
+      { file: "varanasi/bhu-3", alt: "The temple inside the campus", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "New_Vishwanath_Temple_inside_Banaras_Hindu_University,_Varanasi_-_IRCTC_2017_(44).jpg" },
+      { file: "varanasi/bhug-0", alt: "The university's main gate", by: "Kuber Patel, Rosehub", license: "CC BY-SA 4.0", page: "BHU_Main_Gate,_Banaras_Hindu_University.jpg" },
+    ],
+    "Sankat Mochan temple": [
+      { file: "varanasi/sankat-2", alt: "The temple from outside", by: "Abhi9211", license: "Public domain", page: "Sankat_mochan_temple_lmp_2.jpg" },
+      { file: "varanasi/sankat-0", alt: "The temple's entrance", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Sankat_Mochan_temple_entrance,_Varanasi_-_IRCTC_2017.jpg" },
+    ],
+    "Durga Kund temple": [
+      { file: "varanasi/durga-2", alt: "The red temple and its tank", by: "Juan Antonio Segal", license: "CC BY 2.0", page: "Varanasi,_India_-_Durga_temple,_Bhelupur_(23430472781)_(cropped).jpg" },
+      { file: "varanasi/durga-8", alt: "The temple in the evening", by: "Nikhil399792", license: "CC BY-SA 4.0", page: "Durga_Kund_Temple.jpg" },
+      { file: "varanasi/durga-5", alt: "The temple's red towers", by: "Ji-Elle", license: "CC BY-SA 4.0", page: "Durga_Mandir_à_Bhelupur_(Bénarès)_(3).jpg" },
+    ],
+    "Subah-e-Banaras at Assi Ghat": [
+      { file: "varanasi/assi-7", alt: "Morning aarti at Assi Ghat", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Morning_Aarti_at_Assi_Ghat,_Varanasi_5.jpg" },
+      { file: "varanasi/assi-8", alt: "Priests at the morning aarti", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Morning_Aarti_at_Assi_Ghat,_Varanasi_3.jpg" },
+      { file: "varanasi/assi-6", alt: "The aarti before sunrise", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Morning_Aarti_at_Assi_Ghat,_Varanasi_12.jpg" },
+    ],
+    "Tulsi Manas temple": [
+      { file: "varanasi/tulsi-0", alt: "The white temple at night", by: "Nikhil399792", license: "CC BY-SA 4.0", page: "Manas_Mandir.jpg" },
+      { file: "varanasi/tulsi-1", alt: "Inside the temple", by: "juggadery", license: "CC BY-SA 2.0", page: "Varanasi_07_-_Tulsi_Manas_mandir_(24424161768).jpg" },
+    ],
+    "Chunar Fort day trip": [
+      { file: "varanasi/chunar-0", alt: "The Sonwa Mandap", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Chunar_Fort_2.jpg" },
+      { file: "varanasi/chunar-7", alt: "Arches inside the fort", by: "Paramanu Sarkar", license: "CC BY-SA 4.0", page: "Chunar_Fort,_Mirzapur,_Uttar_Pradesh_03.jpg" },
+      { file: "varanasi/chunar-2", alt: "The Ganga from the fort", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Chunar_Fort_3.jpg" },
+    ],
+  },
+  darjeeling: {
+    "Kanchenjunga sunrise at Tiger Hill": [
+      { file: "darjeeling/tiger-5", alt: "Kanchenjunga just before sunrise", by: "Ayanava Roy", license: "CC BY-SA 4.0", page: "DSCN9179-01.jpg" },
+      { file: "darjeeling/tiger-4", alt: "Morning sky from Tiger Hill", by: "K94t", license: "CC BY-SA 4.0", page: "The_majestic_kanchenjunga.jpg" },
+      { file: "darjeeling/tiger-2", alt: "The hills below Tiger Hill", by: "Owasim raja ahmed", license: "CC BY-SA 4.0", page: "View_from_Tiger_Hill.jpg" },
+    ],
+    "Batasia Loop": [
+      { file: "darjeeling/batasia-1", alt: "The Gorkha war memorial", by: "Dr Vikramjit Kakati", license: "CC BY-SA 4.0", page: "Batasia_Loop_Gorkha_War_Memorial.jpg" },
+      { file: "darjeeling/batasia-2", alt: "The track through the garden", by: "Pinakpani", license: "CC BY-SA 4.0", page: "Batasia_Loop_near_Darjeeling_11.jpg" },
+      { file: "darjeeling/batasia-3", alt: "The curve of the loop", by: "Pinakpani", license: "CC BY-SA 4.0", page: "Batasia_Loop_near_Darjeeling_14.jpg" },
+    ],
+    "Ghoom Monastery": [
+      { file: "darjeeling/ghoom-0", alt: "The old monastery at Ghoom", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Yiga_Choeling_Monastery,_Ghum_02.jpg" },
+      { file: "darjeeling/ghoom-8", alt: "The monastery's front", by: "Alexkom000", license: "CC BY 4.0", page: "2024-03-14_Yiga_Choeling_Monastery,_Ghum,_Darjeeling_1.jpg" },
+      { file: "darjeeling/ghoom-3", alt: "A statue at the monastery", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Yiga_Choeling_Monastery,_Ghum_05.jpg" },
+    ],
+    "Darjeeling Himalayan Railway joy ride": [
+      { file: "darjeeling/train-1", alt: "The toy train letting off steam", by: "Syed Sajidul Islam", license: "CC BY-SA 4.0", page: "Darjeeling_Himalayan_Railway,toy_train_(2).jpg" },
+      { file: "darjeeling/train-4", alt: "Two engines side by side", by: "Syed Sajidul Islam", license: "CC BY-SA 4.0", page: "Darjeeling_Himalayan_Railway,toy_train_(4).jpg" },
+      { file: "darjeeling/train-0", alt: "The train at Darjeeling station", by: "Bernard Gagnon", license: "CC BY-SA 4.0", page: "Darjeeling_railway_station_03.jpg" },
+    ],
+    "Chowrasta & the Mall": [
+      { file: "darjeeling/chow-3", alt: "The old bookshop at Chowrasta", by: "Alexkom000", license: "CC BY 4.0", page: "2024-03-05_Bookstore_at_Chowrasta,_Darjeeling_2.jpg" },
+      { file: "darjeeling/chow-2", alt: "The square at Chowrasta", by: "Alexkom000", license: "CC BY 4.0", page: "2024-03-05_Chowrasta,_Darjeeling_1.jpg" },
+      { file: "darjeeling/chow-0", alt: "Ponies at Chowrasta", by: "Alexkom000", license: "CC BY 4.0", page: "2024-03-05_Chowrasta,_Darjeeling_3.jpg" },
+    ],
+    "Glenary's bakery": [
+      { file: "darjeeling/glenary-1", alt: "The bakery from the street", by: "shankar s", license: "CC BY 2.0", page: "Glenary's_Darjeeling_(7168487905).jpg" },
+      { file: "darjeeling/glenary-4", alt: "The bakery counter", by: "shankar s", license: "CC BY 2.0", page: "Glenary's_Darjeeling_(7353693292).jpg" },
+      { file: "darjeeling/glenary-2", alt: "The view from Glenary's", by: "Slyronit", license: "CC BY-SA 4.0", page: "View_of_Darjeeling_Hills_from_Glenary's_2.jpg" },
+    ],
+    "Happy Valley tea estate": [
+      { file: "darjeeling/happy-0", alt: "The estate in the mist", by: "Mr. Debapriya Hore", license: "CC BY-SA 4.0", page: "Happy_Valley_Tea_Estate,_Darjeeling,_India.jpg" },
+      { file: "darjeeling/happy-1", alt: "Freshly picked tea leaves", by: "Arne Hückelheim", license: "CC BY-SA 3.0", page: "TeaLeaves.JPG" },
+    ],
+    "Peace Pagoda": [
+      { file: "darjeeling/peace-0", alt: "The white pagoda", by: "Amitabha Gupta", license: "CC BY 4.0", page: "Japanese_Peace_Pagoda,_Darjeeling,_West_Bengal_03.jpg" },
+      { file: "darjeeling/peace-4", alt: "The pagoda and its steps", by: "Amitabha Gupta", license: "CC BY 4.0", page: "Japanese_Peace_Pagoda,_Darjeeling,_West_Bengal_13.jpg" },
+      { file: "darjeeling/peace-2", alt: "The pagoda in the mist", by: "JyotiPN", license: "CC BY-SA 4.0", page: "Japanese_Peace_Pagoda,_Darjeeling,_Full_view.jpg" },
+    ],
+    "Padmaja Naidu zoo (red pandas)": [
+      { file: "darjeeling/zoo-0", alt: "A red panda asleep on a branch", by: "Slyronit", license: "CC BY-SA 4.0", page: "Red_Panda,_Padmaja_Naidu_Himalayan_Zoological_Park,_Darjeeling.jpg" },
+      { file: "darjeeling/zoo-4", alt: "A red panda on the logs", by: "Mr. Debapriya Hore", license: "CC BY-SA 4.0", page: "Red_Panda_at_Padmaja_Naidu_Himalayan_Zoological_Park,_Darjeeling,_West_Bengal,_India.jpg" },
+      { file: "darjeeling/zoo-1", alt: "A red panda up a tree", by: "Pinakpani", license: "CC BY-SA 4.0", page: "The_Red_Pandas_in_Padmaja_Naidu_Himalayan_Zoological_Park_(Darjeeling_Zoo)_29.jpg" },
+    ],
+    "Rock Garden & Ganga Maya park": [
+      { file: "darjeeling/rock-2", alt: "The lotus pond at Rock Garden", by: "Syed Sajidul Islam", license: "CC BY-SA 4.0", page: "Barbatia_Rock_Garden,_Darjeeling.jpg" },
+      { file: "darjeeling/ganga-5", alt: "The waterfall at Rock Garden", by: "ANKAN", license: "CC BY-SA 4.0", page: "Waterfall_in_Rock_Garden,_Darjeeling_(2).jpg" },
+      { file: "darjeeling/ganga-0", alt: "Ganga Maya park", by: "Shahnoor Habib Munmun", license: "CC BY 3.0", page: "Gangamaya_Park_Darjeeling_West_Bengal_India.JPG" },
+    ],
+    "Darjeeling ropeway": [
+      { file: "darjeeling/ropeway-2", alt: "A cabin over the tea gardens", by: "JyotiPN", license: "CC BY-SA 4.0", page: "Ropeway,_Darjeeling,_Photo-2.jpg" },
+      { file: "darjeeling/ropeway-0", alt: "The ropeway above the valley", by: "JyotiPN", license: "CC BY-SA 4.0", page: "Ropeway,_Darjeeling.jpg" },
+      { file: "darjeeling/ropeway-3", alt: "The cable cars at the station", by: "JyotiPN", license: "CC BY-SA 4.0", page: "Cable_Cars_of_Darjeeling_Ropeway.jpg" },
+    ],
+    "Observatory Hill & Mahakal temple": [
+      { file: "darjeeling/mahakal-2", alt: "Prayer wheels at the temple", by: "Amitabha Gupta", license: "CC BY-SA 4.0", page: "Exteriors_of_Mahakal_Temple_at_Darjeeling_City_In_West_Bengal_06.jpg" },
+      { file: "darjeeling/mahakal-7", alt: "Prayer flags on the path", by: "Sumitsurai", license: "CC BY-SA 4.0", page: "Mahakaal_Temple_-_Observatory_Hill_-_Darjeeling_12.jpg" },
+      { file: "darjeeling/mahakal-4", alt: "A prayer wheel up close", by: "Sumitsurai", license: "CC BY-SA 4.0", page: "Mahakaal_Temple_-_Observatory_Hill_-_Darjeeling_32.jpg" },
+    ],
+    "Tibetan Refugee Self-Help Centre": [
+      { file: "darjeeling/refugee-0", alt: "The centre's main building", by: "Sumitsurai", license: "CC BY-SA 4.0", page: "Tibetan_Refugee_Self_Help_Centre_-_Darjeeling_(8).jpg" },
+      { file: "darjeeling/refugee-5", alt: "The centre's courtyard", by: "Sumitsurai", license: "CC BY-SA 4.0", page: "Tibetan_Refugee_Self_Help_Centre_-_Darjeeling_(9).jpg" },
+    ],
+    "Mirik day trip": [
+      { file: "darjeeling/mirik-1", alt: "The town across the lake", by: "Shubh.ch1994", license: "CC BY-SA 4.0", page: "Mirik_lake_panorama.jpg" },
+      { file: "darjeeling/mirik-2", alt: "Pines by the lake", by: "Vikramdeep Sidhu", license: "CC BY 2.0", page: "Mirik_Lake_(12103287405).jpg" },
+      { file: "darjeeling/mirik-8", alt: "The bridge over the lake", by: "Sujay25", license: "CC BY-SA 4.0", page: "Bridge_over_Sumendu_Lake,_Mirik.jpg" },
+    ],
+  },
+  andaman: {
+    "Cellular Jail & the light show": [
+      { file: "andaman/cellular-2", alt: "The front of the jail", by: "Jomesh", license: "CC BY 3.0", page: "Front_View_of_Cellular_Jail,_Port_Blair.JPG" },
+      { file: "andaman/cellular-0", alt: "The cell blocks and lawn", by: "Harvinder Chandigarh", license: "CC BY-SA 4.0", page: "Cellular_Jail,_Andaman,_Port_Blair,_India.jpg" },
+      { file: "andaman/cellular-6", alt: "The jail lit up at night", by: "Harvinder Chandigarh", license: "CC BY-SA 4.0", page: "Cellular_Jail,_Port_Blair,_India,_night_view,_March_2016.jpg" },
+    ],
+    "Corbyn’s Cove Beach": [
+      { file: "andaman/corbyn-7", alt: "The curve of the beach", by: "Yercaud-elango", license: "CC BY-SA 4.0", page: "Corbyns_cove_beach-6-port_blair-andaman-India.jpg" },
+      { file: "andaman/corbyn-2", alt: "The sand at low tide", by: "Yercaud-elango", license: "CC BY-SA 4.0", page: "Corbyns_cove_beach-3-port_blair-andaman-India.jpg" },
+      { file: "andaman/corbyn-5", alt: "The beach at dusk", by: "Yercaud-elango", license: "CC BY-SA 4.0", page: "Corbyns_cove_beach-8-port_blair-andaman-India.jpg" },
+    ],
+    "Samudrika museum": [
+      { file: "andaman/samud-4", alt: "Shells in the museum", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Samudrika_Naval_Marine_Museum,_Andaman_vrvbaan042k24_(25).jpg" },
+      { file: "andaman/samud-1", alt: "Shells from Nancowry", by: "Yercaud-elango", license: "CC BY-SA 4.0", page: "Nancowries_shell-1-samudrika_museum-andaman-India.jpg" },
+    ],
+    "Ferry to Havelock": [
+      { file: "andaman/ferryh-0", alt: "On the deck of an Andaman ferry", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Andaman_ferry,_Andaman_Islands.jpg" },
+    ],
+    "Radhanagar Beach at sunset": [
+      { file: "andaman/radha-1", alt: "The beach before sunset", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Havelock_Island,_Radhanagar_Beach_before_sunset,_Andaman_Islands.jpg" },
+      { file: "andaman/radha-0", alt: "Driftwood on the sand", by: "La Vacanza Travel Private Limited", license: "CC BY-SA 4.0", page: "Radhanagar_Beach_in_the_Andaman_Islands.jpg" },
+      { file: "andaman/radha-5", alt: "The beach from the shade", by: "Anirvan Shukla", license: "CC BY-SA 3.0", page: "Radhanagar_beach,_Havelock_islands,_Andaman_and_Nicobar.JPG" },
+    ],
+    "Beach walk": [
+      { file: "andaman/vijay-1", alt: "A fallen tree on the Havelock shore", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Havelock_Island,_Sandy_lagoon,_Andaman_Islands.jpg" },
+      { file: "andaman/vijay-0", alt: "A lone mangrove on the beach", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Havelock_Island,_Mangrove_tree_on_the_beach,_Andaman_Islands.jpg" },
+    ],
+    "Boat to Elephant Beach": [
+      { file: "andaman/elephant-6", alt: "The clear water at Elephant Beach", by: "Subro89", license: "CC BY-SA 4.0", page: "Magnificent_Elephant_Beach,_Havelock_Island,_India.jpg" },
+      { file: "andaman/elephant-2", alt: "Boats at Elephant Beach", by: "Shimjithsr", license: "CC BY-SA 3.0", page: "Elephant_beach,_Havelock_Island.jpg" },
+    ],
+    "Snorkelling over the coral": [
+      { file: "andaman/elephant-5", alt: "Coral at Elephant Beach", by: "Jayashree Subramanian", license: "CC BY-SA 4.0", page: "Snorkeling_at_Elephant_beach,_Havelock_Island,Andaman.jpg" },
+      { file: "andaman/coral-8", alt: "Surgeonfish over the reef", by: "Vardhanjp", license: "CC BY-SA 4.0", page: "Convict_surgeon_herbivore_fish.jpg" },
+    ],
+    "Kalapathar Beach": [
+      { file: "andaman/kala-4", alt: "Driftwood on the white sand", by: "Mukherjeesaikat", license: "CC BY-SA 4.0", page: "Andaman_Havelok_Kalapathar_Beach.jpg" },
+      { file: "andaman/kala-2", alt: "The clear blue water", by: "Harvinder Chandigarh", license: "CC BY-SA 4.0", page: "Kalapathar_beach_Havelock_Island,_Great_Andaman_,_India.JPG" },
+      { file: "andaman/kala-0", alt: "Fishing boats off the beach", by: "Manu Manjunath", license: "CC BY 3.0", page: "Kalapathar_Beach_(50667938).jpeg" },
+    ],
+    "Ferry to Neil": [
+      { file: "andaman/ferryn-0", alt: "The jetty at Neil Island", by: "Biswajit Majumdar", license: "CC BY-SA 3.0", page: "Neil_Island_Jetty,Andaman_-_panoramio.jpg" },
+      { file: "andaman/ferryn-2", alt: "Bharatpur beach from the jetty", by: "Ankur Panchbudhe", license: "CC BY-SA 2.0", page: "Neil_Island_-_Bharatpur_beach_as_seen_from_jetty.jpg" },
+    ],
+    "Natural Bridge": [
+      { file: "andaman/bridge-7", alt: "The natural rock bridge", by: "Amalpratip", license: "CC BY-SA 4.0", page: "Natural_Coral_Bridge_in_Andaman.jpg" },
+      { file: "andaman/bridge-4", alt: "The bridge at sunset", by: "Maitreyee12", license: "CC BY-SA 4.0", page: "Natural_Coral_Bridge,_NeilI_Island_,_Anadaman.jpg" },
+      { file: "andaman/bridge-3", alt: "The bridge from the shore", by: "Biswajit Majumdar", license: "CC BY-SA 3.0", page: "Natural_bridge,Neil_island,Andaman_-_panoramio.jpg" },
+    ],
+    "Laxmanpur Beach": [
+      { file: "andaman/laxman-0", alt: "The beach in the rain", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Shaheed_Island,_Andamans,_Laxmanpur_Beach,_Rain.jpg" },
+      { file: "andaman/laxman-2", alt: "The empty beach", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Shaheed_Island,_Andamans,_Laxmanpur_Beach.jpg" },
+    ],
+    "Scuba dive for beginners": [
+      { file: "andaman/scuba-0", alt: "Diving over the coral at Havelock", by: "Kishlay singh", license: "CC BY-SA 4.0", page: "Scuba_diving_in_havelock_island.jpg" },
+      { file: "andaman/scuba-5", alt: "A diver by the reef", by: "AshwiniShinde", license: "CC BY-SA 4.0", page: "Ocean_Tribe_Scuba_Diving_Havelock.jpg" },
+    ],
+    "Ross Island (NSCB Dweep)": [
+      { file: "andaman/ross-1", alt: "Tree roots over the old ruins", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Ruins_of_British_colonial_building_overgrown_with_roots,_Netaji_Subhash_Chandra_Bose_Island_aka_Ross_Island,_Andaman_vrvbaan042k24_(97).jpg" },
+      { file: "andaman/ross-5", alt: "Ruins wrapped in roots", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Ruins_of_British_colonial_building_overgrown_with_roots,_Netaji_Subhash_Chandra_Bose_Island_aka_Ross_Island,_Andaman_vrvbaan042k24_(67).jpg" },
+      { file: "andaman/ross-8", alt: "An old wall under the roots", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Ruins_of_British_colonial_building_overgrown_with_roots,_Netaji_Subhash_Chandra_Bose_Island_aka_Ross_Island,_Andaman_vrvbaan042k24_(60).jpg" },
+    ],
+    "North Bay water sports": [
+      { file: "andaman/north-1", alt: "The North Bay lighthouse", by: "Yercaud-elango", license: "CC BY-SA 4.0", page: "North_bay_island-1-andaman-India.jpg" },
+      { file: "andaman/north-2", alt: "The sea from the lighthouse", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "North_bay_island_Andaman_vrvbaan042k24_(55).jpg" },
+    ],
+    "Baratang limestone caves": [
+      { file: "andaman/baratang-0", alt: "Inside the limestone cave", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Limestone_Cave_Baratang_Andaman_vrvbaan042k24_(47).jpg" },
+      { file: "andaman/baratang-2", alt: "Folds of limestone", by: "Vinayaraj", license: "CC BY-SA 4.0", page: "Limestone_Cave_Baratang_Andaman_vrvbaan042k24_(51).jpg" },
+    ],
+    "Chidiya Tapu sunset": [
+      { file: "andaman/chidiya-4", alt: "Bare trees in the water", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "Chidiya_Tapu_4180139.JPG" },
+      { file: "andaman/chidiya-8", alt: "A boat in the bay", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "Chidiya_Tapu_4180146.JPG" },
+      { file: "andaman/chidiya-5", alt: "The shore at Chidiya Tapu", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "Chidiya_Tapu_4180152.JPG" },
     ],
   },
 };
