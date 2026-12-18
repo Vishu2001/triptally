@@ -8,6 +8,8 @@ import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.planner.dto.PlanResponse;
 import dev.vishal.triptally.planner.dto.SuggestionResponse;
+import dev.vishal.triptally.planner.engine.LegFinder;
+import dev.vishal.triptally.planner.model.Leg;
 import dev.vishal.triptally.planner.model.OneStopOffer;
 import dev.vishal.triptally.planner.model.Suggestion;
 import dev.vishal.triptally.planner.model.TravelOption;
@@ -19,9 +21,11 @@ import dev.vishal.triptally.planner.model.TripQuery;
 public class PlanMapper {
 
     private final Places places;
+    private final LegFinder legs;
 
-    public PlanMapper(Places places) {
+    public PlanMapper(Places places, LegFinder legs) {
         this.places = places;
+        this.legs = legs;
     }
 
     public PlanResponse toResponse(TripPlan plan) {
@@ -35,6 +39,7 @@ public class PlanMapper {
                 q.origin().isDelhi() ? "Delhi" : q.origin().city().name(),
                 q.origin().town(),
                 q.origin().isDelhi() ? "DEL" : airportOf(q.origin().city()),
+                legs.airports(q.origin(), d).map(Leg.Flight::to).orElse(null),
                 q.origin().fromLocation(),
                 q.tier().label(),
                 q.people(),

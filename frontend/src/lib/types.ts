@@ -72,6 +72,8 @@ export type Plan = Group & {
   startTown: string | null;
   /** Short code for the boarding pass: DEL, BOM, BLR... */
   fromCode: string;
+  /** The airport flights land at: DED for Mussoorie. Null when nobody flies there. */
+  toCode: string | null;
   fromLocation: boolean;
   tier: string;
   days: number;

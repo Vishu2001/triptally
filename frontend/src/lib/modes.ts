@@ -9,6 +9,12 @@ const list = (words: string[]) => (words.length < 2 ? words.join("") : `${words.
 /** How many days this way of travelling needs, when the trip is too short for it. */
 export const daysNeeded = (o: TravelOption) => Number(o.reason?.match(/needs at least (\d+) days/)?.[1]) || null;
 
+/** Why a plan couldn't use this way of travelling. */
+export function whyNot(place: string, o: TravelOption) {
+  const days = daysNeeded(o);
+  return days ? `${place} by ${NAME[o.mode]} takes about ${Math.round(o.hoursOneWay)} hours each way. Pick ${days} days or more.` : `${o.reason}.`;
+}
+
 /**
  * Why each way of travelling can't be picked for this trip; modes that work aren't in it.
  * Known up front: no way there from this city. Once a plan is on screen it also
@@ -29,10 +35,7 @@ export function blockedModes(catalog: Catalog, form: TripForm, plan: Plan | null
   }
   const current = plan?.destination.key === dest.key && plan.days === form.days && plan.tier === catalog.tiers.find((t) => t.key === form.tier)?.label;
   for (const o of current ? plan.options : []) {
-    const days = daysNeeded(o);
-    if (!o.available && !blocked[o.mode] && o.reason) {
-      blocked[o.mode] = days ? `${dest.name} by ${NAME[o.mode]} takes about ${Math.round(o.hoursOneWay)} hours each way. Pick ${days} days or more.` : `${o.reason}.`;
-    }
+    if (!o.available && !blocked[o.mode] && o.reason) blocked[o.mode] = whyNot(dest.name, o);
   }
   return blocked;
 }

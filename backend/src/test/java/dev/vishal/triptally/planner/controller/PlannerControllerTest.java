@@ -71,6 +71,17 @@ class PlannerControllerTest {
     }
 
     @Test
+    void aRoadTripStartsAtTheirDoorSoNoOneLeavesHomeForHome() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"corbett","people":4,"days":3,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[0].items[0]").value(org.hamcrest.Matchers.contains("Leave home early")))
+                .andExpect(jsonPath("$.options[?(@.mode == 'train')].itinerary[0].items[0]").value(
+                        org.hamcrest.Matchers.contains(org.hamcrest.Matchers.startsWith("Leave home early for "))));
+    }
+
+    @Test
     void separatesTheFlightItselfFromTheDoorToDoorTime() throws Exception {
         // Delhi → Varanasi: about 1.5h in the air, but about 3h door to door (airport, check-in, transfer).
         postJson("/api/plans", """
@@ -447,6 +458,24 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.options[0].available").value(false))
                 .andExpect(jsonPath("$.options[0].reason").value("You're already in Jaipur"))
                 .andExpect(jsonPath("$.note").value("You're already in Jaipur. Pick another place to go."));
+    }
+
+    @Test
+    void theBoardingPassHasTheCodeOfTheAirportFlightsLandAt() throws Exception {
+        // Manali: from Delhi there's a flight to Kullu, from elsewhere people land in Chandigarh.
+        postJson("/api/plans", """
+                {"zone":"central","destination":"manali","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.toCode").value("KUU"));
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"manali","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.toCode").value("IXC"));
+        // nobody flies from Delhi to Agra
+        postJson("/api/plans", """
+                {"zone":"central","destination":"agra","people":2,"days":3,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.toCode").doesNotExist());
     }
 
     @Test

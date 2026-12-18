@@ -25,12 +25,17 @@ public class ItineraryBuilder {
     /**
      * What the builder needs to know about the journey.
      *
+     * @param fromName     the station, airport or bus stand they leave from, or null when the road trip starts at their door
      * @param travelNights nights spent travelling, each way
      */
     public record Journey(String modeLabel, String fromName, String toName, double hoursOneWay, int travelNights, int days) {
 
         boolean overnight() {
             return travelNights > 0;
+        }
+
+        String towardsStart() {
+            return fromName == null ? "" : " for " + fromName;
         }
     }
 
@@ -61,7 +66,7 @@ public class ItineraryBuilder {
         List<Draft> first = new ArrayList<>();
         if (j.overnight()) {
             first.add(new Draft("Depart for " + dest.name(), Type.TRAVEL, List.of(
-                    "Leave home for " + j.fromName(),
+                    "Leave home" + j.towardsStart(),
                     j.modeLabel() + " towards " + j.toName() + " (~" + hours + " door to door)",
                     "Night on the move: carry snacks, water & a power bank")));
             for (int i = 1; i < j.travelNights(); i++) {
@@ -71,7 +76,7 @@ public class ItineraryBuilder {
                     "Reach " + j.toName() + " and transfer to your hotel", "Check in and rest", "Easy evening walk near the hotel")));
         } else {
             first.add(new Draft("Travel to " + dest.name(), Type.TRAVEL, List.of(
-                    "Leave home early for " + j.fromName(),
+                    "Leave home early" + j.towardsStart(),
                     j.modeLabel() + " to " + j.toName() + " (~" + hours + " door to door)",
                     "Check in, evening at leisure")));
         }
@@ -101,7 +106,7 @@ public class ItineraryBuilder {
             for (int i = 1; i < j.travelNights(); i++) {
                 last.add(onTheWay(j, "home"));
             }
-            last.add(new Draft("Back home", Type.TRAVEL, List.of("Arrive at " + j.fromName(), "Head home")));
+            last.add(new Draft("Back home", Type.TRAVEL, j.fromName() == null ? List.of("Arrive home") : List.of("Arrive at " + j.fromName(), "Head home")));
         } else {
             List<String> items = new ArrayList<>(List.of("Check out after breakfast", j.modeLabel() + " back from " + j.toName(), "Home by night"));
             if (usedSights < dest.sights().size()) {

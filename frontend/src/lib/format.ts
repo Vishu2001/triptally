@@ -9,9 +9,6 @@ export const STAY_PHOTOS: Record<string, PhotoName> = { Backpacker: "homestay", 
 /** Where each style sleeps, the quickest way to tell them apart. */
 export const TIER_STAYS: Record<string, string> = { budget: "Homestays", standard: "3-star hotels", luxury: "4-star hotels", premium: "5-star resorts" };
 
-/** Three-letter code for the boarding pass, e.g. Mussoorie → MUS. */
-export const placeCode = (name: string) => name.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
-
 /**
  * Travel time without mixing up the two numbers: "~1.5h flight · ~3h door to door".
  * A cab goes door to door, so it has only one.

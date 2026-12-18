@@ -1,5 +1,5 @@
 import { startCity } from "@/lib/booking";
-import { inr, placeCode } from "@/lib/format";
+import { inr } from "@/lib/format";
 import { childShares, hasChildren, party } from "@/lib/party";
 import type { Mode, Plan, TravelOption } from "@/lib/types";
 import RollingPrice from "./RollingPrice";
@@ -27,7 +27,7 @@ export default function TripTicket({ plan, option }: { plan: Plan; option: Trave
 
         <TicketView mode={mode}>
           <End label="From" name={flying ? plan.fromCode : mode === "cab" && plan.startTown ? plan.startTown : startCity(plan)} detail={from} big={flying} />
-          <End label="To" name={flying ? placeCode(plan.destination.name) : plan.destination.name} detail={to} big={flying} right />
+          <End label="To" name={(flying && plan.toCode) || plan.destination.name} detail={to} big={flying && !!plan.toCode} right />
         </TicketView>
 
         <div className="px-6 py-5 sm:px-7">

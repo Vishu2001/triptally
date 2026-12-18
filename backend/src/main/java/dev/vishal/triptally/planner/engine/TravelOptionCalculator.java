@@ -277,7 +277,7 @@ public class TravelOptionCalculator {
 
         // ---- Itinerary + sightseeing fees for the places it includes
         ItineraryBuilder.Itinerary itinerary = itineraries.build(dest, new ItineraryBuilder.Journey(
-                mode.label(), publicTransport ? leg.hubName() : "your home", leg.arrival(),
+                mode.label(), publicTransport ? leg.hubName() : null, leg.arrival(),
                 hoursOneWay, travelNights, q.days()), q.edits());
         double feePerPerson = Math.round(itinerary.sightFeePerPerson() * tier.feeMultiplier());
         if (feePerPerson > 0) {

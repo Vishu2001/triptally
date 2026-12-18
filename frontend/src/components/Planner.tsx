@@ -7,7 +7,7 @@ import { api, ApiError } from "@/lib/api";
 import { isPlannable, tripRange } from "@/lib/dates";
 import { shortDate, TIER_STAYS } from "@/lib/format";
 import { locate } from "@/lib/location";
-import { blockedModes } from "@/lib/modes";
+import { blockedModes, whyNot } from "@/lib/modes";
 import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
@@ -169,7 +169,20 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       setResult(next);
       shown.current = { destination: f.destination, start: ends(f) };
       if (next?.kind === "plan") {
-        writeUrl(f, next.plan);
+        // From a town or a GPS point, only the plan knows which ways work. When the one picked doesn't, the
+        // ticket shows the best value, so the form does too.
+        const refused = next.plan.options.find((o) => o.mode === f.mode && !o.available);
+        const planned: TripForm = refused ? { ...f, mode: "any" } : f;
+        if (refused) {
+          const before = JSON.stringify(f);
+          plannedFor.current = JSON.stringify(planned);
+          setForm((now) => (JSON.stringify(now) === before ? planned : now));
+          // Beside the ticket it says why. A phone still at the form doesn't show that yet.
+          if (!scroll && !window.matchMedia("(min-width: 1024px)").matches) {
+            setNotice({ mode: refused.mode, text: whyNot(next.plan.destination.name, refused) });
+          }
+        }
+        writeUrl(planned, next.plan);
         if (newPlace) track(fromLink ? "open_plan_link" : "plan_trip", {
           place: next.plan.destination.name, travel_by: next.plan.selected ?? "none", people: f.people, days: f.days,
         });

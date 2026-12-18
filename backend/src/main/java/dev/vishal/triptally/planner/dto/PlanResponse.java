@@ -12,6 +12,7 @@ import java.util.List;
  * @param startName the city whose stations and airport the plan uses, e.g. "Kannur"
  * @param startTown the smaller town it starts from, or null, e.g. "Taliparamba"
  * @param fromCode  short code for the start, e.g. DEL or BOM
+ * @param toCode    code of the airport flights land at, e.g. DED for Mussoorie, or null when nobody flies there
  * @param people    everyone, children included
  * @param children  how many of them are 5 to 11
  * @param toddlers  how many are 2 to 4
@@ -28,6 +29,7 @@ public record PlanResponse(
         String startName,
         String startTown,
         String fromCode,
+        String toCode,
         boolean fromLocation,
         String tier,
         int people,

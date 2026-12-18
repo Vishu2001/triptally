@@ -155,14 +155,14 @@ function LocationLine({ status, near }: { status: LocationStatus; near?: string 
     status.state === "locating" ? "Finding your location…"
     : status.state === "found" ? (near ? `You're near ${near}` : "Using your current location")
     : status.message;
-  return <span role="status" className={`text-xs font-medium ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>{text}</span>;
+  return <span role="status" className={`block pb-2 pl-2 text-xs font-medium ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>{text}</span>;
 }
 
 /** One end of the route. Not a <label> around our own list: clicking in it would also click its button. */
 function Place({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="route-place">
-      <span className="text-sm font-semibold text-muted">{label}</span>
+      <span className="self-start pt-3 text-sm leading-5 font-semibold text-muted">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>
   );
