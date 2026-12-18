@@ -21,7 +21,7 @@ export default function BookTrip({ plan, option }: { plan: Plan; option: TravelO
               className="flex h-full items-center gap-3 rounded-2xl bg-field px-4 py-3.5 transition hover:bg-white/15">
               <Photo name={l.photo} className="size-11" />
               <span className="min-w-0 flex-1">
-                <span className="block leading-snug font-semibold">{l.what}</span>
+                <span className="block leading-snug font-semibold [overflow-wrap:anywhere]">{l.what}</span>
                 <span className="text-sm text-muted">on {l.site}</span>
               </span>
               <span className="font-semibold whitespace-nowrap text-hero-accent">Book ↗</span>
