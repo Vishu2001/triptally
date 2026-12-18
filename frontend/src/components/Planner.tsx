@@ -344,7 +344,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
         tier={catalog?.tiers.find((t) => t.key === plan?.tier)?.label}
         busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
-      <section aria-label="Plan your trip" className={`trip-tag relative ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
+      <section aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
         <div className="paper trip-tag-card">
         {catalog ? (
           <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} notice={notice}
