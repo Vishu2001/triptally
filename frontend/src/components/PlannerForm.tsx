@@ -191,7 +191,7 @@ function LocationLine({ status, near }: { status: LocationStatus; near?: string 
     : status.state === "found" ? (near ? "Live location found" : "Live location found, no town close by")
     : status.message;
   return (
-    <span role="status" className={`flex items-center gap-1 pb-2 pl-2 text-xs font-semibold ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>
+    <span role="status" className={`flex items-center gap-1 pb-2 pl-2 text-xs font-semibold ${status.state === "failed" ? "text-coral" : status.state === "found" ? "text-leaf" : "text-hero-accent"}`}>
       {status.state === "found" && <Icon name="check" className="size-3.5 shrink-0" />}
       {text}
     </span>
