@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const EVERY_MS = 7000;
 
-// Destination advice: a few tips per destination, one after another. It pauses while you hover
+// Destination advice beside the plan it is about: a few tips per destination, one after another. It pauses while you hover
 // or focus it, and the bars let you jump to any tip.
 export default function ProTip({ place, tips }: { place: string; tips: string[] }) {
   const [index, setIndex] = useState(0);
@@ -20,7 +20,7 @@ export default function ProTip({ place, tips }: { place: string; tips: string[] 
   const tip = tips[index % tips.length];
 
   return (
-    <aside className="w-full max-w-[20rem] shrink-0 rounded-xl bg-black/65 px-3.5 pt-1.5 pb-3 backdrop-blur-sm"
+    <aside className="w-full rounded-xl border border-dashed border-line bg-black/40 px-3.5 pt-1.5 pb-3"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="flex items-center justify-between gap-2">

@@ -45,13 +45,15 @@ export default function Travellers({ value, onChange }: { value: Group; onChange
 
   return (
     <>
-      <button ref={row} type="button" aria-haspopup="dialog" onClick={open} className="entry mt-3 flex w-full items-center gap-3 px-3 py-2.5 text-left">
-        <Icon name="users" className="size-7 text-hero-accent" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-[1.0625rem] leading-snug font-bold">{travellers(value.people)}</span>
-          <span className="block text-sm leading-snug text-muted">{hasChildren(value) ? party(value, " · ") : "Add children and infants"}</span>
+      <button ref={row} type="button" aria-haspopup="dialog" onClick={open} className="entry flex w-full min-w-0 flex-col justify-between gap-1 px-3 py-2 text-left">
+        <span className="flex w-full items-baseline justify-between gap-2">
+          <span className="text-sm font-semibold text-muted">Travellers</span>
+          <span className="flex shrink-0 items-center text-sm font-semibold text-hero-accent">Edit <Icon name="next" className="size-4" /></span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 font-semibold text-hero-accent">Edit <Icon name="next" className="size-5" /></span>
+        <span className="block w-full min-w-0">
+          <span className="block truncate text-[1.0625rem] leading-snug font-bold">{travellers(value.people)}</span>
+          {hasChildren(value) && <span className="block truncate text-xs leading-snug text-muted">{party(value, " · ")}</span>}
+        </span>
       </button>
 
       <dialog ref={dialog} aria-labelledby="travellers" className="travellers"

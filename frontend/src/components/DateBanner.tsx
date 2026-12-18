@@ -3,8 +3,17 @@
 import { tripRange } from "@/lib/dates";
 import { FROM_DATE_ID } from "./TravelDates";
 
+/** Asks the planner to unfold, on a phone, so the date fields can be seen. */
+export const OPEN_DATES = "triptally:open-dates";
+
 /** Takes the traveller to the date fields in the planner and opens the calendar. */
 function goToDates() {
+  window.dispatchEvent(new Event(OPEN_DATES));
+  // The planner unfolds on the next render: wait for it before looking for the field.
+  requestAnimationFrame(() => requestAnimationFrame(focusDates));
+}
+
+function focusDates() {
   const field = document.getElementById(FROM_DATE_ID) as HTMLInputElement | null;
   if (!field) return;
   field.closest("details")?.setAttribute("open", "");

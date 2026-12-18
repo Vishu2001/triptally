@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { TIER_STAYS } from "@/lib/format";
+import { tripRange } from "@/lib/dates";
 import { hasChildren } from "@/lib/party";
 import type { Town } from "@/lib/towns";
 import { HERE, type Catalog, type Mode, type ModeChoice, type TripForm } from "@/lib/types";
 import MissingPlace from "./MissingPlace";
+import { OPEN_DATES } from "./DateBanner";
 import DestinationPicker from "./DestinationPicker";
 import StartPicker, { type StartList } from "./StartPicker";
 import TravelDates from "./TravelDates";
@@ -61,6 +63,16 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
   const origin = location.state === "locating" ? HERE : form.zone;
   const suggesting = form.destination === "";
   const waitingForLocation = form.zone === HERE && form.lat === undefined;
+  /** Phones only: the travel style, travel by and dates are unfolded. A message about a way to travel unfolds them too. */
+  const [more, setMore] = useState(false);
+  const open = more || notice !== null;
+  useEffect(() => {
+    const unfold = () => setMore(true);
+    window.addEventListener(OPEN_DATES, unfold);
+    return () => window.removeEventListener(OPEN_DATES, unfold);
+  }, []);
+  const tierLabel = catalog.tiers.find((t) => t.key === form.tier)?.label ?? "Travel style";
+  const modeLabel = MODES.find((m) => m.value === form.mode)?.label ?? "Best value";
 
   return (
     <form
@@ -87,11 +99,11 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
           onFound={(key) => { setAsking(null); set("destination", key); }} />
       )}
 
-      <Duration place={dest} days={form.days} onChange={(d) => set("days", d)} />
-
-      <TravelDates start={form.startDate} days={form.days} onChange={(startDate, days) => onChange({ ...form, startDate, days })} />
-
-      <Travellers value={form} onChange={(group) => onChange({ ...form, ...group })} />
+      {/* How long and who: side by side, so the button stays near the top on a phone. */}
+      <div className="mt-3 grid gap-2 min-[360px]:grid-cols-2 sm:gap-3">
+        <Duration place={dest} days={form.days} onChange={(d) => set("days", d)} />
+        <Travellers value={form} onChange={(group) => onChange({ ...form, ...group })} />
+      </div>
 
       {suggesting && (
         <div className="mt-4 grid grid-cols-2 items-end gap-x-4">
@@ -110,34 +122,49 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
         </div>
       )}
 
-      <fieldset className="mt-4 min-w-0 border-t border-line pt-3">
-        <Legend icon="hotel" aside={TIER_STAYS[form.tier]}>Travel style</Legend>
-        <div className="grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4 sm:gap-2">
-          {catalog.tiers.map((t) => (
-            <Tile key={t.key} name="tier" value={t.key} icon={STAY_ICONS[t.label] ?? "hotel"} label={t.label} title={t.hint} boxed
-              checked={form.tier === t.key} onPick={() => set("tier", t.key)} />
-          ))}
-        </div>
-      </fieldset>
+      {/* On a phone the rest folds into one line that says what's picked. A laptop has room for all of it. */}
+      {!open && (
+        <button type="button" aria-expanded={false} aria-controls="more-options" onClick={() => setMore(true)}
+          className="entry mt-3 flex w-full items-center gap-2 px-3 py-2.5 text-left lg:hidden">
+          <span className="min-w-0 flex-1 truncate text-sm">
+            <span className="text-muted">More options: </span>
+            <b className="font-semibold">{[tierLabel, modeLabel, form.startDate ? tripRange(form.startDate, form.days) : "Dates"].join(" · ")}</b>
+          </span>
+          <Icon name="next" className="size-5 shrink-0 text-hero-accent" />
+        </button>
+      )}
 
-      <fieldset className="mt-3.5 min-w-0 border-t border-line pt-3">
-        <Legend icon="sign">Travel by</Legend>
-        <div className="modes grid grid-cols-5">
-          {MODES.map((m) => (
-            <Tile key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label}
-              off={m.value !== "any" && blocked[m.value] !== undefined}
-              checked={form.mode === m.value} onPick={() => set("mode", m.value)} />
-          ))}
-        </div>
-        {/* Points up at the one it's about. */}
-        <div role="status">
-          {notice && (
-            <p key={notice.text} className="speech mt-3" style={{ "--at": `${MODES.findIndex((m) => m.value === notice.mode) * 20 + 10}%` } as React.CSSProperties}>
-              {notice.text}
-            </p>
-          )}
-        </div>
-      </fieldset>
+      <div id="more-options" className={open ? undefined : "max-lg:hidden"}>
+        <TravelDates start={form.startDate} days={form.days} onChange={(startDate, days) => onChange({ ...form, startDate, days })} />
+        <fieldset className="mt-4 min-w-0 border-t border-line pt-3">
+          <Legend icon="hotel" aside={TIER_STAYS[form.tier]}>Travel style</Legend>
+          <div className="grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4 sm:gap-2">
+            {catalog.tiers.map((t) => (
+              <Tile key={t.key} name="tier" value={t.key} icon={STAY_ICONS[t.label] ?? "hotel"} label={t.label} title={t.hint} boxed
+                checked={form.tier === t.key} onPick={() => set("tier", t.key)} />
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="mt-3.5 min-w-0 border-t border-line pt-3">
+          <Legend icon="sign">Travel by</Legend>
+          <div className="modes grid grid-cols-5">
+            {MODES.map((m) => (
+              <Tile key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label}
+                off={m.value !== "any" && blocked[m.value] !== undefined}
+                checked={form.mode === m.value} onPick={() => set("mode", m.value)} />
+            ))}
+          </div>
+          {/* Points up at the one it's about. */}
+          <div role="status">
+            {notice && (
+              <p key={notice.text} className="speech mt-3" style={{ "--at": `${MODES.findIndex((m) => m.value === notice.mode) * 20 + 10}%` } as React.CSSProperties}>
+                {notice.text}
+              </p>
+            )}
+          </div>
+        </fieldset>
+      </div>
 
       <button
         type="submit" disabled={busy || waitingForLocation}
@@ -212,20 +239,19 @@ function Duration({ place, days, onChange }: { place?: Catalog["destinations"][n
   const best = place?.recommendedDays;
   const rushed = place !== undefined && days < place.minDays;
   return (
-    <div role="group" aria-label="Duration" className="mt-3 flex items-center gap-2.5 sm:gap-3">
-      <Icon name="calendar" className="size-6 text-hero-accent max-[359px]:hidden" />
-      <div className="min-w-0 flex-1">
-        <p className="text-[1.0625rem] leading-snug font-bold">Duration</p>
-        {best && (best === days
-          ? <p className="text-[0.8125rem] leading-snug text-muted sm:text-sm">{best} days recommended</p>
-          : <button type="button" onClick={() => onChange(best)} className="block text-left text-[0.8125rem] leading-snug text-muted hover:text-ink sm:text-sm">
-              {rushed && <b className="font-semibold text-coral">Too rushed. </b>}
-              <span className="underline decoration-dotted underline-offset-3">{best} days recommended</span>
-            </button>)}
+    <div role="group" aria-label="Duration" className="entry flex min-w-0 flex-col justify-between gap-1 px-3 py-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="text-sm font-semibold text-muted">Days</p>
+        {best && best !== days && (
+          <button type="button" onClick={() => onChange(best)} className="min-w-0 truncate text-xs text-muted hover:text-ink">
+            {rushed && <b className="font-semibold text-coral">Too rushed. </b>}
+            <span className="underline decoration-dotted underline-offset-3">Best: {best}</span>
+          </button>
+        )}
       </div>
-      <div className="entry flex shrink-0 items-center gap-1 p-1">
+      <div className="flex items-center justify-between gap-1">
         <StepButton label="Fewer days" disabled={days <= MIN_DAYS} onClick={() => onChange(clamp(days - 1))}>−</StepButton>
-        <label className="flex w-16 items-baseline justify-center gap-1 text-base sm:w-[4.75rem] sm:gap-1.5 sm:text-[1.0625rem] font-bold">
+        <label className="flex items-baseline justify-center gap-1 text-[1.0625rem] font-bold">
           <input type="number" min={MIN_DAYS} max={MAX_DAYS} value={days} aria-label="Number of days"
             onChange={(e) => onChange(clamp(Number(e.target.value) || MIN_DAYS))}
             style={{ width: `${String(days).length}ch` }} className="no-spin bg-transparent text-right outline-none" />

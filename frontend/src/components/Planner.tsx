@@ -11,7 +11,7 @@ import { blockedModes, whyNot } from "@/lib/modes";
 import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
-import DateBanner from "./DateBanner";
+import DateBanner, { OPEN_DATES } from "./DateBanner";
 import MobileNav from "./MobileNav";
 import PassBy from "./PassBy";
 import Planning, { PLANNING_TIME, Waiting } from "./Planning";
@@ -220,21 +220,48 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     return () => clearTimeout(timer);
   }, [form, hasResult, run]);
 
+  // The copy of the catalog that ships with the site shows the form at once; the API's fresh one replaces it
+  // when it comes. A shared link is read from whichever comes first, once.
   useEffect(() => {
+    let linkRead = false;
+    let fresh = false;
+    const use = (all: Catalog, isFresh: boolean) => {
+      if (fresh) return;
+      fresh = isFresh;
+      // The API may know a new place before this version of the website has its photo: it waits till both do.
+      const c = { ...all, destinations: all.destinations.filter((d) => d.key in PHOTOS) };
+      setCatalog(c);
+      if (linkRead) return;
+      linkRead = true;
+      setError("");
+      // Opened from a shared link? Show that plan straight away.
+      const shared = formFromUrl(c);
+      if (shared) {
+        setForm(shared);
+        if (shared.zone) run(shared, { fromLink: true });
+      }
+    };
+    api.savedCatalog().then((c) => use(c, false)).catch(() => {});
     api.catalog()
-      .then((all) => {
-        // The API may know a new place before this version of the website has its photo: it waits till both do.
-        const c = { ...all, destinations: all.destinations.filter((d) => d.key in PHOTOS) };
-        setCatalog(c);
-        // Opened from a shared link? Show that plan straight away.
-        const shared = formFromUrl(c);
-        if (shared) {
-          setForm(shared);
-          if (shared.zone) run(shared, { fromLink: true });
-        }
-      })
-      .catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load the planner."));
+      .then((c) => use(c, true))
+      .catch((e) => {
+        if (!linkRead) setError(e instanceof ApiError ? e.message : "Couldn't load the planner.");
+      });
   }, [run]);
+
+  // Phones: once there's a plan, the form folds into the top bar's one line, and Edit opens it again.
+  const [editing, setEditing] = useState(false);
+  const edit = useCallback(() => {
+    setEditing(true);
+    requestAnimationFrame(() => document.getElementById("plan")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start",
+    }));
+  }, []);
+  useEffect(() => {
+    const openForm = () => setEditing(true);
+    window.addEventListener(OPEN_DATES, openForm);
+    return () => window.removeEventListener(OPEN_DATES, openForm);
+  }, []);
 
   useEffect(() => {
     if (!asked.current || !form.zone) return;
@@ -315,12 +342,13 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   return (
     <div id="plan" className="grid scroll-mt-5 items-start gap-6 lg:grid-cols-[minmax(360px,430px)_1fr] xl:gap-8">
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
-        busy={busy || !!error} suggestions={result?.kind === "suggestions"} />
-      <section aria-label="Plan your trip" className="trip-tag relative">
+        tier={catalog?.tiers.find((t) => t.key === plan?.tier)?.label}
+        busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
+      <section aria-label="Plan your trip" className={`trip-tag relative ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
         <div className="paper trip-tag-card">
         {catalog ? (
           <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} notice={notice}
-            onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => go(form)} />
+            onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => { setEditing(false); go(form); }} />
         ) : (
           <div className="grid min-h-60 place-items-center py-6">{!error && <Waiting text="Getting your planner ready…" />}</div>
         )}
