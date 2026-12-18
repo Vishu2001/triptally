@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "scenes": "node scripts/scene-sizes.mjs",
+    "catalog": "node scripts/catalog.mjs",
     "predev": "npm run scenes",
     "dev": "next dev",
-    "prebuild": "npm run scenes",
+    "prebuild": "npm run scenes && npm run catalog",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -20,6 +20,9 @@
 # production
 /build
 
+# saved copy of the API catalog, made by scripts/catalog.mjs at build time
+/public/catalog.json
+
 # misc
 .DS_Store
 *.pem

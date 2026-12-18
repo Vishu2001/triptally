@@ -109,6 +109,8 @@ input[type="number"].no-spin {
   }
   .trip-page .updating { top: calc(4.5rem + env(safe-area-inset-top)); }
   html:has(.trip-page dialog[open]) { overflow: hidden; }
+  /* Room under the page for the price bar at the bottom (components/MobileNav.tsx). */
+  .trip-page:has(.price-bar) { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 639px) {
   .hero-band::after { background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 24%)); }
