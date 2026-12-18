@@ -342,7 +342,6 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   return (
     <div id="plan" className="grid scroll-mt-5 items-start gap-6 lg:grid-cols-[minmax(360px,430px)_1fr] xl:gap-8">
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
-        tier={catalog?.tiers.find((t) => t.key === plan?.tier)?.label}
         busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
       <section aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
         <div className="paper trip-tag-card">

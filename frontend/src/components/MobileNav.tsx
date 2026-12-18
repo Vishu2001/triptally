@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { bookingLinks } from "@/lib/booking";
+import { bookingLinks, startCity } from "@/lib/booking";
 import { inr } from "@/lib/format";
 import { hasChildren } from "@/lib/party";
 import type { Plan, TravelOption } from "@/lib/types";
@@ -13,15 +13,13 @@ import { WhatsAppButton } from "./ShareButton";
 
 type Props = {
   plan: Plan | null; option?: TravelOption; busy: boolean; suggestions: boolean;
-  /** The travel style's name for the top line: "Comfort". */
-  tier?: string;
   /** Opens the form, which is folded away on a phone while a plan is on screen. */
   onEdit: () => void;
 };
 
 const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
 
-export default function MobileNav({ plan, option, busy, suggestions, tier, onEdit }: Props) {
+export default function MobileNav({ plan, option, busy, suggestions, onEdit }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -76,8 +74,12 @@ export default function MobileNav({ plan, option, busy, suggestions, tier, onEdi
           <>
             {/* The trip in one line: tap it for the summary, Edit for the form. */}
             <button type="button" className="min-w-0 flex-1 text-left" onClick={() => jump("trip-results")}>
-              <span className="block truncate text-[0.9375rem] font-bold">{plan.startTown ?? plan.from} → {plan.destination.name}</span>
-              <span className="block truncate text-xs text-white/80">{[`${plan.days} days`, people(plan.people), tier].filter(Boolean).join(" · ")}</span>
+              {/* A long start is cut short before the destination is. */}
+              <span className="flex gap-1 text-[0.9375rem] font-bold">
+                <span className="min-w-0 truncate">{plan.startTown ?? startCity(plan)}</span>
+                <span className="max-w-[75%] shrink-0 truncate">→ {plan.destination.name}</span>
+              </span>
+              <span className="block truncate text-xs text-white/80">{[`${plan.days} days`, people(plan.people), plan.tier].join(" · ")}</span>
             </button>
             <button type="button" onClick={onEdit} className="min-h-11 shrink-0 rounded-full border-[1.5px] border-hero-accent px-4 text-sm font-semibold text-hero-accent">Edit</button>
           </>
