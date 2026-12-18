@@ -13,7 +13,7 @@ const FIRST = 3;
 // Each dish is one short row; tapping it opens the full note and the places to try it.
 export default function WhatToEat({ destination }: { destination: { key: string; name: string } }) {
   const dishes = dishesOf(destination.key);
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const [all, setAll] = useState(false);
 
   // Counted once per destination, when the list is really on screen.
@@ -33,47 +33,53 @@ export default function WhatToEat({ destination }: { destination: { key: string;
 
   return (
     <Card id="food" title="What to eat" subtitle="Local dishes and places known for them. Prices are a guide.">
-      <ul ref={list} className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-        {(all ? dishes : dishes.slice(0, FIRST)).map((d) => (
-          <li key={d.name} className="min-w-0 border-t border-white/15">
-            <details className="group">
-              <summary className="flex cursor-pointer list-none items-start gap-3 py-3 [&::-webkit-details-marker]:hidden">
-                <KindMark kind={d.kind} />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline justify-between gap-3">
-                    <h3 className="min-w-0 font-semibold">{d.name}</h3>
-                    {d.price && <span className="shrink-0 text-sm text-muted">{d.price}</span>}
-                  </span>
-                  <span className="mt-0.5 block truncate text-sm text-muted group-open:hidden">{d.about}</span>
-                </span>
-                <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0 text-muted transition-transform group-open:rotate-180">
-                  <path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </summary>
-              <div className="pb-3.5 pl-6.5">
-                <p className="text-sm leading-relaxed text-muted">{d.about}</p>
-                {d.eateries.length > 0 && (
-                  <>
-                    <p className="mt-3 text-xs font-semibold tracking-wide text-muted uppercase">Where to try</p>
-                    <ul className="mt-1">
-                      {d.eateries.map((e) => (
-                        <li key={e.name}>
-                          <a href={mapUrl(e, destination.name)} target="_blank" rel="noopener noreferrer"
-                            onClick={() => track("food_tap", { eatery: e.name, dish: d.name, place: destination.name })}
-                            className="block py-1.5 text-sm leading-snug hover:underline">
-                            <span className="font-semibold text-hero-accent">{e.name} ↗</span>
-                            <span className="block text-xs text-muted">{e.area}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </div>
-            </details>
-          </li>
+      {/* Two independent columns on wider screens, so opening one dish never stretches the one beside it.
+          On phones the columns dissolve (display: contents) and `order` keeps the dishes in their usual order. */}
+      <div ref={list} className="grid grid-cols-1 sm:grid-cols-2 sm:items-start sm:gap-x-10">
+        {columns(all ? dishes : dishes.slice(0, FIRST)).map((column, c) => (
+          <ul key={c} className="contents sm:block sm:min-w-0">
+            {column.map((d, i) => (
+              <li key={d.name} style={{ order: i * 2 + c }} className="min-w-0 border-t border-white/15">
+                <details className="group">
+                  <summary className="flex cursor-pointer list-none items-start gap-3 py-3 [&::-webkit-details-marker]:hidden">
+                    <KindMark kind={d.kind} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <h3 className="min-w-0 font-semibold">{d.name}</h3>
+                        {d.price && <span className="shrink-0 text-sm text-muted">{d.price}</span>}
+                      </span>
+                      <span className="mt-0.5 block truncate text-sm text-muted group-open:hidden">{d.about}</span>
+                    </span>
+                    <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0 text-muted transition-transform group-open:rotate-180">
+                      <path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </summary>
+                  <div className="pb-3.5 pl-6.5">
+                    <p className="text-sm leading-relaxed text-muted">{d.about}</p>
+                    {d.eateries.length > 0 && (
+                      <>
+                        <p className="mt-3 text-xs font-semibold tracking-wide text-muted uppercase">Where to try</p>
+                        <ul className="mt-1">
+                          {d.eateries.map((e) => (
+                            <li key={e.name}>
+                              <a href={mapUrl(e, destination.name)} target="_blank" rel="noopener noreferrer"
+                                onClick={() => track("food_tap", { eatery: e.name, dish: d.name, place: destination.name })}
+                                className="block py-1.5 text-sm leading-snug hover:underline">
+                                <span className="font-semibold text-hero-accent">{e.name} ↗</span>
+                                <span className="block text-xs text-muted">{e.area}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
       {!all && dishes.length > FIRST && (
         <button type="button" onClick={() => setAll(true)}
           className="mt-1 w-full rounded-xl border border-white/15 py-2.5 text-sm font-semibold hover:bg-white/5">
@@ -82,6 +88,11 @@ export default function WhatToEat({ destination }: { destination: { key: string;
       )}
     </Card>
   );
+}
+
+/** Deals dishes into two columns, left then right, so the rows read across like a grid. */
+function columns(dishes: Dish[]): [Dish[], Dish[]] {
+  return [dishes.filter((_, i) => i % 2 === 0), dishes.filter((_, i) => i % 2 === 1)];
 }
 
 const MARK_COLORS: Record<Dish["kind"], string> = { Veg: "#4caf50", Egg: "#e0a92e", "Non-veg": "#d9705a" };
