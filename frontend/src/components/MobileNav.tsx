@@ -10,9 +10,17 @@ import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
 import { WhatsAppButton } from "./ShareButton";
 
-type Props = { plan: Plan | null; option?: TravelOption; busy: boolean; suggestions: boolean };
+type Props = {
+  plan: Plan | null; option?: TravelOption; busy: boolean; suggestions: boolean;
+  /** The travel style's name for the top line: "Comfort". */
+  tier?: string;
+  /** Opens the form, which is folded away on a phone while a plan is on screen. */
+  onEdit: () => void;
+};
 
-export default function MobileNav({ plan, option, busy, suggestions }: Props) {
+const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
+
+export default function MobileNav({ plan, option, busy, suggestions, tier, onEdit }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -24,6 +32,7 @@ export default function MobileNav({ plan, option, busy, suggestions }: Props) {
   // Keep section jumps out of the shared trip URL and the browser's history.
   function jump(id: string) {
     menu.current?.close();
+    if (id === "plan" && plan) return onEdit();
     const target = document.getElementById(id);
     if (!target) return;
     target.tabIndex = -1;
@@ -45,6 +54,7 @@ export default function MobileNav({ plan, option, busy, suggestions }: Props) {
   links.push(["home", "Back to top", "next"]);
 
   return (
+    <>
     <div className="fixed inset-x-0 top-0 z-40 bg-[#17181a]/95 pt-[env(safe-area-inset-top)] text-white shadow-md backdrop-blur-md lg:hidden">
       <div className="flex h-16 items-center gap-2 px-3">
         <button type="button" aria-label="Open trip menu" aria-haspopup="dialog"
@@ -53,11 +63,12 @@ export default function MobileNav({ plan, option, busy, suggestions }: Props) {
         </button>
         {plan && option ? (
           <>
+            {/* The trip in one line: tap it for the summary, Edit for the form. */}
             <button type="button" className="min-w-0 flex-1 text-left" onClick={() => jump("trip-results")}>
-              <span className="block truncate text-xs text-white/80">{plan.destination.name} · {plan.days} days</span>
-              <span className="block truncate text-base font-bold">{inr(option.perPerson)} <span className="text-xs font-medium">{hasChildren(plan) ? "per adult" : "each"}</span></span>
+              <span className="block truncate text-[0.9375rem] font-bold">{plan.startTown ?? plan.from} → {plan.destination.name}</span>
+              <span className="block truncate text-xs text-white/80">{[`${plan.days} days`, people(plan.people), tier].filter(Boolean).join(" · ")}</span>
             </button>
-            <WhatsAppButton plan={plan} option={option} compact disabled={busy} />
+            <button type="button" onClick={onEdit} className="min-h-11 shrink-0 rounded-full border-[1.5px] border-hero-accent px-4 text-sm font-semibold text-hero-accent">Edit</button>
           </>
         ) : (
           <>
@@ -87,5 +98,16 @@ export default function MobileNav({ plan, option, busy, suggestions }: Props) {
         </div>
       </dialog>
     </div>
+    {/* The price and the share button sit at the bottom, where a thumb reaches them. */}
+      {plan && option && (
+        <div className="price-bar fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-white/10 bg-[#17181a]/95 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-white backdrop-blur-md lg:hidden">
+          <button type="button" className="min-w-0 flex-1 text-left" onClick={() => jump("costs")}>
+            <span className="block truncate text-xl font-bold">{inr(option.perPerson)} <span className="text-xs font-medium text-white/80">{hasChildren(plan) ? "per adult" : "each"}</span></span>
+            <span className="block truncate text-xs text-white/80">Group total {inr(option.total)}</span>
+          </button>
+          <WhatsAppButton plan={plan} option={option} disabled={busy} />
+        </div>
+      )}
+    </>
   );
 }

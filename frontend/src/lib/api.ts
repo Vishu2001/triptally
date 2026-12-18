@@ -38,6 +38,13 @@ const group = (f: TripForm) => ({ people: f.people, children: f.children, toddle
 export const api = {
   catalog: () => call<Catalog>("/api/catalog"),
 
+  /** The copy of the catalog saved with the site when it was built (scripts/catalog.mjs). Missing in a local dev build. */
+  savedCatalog: async () => {
+    const res = await fetch("/catalog.json");
+    if (!res.ok) throw new ApiError("No saved catalog.");
+    return (await res.json()) as Catalog;
+  },
+
   plan: (f: TripForm) =>
     call<Plan>("/api/plans", { ...start(f), destination: f.destination, ...group(f), days: f.days, tier: f.tier, mode: f.mode,
       skip: f.skip, extras: f.extras, startDate: f.startDate || null, oneStop: f.oneStop }),

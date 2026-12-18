@@ -27,7 +27,7 @@ export default function TravelDates({ start, days, onChange }: {
   }
 
   return (
-    <details className="group mt-3 border-y border-line py-2.5" open={start !== "" || undefined}>
+    <details className="group mt-3 border-t border-line pt-2.5" open={start !== "" || undefined}>
       <summary className="flex cursor-pointer list-none items-center gap-3 group-open:hidden [&::-webkit-details-marker]:hidden">
         <Icon name="calendarPlus" className="size-6 text-hero-accent" />
         <span className="font-semibold text-hero-accent underline underline-offset-4">Add travel dates</span>

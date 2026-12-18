@@ -5,6 +5,7 @@ import { useState } from "react";
 import { holdInPlace } from "@/lib/holdInPlace";
 import { daysNeeded } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
+import { PLACES } from "@/lib/places";
 import type { Mode, Plan, PlanEdits } from "@/lib/types";
 import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
@@ -14,6 +15,7 @@ import Itinerary from "./Itinerary";
 import OneStop from "./OneStop";
 import OptionCards from "./OptionCards";
 import PriceChanges from "./PriceChanges";
+import ProTip from "./ProTip";
 import ShareButton from "./ShareButton";
 import TripTicket from "./TripTicket";
 import WithChildren from "./WithChildren";
@@ -71,6 +73,8 @@ export default function PlanResult({ plan, edits, openDays, onToggleDay, onEdits
 
       <DateBanner start={plan.startDate ?? ""} days={plan.days} />
       <OptionCards plan={plan} selected={mode} onSelect={pick} />
+      {/* Advice for this place, next to the trip it's about. */}
+      {PLACES[plan.destination.key] && <ProTip place={plan.destination.name} tips={PLACES[plan.destination.key].tips} />}
 
       {option && (
         <>

@@ -3,20 +3,18 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { FIRST_DESTINATION, PLACES } from "@/lib/places";
+import { FIRST_DESTINATION } from "@/lib/places";
 import { applyMood } from "@/lib/themes";
 
 import Analytics from "./Analytics";
 import DestinationPhoto from "./DestinationPhoto";
 import Logo from "./Logo";
 import Planner from "./Planner";
-import ProTip from "./ProTip";
 
 // The home page's interactive part. The hero and the planner share one piece of state:
 // the destination being planned, which picks the hero's photo and the page's accent.
 export default function HomeView() {
   const [destination, setDestination] = useState(FIRST_DESTINATION);
-  const place = PLACES[destination];
   useEffect(() => applyMood(destination), [destination]);
 
   return (
@@ -41,7 +39,6 @@ export default function HomeView() {
                 Estimate each person&rsquo;s share of travel, stays and meals, door to door.
               </p>
             </div>
-            {place && <ProTip key={destination} place={place.name} tips={place.tips} />}
           </div>
         </div>
       </header>
