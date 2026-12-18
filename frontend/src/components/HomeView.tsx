@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { FIRST_DESTINATION } from "@/lib/places";
-import { applyMood } from "@/lib/themes";
 
 import Analytics from "./Analytics";
 import DestinationPhoto from "./DestinationPhoto";
@@ -12,10 +11,9 @@ import Logo from "./Logo";
 import Planner from "./Planner";
 
 // The home page's interactive part. The hero and the planner share one piece of state:
-// the destination being planned, which picks the hero's photo and the page's accent.
+// the destination being planned, which picks the hero's photo. The accent colour is the same everywhere (globals.css).
 export default function HomeView() {
   const [destination, setDestination] = useState(FIRST_DESTINATION);
-  useEffect(() => applyMood(destination), [destination]);
 
   return (
     <div className="trip-page relative isolate flex-1">
