@@ -13,8 +13,8 @@ const HERE_ROW: PlaceRow = { value: HERE, label: "Use my current location", icon
 export type StartList = "closed" | "open" | "asked";
 
 // Where the trip starts: the main cities to scroll through, and every town of India to search for.
-export default function StartPicker({ catalog, value, town, list, onList, onPick }: {
-  catalog: Catalog; value: string; town?: Town; list: StartList; onList: (list: StartList) => void; onPick: (value: string, town?: Town) => void;
+export default function StartPicker({ catalog, value, town, locating, list, onList, onPick }: {
+  catalog: Catalog; value: string; town?: Town; locating: boolean; list: StartList; onList: (list: StartList) => void; onPick: (value: string, town?: Town) => void;
 }) {
   const open = list !== "closed";
   const [towns, setTowns] = useState<Town[] | null>(null);
@@ -26,7 +26,8 @@ export default function StartPicker({ catalog, value, town, list, onList, onPick
     return () => { gone = true; };
   }, [open, towns]);
 
-  const label = value === HERE ? HERE_ROW.label : value === TOWN ? town?.name : starts(catalog).find((s) => s.value === value)?.label;
+  // Once found, "From" names the town they're in (with a pin), not the button they pressed to find it.
+  const label = value === HERE ? (locating ? null : town?.name ?? "Your current location") : value === TOWN ? town?.name : starts(catalog).find((s) => s.value === value)?.label;
   const picked = value === TOWN && town ? townValue(town) : value;
 
   function rows(typed: string) {
@@ -51,7 +52,8 @@ export default function StartPicker({ catalog, value, town, list, onList, onPick
   }
 
   return (
-    <PlacePicker id="start" end="From" label={label ?? null} hint="Choose your city" value={picked}
+    <PlacePicker id="start" end="From" label={label ?? null} labelIcon={value === HERE && !locating ? "pin" : undefined}
+      hint={locating ? "Finding your location…" : "Choose your city"} value={picked}
       open={open} onOpen={(o) => onList(o ? "open" : "closed")} title="Where do you start from?" searchLabel="Search any city or town"
       lead={list === "asked" ? "First, where are you starting from?" : undefined} rows={rows} onPick={pick} />
   );

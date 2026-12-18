@@ -13,6 +13,8 @@ type Props = {
   end: string;
   /** What the closed box shows: the place picked, or a hint when there's none. */
   label: string | null;
+  /** Shown before the label, e.g. a pin when it's where they are right now. */
+  labelIcon?: IconName;
   hint: string;
   value: string;
   open: boolean;
@@ -28,7 +30,7 @@ type Props = {
 
 // One end of the trip: a list like any other dropdown, with a box on top to search it.
 export default function PlacePicker(props: Props) {
-  const { id, end, label, hint, open, onOpen, onPick } = props;
+  const { id, end, label, labelIcon, hint, open, onOpen, onPick } = props;
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -52,7 +54,13 @@ export default function PlacePicker(props: Props) {
         onClick={() => onOpen(!open)}
         onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); onOpen(true); } }}
         className="entry-picker w-full py-2.5 pl-2 text-left text-[1.0625rem] leading-6 font-bold text-ink">
-        {label ?? <span className="text-muted">{hint}</span>}
+        {label === null ? <span className="text-muted">{hint}</span>
+          : labelIcon ? (
+            <span className="flex min-w-0 items-center gap-1.5">
+              <Icon name={labelIcon} className="size-5 shrink-0 text-hero-accent" />
+              <span className="truncate">{label}</span>
+            </span>
+          ) : label}
       </button>
       {open && <List {...props} onClose={close} onPick={(v, typed) => { close(); onPick(v, typed); }} />}
     </div>
