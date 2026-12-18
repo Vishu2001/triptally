@@ -93,7 +93,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
         <Place label="From">
-          <StartPicker catalog={catalog} value={origin} town={form.town} list={startList} onList={onStartList} onPick={onPickZone} />
+          <StartPicker catalog={catalog} value={origin} town={form.town} locating={location.state === "locating"} list={startList} onList={onStartList} onPick={onPickZone} />
           <LocationLine status={location} near={form.zone === HERE ? form.town?.name : undefined} />
         </Place>
         <Place label="To">
@@ -188,9 +188,14 @@ function LocationLine({ status, near }: { status: LocationStatus; near?: string 
   if (status.state === "idle") return null;
   const text =
     status.state === "locating" ? "Finding your location…"
-    : status.state === "found" ? (near ? `You're near ${near}` : "Using your current location")
+    : status.state === "found" ? (near ? "Live location found" : "Live location found, no town close by")
     : status.message;
-  return <span role="status" className={`block pb-2 pl-2 text-xs font-medium ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>{text}</span>;
+  return (
+    <span role="status" className={`flex items-center gap-1 pb-2 pl-2 text-xs font-semibold ${status.state === "failed" ? "text-coral" : "text-hero-accent"}`}>
+      {status.state === "found" && <Icon name="check" className="size-3.5 shrink-0" />}
+      {text}
+    </span>
+  );
 }
 
 /** One end of the route. Not a <label> around our own list: clicking in it would also click its button. */
