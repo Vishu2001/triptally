@@ -27,11 +27,17 @@ export default function TravelDates({ start, days, onChange }: {
   }
 
   return (
-    <details className="group mt-3 border-t border-line pt-2.5" open={start !== "" || undefined}>
-      <summary className="flex cursor-pointer list-none items-center gap-3 group-open:hidden [&::-webkit-details-marker]:hidden">
-        <Icon name="calendarPlus" className="size-6 text-hero-accent" />
-        <span className="font-semibold text-hero-accent underline underline-offset-4">Add travel dates</span>
-        <span className="text-sm text-muted">Optional</span>
+    <details className="group mt-2 sm:mt-3" open={start !== "" || undefined}>
+      {/* A box like Days and Travellers beside it, so it reads as part of the form and not as small print. */}
+      <summary className="entry flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 group-open:hidden [&::-webkit-details-marker]:hidden">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft">
+          <Icon name="calendarPlus" className="size-6 text-hero-accent" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1.0625rem] leading-snug font-bold">Add travel dates</span>
+          <span className="block text-xs leading-snug text-muted">Optional · prices change by date</span>
+        </span>
+        <span className="flex shrink-0 items-center text-sm font-semibold text-hero-accent">Add <Icon name="next" className="size-4" /></span>
       </summary>
       <div className="grid gap-x-4 gap-y-3 min-[430px]:grid-cols-2">
         <DateField id={FROM_DATE_ID} label="Leaving" value={start} min={min} max={max}
