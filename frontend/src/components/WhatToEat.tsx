@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { dishesOf, mapUrl, type Dish } from "@/lib/food";
 import Card from "./Card";
 
+/** Enough to read at a glance; the rest are one tap away. */
+const FIRST = 3;
+
 // The local dishes worth trying, and where. Shown only for destinations we've written it for.
+// Each dish is one short row; tapping it opens the full note and the places to try it.
 export default function WhatToEat({ destination }: { destination: { key: string; name: string } }) {
   const dishes = dishesOf(destination.key);
   const list = useRef<HTMLUListElement>(null);
+  const [all, setAll] = useState(false);
 
   // Counted once per destination, when the list is really on screen.
   useEffect(() => {
@@ -28,25 +33,53 @@ export default function WhatToEat({ destination }: { destination: { key: string;
 
   return (
     <Card id="food" title="What to eat" subtitle="Local dishes and places known for them. Prices are a guide.">
-      <ul ref={list} className="grid gap-x-10 sm:grid-cols-2">
-        {dishes.map((d) => (
-          <li key={d.name} className="border-t border-white/15 py-3.5">
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="flex min-w-0 items-baseline gap-2 font-semibold"><KindMark kind={d.kind} />{d.name}</h3>
-              {d.price && <span className="shrink-0 text-sm text-muted">{d.price}</span>}
-            </div>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{d.about}</p>
-            {d.eateries.map((e) => (
-              <a key={e.name} href={mapUrl(e, destination.name)} target="_blank" rel="noopener noreferrer"
-                onClick={() => track("food_tap", { eatery: e.name, dish: d.name, place: destination.name })}
-                className="block py-1.5 text-sm leading-snug hover:underline">
-                <span className="font-semibold text-hero-accent">{e.name} ↗</span>
-                <span className="text-muted"> &middot; {e.area}</span>
-              </a>
-            ))}
+      <ul ref={list} className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+        {(all ? dishes : dishes.slice(0, FIRST)).map((d) => (
+          <li key={d.name} className="min-w-0 border-t border-white/15">
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-start gap-3 py-3 [&::-webkit-details-marker]:hidden">
+                <KindMark kind={d.kind} />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <h3 className="min-w-0 font-semibold">{d.name}</h3>
+                    {d.price && <span className="shrink-0 text-sm text-muted">{d.price}</span>}
+                  </span>
+                  <span className="mt-0.5 block truncate text-sm text-muted group-open:hidden">{d.about}</span>
+                </span>
+                <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0 text-muted transition-transform group-open:rotate-180">
+                  <path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <div className="pb-3.5 pl-6.5">
+                <p className="text-sm leading-relaxed text-muted">{d.about}</p>
+                {d.eateries.length > 0 && (
+                  <>
+                    <p className="mt-3 text-xs font-semibold tracking-wide text-muted uppercase">Where to try</p>
+                    <ul className="mt-1">
+                      {d.eateries.map((e) => (
+                        <li key={e.name}>
+                          <a href={mapUrl(e, destination.name)} target="_blank" rel="noopener noreferrer"
+                            onClick={() => track("food_tap", { eatery: e.name, dish: d.name, place: destination.name })}
+                            className="block py-1.5 text-sm leading-snug hover:underline">
+                            <span className="font-semibold text-hero-accent">{e.name} ↗</span>
+                            <span className="block text-xs text-muted">{e.area}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </details>
           </li>
         ))}
       </ul>
+      {!all && dishes.length > FIRST && (
+        <button type="button" onClick={() => setAll(true)}
+          className="mt-1 w-full rounded-xl border border-white/15 py-2.5 text-sm font-semibold hover:bg-white/5">
+          Show all {dishes.length} dishes
+        </button>
+      )}
     </Card>
   );
 }
@@ -56,7 +89,7 @@ const MARK_COLORS: Record<Dish["kind"], string> = { Veg: "#4caf50", Egg: "#e0a92
 /** The mark every Indian menu uses: a dot in a square. */
 function KindMark({ kind }: { kind: Dish["kind"] }) {
   return (
-    <svg role="img" aria-label={kind} viewBox="0 0 14 14" className="size-3.5 shrink-0 self-center" style={{ color: MARK_COLORS[kind] }}>
+    <svg role="img" aria-label={kind} viewBox="0 0 14 14" className="mt-1 size-3.5 shrink-0" style={{ color: MARK_COLORS[kind] }}>
       <title>{kind}</title>
       <rect x="1" y="1" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <circle cx="7" cy="7" r="3" fill="currentColor" />
