@@ -78,7 +78,7 @@ export default function PlanResult({ plan, edits, openDays, onToggleDay, onEdits
             {/* The bill stays in view beside a long day plan, so dropping a place shows what it saves. */}
             <div className="xl:sticky xl:top-5"><CostBreakdown plan={plan} option={option} /></div>
             <Card id="itinerary" title="Your trip, day by day" subtitle="Tap a day to see or change what&rsquo;s planned.">
-              <Itinerary days={option.itinerary} ideas={plan.destination.morePlaces} edits={edits} openDays={openDays} onToggleDay={onToggleDay} onChange={onEditsChange} />
+              <Itinerary destination={plan.destination.key} days={option.itinerary} ideas={plan.destination.morePlaces} edits={edits} openDays={openDays} onToggleDay={onToggleDay} onChange={onEditsChange} />
             </Card>
           </div>
           {hasChildren(plan) && <WithChildren option={option} />}

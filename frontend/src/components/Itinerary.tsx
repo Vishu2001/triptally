@@ -4,9 +4,19 @@ import { useState } from "react";
 
 import { inr } from "@/lib/format";
 import { holdInPlace } from "@/lib/holdInPlace";
+import { photosOf, photoUrl, type DayPhoto } from "@/lib/placePhotos";
 import type { ExtraPlace, ItineraryDay, PlaceIdea, PlanEdits } from "@/lib/types";
+import Icon from "./Icon";
+import PlaceViewer from "./PlaceViewer";
 
 const QUICK_STOP = "Quick stop: ";
+const MORNING_STOP = "Quick morning stop: ";
+
+/** The places on a day: all of a sightseeing day, and any quick stops on the way home. */
+function places(d: ItineraryDay) {
+  if (d.type === "sight") return d.items;
+  return d.items.flatMap((it) => [QUICK_STOP, MORNING_STOP].filter((p) => it.startsWith(p)).map((p) => it.slice(p.length)));
+}
 
 /** What a closed day says about itself. */
 function summary(d: ItineraryDay) {
@@ -21,7 +31,8 @@ function summary(d: ItineraryDay) {
 // places of your own. Each change goes back to the server, so the bill and the day plan always come
 // from the same calculation. Which days are open is kept by the planner, because that calculation
 // replaces this whole component.
-export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, onChange }: {
+export default function Itinerary({ destination, days, ideas, edits, openDays, onToggleDay, onChange }: {
+  destination: string;
   days: ItineraryDay[];
   ideas: PlaceIdea[];
   edits: PlanEdits;
@@ -30,6 +41,7 @@ export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, o
   onChange: (edits: PlanEdits) => void;
 }) {
   const [adding, setAdding] = useState<number | null>(null);
+  const [viewing, setViewing] = useState<{ photos: DayPhoto[]; start: number } | null>(null);
   // Sightseeing and open days are the ones places can go on; "slot" counts them from 0.
   const slots = days.filter((d) => d.type !== "travel").map((d) => d.day);
   const isOwn = (name: string) => edits.extras.some((p) => p.name === name);
@@ -61,6 +73,14 @@ export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, o
           // On a short trip with no free days, added places become quick stops on the way home.
           const ownStops = d.type === "travel" ? d.items.filter((it) => it.startsWith(QUICK_STOP) && isOwn(it.slice(QUICK_STOP.length))) : [];
           const open = openDays.includes(d.day);
+          // One of each place first, for the three small photos. Swiping on from the third shows the "+5".
+          const byPlace = places(d).map((place) => photosOf(destination, place));
+          const photos = [...byPlace.flatMap((p) => p.slice(0, 1)), ...byPlace.flatMap((p) => p.slice(1))];
+          /** Opens this place's own photos, if it has any. */
+          const look = (place: string) => {
+            const own = photosOf(destination, place);
+            return own.length > 0 ? () => setViewing({ photos: own, start: 0 }) : undefined;
+          };
           return (
             <li key={d.day} data-day={d.day} className="road-stop">
               {i < days.length - 1 && <span aria-hidden className="road-tar" />}
@@ -75,11 +95,13 @@ export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, o
                   <svg viewBox="0 0 24 24" className={`size-5 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
 
+                <DayPhotos day={d.day} photos={photos} onOpen={(start) => setViewing({ photos, start })} />
+
                 <div id={`day-${d.day}`} hidden={!open} className="pb-2">
                   {d.type === "sight" && (
                     <ul className="mt-1">
                       {d.items.map((item, k) => (
-                        <PlaceLine key={`${item}-${k}`} label={item} own={isOwn(item)} onRemove={() => remove(d.day, item)} />
+                        <PlaceLine key={`${item}-${k}`} label={item} own={isOwn(item)} onLook={look(item)} onRemove={() => remove(d.day, item)} />
                       ))}
                     </ul>
                   )}
@@ -101,12 +123,16 @@ export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, o
                   {d.type === "travel" && (
                     <>
                       <ul className="list-disc pl-4 text-[0.95rem] text-ink/85">
-                        {d.items.filter((item) => !ownStops.includes(item)).map((item, k) => <li key={`${item}-${k}`} className="py-0.5">{item}</li>)}
+                        {d.items.filter((item) => !ownStops.includes(item)).map((item, k) => (
+                          <li key={`${item}-${k}`} className="py-0.5">
+                            {item.startsWith(MORNING_STOP) ? <>{MORNING_STOP}<PlaceName name={item.slice(MORNING_STOP.length)} onLook={look(item.slice(MORNING_STOP.length))} /></> : item}
+                          </li>
+                        ))}
                       </ul>
                       {ownStops.length > 0 && (
                         <ul className="mt-1">
                           {ownStops.map((item, k) => (
-                            <PlaceLine key={`${item}-${k}`} label={item.slice(QUICK_STOP.length)} own onRemove={() => remove(d.day, item.slice(QUICK_STOP.length))} />
+                            <PlaceLine key={`${item}-${k}`} label={item.slice(QUICK_STOP.length)} own onLook={look(item.slice(QUICK_STOP.length))} onRemove={() => remove(d.day, item.slice(QUICK_STOP.length))} />
                           ))}
                         </ul>
                       )}
@@ -123,6 +149,8 @@ export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, o
         })}
       </ol>
 
+      {viewing && <PlaceViewer {...viewing} onClose={() => setViewing(null)} />}
+
       {edits.skip.length > 0 && (
         <button type="button" onClick={() => onChange({ ...edits, skip: [] })}
           className="mt-4 text-sm font-semibold text-hero-accent hover:underline">
@@ -133,14 +161,46 @@ export default function Itinerary({ days, ideas, edits, openDays, onToggleDay, o
   );
 }
 
+/** Three small photos of the day, one per place where possible. The last says how many more there are. */
+function DayPhotos({ day, photos, onOpen }: { day: number; photos: DayPhoto[]; onOpen: (start: number) => void }) {
+  if (photos.length === 0) return null;
+  const shown = photos.slice(0, 3);
+  const more = photos.length - shown.length;
+  return (
+    <div role="group" aria-label={`Photos of day ${day}`} className="relative z-[3] mt-1 mb-2 grid max-w-sm grid-cols-3 gap-2">
+      {shown.map((p, i) => {
+        const last = i === shown.length - 1 && more > 0;
+        return (
+          <button key={p.file} type="button" onClick={() => onOpen(i)} className="day-photo"
+            aria-label={last ? `${p.place}, and ${more} more photos` : `Photos of ${p.place}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- already the right size, and lazy */}
+            <img src={photoUrl(p, "small")} alt="" width={320} height={240} loading="lazy" />
+            {last && <span>+{more}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A place's name. With photos it has a small camera, and a tap opens them. */
+function PlaceName({ name, onLook }: { name: string; onLook?: () => void }) {
+  if (!onLook) return name;
+  return (
+    <button type="button" onClick={onLook} aria-label={`Photos of ${name}`} className="text-left underline-offset-4 hover:underline">
+      {name} <Icon name="camera" className="ml-0.5 inline size-4 align-[-0.15em] text-muted" />
+    </button>
+  );
+}
+
 /** One place on a day, with a map pin. Your own places get a pin in the trip's colour. */
-function PlaceLine({ label, own, onRemove }: { label: string; own: boolean; onRemove: () => void }) {
+function PlaceLine({ label, own, onLook, onRemove }: { label: string; own: boolean; onLook?: () => void; onRemove: () => void }) {
   return (
     <li className="flex items-start gap-2 py-0.5 text-[0.95rem] leading-snug">
       <svg viewBox="0 0 12 16" className={`mt-[3px] h-4 w-3 shrink-0 ${own ? "text-hero-accent" : "text-[#ef6a50]"}`} aria-hidden="true">
         <path d="M6 15.5C2.5 11 1 8.5 1 6a5 5 0 0 1 10 0c0 2.5-1.5 5-5 9.5Z" fill="currentColor" /><circle cx="6" cy="6" r="1.8" fill="#1e1e1e" />
       </svg>
-      <span className="min-w-0">{label}{own && <span className="text-sm text-muted"> (yours)</span>}</span>
+      <span className="min-w-0"><PlaceName name={label} onLook={onLook} />{own && <span className="text-sm text-muted"> (yours)</span>}</span>
       <button type="button" onClick={onRemove} aria-label={`Remove ${label}`}
         className="-my-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs text-muted transition hover:bg-white/15 hover:text-ink">
         ✕
