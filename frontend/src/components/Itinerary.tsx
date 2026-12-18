@@ -1,200 +1,180 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { inr } from "@/lib/format";
 import { holdInPlace } from "@/lib/holdInPlace";
 import { photosOf, photoUrl, type DayPhoto } from "@/lib/placePhotos";
 import type { ExtraPlace, ItineraryDay, PlaceIdea, PlanEdits } from "@/lib/types";
-import PhotoSlider, { slideTo } from "./PhotoSlider";
+import Icon from "./Icon";
 import PlaceViewer from "./PlaceViewer";
 
-const QUICK_STOP = "Quick stop: ";
-const MORNING_STOP = "Quick morning stop: ";
-
-/** The places on a day: all of a sightseeing day, and any quick stops on the way home. */
-function places(d: ItineraryDay) {
-  if (d.type === "sight") return d.items;
-  return d.items.flatMap((it) => [QUICK_STOP, MORNING_STOP].filter((p) => it.startsWith(p)).map((p) => it.slice(p.length)));
-}
-
-/** What a closed day says about itself. */
-function summary(d: ItineraryDay) {
-  if (d.type === "free") return "Nothing planned yet";
-  const what = d.type === "travel" ? "step" : "place";
-  return `${d.items.length} ${what}${d.items.length === 1 ? "" : "s"}`;
-}
-
-// The days along a road, with a milestone for each one (yellow caps for travel days, green for
-// sightseeing, blank for open days; .milestone in globals.css). A day shows its name and a short
-// summary; tap it for the rest. Places can be removed (✕), and every sightseeing or open day takes
-// places of your own. Each change goes back to the server, so the bill and the day plan always come
-// from the same calculation. Which days are open is kept by the planner, because that calculation
-// replaces this whole component.
-export default function Itinerary({ destination, days, ideas, edits, openDays, onToggleDay, onChange }: {
-  destination: string;
+type Props = {
+  destination: { key: string; name: string };
+  /** Who a price is for: "per person", or "per adult" with children along. */
+  who: string;
   days: ItineraryDay[];
   ideas: PlaceIdea[];
   edits: PlanEdits;
-  openDays: number[];
-  onToggleDay: (day: number) => void;
+  selectedDay: number | null;
+  onSelectDay: (day: number) => void;
   onChange: (edits: PlanEdits) => void;
-}) {
-  const [adding, setAdding] = useState<number | null>(null);
-  /** Which photo each day is showing, by day number. */
-  const [showing, setShowing] = useState<Record<number, number>>({});
-  const [viewing, setViewing] = useState<{ photos: DayPhoto[]; start: number } | null>(null);
-  // Sightseeing and open days are the ones places can go on; "slot" counts them from 0.
-  const slots = days.filter((d) => d.type !== "travel").map((d) => d.day);
-  const isOwn = (name: string) => edits.extras.some((p) => p.name === name);
-  // Ideas not already in the plan, so each can be added once.
-  const freshIdeas = ideas.filter((idea) => !isOwn(idea.name));
+};
 
-  const change = (day: number, next: PlanEdits) => {
-    holdInPlace(`[data-day="${day}"]`);
+export default function Itinerary({ destination, who, days, ideas, edits, selectedDay, onSelectDay, onChange }: Props) {
+  const [adding, setAdding] = useState(false);
+  const [viewing, setViewing] = useState<DayPhoto[] | null>(null);
+  const picker = useRef<HTMLDialogElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const day = days.find((d) => d.day === selectedDay) ?? days.find((d) => d.type === "sight") ?? days[0];
+
+  // Scroll only the day selector, never the whole page, when a long trip opens.
+  useEffect(() => {
+    const list = rail.current;
+    const current = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!list || !current) return;
+    list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+    list.scrollTop = current.offsetTop - (list.clientHeight - current.offsetHeight) / 2;
+  }, [day?.day, days.length]);
+
+  if (!day) return null;
+  const select = (n: number) => {
+    picker.current?.close();
+    if (n !== day.day) setAdding(false);
+    onSelectDay(n);
+  };
+  const slot = days.filter((d) => d.type !== "travel").findIndex((d) => d.day === day.day);
+  const isOwn = (name: string) => edits.extras.some((p) => p.name === name);
+  const freshIdeas = ideas.filter((idea) => !isOwn(idea.name));
+  const change = (next: PlanEdits) => {
+    holdInPlace("#itinerary");
     onChange(next);
   };
-  const remove = (day: number, item: string) => {
-    if (isOwn(item)) {
-      const i = edits.extras.findIndex((p) => p.name === item);
-      change(day, { ...edits, extras: edits.extras.filter((_, j) => j !== i) });
-    } else {
-      change(day, { ...edits, skip: [...edits.skip, item] });
-    }
+  const remove = (name: string) => {
+    const index = edits.extras.findIndex((p) => p.name === name);
+    if (index < 0) change({ ...edits, skip: [...edits.skip, name] });
+    else change({ ...edits, extras: edits.extras.filter((_, i) => i !== index) });
   };
-  const add = (day: number, place: ExtraPlace) => {
-    setAdding(null);
-    change(day, { ...edits, extras: [...edits.extras, place] });
+  const add = (place: ExtraPlace) => {
+    setAdding(false);
+    change({ ...edits, extras: [...edits.extras, place] });
   };
+  const unit = day.type === "travel" ? "step" : "stop";
 
   return (
-    <>
-      <ol className="road">
-        {days.map((d, i) => {
-          const slot = slots.indexOf(d.day);
-          // On a short trip with no free days, added places become quick stops on the way home.
-          const ownStops = d.type === "travel" ? d.items.filter((it) => it.startsWith(QUICK_STOP) && isOwn(it.slice(QUICK_STOP.length))) : [];
-          const open = openDays.includes(d.day);
-          const photos = places(d).flatMap((place) => photosOf(destination, place));
-          const at = Math.max(0, Math.min(showing[d.day] ?? 0, photos.length - 1));
-          /** Slides the day's photos to this place, if it has any. */
-          const look = (place: string) => {
-            const first = photos.findIndex((p) => p.place === place);
-            return first < 0 ? undefined : { shown: photos[at].place === place, go: () => slideTo(d.day, first) };
-          };
-          return (
-            <li key={d.day} data-day={d.day} className="road-stop">
-              {i < days.length - 1 && <span aria-hidden className="road-tar" />}
-              <span className="milestone" data-type={d.type}><span>Day</span> <b>{d.day}</b></span>
-              <div className="min-w-0">
-                {/* The button reaches over the milestone too, so the whole row can be tapped. */}
-                <button type="button" onClick={() => onToggleDay(d.day)} aria-expanded={open} aria-controls={`day-${d.day}`} className="day-button">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-lg leading-snug font-semibold tracking-tight">{d.title}</span>
-                    <span className="text-sm text-muted">{summary(d)}</span>
-                  </span>
-                  {/* Closed, a day shows one small photo; the rest come with the day. */}
-                  {!open && photos.length > 0 && (
-                    // eslint-disable-next-line @next/next/no-img-element -- already the right size, and lazy
-                    <img src={photoUrl(photos[0], "thumb")} alt="" width={200} height={150} loading="lazy" className="h-12 w-16 shrink-0 rounded-lg bg-white/10 object-cover" />
-                  )}
-                  <svg viewBox="0 0 24 24" className={`size-5 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                </button>
+    <section id="itinerary" aria-labelledby="itinerary-title" className="panel min-w-0 rounded-3xl border border-line p-4 sm:p-6">
+      <p className="flex items-center gap-2 text-sm font-semibold text-hero-accent">
+        <Icon name="pin" className="size-4" /> {destination.name} &middot; {days.length} days
+      </p>
+      <h2 id="itinerary-title" className="mt-1 mb-4 text-3xl">Your itinerary</h2>
+      <div className="itinerary-layout">
+        <div ref={rail} role="group" aria-label="Choose a day" className="day-rail">
+          {days.map((d) => (
+            <button key={d.day} type="button" aria-current={d.day === day.day} onClick={() => select(d.day)}>
+              Day {d.day}
+              <span className="mt-1 block text-sm leading-snug">{d.title}</span>
+            </button>
+          ))}
+        </div>
+        <div className="min-w-0 pt-4">
+          <div className="flex items-start justify-between gap-2">
+            <div aria-live="polite" className="min-w-0">
+              <h3 className="text-xl leading-tight sm:text-2xl">{day.title}</h3>
+              <p className="mt-1 text-sm text-muted">{day.type === "free" ? "Nothing planned yet" : day.items.length + " " + unit + (day.items.length === 1 ? "" : "s")}
+                {day.ticketsPerPerson > 0 && <> &middot; tickets about <b className="font-semibold text-ink">{inr(day.ticketsPerPerson)}</b> {who}</>}
+              </p>
+            </div>
+            {days.length > 4 && (
+              <button type="button" aria-haspopup="dialog" className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-line px-3 text-sm font-semibold"
+                onClick={() => picker.current?.showModal()}>
+                Day {day.day} of {days.length} <Icon name="next" className="size-4 rotate-90" />
+              </button>
+            )}
+          </div>
+          <ul className="mt-1 divide-y divide-white/15">
+            {day.items.map((item, i) => {
+              // Quick stops are embedded in the route instructions on travel days.
+              const prefix = day.type === "travel" ? item.match(/^Quick (?:morning )?stop: /)?.[0] : undefined;
+              const name = item.slice(prefix?.length ?? 0);
+              const place = day.type === "sight" || !!prefix;
+              const own = place && isOwn(name);
+              return <Stop key={day.day + "-" + i + item} name={name} prefix={prefix} own={own}
+                fee={own ? edits.extras.find((p) => p.name === name)?.feePerPerson : undefined}
+                photos={place ? photosOf(destination.key, name) : []} onView={setViewing}
+                onRemove={day.type === "sight" || own ? () => remove(name) : undefined} />;
+            })}
+          </ul>
+          {slot >= 0 && (adding ? (
+            <AddPlace ideas={freshIdeas} onAdd={(name, feePerPerson) => add({ name, feePerPerson, slot })} onCancel={() => setAdding(false)} />
+          ) : (
+            <div className="flex flex-wrap items-center gap-2 border-t border-white/15 pt-2">
+              {day.type === "free" && freshIdeas.slice(0, 3).map((idea) => (
+                <IdeaChip key={idea.name} idea={idea} onPick={() => add({ ...idea, slot })} />
+              ))}
+              <button type="button" onClick={() => setAdding(true)} className="min-h-11 font-semibold text-hero-accent hover:underline">+ Add a stop</button>
+            </div>
+          ))}
+          {edits.skip.length > 0 && (
+            <button type="button" onClick={() => change({ ...edits, skip: [] })} className="min-h-11 text-sm text-hero-accent hover:underline">
+              Bring back {edits.skip.length} removed {edits.skip.length === 1 ? "place" : "places"}
+            </button>
+          )}
+        </div>
+      </div>
 
-                <div id={`day-${d.day}`} hidden={!open} className="pb-2">
-                  {open && photos.length > 0 && (
-                    <PhotoSlider day={d.day} photos={photos} at={at}
-                      onShow={(i) => setShowing((was) => ({ ...was, [d.day]: i }))} onOpen={() => setViewing({ photos, start: at })} />
-                  )}
+      <dialog ref={picker} aria-labelledby="jump-title" className="day-picker" onClick={(e) => { if (e.target === e.currentTarget) picker.current?.close(); }}>
+        <div className="p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h3 id="jump-title" className="text-xl">Jump to day</h3>
+            <button type="button" aria-label="Close day picker" className="grid size-11 place-items-center" onClick={() => picker.current?.close()}><Icon name="close" /></button>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {days.map((d) => <button key={d.day} type="button" aria-current={day.day === d.day} onClick={() => select(d.day)}
+              className="min-h-12 rounded-xl border border-line bg-field font-semibold aria-[current=true]:bg-brand aria-[current=true]:text-white">Day {d.day}</button>)}
+          </div>
+        </div>
+      </dialog>
+      {viewing && <PlaceViewer photos={viewing} day={day.day} destination={destination.name} onClose={() => setViewing(null)} />}
+    </section>
+  );
+}
 
-                  {d.type === "sight" && (
-                    <ul className="mt-1">
-                      {d.items.map((item, k) => (
-                        <PlaceLine key={`${item}-${k}`} label={item} own={isOwn(item)} look={look(item)} onRemove={() => remove(d.day, item)} />
-                      ))}
-                    </ul>
-                  )}
-
-                  {slot >= 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {d.type === "free" && adding !== d.day && freshIdeas.slice(0, 3).map((idea) => (
-                        <IdeaChip key={idea.name} idea={idea} onPick={() => add(d.day, { ...idea, slot })} />
-                      ))}
-                      {adding !== d.day && (
-                        <button type="button" onClick={() => setAdding(d.day)} aria-label={`Add a place to day ${d.day}`}
-                          className="rounded-full border border-dashed border-hero-accent/50 bg-field px-2.5 py-0.5 text-sm font-semibold text-hero-accent transition hover:border-hero-accent hover:bg-card">
-                          + Add
-                        </button>
-                      )}
-                    </div>
-                  )}
-
-                  {d.type === "travel" && (
-                    <>
-                      <ul className="list-disc pl-4 text-[0.95rem] text-ink/85">
-                        {d.items.filter((item) => !ownStops.includes(item)).map((item, k) => (
-                          <li key={`${item}-${k}`} className="py-0.5">
-                            {item.startsWith(MORNING_STOP) ? <>{MORNING_STOP}<PlaceName name={item.slice(MORNING_STOP.length)} look={look(item.slice(MORNING_STOP.length))} /></> : item}
-                          </li>
-                        ))}
-                      </ul>
-                      {ownStops.length > 0 && (
-                        <ul className="mt-1">
-                          {ownStops.map((item, k) => (
-                            <PlaceLine key={`${item}-${k}`} label={item.slice(QUICK_STOP.length)} own look={look(item.slice(QUICK_STOP.length))} onRemove={() => remove(d.day, item.slice(QUICK_STOP.length))} />
-                          ))}
-                        </ul>
-                      )}
-                    </>
-                  )}
-
-                  {slot >= 0 && adding === d.day && (
-                    <AddPlace ideas={freshIdeas} onAdd={(name, fee) => add(d.day, { name, feePerPerson: fee, slot })} onCancel={() => setAdding(null)} />
-                  )}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      {viewing && <PlaceViewer {...viewing} onClose={() => setViewing(null)} />}
-
-      {edits.skip.length > 0 && (
-        <button type="button" onClick={() => onChange({ ...edits, skip: [] })}
-          className="mt-4 text-sm font-semibold text-hero-accent hover:underline">
-          Bring back {edits.skip.length} removed {edits.skip.length === 1 ? "place" : "places"}
+function Stop({ name, prefix, own, fee, photos, onView, onRemove }: {
+  name: string; prefix?: string; own: boolean; fee?: number; photos: DayPhoto[];
+  onView: (photos: DayPhoto[]) => void; onRemove?: () => void;
+}) {
+  const parts = !own && photos.length ? name.match(/^(.+) \(([^()]+)\)$/) : null;
+  const label = (
+    <span className="min-w-0 flex-1 text-left leading-snug [overflow-wrap:anywhere]">
+      {prefix && <span className="block text-xs text-muted">{prefix.slice(0, -2)}</span>}
+      <span className="font-semibold">{parts?.[1] ?? name}</span>
+      {parts && <span className="mt-1 block text-sm text-muted">{parts[2]}</span>}
+      {own && <span className="block text-sm text-hero-accent">Your stop{!!fee && <> &middot; {inr(fee)}</>}</span>}
+    </span>
+  );
+  return (
+    <li className="flex items-center gap-1 py-2">
+      {photos.length ? (
+        <button type="button" onClick={() => onView(photos)} aria-haspopup="dialog"
+          aria-label={`View ${photos.length} ${photos.length === 1 ? "photo" : "photos"} of ${name}`}
+          className="group flex min-w-0 flex-1 items-center gap-3 py-1">
+          <span className="stop-thumb relative overflow-hidden rounded-lg bg-field">
+            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local WebP */}
+            <img src={photoUrl(photos[0], "thumb")} alt="" loading="lazy" width={200} height={150} className="size-full object-cover" />
+            <span className="absolute right-1 bottom-1 flex items-center gap-1 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold text-white">
+              <Icon name="camera" className="size-3.5" />{photos.length}
+            </span>
+          </span>
+          {label}
         </button>
+      ) : (
+        <div className="flex min-w-0 flex-1 items-center gap-3 py-2">
+          <Icon name={onRemove ? "pin" : "check"} className="size-5 text-hero-accent" />{label}
+        </div>
       )}
-    </>
-  );
-}
-
-type Look = { shown: boolean; go: () => void };
-
-/** A place's name. With photos, a tap slides the day's photos to it; the one on show is in the trip's colour. */
-function PlaceName({ name, look }: { name: string; look?: Look }) {
-  if (!look) return name;
-  return (
-    <button type="button" onClick={look.go} aria-label={`Show ${name}`} aria-current={look.shown || undefined}
-      className={`text-left underline-offset-4 transition-colors hover:underline ${look.shown ? "text-hero-accent" : ""}`}>
-      {name}
-    </button>
-  );
-}
-
-/** One place on a day, with a map pin. Your own places get a pin in the trip's colour. */
-function PlaceLine({ label, own, look, onRemove }: { label: string; own: boolean; look?: Look; onRemove: () => void }) {
-  return (
-    <li className="flex items-start gap-2 py-0.5 text-[0.95rem] leading-snug">
-      <svg viewBox="0 0 12 16" className={`mt-[3px] h-4 w-3 shrink-0 ${own ? "text-hero-accent" : "text-[#ef6a50]"}`} aria-hidden="true">
-        <path d="M6 15.5C2.5 11 1 8.5 1 6a5 5 0 0 1 10 0c0 2.5-1.5 5-5 9.5Z" fill="currentColor" /><circle cx="6" cy="6" r="1.8" fill="#1e1e1e" />
-      </svg>
-      <span className="min-w-0"><PlaceName name={label} look={look} />{own && <span className="text-sm text-muted"> (yours)</span>}</span>
-      <button type="button" onClick={onRemove} aria-label={`Remove ${label}`}
-        className="-my-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs text-muted transition hover:bg-white/15 hover:text-ink">
-        ✕
-      </button>
+      {onRemove && <button type="button" onClick={onRemove} aria-label={`Remove ${name}`} className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-field hover:text-ink">
+        <Icon name="close" className="size-4" />
+      </button>}
     </li>
   );
 }

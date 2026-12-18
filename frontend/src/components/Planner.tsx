@@ -115,8 +115,8 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   // A trip was asked for before its start was picked: it's planned as soon as there is one.
   const asked = useRef(false);
   const [result, setResult] = useState<Result>(null);
-  // The opened days of the day plan. Kept here so they stay open while the plan is recalculated.
-  const [openDays, setOpenDays] = useState<number[]>([]);
+  // Keep the chosen day when editing a stop recalculates the trip.
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
   // Said under "Travel by" when a way of travelling can't be used.
   const [notice, setNotice] = useState<{ mode: Mode; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -311,7 +311,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   /** Removed and added places belong to one destination: picking another starts clean. */
   const changeForm = (next: TripForm) => {
     const moved = next.destination !== form.destination;
-    if (moved) setOpenDays([]);
+    if (moved) setSelectedDay(null);
     const clean = moved ? { ...next, oneStop: false, skip: [], extras: [] } : next;
     const tapped = next.mode !== form.mode;
     const why = catalog && next.mode !== "any" ? blockedModes(catalog, clean, tapped ? plan : null)[next.mode] : undefined;
@@ -331,7 +331,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     const gone = catalog && moved.mode !== "any" && blockedModes(catalog, moved, null)[moved.mode];
     const next: TripForm = gone ? { ...moved, mode: "any" } : moved;
     setNotice(null);
-    setOpenDays([]);
+    setSelectedDay(null);
     setForm(next);
     go(next);
   }
@@ -347,7 +347,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       <section aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
         <div className="paper trip-tag-card">
         {catalog ? (
-          <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} notice={notice}
+          <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} plan={plan} notice={notice}
             onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => { setEditing(false); go(form); }} />
         ) : (
           <div className="grid min-h-60 place-items-center py-6">{!error && <Waiting text="Getting your planner ready…" />}</div>
@@ -383,11 +383,10 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
                 key={planKey(result.plan)}
                 plan={result.plan}
                 edits={{ skip: form.skip, extras: form.extras }}
-                openDays={openDays}
-                onToggleDay={(day) => setOpenDays((open) => (open.includes(day) ? open.filter((d) => d !== day) : [...open, day]))}
+                selectedDay={selectedDay}
+                onSelectDay={setSelectedDay}
                 onEditsChange={changeEdits}
                 onOneStopChange={(oneStop) => setForm((f) => ({ ...f, oneStop, mode: "flight" }))}
-                onModeChange={(mode) => setForm((f) => (f.mode === mode ? f : { ...f, mode }))}
                 onDaysChange={(days) => setForm((f) => ({ ...f, days }))}
               />
             )}

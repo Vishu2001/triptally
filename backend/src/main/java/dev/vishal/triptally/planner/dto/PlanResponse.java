@@ -92,6 +92,6 @@ public record PlanResponse(
     public record CostLineDto(String group, String label, String detail, int amount) {
     }
 
-    public record ItineraryDayDto(int day, String title, String type, List<String> items) {
+    public record ItineraryDayDto(int day, String title, String type, List<String> items, int ticketsPerPerson) {
     }
 }

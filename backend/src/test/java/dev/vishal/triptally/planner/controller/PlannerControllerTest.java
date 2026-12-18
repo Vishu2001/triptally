@@ -15,7 +15,9 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.TemporalAdjusters;
+import java.util.List;
 
+import org.assertj.core.data.Offset;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -24,6 +26,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+
+import com.jayway.jsonpath.JsonPath;
 
 import dev.vishal.triptally.TestcontainersConfiguration;
 
@@ -79,6 +83,25 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.options[?(@.mode == 'cab')].itinerary[0].items[0]").value(org.hamcrest.Matchers.contains("Leave home early")))
                 .andExpect(jsonPath("$.options[?(@.mode == 'train')].itinerary[0].items[0]").value(
                         org.hamcrest.Matchers.contains(org.hamcrest.Matchers.startsWith("Leave home early for "))));
+    }
+
+    @Test
+    void eachDaySaysWhatItsTicketsCostAndTogetherTheyMatchTheBill() throws Exception {
+        String trip = """
+                {"zone":"south","destination":"goa","people":4,"days":6,"tier":"%s","mode":"train"%s}
+                """;
+        for (String tier : List.of("standard", "premium")) {
+            for (String edits : List.of("", ",\"skip\":[\"Fort Aguada\"],\"extras\":[{\"name\":\"My stop\",\"feePerPerson\":250,\"slot\":1}]")) {
+                String json = postJson("/api/plans", trip.formatted(tier, edits)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+                String train = "$.options[?(@.mode == 'train')]";
+                List<Integer> days = JsonPath.read(json, train + ".itinerary[*].ticketsPerPerson");
+                List<Integer> bill = JsonPath.read(json, train + ".lines[?(@.group == 'Sightseeing')].amount");
+                int each = bill.stream().mapToInt(Integer::intValue).sum() / 4;
+                assertThat(each).isPositive();
+                // Each day is rounded on its own, so they can be a rupee or two off.
+                assertThat(days.stream().mapToInt(Integer::intValue).sum()).isCloseTo(each, Offset.offset(2));
+            }
+        }
     }
 
     @Test
@@ -596,7 +619,7 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.infants").value(1))
                 .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
         for (String mode : new String[]{"train", "bus", "flight", "cab"}) {
-            java.util.List<java.util.Map<String, Object>> found = com.jayway.jsonpath.JsonPath.read(body, "$.options[?(@.mode == '" + mode + "' && @.available == true)]");
+            java.util.List<java.util.Map<String, Object>> found = JsonPath.read(body, "$.options[?(@.mode == '" + mode + "' && @.available == true)]");
             if (found.isEmpty()) {
                 continue;
             }
@@ -610,7 +633,7 @@ class PlannerControllerTest {
             // only a flight charges them differently: a seat, or a lap
             assertThat(infant).as(mode).isPositive().isLessThanOrEqualTo(toddler);
             // the shares add up to the bill, give or take rounding
-            assertThat(2 * adult + child + toddler + infant).as(mode).isCloseTo((int) o.get("total"), org.assertj.core.data.Offset.offset(10));
+            assertThat(2 * adult + child + toddler + infant).as(mode).isCloseTo((int) o.get("total"), Offset.offset(10));
             assertThat((java.util.List<?>) o.get("childNotes")).as(mode).isNotEmpty();
         }
     }

@@ -56,10 +56,11 @@ public class ItineraryBuilder {
     static final String OWN_DAY = "Your own day";
 
     public Itinerary build(Destination dest, Journey j) {
-        return build(dest, j, PlanEdits.NONE);
+        return build(dest, j, PlanEdits.NONE, 1);
     }
 
-    public Itinerary build(Destination dest, Journey j, PlanEdits edits) {
+    /** @param feeMultiplier what the travel style does to our places' tickets; their own places cost what they said */
+    public Itinerary build(Destination dest, Journey j, PlanEdits edits, double feeMultiplier) {
         double h = Math.round(j.hoursOneWay() * 2) / 2.0;
         String hours = (h == Math.floor(h) ? String.valueOf((int) h) : String.valueOf(h)) + "h";
 
@@ -92,8 +93,11 @@ public class ItineraryBuilder {
                 usedSights++;
                 List<String> kept = sight.items().stream().filter(item -> !edits.skip().contains(item)).toList();
                 // The day's fee covers its stops: dropping one of three stops drops a third of it.
-                fee += (double) sight.feePerPerson() * kept.size() / sight.items().size();
-                middle.add(kept.isEmpty() ? openDay() : new Draft(sight.title(), Type.SIGHT, kept));
+                double dayFee = (double) sight.feePerPerson() * kept.size() / sight.items().size();
+                fee += dayFee;
+                Draft day = kept.isEmpty() ? openDay() : new Draft(sight.title(), Type.SIGHT, kept);
+                day.tickets = dayFee * feeMultiplier;
+                middle.add(day);
             } else {
                 middle.add(openDay());
             }
@@ -122,6 +126,7 @@ public class ItineraryBuilder {
             if (middle.isEmpty()) {
                 Draft home = last.getLast();
                 home.items.add(Math.min(1, home.items.size()), "Quick stop: " + place.name());
+                home.tickets += place.feePerPerson();
                 continue;
             }
             Draft day = middle.get(Math.min(place.slot(), middle.size() - 1));
@@ -131,12 +136,13 @@ public class ItineraryBuilder {
                 day.items.clear();
             }
             day.items.add(place.name());
+            day.tickets += place.feePerPerson();
         }
 
         List<ItineraryDay> days = new ArrayList<>();
         for (List<Draft> part : List.of(first, middle, last)) {
             for (Draft d : part) {
-                days.add(new ItineraryDay(days.size() + 1, d.title, d.type, List.copyOf(d.items)));
+                days.add(new ItineraryDay(days.size() + 1, d.title, d.type, List.copyOf(d.items), (int) Math.round(d.tickets)));
             }
         }
         return new Itinerary(days, fee, edits.extras());
@@ -158,6 +164,7 @@ public class ItineraryBuilder {
         String title;
         Type type;
         final List<String> items;
+        double tickets;
 
         Draft(String title, Type type, List<String> items) {
             this.title = title;

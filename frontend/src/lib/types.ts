@@ -20,7 +20,7 @@ export type Catalog = {
 
 export type CostLine = { group: string; label: string; detail: string; amount: number };
 
-export type ItineraryDay = { day: number; title: string; type: "travel" | "sight" | "free"; items: string[] };
+export type ItineraryDay = { day: number; title: string; type: "travel" | "sight" | "free"; items: string[]; /** Tickets and activities that day, per adult. */ ticketsPerPerson: number };
 
 export type TravelOption = {
   mode: Mode;
