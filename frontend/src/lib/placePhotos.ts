@@ -1,7 +1,8 @@
 // Photos of the places in the day plans, by destination and by the place's name in the plan. All from
 // Wikimedia Commons, where each one is free to use as long as the photographer and the licence are
 // named (the viewer does). Each was checked by eye to be the right place.
-// Files are in public/places: <file>.webp for the viewer, small/<file>.webp for the day's row.
+// Files are in public/places: <file>.webp for the viewer, card/<file>.webp for the day's slider,
+// thumb/<file>.webp for a closed day.
 
 export type PlacePhoto = {
   file: string;
@@ -19,7 +20,7 @@ export type DayPhoto = PlacePhoto & { place: string };
 export const photosOf = (destination: string, place: string): DayPhoto[] =>
   (PLACES[destination]?.[place] ?? []).map((p) => ({ ...p, place }));
 
-export const photoUrl = (photo: PlacePhoto, size: "small" | "large") => `/places/${size === "small" ? "small/" : ""}${photo.file}.webp`;
+export const photoUrl = (photo: PlacePhoto, size: "thumb" | "card" | "large") => `/places/${size === "large" ? "" : `${size}/`}${photo.file}.webp`;
 
 /** The photo's own page, with the original. */
 export const photoPage = (photo: PlacePhoto) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.page)}`;
