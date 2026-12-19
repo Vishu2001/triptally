@@ -9,7 +9,7 @@ import type { Plan, TravelOption } from "@/lib/types";
 import { OPEN_DATES } from "./DateBanner";
 import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
-import { WhatsAppButton } from "./ShareButton";
+import { ShareSheetButton } from "./ShareButton";
 
 type Props = {
   plan: Plan | null; option?: TravelOption; busy: boolean; suggestions: boolean;
@@ -118,7 +118,7 @@ export default function MobileNav({ plan, option, busy, suggestions, onEdit }: P
             <span className="block truncate text-xl font-bold">{inr(option.perPerson)} <span className="text-xs font-medium text-white/80">{hasChildren(plan) ? "per adult" : "each"}</span></span>
             <span className="block truncate text-xs text-white/80">Group total {inr(option.total)}</span>
           </button>
-          <WhatsAppButton plan={plan} option={option} disabled={busy} />
+          <ShareSheetButton plan={plan} option={option} disabled={busy} />
         </div>
       )}
     </>
