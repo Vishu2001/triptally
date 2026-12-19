@@ -887,4 +887,269 @@ const PLACES: Record<string, Record<string, PlacePhoto[]>> = {
       { file: "andaman/chidiya-5", alt: "The shore at Chidiya Tapu", by: "Biswarup Ganguly", license: "CC BY 3.0", page: "Chidiya_Tapu_4180152.JPG" },
     ],
   },
+  alleppey: {
+    "Shikara ride through the canals": [
+      { file: "alleppey/shikara-0", alt: "A shikara on the backwaters", by: "Avinash Singh", license: "CC BY 2.0", page: "Shikara_Boats_in_Alleppey_Backwaters_(29361050210).jpg" },
+      { file: "alleppey/shikara-3", alt: "Boats on the canal near the beach", by: "Vimaljoseph93", license: "CC BY-SA 4.0", page: "Alappuzha_-_Boating_centre.jpg" },
+    ],
+    "Punnamada & Vembanad Lake": [
+      { file: "alleppey/punnamada-9", alt: "A lit-up boat on Punnamada Lake at dusk", by: "Vis M", license: "CC BY-SA 4.0", page: "Boat_in_Punnamada_Lake_07.jpg" },
+      { file: "alleppey/punnamada-12", alt: "Pink evening sky over Punnamada Lake", by: "Vis M", license: "CC BY-SA 4.0", page: "Boats_in_Punnamada_Lake_02.jpg" },
+      { file: "alleppey/punnamada-0", alt: "A houseboat on Vembanad Lake", by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "Kerala_backwaters,_Vembanad_Lake,_India.jpg" },
+    ],
+    "Village walk by the paddy fields": [
+      { file: "alleppey/paddy-5", alt: "The path between the canal and the fields, Kuttanad", by: "Sourav Niyogi", license: "CC BY-SA 3.0", page: "Kerala_Kuttanad2.jpg" },
+      { file: "alleppey/paddy-2", alt: "Paddy fields in Kuttanad", by: "Anil R.V", license: "CC BY-SA 3.0", page: "Kuttanad_pady_fields_II_-_panoramio.jpg" },
+    ],
+    "Alappuzha Beach & old pier": [
+      { file: "alleppey/beach-10", alt: "The old sea bridge from the sand", by: "User:Sivavkm", license: "CC BY-SA 3.0", page: "Alappuzha_loves_Wikimedia_IMG_7983.JPG" },
+      { file: "alleppey/beach-13", alt: "What's left of the pier after sunset", by: "Dey.sandip", license: "CC BY-SA 4.0", page: "Ruined_Bridge,_Alleppy_Beach.jpg" },
+      { file: "alleppey/beach-2", alt: "Alappuzha Beach and the pier", by: "Vis M", license: "CC0", page: "Alappuzha_Beach_pier_2024.jpg" },
+    ],
+    "Lighthouse climb": [
+      { file: "alleppey/lighthouse-11", alt: "The red and white lighthouse", by: "Avinash Singh", license: "CC BY 2.0", page: "Alleppey_Alappuzha_Lighthouse_(29029437323).jpg" },
+      { file: "alleppey/lighthouse-12", alt: "The lighthouse behind old warehouses", by: "Virtualshyam", license: "CC BY-SA 3.0", page: "Light_House_of_alleppey.jpg" },
+      { file: "alleppey/lighthouse-7", alt: "The view to the sea from the top", by: "Deepak", license: "Public domain", page: "Alappuzha_light_house_west_view.jpg" },
+    ],
+    "Marari Beach": [
+      { file: "alleppey/marari-1", alt: "Sunset at Marari Beach", by: "Krissubh", license: "CC BY-SA 4.0", page: "Marari_Beach_Alapuzha_by_KS.jpg" },
+      { file: "alleppey/marari-12", alt: "A log on the sand at Marari", by: "Vis M", license: "CC BY-SA 4.0", page: "A_log_at_Marari_Beach_02.jpg" },
+      { file: "alleppey/marari-7", alt: "The wide beach and its palms", by: "Vis M", license: "CC BY-SA 4.0", page: "Marari_Beach_05.jpg" },
+    ],
+    "Local ferry to Nedumudy": [
+      { file: "alleppey/ferry-3", alt: "A boat on the water near Nedumudy", by: "Ingo Mehling", license: "CC BY-SA 4.0", page: "Kerala_Backwaters_near_Nedumudy_-_3.jpg" },
+      { file: "alleppey/ferry-4", alt: "A small jetty near Nedumudy", by: "Ingo Mehling", license: "CC BY-SA 4.0", page: "Kerala_Backwaters_near_Nedumudy_-_2.jpg" },
+      { file: "alleppey/ferry-9", alt: "Public boats at the Alappuzha jetty", by: "Varghesepunnamada", license: "CC BY-SA 4.0", page: "SWTD_boat_service_in_Alpy_boat_jetty.jpg" },
+    ],
+    "Lunch at a toddy-shop restaurant": [
+      { file: "alleppey/toddy-0", alt: "Toddy-shop food: spicy curry and tapioca", by: "Akhilan", license: "CC BY-SA 4.0", page: "Toddy_Shop_food.jpg" },
+      { file: "alleppey/toddy-12", alt: "Fish curry with appam and tapioca", by: "BinoyCN", license: "CC BY-SA 4.0", page: "Appam,_Kappa_&_Vatta_Thala_Mulakitta_Curry.JPG" },
+    ],
+    "Coir village visit": [
+      { file: "alleppey/coir-9", alt: "A wheel for spinning coir rope", by: "fraboof", license: "CC BY-SA 2.0", page: "Coir_making_in_Kerala_(2167759793).jpg" },
+      { file: "alleppey/coir-1", alt: "A coir spinning machine", by: "Ghssanchalumood", license: "CC BY-SA 4.0", page: "Coir_making_spinning_machine.jpg" },
+      { file: "alleppey/coir-11", alt: "A coir boat in the Coir Museum, Alappuzha", by: "Ganesh Mohan T", license: "CC BY-SA 4.0", page: "Coir_Artworks_inside_International_Coir_Museum_Alappuzha_01_27.jpg" },
+    ],
+    "Houseboat for one night (share)": [
+      { file: "alleppey/houseboat-5", alt: "Houseboats in the morning, Alappuzha", by: "Devender Goyal", license: "CC BY-SA 4.0", page: "House_Boat_in_morning,_Alappuzha,_Kerala.jpg" },
+      { file: "alleppey/houseboat-2", alt: "A houseboat near Nedumudy", by: "Ingo Mehling", license: "CC BY-SA 4.0", page: "Nedumudy_-_Houseboat.jpg" },
+    ],
+    "Kumarakom Bird Sanctuary": [
+      { file: "alleppey/kumarakom-3", alt: "The path through the sanctuary", by: "Ganesh Mohan T", license: "CC BY-SA 4.0", page: "Kumarakom_Bird_Sanctuary_2024.jpg" },
+      { file: "alleppey/kumarakom-7", alt: "The water at the edge of the sanctuary", by: "Ganesh Mohan T", license: "CC BY-SA 4.0", page: "Kumarakom_Bird_Sanctuary.jpg" },
+      { file: "alleppey/kumarakom-9", alt: "A painted stork on its nest", by: "Varghese K. James", license: "CC BY-SA 4.0", page: "Painted_Stork_-_Kumarakom_Bird_Sanctuary_-_IMG_3748.jpg" },
+    ],
+    "Ambalappuzha Temple payasam": [
+      { file: "alleppey/ambalappuzha-0", alt: "The thatched hall at the temple", by: "Vijayanrajapuram", license: "CC BY-SA 4.0", page: "Ambalappuzha_Sree_Krishna_Temple_Kunchan_nambiar_Mizhave.jpg" },
+      { file: "alleppey/ambalappuzha-2", alt: "The temple pond", by: "Vijayanrajapuram", license: "CC BY-SA 4.0", page: "Ambalappuzha_Sree_Krishna_Temple_Pond.jpg" },
+    ],
+    "Krishnapuram Palace": [
+      { file: "alleppey/krishnapuram-1", alt: "The palace and its pond", by: "Vijay Shankar", license: "Public domain", page: "Krishnapuram_palace_rear_view.jpg" },
+      { file: "alleppey/krishnapuram-0", alt: "The path to the palace", by: "Onmyway22 at English Wikipedia", license: "CC BY-SA 4.0", page: "Krishnapuram_Palace_in_2021.jpeg" },
+      { file: "alleppey/krishnapuram-3", alt: "Inside the Durbar Hall", by: "Bobinson", license: "CC BY-SA 4.0", page: "Krishnapuram_Palace_Durbar_Hall.jpg" },
+    ],
+  },
+  mussoorie: {
+    "Ropeway to Gun Hill for Doon valley views": [
+      { file: "mussoorie/gunhill-3", alt: "The ropeway up to Gun Hill", by: "Harshanh", license: "CC BY-SA 3.0", page: "Gun_hill,_Mussoorie_03.JPG" },
+      { file: "mussoorie/gunhill-13", alt: "Snow peaks seen from Gun Hill", by: "Harshanh", license: "CC BY-SA 3.0", page: "View_from_Gun_hill,_Mussoorie_03.JPG" },
+      { file: "mussoorie/gunhill-10", alt: "Mussoorie from the top", by: "Harshanh", license: "CC BY-SA 3.0", page: "Gun_hill,_Mussoorie_13.JPG" },
+    ],
+    "Stroll Mall Road & Camel's Back Road at sunset": [
+      { file: "mussoorie/mallroad-2", alt: "A quiet stretch of Mall Road", by: "Harshanh", license: "CC BY-SA 3.0", page: "Mall_Road,_Mussoorie_03.JPG" },
+      { file: "mussoorie/mallroad-7", alt: "The hills from Mall Road", by: "Harshanh", license: "CC BY-SA 3.0", page: "Mussoorie_view_from_Mall_road_07.JPG" },
+      { file: "mussoorie/mallroad-3", alt: "The town seen from Mall Road", by: "Harshanh", license: "CC BY-SA 3.0", page: "Mussoorie_view_from_Mall_road_08.JPG" },
+    ],
+    "Kempty Falls in the morning, before the crowds": [
+      { file: "mussoorie/kempty-7", alt: "Kempty Falls", by: "Pinakpani", license: "CC BY-SA 4.0", page: "Kempty_Falls_at_Lakhwad,_Uttarakhand_03.jpg" },
+      { file: "mussoorie/kempty-0", alt: "The top of the falls", by: "Pinakpani", license: "CC BY-SA 4.0", page: "Kempty_Falls_at_Lakhwad,_Kempty_06.jpg" },
+    ],
+    "Landour: Char Dukan & Lal Tibba viewpoint": [
+      { file: "mussoorie/landour-13", alt: "Bandarpunch from Lal Tibba", by: "Paul Hamilton", license: "CC BY-SA 2.0", page: "Bandar_Punch_from_Lal_Tibba_(5284501194).jpg" },
+      { file: "mussoorie/landour-5", alt: "The café at Lal Tibba", by: "SMarndi", license: "CC BY-SA 4.0", page: "Landour_SM-20-2026-04-07.jpg" },
+      { file: "mussoorie/landour-0", alt: "Hills and deodars from Lal Tibba", by: "SHUVADIP", license: "CC BY-SA 4.0", page: "View_of_the_Himalayan_range_from_The_Lal_Tibba,_Landour,_Mussourie.jpg" },
+    ],
+    "Sister's Bazaar for local cheese & jams": [
+      { file: "mussoorie/sisters-0", alt: "Houses at Sister's Bazaar", by: "Paul Hamilton", license: "CC BY-SA 2.0", page: "Sisters_Bazaar_(5275305385).jpg" },
+      { file: "mussoorie/sisters-1", alt: "Sister's Bazaar in the snow", by: "Paul Hamilton", license: "CC BY-SA 2.0", page: "Snow_at_Sisters_Bazaar_(14644650079).jpg" },
+      { file: "mussoorie/sisters-2", alt: "The Himalayas from Sister's Bazaar", by: "Paul Hamilton", license: "CC BY-SA 2.0", page: "Himalayas_from_Sisters_Bazaar_(5275913206).jpg" },
+    ],
+    "Sunrise hike to George Everest Peak": [
+      { file: "mussoorie/everest-5", alt: "George Everest's house", by: "Singh.abhinav 021", license: "CC BY-SA 4.0", page: "Sir_George_Everest_Bungalow.jpg" },
+      { file: "mussoorie/everest-3", alt: "Trees around Park Estate", by: "Ps14061990", license: "CC BY-SA 4.0", page: "Park_Estate,_George_Everest,_Mussoorie.jpg" },
+    ],
+    "Company Garden": [
+      { file: "mussoorie/garden-1", alt: "The garden path and the big wheel", by: "Nargiskhn4", license: "CC BY-SA 4.0", page: "Company_Garden,_Mussoorie_,_Uttrakhand.jpg" },
+      { file: "mussoorie/garden-0", alt: "The little waterfall in the garden", by: "Navneet Sharma", license: "CC BY-SA 4.0", page: "Company_garden_Mussoorie_waterfall.jpg" },
+      { file: "mussoorie/garden-11", alt: "A flower in the nursery", by: "Pinakpani", license: "CC BY-SA 4.0", page: "Flower_nursery_at_Company_Garden_in_Mussoorie_36.jpg" },
+    ],
+    "Cloud's End forest walk": [
+      { file: "mussoorie/cloudsend-0", alt: "Sunset near Cloud's End", by: "Poorna293", license: "CC BY-SA 4.0", page: "Sunset_near_Cloud_End_Forest_Resort,_Mussorie,_India.jpg" },
+    ],
+    "Dhanaulti & Eco Park": [
+      { file: "mussoorie/dhanaulti-0", alt: "Inside the Eco Park", by: "Alok Prasad", license: "CC BY-SA 3.0", page: "Dhanaulti_2.jpg" },
+      { file: "mussoorie/dhanaulti-9", alt: "The Himalayas from Dhanaulti", by: "Wander-earth", license: "CC BY-SA 4.0", page: "Himalays-viewed-from-Dhanaulti.jpg" },
+      { file: "mussoorie/dhanaulti-5", alt: "Deodars at Dhanaulti", by: "SHUVADIP", license: "CC BY-SA 4.0", page: "Pine_forest_at_Dhanaulti,Uttarakhand_1.jpg" },
+    ],
+    "Jharipani Falls walk": [
+      { file: "mussoorie/jharipani-0", alt: "Jharipani Falls", by: "Daniel Romanson", license: "CC0", page: "Jharipani_waterfall_is_the_midpoint_of_Kipling_Trail_Dehradoon_India.jpg" },
+    ],
+    "Surkanda Devi temple": [
+      { file: "mussoorie/surkanda-0", alt: "The temple at the top", by: "MatSwiki", license: "CC BY-SA 4.0", page: "Surkanda_devi.jpg" },
+      { file: "mussoorie/surkanda-6", alt: "The ridge walk to the temple", by: "Guptaele", license: "CC BY-SA 4.0", page: "Surkanda_devi_(32).JPG" },
+    ],
+  },
+  nainital: {
+    "Boating on Naini Lake": [
+      { file: "nainital/boating-7", alt: "Sailing boats on Naini Lake", by: "Chetan bisht", license: "CC BY-SA 3.0", page: "Beautiful_Nanital_-_The_City_Of_Lakes.jpg" },
+      { file: "nainital/boating-8", alt: "Rowing boats by the shore", by: "Karan Dhawan India", license: "CC BY-SA 4.0", page: "NainiLake.jpg" },
+      { file: "nainital/boating-13", alt: "Boats out at sunset", by: "Chauhans87", license: "CC BY-SA 4.0", page: "Boating_and_sunset.jpg" },
+    ],
+    "Naina Devi temple": [
+      { file: "nainital/nainadevi-1", alt: "The temple by the lake at dusk", by: "Photographer Praveen Singh Bisht", license: "CC BY-SA 4.0", page: "Maa_Naina_Devi_Temple,_Nainital,_Uttarakhand,_India.jpg" },
+      { file: "nainital/nainadevi-3", alt: "The temple's red roofs", by: "Ekabhishek", license: "CC BY-SA 3.0", page: "Naina_Devi_Temple,_Nainital.jpg" },
+      { file: "nainital/nainadevi-4", alt: "The temple lit up at night", by: "Harshit SR", license: "CC BY-SA 4.0", page: "Naina_devi_temple_at_Nainital.jpg" },
+    ],
+    "Mall Road in the evening": [
+      { file: "nainital/mallroad-4", alt: "The lake at night from Mall Road", by: "Akhil jayachandran", license: "CC BY-SA 4.0", page: "Nainital_night_view.jpg" },
+      { file: "nainital/mallroad-7", alt: "The town's lights on a summer evening", by: "Harshit SR", license: "CC BY-SA 4.0", page: "Nainital_on_a_warm_summer_evening.jpg" },
+      { file: "nainital/mallroad-2", alt: "Upper Mall Road", by: "Abhimanyu7793", license: "CC BY-SA 4.0", page: "Upper_Mall_Road,_Nainital.jpg" },
+    ],
+    "Ropeway to Snow View Point": [
+      { file: "nainital/snowview-4", alt: "Naini Lake from Snow View Point", by: "Slyronit", license: "CC BY-SA 4.0", page: "View_of_Nainital_lake_from_Snow_View_Point.jpg" },
+      { file: "nainital/snowview-11", alt: "Himalayan peaks from Snow View", by: "Ashray1999", license: "CC BY-SA 4.0", page: "Snow_view_point.jpg" },
+    ],
+    "Trek or pony to Tiffin Top": [
+      { file: "nainital/tiffintop-0", alt: "The town from Tiffin Top", by: "Tanbatra", license: "CC BY-SA 4.0", page: "Tiffin-top_Nainital.jpg" },
+    ],
+    "Bhimtal, Sattal & Naukuchiatal": [
+      { file: "nainital/bhimtal-0", alt: "Bhimtal lake", by: "Subhrajyoti07", license: "CC BY-SA 4.0", page: "Panoramic_view_of_Bhimtal_lake_from_Aquarium_Island_Cafe_by_The_Lake_Hill.jpg" },
+      { file: "nainital/bhimtal-19", alt: "Boats at Naukuchiatal", by: "SHUVADIP", license: "CC BY-SA 4.0", page: "Naukuchiatal,Uttarakhand.jpg" },
+      { file: "nainital/bhimtal-31", alt: "Sattal in autumn", by: "raj", license: "CC BY-SA 4.0", page: "Sattal_lake.jpg" },
+    ],
+    "Kayaking at Sattal": [
+      { file: "nainital/sattal-0", alt: "Kayaks on the shore at Sattal", by: "Wikinivii", license: "CC BY-SA 4.0", page: "Sattal_lake_with_kayak_boats.jpg" },
+      { file: "nainital/sattal-12", alt: "Kayaks waiting at Sattal", by: "Vipinvasudeva", license: "CC BY-SA 4.0", page: "SatTal.jpg" },
+    ],
+    "Butterfly museum near Bhimtal": [
+      { file: "nainital/butterfly-0", alt: "A butterfly at the research centre", by: "Mitul and Vijul Singh", license: "CC BY 4.0", page: "Junonia_iphita_iphita_-_Mitul_and_Vijul_Singh_-_187024162.jpeg" },
+    ],
+    "Naina Peak trek": [
+      { file: "nainital/nainapeak-0", alt: "The lake and town from Naina Peak", by: "Enjoymusic nainital", license: "Public domain", page: "Naina_peak_Nainital.JPG" },
+    ],
+    "Hanuman Garhi at sunset": [
+      { file: "nainital/hanumangarhi-0", alt: "Sunset over the hills from Hanuman Garhi", by: "Harshit SR", license: "CC BY-SA 4.0", page: "Hills_to_the_southwest_of_Nainital.jpg" },
+    ],
+    "Kainchi Dham": [
+      { file: "nainital/kainchi-0", alt: "Kainchi Dham in the morning", by: "25 Cents FC", license: "CC BY-SA 3.0", page: "Early_morning_Glimpse_of_Kainchi_Dham_Nainital_2023.jpg" },
+      { file: "nainital/kainchi-1", alt: "The red temple towers", by: "Nickk Bisht", license: "CC BY-SA 4.0", page: "Kainchi_Dhaam_Neem_Karoli_Temple.jpg" },
+      { file: "nainital/kainchi-2", alt: "The temple from across the valley", by: "Lalit.bhandari86", license: "CC BY-SA 4.0", page: "Kaichi_dham.jpg" },
+    ],
+    "High Altitude Zoo": [
+      { file: "nainital/zoo-5", alt: "A red panda", by: "Arpita Abrol", license: "CC BY-SA 4.0", page: "Red_Panda_in_Nainital_Zoo_India.jpg" },
+      { file: "nainital/zoo-11", alt: "A Siberian tiger", by: "Mandayamr", license: "CC BY-SA 3.0", page: "Siberian_Tiger_-_Nainital_Zoo.JPG" },
+      { file: "nainital/zoo-7", alt: "The lake from the zoo", by: "Slyronit", license: "CC BY-SA 4.0", page: "View_of_Nainital_from_GB_Pant_High_Altitude_Zoo_02.jpg" },
+    ],
+    "Mukteshwar day trip": [
+      { file: "nainital/mukteshwar-3", alt: "Sunset at Mukteshwar", by: "ArmouredCyborg", license: "CC BY-SA 4.0", page: "Mukteshwar_Sunset_01.jpg" },
+      { file: "nainital/mukteshwar-1", alt: "The cliffs at Mukteshwar", by: "Vipinvasudeva", license: "CC BY-SA 4.0", page: "Mukteshwar_Uttarakhand_India.jpg" },
+    ],
+    "Lands End viewpoint": [
+      { file: "nainital/landsend-7", alt: "Khurpatal seen from Lands End", by: "Enjoymusic nainital at English Wikipedia", license: "Public domain", page: "Khurpal_Tal_from_Landsend,_Nainital.jpg" },
+      { file: "nainital/landsend-0", alt: "Khurpatal lake", by: "आशीष भटनागर", license: "CC BY-SA 3.0", page: "Khurpatal,_Nainital.jpg" },
+    ],
+  },
+  agra: {
+    "Taj Mahal at sunrise": [
+      { file: "agra/tajsunrise-0", alt: "The Taj Mahal as the sun comes up", by: "MarcBW", license: "CC BY-SA 3.0", page: "Taj_Mahal_Tomb_at_sunrise.JPG" },
+      { file: "agra/tajsunrise-2", alt: "Sunrise through the morning fog", by: "Sachin Ghai", license: "CC BY-SA 4.0", page: "Sunrise_at_Taj_Mahal,_Agra.jpg" },
+      { file: "agra/tajsunrise-13", alt: "The sun rising beside the Taj", by: "Gerard McGovern", license: "CC BY 2.0", page: "Taj_Mahal_at_sunrise.jpg" },
+    ],
+    "Agra Fort": [
+      { file: "agra/fort-11", alt: "Jahangiri Mahal inside the fort", by: "Diego Delso", license: "CC BY-SA 3.0", page: "Jahangiri_Mahal-Red_Fort-Agra-India5356.JPG" },
+      { file: "agra/fort-2", alt: "The moat and red sandstone walls", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191204_Moat_and_walls_of_Agra_Fort_0925_6582.jpg" },
+      { file: "agra/fort-3", alt: "Diwan-i-Am, the hall of public audience", by: "Jakub Hałun", license: "CC BY-SA 4.0", page: "20191204_Diwan-i-Am,_Agra_Fort_0934_6589_DxO.jpg" },
+    ],
+    "Sunset view of the Taj from Mehtab Bagh": [
+      { file: "agra/mehtab-0", alt: "The Taj mirrored in the Yamuna", by: "Antrix3", license: "CC BY-SA 4.0", page: "Aks_The_Reflection_Taj_Mahal.jpg" },
+      { file: "agra/mehtab-1", alt: "The Taj from the garden path", by: "LittleDwangs", license: "CC BY-SA 4.0", page: "View_of_Taj_Mahal_from_Mehtab_Bagh_gardens.jpg" },
+      { file: "agra/mehtab-9", alt: "The Taj framed by trees", by: "Shagil Kannur", license: "CC BY-SA 3.0", page: "Taj_Mahal_From_Mehtab_Bagh_(10).jpg" },
+    ],
+    "Fatehpur Sikri (40 km away)": [
+      { file: "agra/fatehpur-0", alt: "Buland Darwaza, the great gate", by: "Marcin Białek", license: "CC BY-SA 3.0", page: "Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg" },
+      { file: "agra/fatehpur-13", alt: "The five-storey Panch Mahal", by: "Bruno Girin", license: "CC BY-SA 2.0", page: "Fatehpur_Sikri_Panch_Mahal.jpg" },
+      { file: "agra/fatehpur-10", alt: "The back of the gate through an arch", by: "Rupeshsarkar", license: "CC BY-SA 4.0", page: "Buland_Darwaza_-_Fatehpur_Sikri_-_Uttar_Pradesh_-_001.jpg" },
+    ],
+    'Itimad-ud-Daulah ("Baby Taj")': [
+      { file: "agra/babytaj-1", alt: "The white marble tomb", by: "Rohit Sharma", license: "CC BY-SA 4.0", page: "Itimad-ud-Daulah’s_Tomb.jpg" },
+      { file: "agra/babytaj-4", alt: "The tomb at sunset", by: "Philip Nalangan", license: "CC BY 4.0", page: "Itimad-ud-Daulah_Agra_06.jpg" },
+      { file: "agra/babytaj-0", alt: "Painted walls inside", by: "Rohit Sharma", license: "CC BY-SA 4.0", page: "Cenotaphs_and_the_interior_of_the_tomb_of_Itimad-ud-Daulah.jpg" },
+    ],
+    "Petha & marble shopping at Sadar Bazaar": [
+      { file: "agra/petha-0", alt: "Petha from Agra", by: "Rsrikanth05", license: "CC BY-SA 4.0", page: "Petha-from-Agra.JPG" },
+      { file: "agra/petha-1", alt: "Kesar petha", by: "PJ.wikilovesfood", license: "CC BY-SA 4.0", page: "Petha_kesari.JPG" },
+    ],
+    "Akbar's Tomb, Sikandra": [
+      { file: "agra/akbar-4", alt: "The gateway with its four minarets", by: "Darshanavenugopal", license: "CC BY-SA 4.0", page: "Akbar's_Tomb_in_Sikandra_15.jpg" },
+      { file: "agra/akbar-13", alt: "The front of the tomb", by: "Darshanavenugopal", license: "CC BY-SA 4.0", page: "Akbar's_Tomb_in_Sikandra_12.jpg" },
+      { file: "agra/akbar-5", alt: "The long path to the gate", by: "Darshanavenugopal", license: "CC BY-SA 4.0", page: "Akbar's_Tomb_in_Sikandra_11.jpg" },
+    ],
+    "Chini ka Rauza": [
+      { file: "agra/chini-3", alt: "The tomb in evening light", by: "g.kaustav", license: "CC BY-SA 3.0", page: "Chini-Ka-Rauza_-_Shukrullah's_Tomb.JPG" },
+      { file: "agra/chini-9", alt: "What's left of its glazed tiles", by: "Braja Sorensen", license: "CC BY-SA 4.0", page: "Chini-Ka-Rauza,_Agra_-_External_Art_2-1.jpg" },
+    ],
+    "Ram Bagh garden": [
+      { file: "agra/rambagh-0", alt: "The garden's water channels and pool", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Inside_Aram_Bagh_2.jpg" },
+      { file: "agra/rambagh-6", alt: "A chhatri by the garden", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Chhatri_at_Aram_Bagh_1.jpg" },
+      { file: "agra/rambagh-8", alt: "The Yamuna from the garden", by: "Rangan Datta Wiki", license: "CC BY-SA 4.0", page: "Yamuna_River_from_Aram_Bagh.jpg" },
+    ],
+  },
+  kasol: {
+    "Riverside walk to Chalal village": [
+      { file: "kasol/chalal-7", alt: "Under the bridge over the Parvati, Kasol", by: "DPK70211", license: "CC BY-SA 4.0", page: "KASOL_BRIDGE.jpg" },
+      { file: "kasol/chalal-1", alt: "The bridge that starts the Chalal walk", by: "Pinakpani", license: "CC BY-SA 4.0", page: "Kasol_Bridge_at_Kasol_01.jpg" },
+    ],
+    "Israeli cafés on the Parvati": [
+      { file: "kasol/cafes-2", alt: "A market lane in Kasol", by: "Gannu03", license: "CC BY-SA 4.0", page: "Kasol_2.jpg" },
+      { file: "kasol/cafes-1", alt: "A stream in Kasol in the early morning", by: "Vikrant", license: "CC BY-SA 4.0", page: "Water_stream_in_Kasol_Parvati_Valley.jpg" },
+    ],
+    "Manikaran Sahib hot springs": [
+      { file: "kasol/manikaran-1", alt: "Steam from the hot springs", by: "Mohdirfaniitmandi", license: "CC BY-SA 4.0", page: "Gurudwara_Sahib_Manikaran_of_Kasol.jpg" },
+      { file: "kasol/manikaran-10", alt: "The gurdwara at Manikaran", by: "Gurpreet Singh", license: "CC BY-SA 4.0", page: "Gurdwara_Manikaran_Sahib.jpg" },
+      { file: "kasol/manikaran-11", alt: "The Parvati at Manikaran", by: "Riturajrj", license: "CC BY-SA 4.0", page: "Manikaran_bridge.jpg" },
+    ],
+    "Trek from Barshaini (12 km)": [
+      { file: "kasol/kheerganga-5", alt: "Forest on the way to Kheerganga", by: "Diva gupta", license: "CC BY-SA 4.0", page: "KHEERGANGA_TREK.jpg" },
+      { file: "kasol/kheerganga-2", alt: "Rudranag waterfall, the halfway point", by: "Photos Worldwide", license: "CC0", page: "Midway_point_RudraNag_Waterfall_on_Kheerganga_trek_in_Himachal_India.jpg" },
+      { file: "kasol/kheerganga-12", alt: "The trail from Kalga", by: "Krishnendu Mazumdar", license: "CC BY-SA 4.0", page: "The_route_to_Kheerganga.jpg" },
+    ],
+    "Hot-spring pool at the top": [
+      { file: "kasol/pool-0", alt: "The hot-spring pool at Kheerganga", by: "Photos Worldwide", license: "CC0", page: "Kheerganga_is_a_pious_hot_water_spring_Himachal_India.jpg" },
+    ],
+    "Night in a camp": [
+      { file: "kasol/camp-1", alt: "Tents at Kheerganga", by: "Photos Worldwide", license: "CC0", page: "The_Campsite_for_Kheerganga_trek_in_Himachal_India.jpg" },
+      { file: "kasol/camp-4", alt: "The meadow by the camp site", by: "Slopetrotter", license: "CC BY-SA 4.0", page: "Kheerganga.JPG" },
+    ],
+    "Bus to Barshaini, walk up to Tosh": [
+      { file: "kasol/tosh-9", alt: "Tosh below the snow peaks", by: "Jim Ankan Deka", license: "CC BY-SA 4.0", page: "The_village_of_Tosh_in_Himachal_Pradesh,_India_(photo_by_Jim_Ankan_Deka).jpg" },
+      { file: "kasol/tosh-7", alt: "Wooden houses in Tosh", by: "Raahul95", license: "CC BY-SA 4.0", page: "Tosh,parvati_valley.jpg" },
+      { file: "kasol/tosh-0", alt: "The Parvati valley, with Tosh far off", by: "Timothy A. Gonsalves", license: "CC BY-SA 4.0", page: "Tosh_Distant_Pulga_Dam_Parbati_Himachal_Nov21_D72_21309.jpg" },
+    ],
+    "Waterfall & views of the valley": [
+      { file: "kasol/toshvalley-7", alt: "A stream in autumn near Tosh", by: "Timothy A. Gonsalves", license: "CC BY-SA 4.0", page: "Autumn_Stream_Tosh_Kutla_Parbati_Himachal_Nov21_D72_21090.jpg" },
+      { file: "kasol/toshvalley-4", alt: "Snow peaks from the trail above Tosh", by: "Timothy A. Gonsalves", license: "CC BY-SA 4.0", page: "Snow_Parbati_Range_Tosh_Kutla_Himachal_Nov21_D72_21076.jpg" },
+      { file: "kasol/toshvalley-11", alt: "The green Tosh valley", by: "Bishu Naik", license: "CC BY-SA 4.0", page: "Bishu_Naik,_View_of_Tosh_Valley.jpg" },
+    ],
+    "Pulga & its Fairy Forest": [
+      { file: "kasol/pulga-1", alt: "Pulga village", by: "Imdgod", license: "CC BY-SA 4.0", page: "Pulga_village,_Parvati_Valley.png" },
+      { file: "kasol/pulga-2", alt: "The valley around Pulga and Barshaini", by: "Nikhil.m.sharma", license: "CC BY-SA 4.0", page: "Kheerganga,_Himachal_Pradesh.jpg" },
+    ],
+    "Grahan village trek": [
+      { file: "kasol/grahan-0", alt: "The view from Grahan village", by: "Kappiri", license: "CC BY-SA 4.0", page: "Grahan_Village,_Kasol_2014.jpg" },
+    ],
+    "Barshaini dam viewpoint": [
+      { file: "kasol/barshaini-1", alt: "Barshaini and the river", by: "Vishrutpanday", license: "CC BY-SA 4.0", page: "Barshaini.jpg" },
+      { file: "kasol/barshaini-0", alt: "The dam on the Parvati", by: "Timothy A. Gonsalves", license: "CC BY-SA 4.0", page: "Palga_Dam_Parbati_Himachal_Nov21_D72_21304.jpg" },
+    ],
+  },
 };
