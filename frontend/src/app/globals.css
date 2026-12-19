@@ -115,12 +115,9 @@ input[type="number"].no-spin {
   .trip-tag .trip-tag-card { padding-inline: 1rem; }
   .choice { padding-inline: 0; font-size: clamp(.64rem, 3vw, .81rem); }
 }
-/* The planner stays on screen, with its note of tips. Where both don't quite fit, its title goes off the top. */
-@media (min-width: 1024px) and (min-height: 640px) {
-  .trip-side:not(:has(details[open], .speech, input[type="number"][placeholder])) { position: sticky; top: 1rem; }
-}
-@media (min-width: 1024px) and (min-height: 860px) {
-  .trip-side:has(.tips-note):not(:has(details[open], .speech, input[type="number"][placeholder])) { top: min(1rem, calc(100dvh - 60.5rem)); }
+/* The planner stays on screen with its note of tips. Planner.tsx moves --side-top when they're taller than the screen. */
+@media (min-width: 1024px) {
+  .trip-side:not(:has(details[open], .speech, input[type="number"][placeholder])) { position: sticky; top: var(--side-top, 1rem); }
 }
 .trip-tag-card.paper { --card: #faf8f3; }
 .panel { background: var(--card); }
@@ -264,17 +261,19 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 
 /* What's good to know about a place (components/Tips.tsx): a note taped under the planner, and a sheet on a phone. */
 .tips-paper { color-scheme: light; --ink: #16302e; --brand: #1f6b66; background: #e3f2ee; color: var(--ink); }
-.tips-note { display: none; position: relative; margin: 2.25rem 0.5rem 0.5rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 4px; rotate: -1.2deg; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); }
+.tips-note { position: relative; margin: 2.25rem 0.5rem 0.5rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 4px; rotate: -1.2deg; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); }
 .tips-note::before { content: ""; position: absolute; top: -0.75rem; left: 50%; width: 5.5rem; height: 1.4rem; margin-left: -2.75rem; rotate: 2deg; background: rgb(240 230 210 / 0.82); }
-@media (min-width: 1024px) and (min-height: 860px) { .tips-note[data-spot="planner"] { display: block; } }
-@media (min-width: 1024px) and (max-height: 859.9px) { .tips-note[data-spot="plan"] { display: block; margin: 0.75rem 0.25rem; rotate: -0.4deg; } }
 .tips-sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 32rem; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 1.5rem 1.5rem 0 0; }
 .tips-sheet::backdrop { background: rgb(0 0 0 / 0.6); }
 .tips-sheet[open] { animation: sheet-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-/* Points to the tips when a plan opens, then goes. */
-.tips-hint { position: absolute; top: calc(100% + 0.6rem); right: 0; white-space: nowrap; padding: 0.6rem 0.9rem; border-radius: 0.75rem; box-shadow: 0 8px 20px rgb(0 0 0 / 0.35); animation: pass-by-fade 7s linear both; }
-.tips-hint::before { content: ""; position: absolute; top: -5px; right: 1rem; width: 12px; height: 12px; rotate: 45deg; background: inherit; border-radius: 2px; }
+/* One tip at a time, under the bulb and across the screen: 4.4rem is the Edit button beside it. */
+.tips-pop {
+  position: absolute; top: calc(100% + 0.8rem); right: -4.4rem; display: flex; align-items: flex-start; width: min(23rem, calc(100vw - 1.5rem)); border-radius: 1rem; box-shadow: 0 10px 28px rgb(0 0 0 / 0.4);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.97); transform-origin: calc(100% - 5.7rem) 0; transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+}
+.tips-pop[data-showing="true"] { opacity: 1; visibility: visible; transform: none; }
+.tips-pop::before { content: ""; position: absolute; top: -5px; right: 5.4rem; width: 12px; height: 12px; rotate: 45deg; background: inherit; border-radius: 2px; }
 
 /* The trip's bill, torn off along the bottom (components/CostBreakdown.tsx). */
 .bill {
@@ -408,5 +407,5 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
-  .pass-by, .tips-hint { visibility: hidden; }
+  .pass-by { visibility: hidden; }
 }

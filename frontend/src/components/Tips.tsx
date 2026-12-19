@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { PLACES, type Tip } from "@/lib/places";
 import type { Plan } from "@/lib/types";
@@ -29,24 +29,85 @@ function Title({ id, place }: { id: string; place: string }) {
   );
 }
 
-/** Laptops: a note taped under the planner, or above the days when the screen is too short to show both. */
-export function TipsNote({ destination, spot }: Props & { spot: "planner" | "plan" }) {
-  const id = `tips-${spot}`;
+/** Laptops: a note taped under the planner. */
+export function TipsNote({ destination }: Props) {
   const tips = PLACES[destination.key]?.tips;
   if (!tips) return null;
   return (
-    <aside aria-labelledby={id} data-spot={spot} className="tips-paper tips-note">
-      <Title id={id} place={destination.name} />
+    <aside aria-labelledby="tips-note" className="tips-paper tips-note hidden lg:block">
+      <Title id="tips-note" place={destination.name} />
       <TipList tips={tips} />
     </aside>
   );
 }
 
-/** Phones: a button in the top bar, which opens the tips from the bottom of the screen. */
+// How many of a place's tips have popped up this visit: they don't come twice.
+const popped = new Map<string, number>();
+const TICK = 200;
+const FADE = 350;
+const FIRST_AFTER = 2500;
+const NEXT_AFTER = 12000;
+/** Long enough to read without hurrying. */
+const readingTime = (text: string) => 3000 + text.length * 55;
+
+/** Not a moment for a tip: another tab, a laptop (it has the note), something open over the page, or typing. */
+const away = () => document.hidden || window.matchMedia("(min-width: 1024px)").matches
+  || document.querySelector("dialog[open]") !== null || (document.activeElement?.matches("input, select, textarea") ?? false);
+
+/** Pops a place's tips up one at a time, with a pause between them and never while the page is being scrolled. */
+function usePopUps(key: string, tips: Tip[]) {
+  const [next, setNext] = useState(() => popped.get(key) ?? 0);
+  const [showing, setShowing] = useState(false);
+
+  useEffect(() => {
+    if (next >= tips.length) return;
+    let up = false;
+    let spent = 0;
+    let scrolledAt = 0;
+    let fading: ReturnType<typeof setTimeout> | undefined;
+    const scrolled = () => { scrolledAt = Date.now(); };
+    window.addEventListener("scroll", scrolled, { passive: true });
+    const timer = setInterval(() => {
+      if (away()) return;
+      spent += TICK;
+      if (!up && spent >= (next === 0 ? FIRST_AFTER : NEXT_AFTER) && Date.now() - scrolledAt > 700) {
+        up = true;
+        spent = 0;
+        popped.set(key, next + 1);
+        setShowing(true);
+      } else if (up && spent >= readingTime(tips[next][1])) {
+        clearInterval(timer);
+        setShowing(false);
+        fading = setTimeout(() => setNext(next + 1), FADE);
+      }
+    }, TICK);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(fading);
+      window.removeEventListener("scroll", scrolled);
+    };
+  }, [key, tips, next]);
+
+  const stop = useCallback(() => {
+    popped.set(key, tips.length);
+    setShowing(false);
+    setNext(tips.length);
+  }, [key, tips]);
+
+  return { showing, next, stop };
+}
+
+/** Phones: the tips pop up one by one under a button in the top bar, which opens them all. */
 export function TipsButton({ destination }: Props) {
+  const tips = PLACES[destination.key]?.tips;
+  return tips ? <PhoneTips destination={destination} tips={tips} /> : null;
+}
+
+function PhoneTips({ destination, tips }: Props & { tips: Tip[] }) {
   const sheet = useRef<HTMLDialogElement>(null);
   const touchedAt = useRef(0);
-  const tips = PLACES[destination.key]?.tips;
+  const { showing, next, stop } = usePopUps(destination.key, tips);
+  const left = tips.length - next;
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -55,18 +116,31 @@ export function TipsButton({ destination }: Props) {
     return () => desktop.removeEventListener("change", dismiss);
   }, []);
 
-  if (!tips) return null;
-  const count = `${tips.length} tips for ${destination.name}`;
-  const open = () => sheet.current?.showModal();
+  const open = () => {
+    stop();
+    sheet.current?.showModal();
+  };
   const close = () => sheet.current?.close();
 
   return (
     <div className="relative shrink-0">
-      <button type="button" aria-label={count} aria-haspopup="dialog" onClick={open} className="tips-paper relative grid size-11 place-items-center rounded-full">
+      <button type="button" aria-label={`${tips.length} tips for ${destination.name}`} aria-haspopup="dialog" onClick={open} className="tips-paper relative grid size-11 place-items-center rounded-full">
         <Icon name="bulb" className="size-6 text-brand" />
-        <span aria-hidden="true" className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-amber text-xs font-bold text-[#2b1c00]">{tips.length}</span>
+        {left > 0 && <span aria-hidden="true" className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-amber text-xs font-bold text-[#2b1c00]">{left}</span>}
       </button>
-      <button type="button" tabIndex={-1} aria-hidden="true" onClick={open} className="tips-paper tips-hint text-sm font-semibold">{count}, tap here</button>
+      <div role="status" data-showing={showing} className="tips-paper tips-pop">
+        {left > 0 && (
+          <>
+            <button type="button" tabIndex={showing ? 0 : -1} onClick={open} className="flex min-w-0 flex-1 items-start gap-3 py-3 pl-3 text-left text-sm leading-snug">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-brand"><Icon name={tips[next][0]} className="size-[1.125rem]" /></span>
+              <span className="min-w-0 pt-1">{tips[next][1]}</span>
+            </button>
+            <button type="button" tabIndex={showing ? 0 : -1} aria-label="Stop showing tips" onClick={stop} className="grid size-11 shrink-0 place-items-center">
+              <Icon name="close" className="size-4 opacity-60" />
+            </button>
+          </>
+        )}
+      </div>
       <dialog ref={sheet} aria-labelledby="tips-sheet" className="tips-paper tips-sheet"
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}
         onTouchStart={(e) => { touchedAt.current = e.touches[0].clientY; }}

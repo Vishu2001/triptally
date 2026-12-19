@@ -8,7 +8,6 @@ import Itinerary from "./Itinerary";
 import OneStop from "./OneStop";
 import PriceChanges from "./PriceChanges";
 import TightTrip from "./TightTrip";
-import { TipsNote } from "./Tips";
 import ShareButton from "./ShareButton";
 import TripTicket from "./TripTicket";
 import WhatToEat from "./WhatToEat";
@@ -60,7 +59,6 @@ export default function PlanResult({ plan, edits, selectedDay, onSelectDay, onEd
       {option && <TightTrip plan={plan} option={option} onDaysChange={onDaysChange} />}
 
       <DateBanner start={plan.startDate ?? ""} days={plan.days} />
-      <TipsNote destination={plan.destination} spot="plan" />
 
       {option && (
         <>

@@ -264,6 +264,29 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     return () => window.removeEventListener(OPEN_DATES, openForm);
   }, []);
 
+  // Laptops: the form and its note of tips stay on screen. Together they can be taller than it, so they move with
+  // the page until their end shows, and scrolling back up brings the form down again.
+  const side = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const gap = 16;
+    let top = gap;
+    let last = window.scrollY;
+    const follow = () => {
+      const box = side.current;
+      if (!box) return;
+      const highest = Math.min(gap, window.innerHeight - box.offsetHeight - gap);
+      top = Math.min(gap, Math.max(highest, top - (window.scrollY - last)));
+      last = window.scrollY;
+      box.style.setProperty("--side-top", `${top}px`);
+    };
+    window.addEventListener("scroll", follow, { passive: true });
+    window.addEventListener("resize", follow);
+    return () => {
+      window.removeEventListener("scroll", follow);
+      window.removeEventListener("resize", follow);
+    };
+  }, []);
+
   useEffect(() => {
     if (!asked.current || !form.zone) return;
     asked.current = false;
@@ -344,7 +367,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     <div id="plan" className="grid scroll-mt-5 items-start gap-6 lg:grid-cols-[minmax(360px,430px)_1fr] xl:gap-8">
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
         busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
-      <div className="trip-side max-lg:contents">
+      <div ref={side} className="trip-side max-lg:contents">
       <section aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
         <div className="paper trip-tag-card">
         {catalog ? (
@@ -359,7 +382,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
           <path d="M30 88C16 60 20 28 38 0M30 88C40 62 44 30 50 0" stroke="#f6e7cf" strokeWidth="2.4" />
         </svg>
       </section>
-      {plan && !planning && <TipsNote destination={plan.destination} spot="planner" />}
+      {plan && !planning && <TipsNote destination={plan.destination} />}
       </div>
 
       <div className="grid min-w-0 gap-6">
