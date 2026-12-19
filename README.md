@@ -50,7 +50,7 @@ Without a token all of this is off and the catalog's prices are used.
 - **Children's prices:** children (5 to 11), toddlers (2 to 4) and infants (under 2) are priced apart from adults, by each way's own rules: railway berths, airline lap fares, and seven state bus operators. The rules, with a link to where each was read, are in `backend/src/main/resources/catalog/child-fares.json`; meals, entry tickets and hotel beds are our own assumptions, and the plan says so
 - **Travel styles:** Backpacker · Comfort · Premium · Luxury (train class, hotel, food, cab type)
 - **Short trips:** a trip that fits only just is still planned and priced, with a card that compares it with a longer one, and a button to switch
-- **What to eat:** local dishes with photos, and places known for them (Jaipur, Goa and Jim Corbett so far)
+- **What to eat:** local dishes with photos, and places known for them, for every destination
 - **"My place isn't listed":** visitors type the place they want; each is counted (nothing about the visitor is kept) and listed at `/admin`, most wanted first
 - **"Not sure where?":** ranks destinations by vibe, days and budget
 - **Share link:** the URL holds the whole plan

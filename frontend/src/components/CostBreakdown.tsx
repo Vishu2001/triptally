@@ -27,15 +27,14 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
 
   return (
     <section aria-labelledby="costs" className="paper bill">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h2 id="costs" className="text-2xl">Where your money goes</h2>
-          <p className="mt-0.5 text-sm text-muted">Tap a cost to see what&rsquo;s in it.</p>
-        </div>
-        <p className="shrink-0 text-right">
-          <span className="block text-2xl leading-8 font-semibold tracking-tight">{inr(option.total)}</span>
-          <span className="block text-sm text-muted">for {hasChildren(plan) ? party(plan) : plan.people === 1 ? "1 person" : `${plan.people} people`}</span>
-        </p>
+      <div className="flex items-start justify-between gap-4 text-2xl leading-8">
+        <h2 id="costs" className="min-w-0">Where your money goes</h2>
+        <span className="shrink-0 font-semibold tracking-tight">{inr(option.total)}</span>
+      </div>
+      {/* Wraps on phones: a family with every age in it needs a line of its own. */}
+      <div className="mt-0.5 flex flex-wrap justify-between gap-x-4 text-sm text-muted">
+        <p>Tap a cost to see what&rsquo;s in it.</p>
+        <p>for {hasChildren(plan) ? party(plan) : plan.people === 1 ? "1 person" : `${plan.people} people`}</p>
       </div>
       <div className="mt-2 grid items-start sm:grid-cols-2 sm:gap-x-10">
         {totals.map((t) => (

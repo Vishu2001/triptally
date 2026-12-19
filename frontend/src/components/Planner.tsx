@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
@@ -18,11 +19,14 @@ import Planning, { PLANNING_TIME, Waiting } from "./Planning";
 import PlannerForm, { type LocationStatus } from "./PlannerForm";
 import Photo from "./Photo";
 import { PHOTOS } from "./photos";
-import PlanResult from "./PlanResult";
 import StartHere from "./StartHere";
 import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
 import { TipsNote } from "./Tips";
+
+// Every place's photos and dishes come with the result, so its code is fetched along with the first plan.
+const loadPlanResult = () => import("./PlanResult");
+const PlanResult = dynamic(loadPlanResult);
 
 const DEFAULT_FORM: TripForm = {
   zone: "", destination: FIRST_DESTINATION, people: 4, children: 0, toddlers: 0, infants: 0, days: 3, tier: "standard", mode: "any", vibe: "", budgetPerPerson: "", startDate: "", oneStop: false, skip: [], extras: [],
@@ -159,7 +163,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
       }));
     };
     const ask = async (): Promise<Result> => f.destination
-      ? { kind: "plan", plan: await api.plan(f) }
+      ? { kind: "plan", plan: (await Promise.all([api.plan(f), loadPlanResult()]))[0] }
       : { kind: "suggestions", list: (await api.suggest(f)).filter((s) => s.key in PHOTOS) };
     const started = Date.now();
     try {
