@@ -258,7 +258,7 @@ function Duration({ place, days, onChange }: { place?: Catalog["destinations"][n
         <p className="text-sm font-semibold text-muted">Days</p>
         {best && best !== days && (
           <button type="button" onClick={() => onChange(best)} className="min-w-0 truncate text-xs text-muted hover:text-ink">
-            {rushed && <b className="font-semibold text-coral">Too rushed. </b>}
+            {rushed && <b className="font-semibold text-hero-accent">A bit rushed. </b>}
             <span className="underline decoration-dotted underline-offset-3">Best: {best}</span>
           </button>
         )}

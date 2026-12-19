@@ -8,10 +8,10 @@ import Icon from "./Icon";
 /** How far a finger has to pull the photo down to close the viewer. */
 const PULL = 90;
 
-// One stop's photos, large: the whole screen on a phone, a window on a laptop. The photos stand side by
+// One stop's or dish's photos, large: the whole screen on a phone, a window on a laptop. The photos stand side by
 // side in a row that scrolls and snaps, so swiping is the browser's own. The arrows and the keyboard
 // scroll the same row. Each large photo only loads when it's next in line.
-export default function PlaceViewer({ photos, day, destination, onClose }: { photos: DayPhoto[]; day: number; destination: string; onClose: () => void }) {
+export default function PlaceViewer({ photos, day, destination, onClose }: { photos: DayPhoto[]; /** The stop's day; a dish has none. */ day?: number; destination: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number; pulling: boolean } | null>(null);
@@ -72,7 +72,7 @@ export default function PlaceViewer({ photos, day, destination, onClose }: { pho
         <div className="flex items-center gap-3 py-2 pr-2 pl-4">
           <p className="min-w-0 flex-1" aria-live="polite">
             <b className="block text-lg leading-snug font-semibold">{photo.place}</b>
-            <span className="block truncate text-sm text-white/75 tabular-nums">Day {day} · {destination} &nbsp; / &nbsp; {at + 1} of {photos.length}</span>
+            <span className="block truncate text-sm text-white/75 tabular-nums">{day && <>Day {day} · </>}{destination} &nbsp; / &nbsp; {at + 1} of {photos.length}</span>
           </p>
           <button type="button" autoFocus aria-label="Close photos" onClick={close} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
             <Icon name="close" className="size-6" />

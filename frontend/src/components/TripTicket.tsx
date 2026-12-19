@@ -33,7 +33,7 @@ export default function TripTicket({ plan, option }: { plan: Plan; option: Trave
         <div className="px-6 py-5 sm:px-7">
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Info label="Travellers" value={family ? party(plan) : String(plan.people)} />
-            <Info label="Duration" value={`${plan.days} days, ${option.nights} night${option.nights > 1 ? "s" : ""}`} />
+            <Info label="Duration" value={`${plan.days} days, ${option.nights === 0 ? "no hotel" : `${option.nights} night${option.nights > 1 ? "s" : ""}`}`} />
             <Info label={SEAT[mode]} value={seat} />
             <Info label="Best season" value={plan.destination.bestMonths} />
           </dl>

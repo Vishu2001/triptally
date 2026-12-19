@@ -40,6 +40,10 @@ export type TravelOption = {
   travelHours: number;
   nights: number;
   overnight: boolean;
+  /** It only fits by giving up nights there: one day between two nights of travel, or one night between two days of it. */
+  rushed?: boolean;
+  /** How many days would make it comfortable; 0 when it already is. */
+  easierDays?: number;
   lines: CostLine[];
   itinerary: ItineraryDay[];
   /** What the travel dates did to the prices; empty without dates. */

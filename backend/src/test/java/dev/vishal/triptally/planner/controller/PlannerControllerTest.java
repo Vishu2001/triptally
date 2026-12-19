@@ -443,16 +443,79 @@ class PlannerControllerTest {
     @Test
     void aTripThatIsTooShortSaysHowManyDaysItNeeds() throws Exception {
         postJson("/api/plans", """
-                {"city":"vadodara","destination":"mussoorie","people":4,"days":3,"tier":"standard","mode":"any"}
+                {"city":"vadodara","destination":"mussoorie","people":4,"days":2,"tier":"standard","mode":"any"}
                 """)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.selected").value("flight"))
-                .andExpect(jsonPath("$.options[0].reason").value("~26h each way: needs at least 4 days"));
+                .andExpect(jsonPath("$.options[0].reason").value("~26h each way: needs at least 3 days"));
         postJson("/api/plans", """
                 {"city":"vadodara","destination":"mussoorie","people":4,"days":4,"tier":"standard","mode":"any"}
                 """)
                 .andExpect(jsonPath("$.selected").value("train"))
                 .andExpect(jsonPath("$.options[0].nights").value(1));
+    }
+
+    @Test
+    void aRushedTripIsStillPlannedWithOneDayThereAndNoHotel() throws Exception {
+        // Kasol is ~11h by road and ~14h by bus from Delhi, with no flight or train
+        postJson("/api/plans", """
+                {"zone":"south","destination":"kasol","people":4,"days":3,"tier":"standard","mode":"bus"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.selected").value("bus"))
+                .andExpect(jsonPath("$.note").doesNotExist())
+                .andExpect(jsonPath("$.options[1].rushed").value(true))
+                .andExpect(jsonPath("$.options[1].easierDays").value(4))
+                .andExpect(jsonPath("$.options[1].nights").value(0))
+                .andExpect(jsonPath("$.options[1].lines[?(@.group == 'Stay')]", hasSize(0)))
+                .andExpect(jsonPath("$.options[1].lines[?(@.group == 'Food')]", hasSize(1)))
+                .andExpect(jsonPath("$.options[1].itinerary", hasSize(3)))
+                .andExpect(jsonPath("$.options[1].itinerary[0].type").value("travel"))
+                .andExpect(jsonPath("$.options[1].itinerary[1].type").value("sight"))
+                .andExpect(jsonPath("$.options[1].itinerary[2].title").value("Back home"));
+    }
+
+    @Test
+    void twoRushedDaysTravelByDayAndSleepThere() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"kasol","people":4,"days":2,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(jsonPath("$.selected").value("cab"))
+                .andExpect(jsonPath("$.options[1].available").value(false)) // 28 of the 41 hours on a bus
+                .andExpect(jsonPath("$.options[3].rushed").value(true))
+                .andExpect(jsonPath("$.options[3].nights").value(1))
+                .andExpect(jsonPath("$.options[3].itinerary", hasSize(2)));
+    }
+
+    @Test
+    void aRushedWayIsNeverPickedOverAnEasyOne() throws Exception {
+        // The overnight train is cheaper for 3 days, but only because it has no hotel
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"goa","people":4,"days":3,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(jsonPath("$.selected").value("flight"))
+                .andExpect(jsonPath("$.cheapest").value("flight"))
+                .andExpect(jsonPath("$.options[0].available").value(true))
+                .andExpect(jsonPath("$.options[0].rushed").value(true))
+                .andExpect(jsonPath("$.options[2].rushed").value(false))
+                .andExpect(jsonPath("$.options[2].easierDays").value(4)); // Goa itself wants 4 days
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"goa","people":4,"days":5,"tier":"standard","mode":"any"}
+                """)
+                .andExpect(jsonPath("$.options[0].rushed").value(false))
+                .andExpect(jsonPath("$.options[0].easierDays").value(0));
+    }
+
+    @Test
+    void aRushedTripWorksWithDatesChildrenAndTheirOwnPlaces() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"kasol","people":4,"children":1,"infants":1,"days":3,"tier":"budget","mode":"bus",
+                 "startDate":"%s","extras":[{"name":"Riverside camp","feePerPerson":200,"slot":0}]}
+                """.formatted(java.time.LocalDate.now().plusDays(30)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.selected").value("bus"))
+                .andExpect(jsonPath("$.options[1].priceChanges[?(@.what == 'Hotel')]", hasSize(0)))
+                .andExpect(jsonPath("$.options[1].itinerary[1].items", org.hamcrest.Matchers.hasItem("Riverside camp")));
     }
 
     @Test

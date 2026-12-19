@@ -79,6 +79,8 @@ public class PlanMapper {
                 Math.round(o.travelHours() * 2) / 2.0,
                 o.nights(),
                 o.overnight(),
+                o.rushed(),
+                o.easierDays(),
                 o.lines().stream().map(l -> new PlanResponse.CostLineDto(l.group(), l.label(), l.detail(), l.amount())).toList(),
                 o.itinerary().stream()
                         .map(day -> new PlanResponse.ItineraryDayDto(day.day(), day.title(), day.type().name().toLowerCase(), day.items(), day.ticketsPerPerson()))

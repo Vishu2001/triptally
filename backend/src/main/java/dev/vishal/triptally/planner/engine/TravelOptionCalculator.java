@@ -49,6 +49,14 @@ public class TravelOptionCalculator {
     static final double OVERNIGHT_HOURS = 10;
     /** The longest journey that takes only one night: leave in the morning, arrive by the next evening. */
     static final double ONE_NIGHT_HOURS = 36;
+    /** The last day counts until 11 pm when they set off at 6 am on the first: 17 hours more than the nights between. */
+    static final int LAST_DAY_HOURS = 17;
+    /** A short trip without a hotel night still has to leave this long at the place. */
+    static final int LEAST_HOURS_THERE = 10;
+    /** The same for two days of travelling with a night in between: some sleep, and a little time around it. */
+    static final int LEAST_HOURS_WITH_NIGHT = 14;
+    /** Each way: on a two-day trip, more than this leaves little but the night. */
+    static final double LONG_FOR_TWO_DAYS_HOURS = 8;
     /** Time to reach the station/airport and wait there. */
     static final double HUB_BUFFER_HOURS = 1;
     static final double EXTRA_BED_FACTOR = 1.3;
@@ -130,12 +138,15 @@ public class TravelOptionCalculator {
         // Delhi's own distances are all in town.
         double hoursToHub = publicTransport && !q.origin().isDelhi() ? LegFinder.hoursToHub(q.origin().distanceTo(leg.hubKey())) : 0;
         double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + hoursToHub + mainHours + leg.lastMile().hours() : mainHours;
-        int travelNights = travelNights(mode, hoursOneWay);
-        int nights = q.days() - 1 - 2 * travelNights;
-        if (nights < 1) {
+        Nights split = nights(mode, hoursOneWay, q.days());
+        if (split == null) {
             return TravelOption.unavailable(mode, "~%dh each way: needs at least %d days"
-                    .formatted(Math.round(hoursOneWay), 2 + 2 * travelNights), hoursOneWay);
+                    .formatted(Math.round(hoursOneWay), leastDays(mode, hoursOneWay)), hoursOneWay);
         }
+        int travelNights = split.travelling();
+        int nights = split.hotel();
+        // Without a hotel night there's still one full day there, with its meals and getting around.
+        int daysThere = Math.max(1, nights);
 
         boolean budget = BUDGET_TIER.equals(tier.key());
         Vehicles vehicles = catalog.vehicles();
@@ -238,41 +249,43 @@ public class TravelOptionCalculator {
                 PerHead.meals(tier.travelMeal()).times(mealsEachWay * 2));
 
         // ---- Stay
-        int rate = dest.hotelRate(tier.key());
-        Combo beds = beds(party, rate, tier.allowsExtraBed());
-        double perNight = beds.cost();
-        String average = "";
-        if (dates != null) {
-            DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(travelNights), nights, dest.bestMonths());
-            perNight = roundTo10(perNight * stay.value());
-            average = " on average";
-            changes.add(new PriceChange("Hotel", stay.percent(), stay.reason()));
+        if (nights > 0) {
+            int rate = dest.hotelRate(tier.key());
+            Combo beds = beds(party, rate, tier.allowsExtraBed());
+            double perNight = beds.cost();
+            String average = "";
+            if (dates != null) {
+                DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(travelNights), nights, dest.bestMonths());
+                perNight = roundTo10(perNight * stay.value());
+                average = " on average";
+                changes.add(new PriceChange("Hotel", stay.percent(), stay.reason()));
+            }
+            bill.split(CostLine.STAY, tier.hotelLabel(),
+                    beds.description() + " · " + nights + " night(s) × " + inr(perNight) + "/night" + average, perNight * nights, BED_SHARES);
         }
-        bill.split(CostLine.STAY, tier.hotelLabel(),
-                beds.description() + " · " + nights + " night(s) × " + inr(perNight) + "/night" + average, perNight * nights, BED_SHARES);
 
         // ---- Food
         long foodPerPerson = Math.round(tier.foodPerDay() * dest.foodMultiplier() / 50.0) * 50;
         bill.add(CostLine.FOOD, "Meals at the destination",
-                party.hasChildren() ? party.times(PerHead.meals(foodPerPerson)) + " per day × " + nights + " day(s)"
-                        : n + " people × " + nights + " day(s) × " + inr(foodPerPerson) + " per day",
-                PerHead.meals(foodPerPerson).times(nights));
+                party.hasChildren() ? party.times(PerHead.meals(foodPerPerson)) + " per day × " + daysThere + " day(s)"
+                        : n + " people × " + daysThere + " day(s) × " + inr(foodPerPerson) + " per day",
+                PerHead.meals(foodPerPerson).times(daysThere));
 
         // ---- Local travel
         if (budget) {
             LocalBudget lb = dest.localBudget();
             if (lb.isPerPerson()) {
                 bill.add(CostLine.LOCAL_TRAVEL, lb.label(),
-                        party.times(PerHead.lapFree(lb.perPerson())) + " per day × " + nights + " day(s)", PerHead.lapFree(lb.perPerson()).times(nights));
+                        party.times(PerHead.lapFree(lb.perPerson())) + " per day × " + daysThere + " day(s)", PerHead.lapFree(lb.perPerson()).times(daysThere));
             } else {
                 Combo c = combos.cheapest(n, List.of(new SeatUnit(lb.label(), lb.capacity(), lb.perDay())));
-                bill.split(CostLine.LOCAL_TRAVEL, "Getting around", c.description() + " · " + nights + " day(s)", c.cost() * nights);
+                bill.split(CostLine.LOCAL_TRAVEL, "Getting around", c.description() + " · " + daysThere + " day(s)", c.cost() * daysThere);
             }
         } else {
             Combo c = combos.cheapest(n, vehicles.localDay().stream()
                     .map(v -> new SeatUnit(v.label(), v.capacity(), v.perDay() * tier.cabMultiplier()))
                     .toList());
-            bill.split(CostLine.LOCAL_TRAVEL, "Cab with driver for sightseeing", c.description() + " · " + nights + " day(s)", c.cost() * nights);
+            bill.split(CostLine.LOCAL_TRAVEL, "Cab with driver for sightseeing", c.description() + " · " + daysThere + " day(s)", c.cost() * daysThere);
         }
 
         // ---- Itinerary + sightseeing fees for the places it includes
@@ -297,6 +310,7 @@ public class TravelOptionCalculator {
         int total = bill.total();
         return new TravelOption(mode, true, null, total,
                 party.hasChildren() ? (int) Math.round(bill.shares.adult()) : Math.round((float) total / n), bill.perChild(), bill.perToddler(), bill.perInfant(), hoursOneWay, mainHours, nights, travelNights > 0,
+                split.rushed(), easierDays(q, mode, hoursOneWay, split.rushed()),
                 List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null,
                 children.notes(q, mode, adultFare, travelNights > 0));
     }
@@ -329,6 +343,49 @@ public class TravelOptionCalculator {
 
     static int travelNights(TravelMode mode, double hoursOneWay) {
         return mode == TravelMode.FLIGHT && hoursOneWay <= LONGEST_FLIGHT_DAY_HOURS ? 0 : travelNights(hoursOneWay);
+    }
+
+    /**
+     * How a trip's nights are spent.
+     *
+     * @param travelling nights on the way, each way
+     * @param hotel      nights at the place; 0 when they arrive and leave on the same day
+     * @param rushed     it only fits by giving up the usual nights at the place
+     */
+    record Nights(int travelling, int hotel, boolean rushed) {
+    }
+
+    /** Null when the travelling leaves no real time there. */
+    static Nights nights(TravelMode mode, double hoursOneWay, int days) {
+        int travelling = travelNights(mode, hoursOneWay);
+        int hotel = days - 1 - 2 * travelling;
+        if (hotel >= 1) {
+            return new Nights(travelling, hotel, false);
+        }
+        double hoursThere = 24 * (days - 1) + LAST_DAY_HOURS - 2 * hoursOneWay;
+        if (hotel == 0 && hoursThere >= LEAST_HOURS_THERE) {
+            return new Nights(travelling, 0, true);
+        }
+        // Two days: travel by day both ways, and sleep there in between.
+        return days == 2 && hoursThere >= LEAST_HOURS_WITH_NIGHT ? new Nights(0, 1, true) : null;
+    }
+
+    /** The shortest trip this journey leaves any time for, rushed or not. */
+    static int leastDays(TravelMode mode, double hoursOneWay) {
+        int days = 2;
+        while (nights(mode, hoursOneWay, days) == null) {
+            days++;
+        }
+        return days;
+    }
+
+    /** How many days would make this trip comfortable, or 0 when it already is. */
+    private static int easierDays(TripQuery q, TravelMode mode, double hoursOneWay, boolean rushed) {
+        int easier = Math.max(q.destination().minDays(), rushed ? 2 + 2 * travelNights(mode, hoursOneWay) : 0);
+        if (q.days() == 2 && hoursOneWay > LONG_FOR_TWO_DAYS_HOURS) {
+            easier = Math.max(easier, 3);
+        }
+        return easier > q.days() ? easier : 0;
     }
 
     /** Nights spent travelling, each way: one up to {@link #ONE_NIGHT_HOURS}, and one more for every day after that. */

@@ -15,6 +15,7 @@ import dev.vishal.triptally.planner.model.ItineraryDay.Type;
 /**
  * Lays out the days: travel day(s) out, sightseeing days from the destination's list,
  * open days if the trip is longer than the list, travel day(s) back.
+ * A trip with no hotel night has one day there, between the nights on the way.
  * The traveller's edits apply on top: removed stops drop out (and their share of the day's fee),
  * added places go on the day they picked, and an open day with places of its own becomes a sightseeing day.
  * (Later an LLM can rewrite these into richer text; the structure stays the same.)
@@ -32,6 +33,11 @@ public class ItineraryBuilder {
 
         boolean overnight() {
             return travelNights > 0;
+        }
+
+        /** They arrive and leave on the same day. */
+        boolean oneDayThere() {
+            return overnight() && days == 1 + 2 * travelNights;
         }
 
         String towardsStart() {
@@ -73,8 +79,12 @@ public class ItineraryBuilder {
             for (int i = 1; i < j.travelNights(); i++) {
                 first.add(onTheWay(j, "to " + dest.name()));
             }
-            first.add(new Draft("Arrive in " + dest.name(), Type.TRAVEL, List.of(
-                    "Reach " + j.toName() + " and transfer to your hotel", "Check in and rest", "Easy evening walk near the hotel")));
+            if (j.oneDayThere()) {
+                first.getLast().items.add("Reach " + j.toName() + " on day " + (1 + j.travelNights()) + ", with the day to look around");
+            } else {
+                first.add(new Draft("Arrive in " + dest.name(), Type.TRAVEL, List.of(
+                        "Reach " + j.toName() + " and transfer to your hotel", "Check in and rest", "Easy evening walk near the hotel")));
+            }
         } else {
             first.add(new Draft("Travel to " + dest.name(), Type.TRAVEL, List.of(
                     "Leave home early" + j.towardsStart(),
@@ -82,7 +92,7 @@ public class ItineraryBuilder {
                     "Check in, evening at leisure")));
         }
 
-        int returnDays = 1 + j.travelNights();
+        int returnDays = j.travelNights() + (j.oneDayThere() ? 0 : 1);
         int sightDays = Math.max(0, j.days() - first.size() - returnDays);
         List<Draft> middle = new ArrayList<>();
         double fee = 0;
@@ -105,15 +115,20 @@ public class ItineraryBuilder {
 
         List<Draft> last = new ArrayList<>();
         if (j.overnight()) {
-            last.add(new Draft("Last morning & depart", Type.TRAVEL, List.of(
-                    "Check out after breakfast", "Souvenir shopping", j.modeLabel() + " back home")));
+            if (!j.oneDayThere()) {
+                last.add(new Draft("Last morning & depart", Type.TRAVEL, List.of(
+                        "Check out after breakfast", "Souvenir shopping", j.modeLabel() + " back home")));
+            }
             for (int i = 1; i < j.travelNights(); i++) {
                 last.add(onTheWay(j, "home"));
             }
             last.add(new Draft("Back home", Type.TRAVEL, j.fromName() == null ? List.of("Arrive home") : List.of("Arrive at " + j.fromName(), "Head home")));
+            if (j.oneDayThere()) {
+                last.getFirst().items.addFirst(j.modeLabel() + " back from " + j.toName() + ", through the night");
+            }
         } else {
             List<String> items = new ArrayList<>(List.of("Check out after breakfast", j.modeLabel() + " back from " + j.toName(), "Home by night"));
-            if (usedSights < dest.sights().size()) {
+            if (usedSights < dest.sights().size() && j.hoursOneWay() < TravelOptionCalculator.OVERNIGHT_HOURS) {
                 // A short trip still gets one quick stop on the way out
                 dest.sights().get(usedSights).items().stream().filter(item -> !edits.skip().contains(item)).findFirst()
                         .ifPresent(stop -> items.add(1, "Quick morning stop: " + stop));

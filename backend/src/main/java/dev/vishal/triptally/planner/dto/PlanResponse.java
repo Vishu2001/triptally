@@ -66,6 +66,8 @@ public record PlanResponse(
             double travelHours,
             int nights,
             boolean overnight,
+            boolean rushed,
+            int easierDays,
             List<CostLineDto> lines,
             List<ItineraryDayDto> itinerary,
             List<PriceChangeDto> priceChanges,

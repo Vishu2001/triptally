@@ -14,6 +14,9 @@ import dev.vishal.triptally.catalog.model.TravelMode;
  * @param hoursOneWay door to door, including reaching the hub and the last mile
  * @param travelHours time on the train, bus or plane itself (for a cab, the whole drive)
  * @param overnight   the journey takes a night each way, so the hotel stay is shorter
+ * @param rushed      it only fits by giving up nights at the place: one day there between two nights of
+ *                    travel, or two days of travel around one night
+ * @param easierDays  how many days would make it comfortable, or 0 when it already is
  * @param layovers    the flights of this option that have a stop; empty when all are direct
  * @param oneStop     cheaper flights with a stop, or null when there are none worth offering
  * @param priceChanges what the travel dates did to the prices; empty when no dates were picked
@@ -32,6 +35,8 @@ public record TravelOption(
         double travelHours,
         int nights,
         boolean overnight,
+        boolean rushed,
+        int easierDays,
         List<CostLine> lines,
         List<ItineraryDay> itinerary,
         List<PriceChange> priceChanges,
@@ -41,11 +46,11 @@ public record TravelOption(
 ) {
 
     public TravelOption withOneStop(OneStopOffer offer) {
-        return new TravelOption(mode, available, reason, total, perPerson, perChild, perToddler, perInfant, hoursOneWay, travelHours, nights, overnight,
+        return new TravelOption(mode, available, reason, total, perPerson, perChild, perToddler, perInfant, hoursOneWay, travelHours, nights, overnight, rushed, easierDays,
                 lines, itinerary, priceChanges, layovers, offer, childNotes);
     }
 
     public static TravelOption unavailable(TravelMode mode, String reason, double hoursOneWay) {
-        return new TravelOption(mode, false, reason, 0, 0, 0, 0, 0, hoursOneWay, 0, 0, false, List.of(), List.of(), List.of(), List.of(), null, List.of());
+        return new TravelOption(mode, false, reason, 0, 0, 0, 0, 0, hoursOneWay, 0, 0, false, false, 0, List.of(), List.of(), List.of(), List.of(), null, List.of());
     }
 }

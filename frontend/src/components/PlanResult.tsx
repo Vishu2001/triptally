@@ -8,6 +8,7 @@ import CostBreakdown from "./CostBreakdown";
 import Itinerary from "./Itinerary";
 import OneStop from "./OneStop";
 import PriceChanges from "./PriceChanges";
+import Rushed from "./Rushed";
 import ProTip from "./ProTip";
 import ShareButton from "./ShareButton";
 import TripTicket from "./TripTicket";
@@ -49,6 +50,7 @@ export default function PlanResult({ plan, edits, selectedDay, onSelectDay, onEd
         <div>
           <TripTicket plan={plan} option={option} />
           {/* Slips tucked under the ticket. */}
+          <Rushed plan={plan} option={option} onDaysChange={onDaysChange} />
           <PriceChanges changes={option.priceChanges} />
           {option.oneStop && <OneStop offer={option.oneStop} who={hasChildren(plan) ? "per adult" : "each"} onChoose={onOneStopChange} />}
           {plan.tip && (
