@@ -44,6 +44,8 @@ export type TravelOption = {
   rushed?: boolean;
   /** How many days would make it comfortable; 0 when it already is. */
   easierDays?: number;
+  /** The hotel nights of a trip that long. */
+  easierNights?: number;
   lines: CostLine[];
   itinerary: ItineraryDay[];
   /** What the travel dates did to the prices; empty without dates. */

@@ -15,13 +15,17 @@ import dev.vishal.triptally.planner.model.ItineraryDay.Type;
 /**
  * Lays out the days: travel day(s) out, sightseeing days from the destination's list,
  * open days if the trip is longer than the list, travel day(s) back.
- * A trip with no hotel night has one day there, between the nights on the way.
+ * A trip with no hotel night has one day there, between the nights on the way. With one hotel night there's
+ * no day between arriving and leaving, so the sightseeing goes on the day they arrive, if they're there by the morning.
  * The traveller's edits apply on top: removed stops drop out (and their share of the day's fee),
  * added places go on the day they picked, and an open day with places of its own becomes a sightseeing day.
  * (Later an LLM can rewrite these into richer text; the structure stays the same.)
  */
 @Component
 public class ItineraryBuilder {
+
+    /** Leaving at 6 am, a journey this long gets there by 10 the next morning. */
+    static final int BY_MORNING_HOURS = 28;
 
     /**
      * What the builder needs to know about the journey.
@@ -38,6 +42,11 @@ public class ItineraryBuilder {
         /** They arrive and leave on the same day. */
         boolean oneDayThere() {
             return overnight() && days == 1 + 2 * travelNights;
+        }
+
+        /** One hotel night, and there by the morning: the day they arrive is the one for sightseeing. */
+        boolean sightsOnArrival() {
+            return overnight() && days == 2 + 2 * travelNights && hoursOneWay <= BY_MORNING_HOURS + 24 * (travelNights - 1);
         }
 
         String towardsStart() {
@@ -81,6 +90,8 @@ public class ItineraryBuilder {
             }
             if (j.oneDayThere()) {
                 first.getLast().items.add("Reach " + j.toName() + " on day " + (1 + j.travelNights()) + ", with the day to look around");
+            } else if (j.sightsOnArrival()) {
+                first.getLast().items.add("Reach " + j.toName() + " on the morning of day " + (1 + j.travelNights()) + " and drop your bags at the hotel");
             } else {
                 first.add(new Draft("Arrive in " + dest.name(), Type.TRAVEL, List.of(
                         "Reach " + j.toName() + " and transfer to your hotel", "Check in and rest", "Easy evening walk near the hotel")));

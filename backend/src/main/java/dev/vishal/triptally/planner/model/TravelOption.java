@@ -17,6 +17,7 @@ import dev.vishal.triptally.catalog.model.TravelMode;
  * @param rushed      it only fits by giving up nights at the place: one day there between two nights of
  *                    travel, or two days of travel around one night
  * @param easierDays  how many days would make it comfortable, or 0 when it already is
+ * @param easierNights the hotel nights of a trip that long, or 0 when there's none to offer
  * @param layovers    the flights of this option that have a stop; empty when all are direct
  * @param oneStop     cheaper flights with a stop, or null when there are none worth offering
  * @param priceChanges what the travel dates did to the prices; empty when no dates were picked
@@ -37,6 +38,7 @@ public record TravelOption(
         boolean overnight,
         boolean rushed,
         int easierDays,
+        int easierNights,
         List<CostLine> lines,
         List<ItineraryDay> itinerary,
         List<PriceChange> priceChanges,
@@ -46,11 +48,11 @@ public record TravelOption(
 ) {
 
     public TravelOption withOneStop(OneStopOffer offer) {
-        return new TravelOption(mode, available, reason, total, perPerson, perChild, perToddler, perInfant, hoursOneWay, travelHours, nights, overnight, rushed, easierDays,
+        return new TravelOption(mode, available, reason, total, perPerson, perChild, perToddler, perInfant, hoursOneWay, travelHours, nights, overnight, rushed, easierDays, easierNights,
                 lines, itinerary, priceChanges, layovers, offer, childNotes);
     }
 
     public static TravelOption unavailable(TravelMode mode, String reason, double hoursOneWay) {
-        return new TravelOption(mode, false, reason, 0, 0, 0, 0, 0, hoursOneWay, 0, 0, false, false, 0, List.of(), List.of(), List.of(), List.of(), null, List.of());
+        return new TravelOption(mode, false, reason, 0, 0, 0, 0, 0, hoursOneWay, 0, 0, false, false, 0, 0, List.of(), List.of(), List.of(), List.of(), null, List.of());
     }
 }

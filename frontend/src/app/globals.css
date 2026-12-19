@@ -16,6 +16,7 @@
   --brand-soft: color-mix(in srgb, var(--hero-accent) 13%, transparent);
   --coral: #ff9c85;                     /* errors, and prices that went up */
   --coral-soft: rgb(255 156 133 / 0.14);
+  --amber: #f2b14c;                     /* a tight trip, and the count of tips */
   --leaf: #93d6a2;                      /* good news, and prices that went down */
 }
 
@@ -49,6 +50,7 @@
   --color-brand-soft: var(--brand-soft);
   --color-coral: var(--coral);
   --color-leaf: var(--leaf);
+  --color-amber: var(--amber);
   --color-hero-accent: var(--hero-accent);
   --font-sans: var(--nf-body);
   --font-label: var(--nf-label);
@@ -113,8 +115,12 @@ input[type="number"].no-spin {
   .trip-tag .trip-tag-card { padding-inline: 1rem; }
   .choice { padding-inline: 0; font-size: clamp(.64rem, 3vw, .81rem); }
 }
+/* The planner stays on screen, with its note of tips. Where both don't quite fit, its title goes off the top. */
 @media (min-width: 1024px) and (min-height: 640px) {
-  .trip-tag:not(:has(details[open], .speech, input[type="number"][placeholder])) { position: sticky; top: 1rem; }
+  .trip-side:not(:has(details[open], .speech, input[type="number"][placeholder])) { position: sticky; top: 1rem; }
+}
+@media (min-width: 1024px) and (min-height: 860px) {
+  .trip-side:has(.tips-note):not(:has(details[open], .speech, input[type="number"][placeholder])) { top: min(1rem, calc(100dvh - 60.5rem)); }
 }
 .trip-tag-card.paper { --card: #faf8f3; }
 .panel { background: var(--card); }
@@ -251,6 +257,25 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 .slip-tucked + .slip-tucked { margin: 0 2rem; background: #e9efdf; }
 @media (min-width: 640px) { .slip-tucked { margin: 0 2.25rem; } .slip-tucked + .slip-tucked { margin: 0 3.5rem; } }
 
+/* A trip that only just fits its days (components/TightTrip.tsx). */
+.tight-trip { container-type: inline-size; border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent); border-top: 3px solid var(--amber); border-radius: 1.25rem; background: radial-gradient(90% 120% at 0 0, color-mix(in srgb, var(--amber) 17%, transparent), transparent 60%), var(--card); }
+.tight-trip-layout { display: grid; gap: 1.25rem; padding: 1.25rem 1rem; }
+@container (min-width: 42rem) { .tight-trip-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; padding: 1.5rem; } }
+
+/* What's good to know about a place (components/Tips.tsx): a note taped under the planner, and a sheet on a phone. */
+.tips-paper { color-scheme: light; --ink: #16302e; --brand: #1f6b66; background: #e3f2ee; color: var(--ink); }
+.tips-note { display: none; position: relative; margin: 2.25rem 0.5rem 0.5rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 4px; rotate: -1.2deg; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); }
+.tips-note::before { content: ""; position: absolute; top: -0.75rem; left: 50%; width: 5.5rem; height: 1.4rem; margin-left: -2.75rem; rotate: 2deg; background: rgb(240 230 210 / 0.82); }
+@media (min-width: 1024px) and (min-height: 860px) { .tips-note[data-spot="planner"] { display: block; } }
+@media (min-width: 1024px) and (max-height: 859.9px) { .tips-note[data-spot="plan"] { display: block; margin: 0.75rem 0.25rem; rotate: -0.4deg; } }
+.tips-sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 32rem; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 1.5rem 1.5rem 0 0; }
+.tips-sheet::backdrop { background: rgb(0 0 0 / 0.6); }
+.tips-sheet[open] { animation: sheet-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+/* Points to the tips when a plan opens, then goes. */
+.tips-hint { position: absolute; top: calc(100% + 0.6rem); right: 0; white-space: nowrap; padding: 0.6rem 0.9rem; border-radius: 0.75rem; box-shadow: 0 8px 20px rgb(0 0 0 / 0.35); animation: pass-by-fade 7s linear both; }
+.tips-hint::before { content: ""; position: absolute; top: -5px; right: 1rem; width: 12px; height: 12px; rotate: 45deg; background: inherit; border-radius: 2px; }
+
 /* The trip's bill, torn off along the bottom (components/CostBreakdown.tsx). */
 .bill {
   padding: 1.25rem 1.25rem 1.6rem; background: var(--card); border-radius: 1rem 1rem 0 0;
@@ -383,5 +408,5 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
-  .pass-by { visibility: hidden; }
+  .pass-by, .tips-hint { visibility: hidden; }
 }

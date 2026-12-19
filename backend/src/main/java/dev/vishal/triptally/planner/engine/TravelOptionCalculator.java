@@ -55,8 +55,8 @@ public class TravelOptionCalculator {
     static final int LEAST_HOURS_THERE = 10;
     /** The same for two days of travelling with a night in between: some sleep, and a little time around it. */
     static final int LEAST_HOURS_WITH_NIGHT = 14;
-    /** Each way: on a two-day trip, more than this leaves little but the night. */
-    static final double LONG_FOR_TWO_DAYS_HOURS = 8;
+    /** Each way: on a two-day trip, this much leaves no real day there. */
+    static final double LONG_FOR_TWO_DAYS_HOURS = 5;
     /** Time to reach the station/airport and wait there. */
     static final double HUB_BUFFER_HOURS = 1;
     static final double EXTRA_BED_FACTOR = 1.3;
@@ -308,9 +308,11 @@ public class TravelOptionCalculator {
         bill.addBuffer("Tips, water & small extras", "7% safety margin");
 
         int total = bill.total();
+        int easierDays = easierDays(q, mode, hoursOneWay, split.rushed());
+        int easierNights = easierDays == 0 ? 0 : nights(mode, hoursOneWay, easierDays).hotel();
         return new TravelOption(mode, true, null, total,
                 party.hasChildren() ? (int) Math.round(bill.shares.adult()) : Math.round((float) total / n), bill.perChild(), bill.perToddler(), bill.perInfant(), hoursOneWay, mainHours, nights, travelNights > 0,
-                split.rushed(), easierDays(q, mode, hoursOneWay, split.rushed()),
+                split.rushed(), easierDays, easierNights,
                 List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null,
                 children.notes(q, mode, adultFare, travelNights > 0));
     }
@@ -382,7 +384,7 @@ public class TravelOptionCalculator {
     /** How many days would make this trip comfortable, or 0 when it already is. */
     private static int easierDays(TripQuery q, TravelMode mode, double hoursOneWay, boolean rushed) {
         int easier = Math.max(q.destination().minDays(), rushed ? 2 + 2 * travelNights(mode, hoursOneWay) : 0);
-        if (q.days() == 2 && hoursOneWay > LONG_FOR_TWO_DAYS_HOURS) {
+        if (q.days() == 2 && hoursOneWay >= LONG_FOR_TWO_DAYS_HOURS) {
             easier = Math.max(easier, 3);
         }
         return easier > q.days() ? easier : 0;

@@ -3,6 +3,7 @@ package dev.vishal.triptally.planner.controller;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -466,6 +467,7 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.note").doesNotExist())
                 .andExpect(jsonPath("$.options[1].rushed").value(true))
                 .andExpect(jsonPath("$.options[1].easierDays").value(4))
+                .andExpect(jsonPath("$.options[1].easierNights").value(1))
                 .andExpect(jsonPath("$.options[1].nights").value(0))
                 .andExpect(jsonPath("$.options[1].lines[?(@.group == 'Stay')]", hasSize(0)))
                 .andExpect(jsonPath("$.options[1].lines[?(@.group == 'Food')]", hasSize(1)))
@@ -488,6 +490,41 @@ class PlannerControllerTest {
     }
 
     @Test
+    void aDayMoreThanARushedTripKeepsItsSightseeing() throws Exception {
+        // One hotel night after a night bus: the sights go on the day they arrive
+        postJson("/api/plans", """
+                {"zone":"south","destination":"kasol","people":4,"days":4,"tier":"standard","mode":"bus",
+                 "extras":[{"name":"Tosh village","feePerPerson":100,"slot":0}]}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.options[1].nights").value(1))
+                .andExpect(jsonPath("$.options[1].itinerary", hasSize(4)))
+                .andExpect(jsonPath("$.options[1].itinerary[1].type").value("sight"))
+                .andExpect(jsonPath("$.options[1].itinerary[1].items", hasItem("Tosh village")))
+                .andExpect(jsonPath("$.options[1].itinerary[2].title").value("Last morning & depart"))
+                .andExpect(jsonPath("$.options[1].itinerary[3].title").value("Back home"));
+        // About 29 hours by train: they get there too late in the day for it
+        postJson("/api/plans", """
+                {"zone":"south","destination":"goa","people":4,"days":4,"tier":"standard","mode":"train"}
+                """)
+                .andExpect(jsonPath("$.options[0].itinerary[1].title").value("Arrive in Goa"));
+    }
+
+    @Test
+    void twoDaysAreTightWhenHalfOfThemIsTravelling() throws Exception {
+        postJson("/api/plans", """
+                {"zone":"south","destination":"jaipur","people":4,"days":2,"tier":"standard","mode":"cab"}
+                """)
+                .andExpect(jsonPath("$.options[3].rushed").value(false))
+                .andExpect(jsonPath("$.options[3].easierDays").value(3))
+                .andExpect(jsonPath("$.options[3].easierNights").value(2));
+        postJson("/api/plans", """
+                {"zone":"south","destination":"agra","people":4,"days":2,"tier":"standard","mode":"cab"}
+                """)
+                .andExpect(jsonPath("$.options[3].easierDays").value(0));
+    }
+
+    @Test
     void aRushedWayIsNeverPickedOverAnEasyOne() throws Exception {
         // The overnight train is cheaper for 3 days, but only because it has no hotel
         postJson("/api/plans", """
@@ -498,12 +535,14 @@ class PlannerControllerTest {
                 .andExpect(jsonPath("$.options[0].available").value(true))
                 .andExpect(jsonPath("$.options[0].rushed").value(true))
                 .andExpect(jsonPath("$.options[2].rushed").value(false))
-                .andExpect(jsonPath("$.options[2].easierDays").value(4)); // Goa itself wants 4 days
+                .andExpect(jsonPath("$.options[2].easierDays").value(4)) // Goa itself wants 4 days
+                .andExpect(jsonPath("$.options[2].easierNights").value(3));
         postJson("/api/plans", """
                 {"city":"mumbai","destination":"goa","people":4,"days":5,"tier":"standard","mode":"any"}
                 """)
                 .andExpect(jsonPath("$.options[0].rushed").value(false))
-                .andExpect(jsonPath("$.options[0].easierDays").value(0));
+                .andExpect(jsonPath("$.options[0].easierDays").value(0))
+                .andExpect(jsonPath("$.options[0].easierNights").value(0));
     }
 
     @Test

@@ -22,6 +22,7 @@ import PlanResult from "./PlanResult";
 import StartHere from "./StartHere";
 import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
+import { TipsNote } from "./Tips";
 
 const DEFAULT_FORM: TripForm = {
   zone: "", destination: FIRST_DESTINATION, people: 4, children: 0, toddlers: 0, infants: 0, days: 3, tier: "standard", mode: "any", vibe: "", budgetPerPerson: "", startDate: "", oneStop: false, skip: [], extras: [],
@@ -343,6 +344,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     <div id="plan" className="grid scroll-mt-5 items-start gap-6 lg:grid-cols-[minmax(360px,430px)_1fr] xl:gap-8">
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
         busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
+      <div className="trip-side max-lg:contents">
       <section aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
         <div className="paper trip-tag-card">
         {catalog ? (
@@ -357,6 +359,8 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
           <path d="M30 88C16 60 20 28 38 0M30 88C40 62 44 30 50 0" stroke="#f6e7cf" strokeWidth="2.4" />
         </svg>
       </section>
+      {plan && !planning && <TipsNote destination={plan.destination} spot="planner" />}
+      </div>
 
       <div className="grid min-w-0 gap-6">
         {error && <p ref={errorRef} role="alert" className="paper slip font-medium">{error}</p>}

@@ -68,6 +68,7 @@ public record PlanResponse(
             boolean overnight,
             boolean rushed,
             int easierDays,
+            int easierNights,
             List<CostLineDto> lines,
             List<ItineraryDayDto> itinerary,
             List<PriceChangeDto> priceChanges,

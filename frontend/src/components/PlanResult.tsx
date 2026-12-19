@@ -1,6 +1,5 @@
 import { daysNeeded } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
-import { PLACES } from "@/lib/places";
 import type { Plan, PlanEdits } from "@/lib/types";
 import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
@@ -8,8 +7,8 @@ import CostBreakdown from "./CostBreakdown";
 import Itinerary from "./Itinerary";
 import OneStop from "./OneStop";
 import PriceChanges from "./PriceChanges";
-import Rushed from "./Rushed";
-import ProTip from "./ProTip";
+import TightTrip from "./TightTrip";
+import { TipsNote } from "./Tips";
 import ShareButton from "./ShareButton";
 import TripTicket from "./TripTicket";
 import WhatToEat from "./WhatToEat";
@@ -50,7 +49,6 @@ export default function PlanResult({ plan, edits, selectedDay, onSelectDay, onEd
         <div>
           <TripTicket plan={plan} option={option} />
           {/* Slips tucked under the ticket. */}
-          <Rushed plan={plan} option={option} onDaysChange={onDaysChange} />
           <PriceChanges changes={option.priceChanges} />
           {option.oneStop && <OneStop offer={option.oneStop} who={hasChildren(plan) ? "per adult" : "each"} onChoose={onOneStopChange} />}
           {plan.tip && (
@@ -59,9 +57,10 @@ export default function PlanResult({ plan, edits, selectedDay, onSelectDay, onEd
         </div>
       )}
 
+      {option && <TightTrip plan={plan} option={option} onDaysChange={onDaysChange} />}
+
       <DateBanner start={plan.startDate ?? ""} days={plan.days} />
-      {/* Advice for this place, next to the trip it's about. */}
-      {PLACES[plan.destination.key] && <ProTip place={plan.destination.name} tips={PLACES[plan.destination.key].tips} />}
+      <TipsNote destination={plan.destination} spot="plan" />
 
       {option && (
         <>

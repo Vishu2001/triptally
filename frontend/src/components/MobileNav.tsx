@@ -10,6 +10,7 @@ import { OPEN_DATES } from "./DateBanner";
 import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
 import { ShareSheetButton } from "./ShareButton";
+import { TipsButton } from "./Tips";
 
 type Props = {
   plan: Plan | null; option?: TravelOption; busy: boolean; suggestions: boolean;
@@ -81,6 +82,7 @@ export default function MobileNav({ plan, option, busy, suggestions, onEdit }: P
               </span>
               <span className="block truncate text-xs text-white/80">{[`${plan.days} days`, people(plan.people), plan.tier].join(" · ")}</span>
             </button>
+            <TipsButton key={plan.destination.key} destination={plan.destination} />
             <button type="button" onClick={onEdit} className="min-h-11 shrink-0 rounded-full border-[1.5px] border-hero-accent px-4 text-sm font-semibold text-hero-accent">Edit</button>
           </>
         ) : (

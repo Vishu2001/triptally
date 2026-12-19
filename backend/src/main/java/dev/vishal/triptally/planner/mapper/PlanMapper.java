@@ -81,6 +81,7 @@ public class PlanMapper {
                 o.overnight(),
                 o.rushed(),
                 o.easierDays(),
+                o.easierNights(),
                 o.lines().stream().map(l -> new PlanResponse.CostLineDto(l.group(), l.label(), l.detail(), l.amount())).toList(),
                 o.itinerary().stream()
                         .map(day -> new PlanResponse.ItineraryDayDto(day.day(), day.title(), day.type().name().toLowerCase(), day.items(), day.ticketsPerPerson()))
