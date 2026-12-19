@@ -49,6 +49,8 @@ Without a token all of this is off and the catalog's prices are used.
 - **Group-size optimiser:** an unbounded-knapsack search picks the cheapest mix of cabs (sedan / SUV / tempo traveller) and rooms (double / extra bed); a tip appears when one more person would lower everyone's share
 - **Children's prices:** children (5 to 11), toddlers (2 to 4) and infants (under 2) are priced apart from adults, by each way's own rules: railway berths, airline lap fares, and seven state bus operators. The rules, with a link to where each was read, are in `backend/src/main/resources/catalog/child-fares.json`; meals, entry tickets and hotel beds are our own assumptions, and the plan says so
 - **Travel styles:** Backpacker · Comfort · Premium · Luxury (train class, hotel, food, cab type)
+- **Short trips:** a trip that fits only just is still planned and priced, with a note that it may be rushed and a button for more days
+- **What to eat:** local dishes with photos, and places known for them (Jaipur, Goa and Jim Corbett so far)
 - **"My place isn't listed":** visitors type the place they want; each is counted (nothing about the visitor is kept) and listed at `/admin`, most wanted first
 - **"Not sure where?":** ranks destinations by vibe, days and budget
 - **Share link:** the URL holds the whole plan
@@ -197,3 +199,4 @@ These are rules of thumb, not live fares. The percentages and the festival dates
 
 - **Destinations** (`frontend/public/scenes`): sources in `frontend/src/components/photos.ts`. The loading scene uses a crop of each (`frontend/public/views/<key>.jpg`, 1100 × 720).
 - **Small round photos** (`frontend/public/photos`), free from [Pexels](https://www.pexels.com/license/): train [29528961](https://www.pexels.com/photo/29528961/), bus [34713168](https://www.pexels.com/photo/34713168/), road trip [4498352](https://www.pexels.com/photo/4498352/), flight [14158322](https://www.pexels.com/photo/14158322/), [29214790](https://www.pexels.com/photo/29214790/), [189293](https://www.pexels.com/photo/189293/), [14904586](https://www.pexels.com/photo/14904586/), [33726144](https://www.pexels.com/photo/33726144/), [32797056](https://www.pexels.com/photo/32797056/), [4246844](https://www.pexels.com/photo/4246844/) and a still from [18983875](https://www.pexels.com/video/18983875/).
+- **Places and dishes**: from [Wikimedia Commons](https://commons.wikimedia.org/). The photographer and licence are in `frontend/src/lib/placePhotos.ts` and `frontend/src/lib/food.ts`, and shown with each photo on the site.
