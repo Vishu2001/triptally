@@ -1,27 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { choose, startAnalytics, useChoice } from "@/lib/analytics";
 
-const BUTTON = "rounded-full border border-line bg-field px-4 py-2 font-semibold transition hover:bg-white/15";
+/** A phone has no spare corner: there it waits until the page has been scrolled this far, clear of the form's button. */
+const SCROLLED = 60;
 
 // Asks once, in a corner, without blocking the planner. Both answers are equally easy to give.
 export default function Analytics() {
   const choice = useChoice();
   useEffect(() => { if (choice === "yes") startAnalytics(); }, [choice]);
-  if (choice !== null) return null;
+  const [scrolled, setScrolled] = useState(false);
+  const asking = choice === null;
+  useEffect(() => {
+    if (!asking || scrolled) return;
+    const look = () => { if (window.scrollY > SCROLLED) setScrolled(true); };
+    window.addEventListener("scroll", look, { passive: true });
+    return () => window.removeEventListener("scroll", look);
+  }, [asking, scrolled]);
+  if (!asking) return null;
 
   return (
-    <section aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-line panel p-4 text-sm shadow-2xl sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-sm">
-      <p>
-        Can we record how you use this site, with cookies? It shows us what to fix, and we never ask who you are.{" "}
+    <section aria-label="Cookies" className="panel cookies" data-scrolled={scrolled}>
+      <p className="min-w-0 flex-1 basis-56">
+        Can we record how you use this site, with cookies? It shows us what to fix.{" "}
         <Link href="/privacy" className="whitespace-nowrap text-hero-accent underline underline-offset-2">How it works</Link>
       </p>
-      <div className="mt-3 flex gap-2">
-        <button type="button" onClick={() => choose("yes")} className={BUTTON}>Accept</button>
-        <button type="button" onClick={() => choose("no")} className={BUTTON}>No thanks</button>
+      <div className="grid grid-cols-2 gap-2 max-sm:w-full">
+        <button type="button" onClick={() => choose("no")} className="btn btn-quiet px-4">No thanks</button>
+        <button type="button" onClick={() => choose("yes")} className="btn btn-quiet px-4">Accept</button>
       </div>
     </section>
   );
@@ -32,12 +41,14 @@ export function AnalyticsChoice() {
   const choice = useChoice();
   if (choice === undefined) return null;
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-3">
-      <p role="status" className="font-semibold text-ink">
+    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <p role="status" className="font-medium text-ink">
         {choice === "yes" ? "You said yes." : choice === "no" ? "You said no. Nothing is recorded." : "You haven't chosen yet. Nothing is recorded."}
       </p>
-      {choice !== "yes" && <button type="button" onClick={() => choose("yes")} className={BUTTON}>Accept</button>}
-      {choice !== "no" && <button type="button" onClick={() => choose("no")} className={BUTTON}>{choice ? "Turn off" : "No thanks"}</button>}
+      <div className="flex gap-2">
+        {choice !== "no" && <button type="button" onClick={() => choose("no")} className="btn btn-quiet">{choice ? "Turn off" : "No thanks"}</button>}
+        {choice !== "yes" && <button type="button" onClick={() => choose("yes")} className="btn btn-quiet">Accept</button>}
+      </div>
     </div>
   );
 }

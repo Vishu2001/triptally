@@ -1,30 +1,35 @@
-import { daysNeeded } from "@/lib/modes";
+import { daysNeeded, whyNot } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
-import type { Plan, PlanEdits } from "@/lib/types";
+import type { Mode, ModeChoice, Plan, PlanEdits } from "@/lib/types";
 import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
 import CostBreakdown from "./CostBreakdown";
 import Itinerary from "./Itinerary";
 import OneStop from "./OneStop";
-import PriceChanges from "./PriceChanges";
 import TightTrip from "./TightTrip";
 import ShareButton from "./ShareButton";
 import TripTicket from "./TripTicket";
+import Ways from "./Ways";
 import WhatToEat from "./WhatToEat";
 import WithChildren from "./WithChildren";
 
-// One plan: its ticket, the days, what to eat, what it costs, then booking and sharing. The way of travelling is picked
-// in the form, which shows the price of each.
-export default function PlanResult({ plan, edits, selectedDay, onSelectDay, onEditsChange, onOneStopChange, onDaysChange }: {
+// One plan: its ticket with the slips that hang from it, the days, what to eat, what it costs, then booking and sharing.
+export default function PlanResult({ plan, mode, notice, edits, selectedDay, onSelectDay, onEditsChange, onModeChange, onOneStopChange, onDaysChange }: {
   plan: Plan;
+  /** The way of travelling picked in the form. */
+  mode: ModeChoice;
+  /** A way of travelling that can't be used was tapped: which, and why. */
+  notice: { mode: Mode; text: string } | null;
   edits: PlanEdits;
   selectedDay: number | null;
   onSelectDay: (day: number) => void;
   onEditsChange: (edits: PlanEdits) => void;
+  onModeChange: (mode: Mode) => void;
   onOneStopChange: (oneStop: boolean) => void;
   onDaysChange: (days: number) => void;
 }) {
   const option = plan.options.find((o) => o.mode === plan.selected && o.available);
+  const refused = option && plan.options.find((o) => o.mode === plan.requestedMode && !o.available);
 
   // Nothing fits the days picked: the fewest days that would, one tap away.
   const enough = plan.selected ? [] : plan.options.map(daysNeeded).filter((d) => d !== null);
@@ -34,35 +39,33 @@ export default function PlanResult({ plan, edits, selectedDay, onSelectDay, onEd
     <>
       {plan.note && (
         <div className="paper slip">
-          <p>{plan.note}</p>
-          {days && (
-            <button type="button" onClick={() => onDaysChange(days)}
-              className="mt-3 mb-1 ticket-button w-full bg-brand px-8 py-2.5 text-lg font-semibold text-white transition hover:bg-brand-dark active:translate-y-px sm:w-auto">
-              Plan it for {days} days
-            </button>
-          )}
+          <p>{refused ? `${whyNot(plan.destination.name, refused)} This is the cheapest way instead.` : plan.note}</p>
+          {days && <button type="button" onClick={() => onDaysChange(days)} className="btn mt-3 max-sm:w-full">Plan it for {days} days</button>}
         </div>
       )}
 
       {option && (
         <div>
           <TripTicket plan={plan} option={option} />
-          {/* Slips tucked under the ticket. */}
-          <PriceChanges changes={option.priceChanges} />
-          {option.oneStop && <OneStop offer={option.oneStop} who={hasChildren(plan) ? "per adult" : "each"} onChoose={onOneStopChange} />}
-          {plan.tip && (
-            <p className="paper slip slip-tucked"><b className="font-semibold">Room for one more?</b> {plan.tip}</p>
-          )}
+          <div className="slips">
+            <Ways plan={plan} mode={mode} notice={notice} onPick={onModeChange} />
+            <DateBanner start={plan.startDate} days={plan.days} best={plan.destination.bestMonths} changes={option.priceChanges} />
+            {option.oneStop && <OneStop offer={option.oneStop} who={hasChildren(plan) ? "per adult" : "each"} onChoose={onOneStopChange} />}
+            {plan.tip && (
+              <section aria-labelledby="one-more" className="paper slip slip-saving">
+                <h2 id="one-more" className="slip-title">Room for one more?</h2>
+                <p className="mt-1 max-w-[70ch] text-sm text-muted">{plan.tip}</p>
+              </section>
+            )}
+          </div>
         </div>
       )}
 
       {option && <TightTrip plan={plan} option={option} onDaysChange={onDaysChange} />}
 
-      <DateBanner start={plan.startDate ?? ""} days={plan.days} />
-
       {option && (
         <>
-          <Itinerary destination={plan.destination} who={hasChildren(plan) ? "per adult" : "per person"} days={option.itinerary} ideas={plan.destination.morePlaces}
+          <Itinerary destination={plan.destination} who={hasChildren(plan) ? "per adult" : "per person"} start={plan.startDate} days={option.itinerary} ideas={plan.destination.morePlaces}
             edits={edits} selectedDay={selectedDay} onSelectDay={onSelectDay} onChange={onEditsChange} />
           <WhatToEat destination={plan.destination} />
           <CostBreakdown plan={plan} option={option} />

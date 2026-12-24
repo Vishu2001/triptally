@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { hasChildren, party } from "@/lib/party";
 import { MAX_PEOPLE, type Group } from "@/lib/types";
 import Icon from "./Icon";
+import { More } from "./PlannerForm";
 import StepButton from "./StepButton";
 
 type Ages = { adults: number; children: number; toddlers: number; infants: number };
@@ -14,7 +15,7 @@ const AGES: { key: keyof Ages; label: string; note: string; min: number }[] = [
   { key: "adults", label: "Adults", note: "12 years and above", min: 1 },
   { key: "children", label: "Children", note: "5–11 years", min: 0 },
   { key: "toddlers", label: "Toddlers", note: "2–4 years", min: 0 },
-  { key: "infants", label: "Infants", note: "Under 2 · On your lap", min: 0 },
+  { key: "infants", label: "Infants", note: "Under 2, on your lap", min: 0 },
 ];
 
 const travellers = (n: number) => `${n} ${n === 1 ? "traveller" : "travellers"}`;
@@ -32,8 +33,8 @@ export default function Travellers({ value, onChange }: { value: Group; onChange
     const box = dialog.current;
     const form = row.current?.form?.getBoundingClientRect();
     if (!box || !form) return;
-    // Over the form it belongs to, which on a laptop is at the side of the screen.
-    box.style.left = `${form.left + form.width / 2}px`;
+    // On a laptop it's over the form it belongs to, at the side of the screen. On a phone it's a sheet.
+    box.style.setProperty("--form", `${form.left + form.width / 2}px`);
     box.showModal();
   }
   const close = () => dialog.current?.close();
@@ -45,45 +46,42 @@ export default function Travellers({ value, onChange }: { value: Group; onChange
 
   return (
     <>
-      <button ref={row} type="button" aria-haspopup="dialog" onClick={open} className="entry flex w-full min-w-0 flex-col justify-between gap-1 px-3 py-2 text-left">
-        <span className="flex w-full items-baseline justify-between gap-2">
-          <span className="text-sm font-semibold text-muted">Travellers</span>
-          <span className="flex shrink-0 items-center text-sm font-semibold text-hero-accent">Edit <Icon name="next" className="size-4" /></span>
+      <button ref={row} type="button" aria-haspopup="dialog" onClick={open} className="entry @container flex w-full min-w-0 flex-col justify-between gap-1 px-3 py-2 text-left">
+        <span className="flex w-full items-baseline justify-end gap-1">
+          <span className="mr-auto min-w-0 truncate text-sm font-medium text-muted @max-[7.5rem]:hidden">Travellers</span>
+          <More>Edit</More>
         </span>
         <span className="block w-full min-w-0">
-          <span className="block truncate text-[1.0625rem] leading-snug font-bold">{travellers(value.people)}</span>
-          {hasChildren(value) && <span className="block truncate text-xs leading-snug text-muted">{party(value, " · ")}</span>}
+          <span className="block text-[1.0625rem] leading-snug font-semibold">{travellers(value.people)}</span>
+          {hasChildren(value) && <span className="block text-xs leading-snug text-muted">{party(value)}</span>}
         </span>
       </button>
 
-      <dialog ref={dialog} aria-labelledby="travellers" className="travellers"
+      <dialog ref={dialog} aria-labelledby="travellers" className="travellers sheet"
         // A click beside the window lands on the dialog itself.
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-        <div className="p-3 sm:p-4">
+        <div className="p-4 max-lg:pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="flex items-center gap-3 px-1 pb-2">
-            <Icon name="users" className="size-7 text-hero-accent" />
-            <h2 id="travellers" className="flex-1 text-xl font-bold">Travellers</h2>
-            <button type="button" aria-label="Close without changing" onClick={close} className="-mr-1 grid size-10 place-items-center rounded-full hover:bg-brand-soft">
+            <h2 id="travellers" className="flex-1 text-2xl">Who&rsquo;s going?</h2>
+            <button type="button" aria-label="Close without changing" onClick={close} className="-mr-2 grid size-11 place-items-center rounded-full hover:bg-brand-soft">
               <Icon name="close" className="size-6" />
             </button>
           </div>
           {AGES.map(({ key, label, note, min }) => (
-            <div key={key} role="group" aria-label={label} className="flex items-center justify-between gap-3 border-t border-line px-1 py-2">
+            <div key={key} role="group" aria-label={label} className="flex items-center justify-between gap-3 border-t border-line px-1 py-2.5">
               <span className="min-w-0">
-                <span className="block leading-snug font-bold">{label}</span>
+                <span className="block leading-snug font-semibold">{label}</span>
                 <span className="block text-sm leading-snug text-muted">{note}</span>
               </span>
               <span className="flex shrink-0 items-center gap-2">
                 <StepButton label={`Fewer ${key}`} disabled={ages[key] <= min} onClick={() => setAges({ ...ages, [key]: ages[key] - 1 })}>−</StepButton>
-                <output aria-live="polite" className="w-7 text-center text-lg font-bold tabular-nums">{ages[key]}</output>
+                <output aria-live="polite" className="w-7 text-center text-lg font-semibold">{ages[key]}</output>
                 <StepButton label={`More ${key}`} disabled={people >= MAX_PEOPLE} onClick={() => setAges({ ...ages, [key]: ages[key] + 1 })}>+</StepButton>
               </span>
             </div>
           ))}
           {ages.infants > ages.adults && <p role="status" className="px-1 pb-2 text-sm text-muted">Airlines allow one infant per adult, so we&rsquo;ll count a seat for each.</p>}
-          <button type="button" onClick={done} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3 text-[1.0625rem] font-semibold text-white transition hover:bg-brand-dark">
-            <Icon name="check" className="size-5" /> Done · {travellers(people)}
-          </button>
+          <button type="button" onClick={done} className="btn mt-2 min-h-12 w-full text-[1.0625rem]">Done, {travellers(people)}</button>
         </div>
       </dialog>
     </>

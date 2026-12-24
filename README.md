@@ -85,7 +85,7 @@ TripTally/
 └── frontend/                                  Next.js 16 + TypeScript + Tailwind 4
     └── src/
         ├── app/               layout, page, globals.css (design tokens)
-        ├── components/        Planner, PlannerForm, PlanResult, OptionCards, CostBreakdown, Itinerary, Suggestions …
+        ├── components/        Planner, PlannerForm, PlanResult, TripTicket, CostBreakdown, Itinerary, Suggestions …
         └── lib/               api.ts (API client), types.ts (DTO shapes), format.ts
 ```
 
@@ -197,6 +197,6 @@ These are rules of thumb, not live fares. The percentages and the festival dates
 
 ## Photo credits
 
-- **Destinations** (`frontend/public/scenes`): sources in `frontend/src/components/photos.ts`. The loading scene uses a crop of each (`frontend/public/views/<key>.jpg`, 1100 × 720).
+- **Destinations** (`frontend/public/scenes`): sources in `frontend/src/components/photos.ts`.
 - **Small round photos** (`frontend/public/photos`), free from [Pexels](https://www.pexels.com/license/): train [29528961](https://www.pexels.com/photo/29528961/), bus [34713168](https://www.pexels.com/photo/34713168/), road trip [4498352](https://www.pexels.com/photo/4498352/), flight [14158322](https://www.pexels.com/photo/14158322/), [29214790](https://www.pexels.com/photo/29214790/), [189293](https://www.pexels.com/photo/189293/), [14904586](https://www.pexels.com/photo/14904586/), [33726144](https://www.pexels.com/photo/33726144/), [32797056](https://www.pexels.com/photo/32797056/), [4246844](https://www.pexels.com/photo/4246844/) and a still from [18983875](https://www.pexels.com/video/18983875/).
 - **Places and dishes**: from [Wikimedia Commons](https://commons.wikimedia.org/). The photographer and licence are in `frontend/src/lib/placePhotos.ts` and `frontend/src/lib/food.ts`, and shown with each photo on the site.

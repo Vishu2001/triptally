@@ -2,6 +2,14 @@ import type { Group } from "./types";
 
 export const hasChildren = (g: Group) => g.children + g.toddlers + g.infants > 0;
 
+export const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
+
+/** Whose price it is, said after it: "₹8,200 each". */
+export const perWho = (g: Group) => (hasChildren(g) ? "per adult" : g.people === 1 ? "in total" : "each");
+
+/** The same as the ticket's label. */
+export const shareLabel = (g: Group) => (hasChildren(g) ? "Each adult" : g.people === 1 ? "Total cost" : "Your share");
+
 /** "2 adults, 1 child, 1 infant", breaking lines only between them. */
 export const party = (g: Group, and = ", ") =>
   ([

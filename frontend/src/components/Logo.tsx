@@ -14,7 +14,7 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
   );
 }
 
-/** Hangs from the top of the page by its string, and sways a little when pointed at. */
+/** Hangs from the top of the page by its string, and sways a little when pointed at. In a narrow container it's only the mark. */
 export default function Logo() {
   return (
     <p className="luggage-tag" aria-label="TripTally">
@@ -24,7 +24,7 @@ export default function Logo() {
       </svg>
       <span className="luggage-tag-card" aria-hidden="true">
         <LogoMark className="size-7 sm:size-9" />
-        <span className="font-label text-[1.3rem] sm:text-[1.7rem] leading-none font-bold tracking-[0.03em] uppercase">Trip<span className="text-[#d8421a]">Tally</span></span>
+        <span className="text-[1.2rem] leading-none font-bold tracking-(--tight) @max-[9.3rem]:hidden sm:text-[1.6rem]">Trip<span className="text-[#d8421a]">Tally</span></span>
       </span>
     </p>
   );

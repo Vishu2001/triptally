@@ -1,38 +1,43 @@
 import Image from "next/image";
 
-import { inr } from "@/lib/format";
-import { hasChildren, party } from "@/lib/party";
+import { tripSpan } from "@/lib/dates";
+import { inr, joined } from "@/lib/format";
+import { hasChildren, people } from "@/lib/party";
 import type { Group, Suggestion } from "@/lib/types";
+import { PHOTOS } from "./photos";
+import { DatesButton } from "./TravelDates";
 
-// "Help me choose" results: ranked destinations with their best-value price per person.
-export default function Suggestions({ list, group, days, when, onPick }: {
-  list: Suggestion[]; group: Group; days: number; when: string; onPick: (destination: string) => void;
+// "Help me choose" results: the places that fit, as prints with their best-value price per person. One tap plans that trip.
+export default function Suggestions({ list, group, days, start, onPick }: {
+  list: Suggestion[]; group: Group; days: number; start: string; onPick: (destination: string) => void;
 }) {
   if (list.length === 0) {
     return <p className="paper slip">Nothing fits in {days} days. Try adding a day or two.</p>;
   }
   return (
-    <section>
-      <h2 className="on-veil text-3xl">Places that fit your trip</h2>
-      <p className="on-veil mt-2">{`For ${hasChildren(group) ? party(group) : `${group.people} traveller${group.people > 1 ? "s" : ""}`}, ${days} days${when ? ` (${when})` : ""}, ranked by fit and price.`}</p>
-      <div className="mt-5 grid gap-5 sm:grid-cols-2 2xl:grid-cols-4">
+    <section aria-labelledby="fits">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div>
+          <h2 id="fits" className="text-[1.65rem] lg:text-3xl">Places that fit your trip</h2>
+          <p className="mt-2 text-muted">{`For ${people(group.people)}, ${start ? tripSpan(start, days) : `${days} days`}, ranked by fit and price.`}</p>
+        </div>
+        <DatesButton picked={start !== ""} className="max-sm:w-full" />
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-3 lg:gap-4 xl:grid-cols-4">
         {list.map((s) => (
-          <div key={s.key} className="flex flex-col paper rounded-[3px] bg-field p-2.5 shadow-xl shadow-black/40">
-            <div className="relative aspect-[16/10]">
-              <Image src={`/scenes/${s.key}.jpg`} alt="" fill sizes="(min-width: 640px) 300px, 100vw" className="object-cover" />
-            </div>
-            <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
-              <h3 className="text-xl font-bold">{s.name}</h3>
-              <p className="text-sm text-muted">{s.state}</p>
-              <p className="mt-2"><b className="text-xl font-semibold">{inr(s.perPerson)}</b> <small className="text-muted">/ {hasChildren(group) ? "adult" : "person"} by {s.via.toLowerCase()}</small></p>
-              <p className="mt-2 mb-4 flex-1 text-sm text-muted">
-                {s.reasons.join(" · ") || "A solid option"}<br />Best season: {s.bestMonths}
-              </p>
-              <button type="button" onClick={() => onPick(s.key)} className="rounded-full bg-ink py-2.5 font-semibold text-sand transition hover:bg-white">
-                Plan this trip →
-              </button>
-            </div>
-          </div>
+          <button key={s.key} type="button" onClick={() => onPick(s.key)} className="paper print">
+            <span className="print-image">
+              <Image src={`/scenes/${s.key}.jpg`} alt="" fill sizes="(min-width: 1280px) 230px, 50vw" style={{ objectPosition: PHOTOS[s.key].focus }} />
+            </span>
+            <span className="text-lg leading-tight font-semibold">{s.name}</span>
+            <span className="mt-1 text-sm leading-tight text-muted">{s.state}</span>
+            <span className="mt-2.5 leading-tight">
+              <b className="block text-[1.6rem] leading-none font-semibold">{inr(s.perPerson)}</b>
+              <span className="text-sm text-muted">{hasChildren(group) ? "per adult" : "each"}, by {s.via.toLowerCase()}</span>
+            </span>
+            <span className="mt-2.5 mb-3 flex-1 text-sm leading-snug">{[...s.reasons, `Best in ${joined(s.bestMonths)}`].map((r) => <span key={r} className="block">{r}</span>)}</span>
+            <span className="btn px-2!">Plan this trip</span>
+          </button>
         ))}
       </div>
     </section>

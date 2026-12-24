@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AnalyticsChoice } from "@/components/Analytics";
+import Logo from "@/components/Logo";
 
 export const metadata: Metadata = {
-  title: "Privacy · TripTally",
+  title: "Privacy at TripTally",
   description: "What TripTally does with your data, in plain words.",
 };
 
@@ -12,19 +13,19 @@ const LINK = "text-hero-accent underline underline-offset-2";
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-9">
-      <h2 className="text-xl text-ink">{title}</h2>
-      <div className="mt-2 space-y-3 text-muted">{children}</div>
+    <section className="grid gap-x-10 gap-y-3 border-t border-line py-7 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <h2 className="text-2xl">{title}</h2>
+      <div className="space-y-3 text-muted">{children}</div>
     </section>
   );
 }
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10 leading-relaxed sm:py-16">
-      <Link href="/" className={LINK}>← Plan a trip</Link>
-      <h1 className="mt-6 text-4xl">Privacy</h1>
-      <p className="mt-4 text-lg">
+    <main className="mx-auto w-full max-w-4xl px-5 pb-16 leading-relaxed">
+      <Link href="/" aria-label="TripTally home" className="mt-3 inline-block lg:mt-5"><Logo /></Link>
+      <h1 className="mt-10 text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
+      <p className="mt-4 mb-10 max-w-[60ch] text-lg">
         There&rsquo;s no sign-up, and we never ask for your name, email or phone number. We don&rsquo;t sell data or show ads.
       </p>
 
@@ -47,13 +48,13 @@ export default function PrivacyPage() {
       <Part title="Cookies and recordings">
         <p>If you accept, two tools show us how the site is used. Both use cookies to recognise a returning visitor.</p>
         <p>
-          <b className="font-semibold text-ink">Microsoft Clarity</b> records clicks, scrolling, the pages and plans you open, your type
+          <b className="font-medium text-ink">Microsoft Clarity</b> records clicks, scrolling, the pages and plans you open, your type
           of device and roughly where you are. What you type into boxes is hidden, but a place you add to your plan can be seen, because
           it&rsquo;s in the plan&rsquo;s address. We watch some recordings to find what&rsquo;s confusing. Most are deleted after 30 days,
           and a few are kept for up to 9 months.
         </p>
         <p>
-          <b className="font-semibold text-ink">Google Analytics</b> counts visits, where they came from, the type of device, and the city
+          <b className="font-medium text-ink">Google Analytics</b> counts visits, where they came from, the type of device, and the city
           they&rsquo;re roughly from. It also counts which places are planned, for how many people and days, and when a plan is shared or a
           booking link is opened. It isn&rsquo;t used for ads. What it keeps about a visitor is deleted 14 months after their last visit.
         </p>
@@ -85,6 +86,8 @@ export default function PrivacyPage() {
         </p>
         <p className="text-sm">Last changed on 17 December 2026.</p>
       </Part>
+
+      <div className="border-t border-line pt-8"><Link href="/" className="btn">Plan a trip</Link></div>
     </main>
   );
 }

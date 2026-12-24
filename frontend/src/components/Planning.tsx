@@ -1,68 +1,89 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { tripSpan } from "@/lib/dates";
 import { STAY_PHOTOS } from "@/lib/format";
+import { hasChildren, party, shareLabel } from "@/lib/party";
+import type { TripForm } from "@/lib/types";
 import Photo, { type PhotoName } from "./Photo";
+import { Counting, countTime } from "./Tally";
+import { Info, PassHead } from "./TripTicket";
 
-/** How long each step is shown. The plan is ready sooner, but this is long enough to read. */
-const STEP = 650;
-const STEPS = 4;
-/** The whole scene, every step once. A new trip waits at least this long (Planner.tsx). */
-export const PLANNING_TIME = STEP * STEPS;
+/** The time between two strokes. */
+const PACE = 500;
+/** One count. A new trip waits at least this long, so it can be seen (Planner.tsx). */
+export const PLANNING_TIME = countTime(PACE);
+/** The answer is nearly always here by now. */
+const LATE = 7000;
 
 type Props = {
-  /** Nothing chosen yet: it's looking for places to suggest. */
-  place: { key: string; name: string } | null;
-  /** The travel style's name, e.g. "Comfort", and where it sleeps. */
+  form: TripForm;
+  /** The travel style's name, e.g. "Comfort". */
   tier: string;
-  stays: string;
-  people: number;
+  /** null: nothing is picked yet, and it's looking for places to suggest. */
+  place: string | null;
 };
 
-// Shown while a new trip is worked out: the trip's costs light up one by one along a route, over the
-// destination. Every step is something the planner really does. No numbers, because none are known yet.
-export default function Planning({ place, tier, stays, people }: Props) {
-  const [step, setStep] = useState(0);
+// Shown while a new trip is worked out, on the same paper as the ticket that takes its place: filled in with what's
+// known already, blank where it isn't. What a trip costs lights up one by one, and each adds a stroke to the tally.
+export default function Planning({ form, tier, place }: Props) {
+  const [late, setLate] = useState(false);
   useEffect(() => {
-    const timer = setInterval(() => setStep((s) => Math.min(STEPS - 1, s + 1)), STEP);
-    return () => clearInterval(timer);
+    const timer = setTimeout(() => setLate(true), LATE);
+    return () => clearTimeout(timer);
   }, []);
 
-  const steps: { photo: PhotoName; text: string }[] = [
-    place ? { photo: "train", text: "Comparing trains, buses, flights and cabs" } : { photo: "sights", text: "Looking at every destination" },
-    { photo: STAY_PHOTOS[tier] ?? "hotel", text: `Checking ${stays}` },
-    { photo: "food", text: people > 1 ? `Adding meals for ${people}` : "Adding your meals" },
-    { photo: "money", text: people > 1 ? `Splitting it ${people} ways` : "Adding it all up" },
+  const steps: [PhotoName, string][] = [
+    place === null ? ["sights", "Places"] : [form.mode === "any" ? "train" : form.mode, "Travel"],
+    [STAY_PHOTOS[tier] ?? "hotel", "Stay"],
+    ["food", "Food"],
+    place === null ? ["train", "Travel"] : ["sights", "Sights"],
+    ["money", form.people > 1 ? "Split" : "Total"],
   ];
+  const tally = <Counting pace={PACE} rest={2000} className="h-full" />;
 
   return (
-    <div className="planning">
-      {place && <Image unoptimized src={`/views/${place.key}.jpg`} alt="" fill sizes="(min-width: 1024px) 900px, 100vw" className="planning-view" />}
-      <div className="relative w-full">
-        <p role="status" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          {place ? `Finding your best budget for ${place.name}` : "Finding trips that fit your budget"}
-        </p>
-        <ol aria-hidden className="planning-route" style={{ "--step": step } as React.CSSProperties}>
-          {steps.map((s, i) => (
-            <li key={s.photo} data-state={i < step ? "done" : i === step ? "now" : "next"}><Photo name={s.photo} className="size-full" /></li>
-          ))}
-        </ol>
-        <p key={step} aria-hidden className="animate-tip-text text-lg font-medium">{steps[step].text}…</p>
+    <section className="paper trip-ticket" data-counting={place === null ? "places" : "trip"}>
+      {/* The ₹ sign is in a font file of its own: asked for now, it's here when the prices are. */}
+      <span aria-hidden="true" className="sr-only">₹</span>
+      <div className="pass">
+        <PassHead title={late ? "Still doing the maths" : "Doing the maths"}>{form.startDate && tripSpan(form.startDate, form.days)}</PassHead>
+        <div className="ticket-view">
+          <ol aria-hidden="true" className="counting" style={{ "--pace": `${PACE}ms` } as React.CSSProperties}>
+            {steps.map(([photo, label], n) => (
+              <li key={label} style={{ "--n": n } as React.CSSProperties}>
+                <span className="counting-photo"><Photo name={photo} className="size-full" /></span>
+                {label}
+              </li>
+            ))}
+          </ol>
+          {place === null && <div className="mx-auto mt-5 h-12">{tally}</div>}
+        </div>
       </div>
-    </div>
+      {place !== null && (
+        <>
+          <div className="stub">
+            <div>
+              <p className="text-sm font-medium text-muted">{shareLabel(form)}</p>
+              <div className="mt-1 h-[3.35rem]">{tally}</div>
+              {form.people > 1 && <Blank className="mt-3 w-36" />}
+            </div>
+            <div className="barcode" aria-hidden="true" />
+          </div>
+          <dl className="facts">
+            <Info label="One way" value={<Blank className="w-16" />} />
+            <Info label="Trip" value={`${form.days} days`} />
+            <Info label="Seat" value={<Blank className="w-24" />} />
+            <Info label="Travellers" value={hasChildren(form) ? party(form) : String(form.people)} />
+          </dl>
+        </>
+      )}
+    </section>
   );
 }
 
-/** For short waits: the same photos, hopping in turn. */
-export function Waiting({ text }: { text: string }) {
-  return (
-    <p role="status" className="waiting">
-      <span aria-hidden className="flex gap-2">
-        {(["train", "hotel", "food", "money"] as const).map((name) => <Photo key={name} name={name} className="size-10" />)}
-      </span>
-      {text}
-    </p>
-  );
-}
+/** Not known yet. */
+const Blank = ({ className }: { className: string }) => (
+  <span aria-hidden="true" className={`block h-3.5 rounded-[3px] bg-ink/10 ${className}`} />
+);

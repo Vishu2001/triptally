@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Onest } from "next/font/google";
+import { Fustat } from "next/font/google";
+import { getImageProps } from "next/image";
+
+import { SCENE_SIZES } from "@/components/photos";
 import "./globals.css";
 
-// Onest does everything: headline, headings, body and prices.
-const body = Onest({ variable: "--nf-body", subsets: ["latin"], weight: "variable" });
-// Station codes and the pass's header strip only: a condensed sans like real airport signage and tickets.
-const label = Barlow_Condensed({ variable: "--nf-label", subsets: ["latin"], weight: ["600", "700"] });
+// One typeface for everything: large letters in a medium weight, close together (--strong and --tight in globals.css).
+const sans = Fustat({ variable: "--sans", subsets: ["latin"] });
 
-const title = "TripTally · Know your trip's real cost before you pack";
+const title = "TripTally: know your trip's real cost before you pack";
 const description =
   "Plan a trip from any town in India and see every rupee, door to door: tickets, cabs, stays and food, split per person for your travel group.";
 
@@ -20,9 +21,26 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+const { srcSet } = getImageProps({ src: "/scenes/PLACE.jpg", alt: "", fill: true, sizes: SCENE_SIZES }).props;
+
+/**
+ * Runs before anything is drawn. A shared link opens a trip, so the start page mustn't show first (Planner.tsx, globals.css),
+ * and the trip's own photo (DestinationPhoto.tsx) is fetched right away.
+ */
+const FROM_LINK = `{
+  const place = location.search.match(/[?&]destination=([a-z]+)/)?.[1];
+  if (place) {
+    document.documentElement.dataset.link = "";
+    document.head.append(Object.assign(document.createElement("link"), {
+      rel: "preload", as: "image", fetchPriority: "high", imageSizes: ${JSON.stringify(SCENE_SIZES)}, imageSrcset: ${JSON.stringify(srcSet)}.replaceAll("PLACE", place),
+    }));
+  }
+}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${label.variable} h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} h-full antialiased`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: FROM_LINK }} /></head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

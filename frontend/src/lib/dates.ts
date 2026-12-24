@@ -30,8 +30,25 @@ export function isPlannable(iso: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso) && toIso(toDate(iso)) === iso && iso >= min && iso <= max;
 }
 
+/** One day of a trip: "Tue 22 Dec", where only the weekday may stand on a line of its own. */
+export function tripDay(start: string, day: number) {
+  const date = toDate(addDays(start, day - 1));
+  const weekday = date.toLocaleDateString("en-IN", { weekday: "short" });
+  return `${weekday} ${date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }).replace(" ", "\u00a0")}`;
+}
+
 /** "Sun, 20 Dec – Thu, 24 Dec 2026" */
 export function tripRange(start: string, days: number) {
   const day = { weekday: "short", day: "numeric", month: "short" } as const;
-  return `${toDate(start).toLocaleDateString("en-IN", day)} – ${toDate(addDays(start, days - 1)).toLocaleDateString("en-IN", { ...day, year: "numeric" })}`;
+  const end = toDate(addDays(start, days - 1));
+  return `${toDate(start).toLocaleDateString("en-IN", day)} – ${end.toLocaleDateString("en-IN", day)} ${end.getFullYear()}`;
+}
+
+/** The same without the weekdays: "20–24 Dec 2026", "30 Dec – 3 Jan 2027". */
+export function tripSpan(start: string, days: number) {
+  const from = toDate(start);
+  const end = toDate(addDays(start, days - 1));
+  const month = { day: "numeric", month: "short" } as const;
+  const to = end.toLocaleDateString("en-IN", { ...month, year: "numeric" });
+  return from.getMonth() === end.getMonth() ? `${from.getDate()}–${to}` : `${from.toLocaleDateString("en-IN", month)} – ${to}`;
 }

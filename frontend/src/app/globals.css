@@ -1,41 +1,45 @@
 @import "tailwindcss";
 
-/* Neutral panels over the destination photo, with one deep teal accent on every destination. */
+/* One deep teal page for every destination, with panels a shade lighter. The photo at the top brings the colour. */
 :root {
   color-scheme: dark;
-  --sand: #151515;                      /* page */
-  --card: #1e1e1e;                      /* panels */
-  --field: #292929;                     /* inputs, rows and tiles on a panel */
-  --line: color-mix(in srgb, var(--hero-accent) 36%, transparent);  /* box borders: the mood */
-  --ink: #f5f5f3;
-  --muted: #b1b1ad;
+  --sand: #0f2223;                      /* page */
+  --card: #193032;                      /* panels */
+  --field: #234040;                     /* inputs, rows and tiles on a panel */
+  --line: color-mix(in srgb, var(--hero-accent) 24%, transparent);  /* box borders */
+  --ink: #f4f8f6;
+  --muted: #b4c8c4;                     /* 9:1 on the page, 6.3:1 on a field */
   --brand: #1f6b66;                     /* accent as a fill, under white text (6.3:1) */
-  --hero-accent: #8edbd0;               /* accent as text or an outline, on dark (10.5:1 on panels) */
-  --mood: color-mix(in srgb, var(--brand) 16%, #17181a);  /* the page behind the plan */
+  --hero-accent: #8edbd0;               /* accent as text or an outline, on dark (8.7:1 on panels) */
   --brand-dark: color-mix(in srgb, var(--brand) 82%, black);
   --brand-soft: color-mix(in srgb, var(--hero-accent) 13%, transparent);
+  --button: var(--hero-accent);         /* the main button, and the words on it */
+  --button-ink: #0f2223;
   --coral: #ff9c85;                     /* errors, and prices that went up */
-  --coral-soft: rgb(255 156 133 / 0.14);
   --amber: #f2b14c;                     /* a tight trip, and the count of tips */
   --leaf: #93d6a2;                      /* good news, and prices that went down */
+  --tally: #f2562c;                     /* the logo, and the plane that crosses the tally */
+  --strong: 500;                        /* how bold headings, names and prices are */
+  --tight: calc(0.05rem - 0.06em);      /* the larger the letters, the closer together */
 }
 
-/* Paper: the boarding pass, the ticket you're on and the bill. Same tokens, light values. */
+/* Paper: the planner, the ticket, the bill and the prints. Same tokens, light values. */
 .paper {
   color-scheme: light;
   --sand: #ffffff;
   --hero-accent: color-mix(in srgb, var(--brand) 85%, black);
   --brand-soft: color-mix(in srgb, var(--brand) 10%, transparent);
+  --button: var(--brand);
+  --button-ink: #ffffff;
   --coral: #b3311a;
   --leaf: #1f6f3a;
-  --card: #f5f4f0;
+  --card: #faf8f3;
   --field: #ffffff;
   --line: #d6d4cc;
-  --ink: #171717;
-  --muted: #5f5d57;
+  --ink: #12211f;
+  --muted: #58605c;
   color: var(--ink);
 }
-
 
 /* Expose the tokens to Tailwind, so classes like bg-brand and text-muted work. */
 @theme inline {
@@ -48,12 +52,13 @@
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-soft: var(--brand-soft);
+  --color-button: var(--button);
+  --color-button-ink: var(--button-ink);
   --color-coral: var(--coral);
   --color-leaf: var(--leaf);
   --color-amber: var(--amber);
   --color-hero-accent: var(--hero-accent);
-  --font-sans: var(--nf-body);
-  --font-label: var(--nf-label);
+  --font-sans: var(--sans);
   /* Light text on dark looks smaller: small sizes run a touch larger than Tailwind's. */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -66,16 +71,24 @@ html {
 
 body {
   color: var(--ink);
-  font-family: var(--nf-body), system-ui, sans-serif;
+  font-family: var(--sans), system-ui, sans-serif;
   background-color: var(--sand);
+  text-wrap: pretty;                    /* no single word left alone on a last line */
 }
 
 @layer base {
-  h1, h2, h3 {
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3 { font-weight: var(--strong); line-height: 1.12; letter-spacing: var(--tight); }
+  h3 { line-height: 1.2; }
+  :focus-visible { outline: 2.5px solid var(--hero-accent); outline-offset: 2px; }
+}
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 1.4rem; border-radius: 99rem; background: var(--button); color: var(--button-ink); font-weight: 500; transition: background 0.2s; }
+  .btn:hover { background: color-mix(in srgb, var(--button) 86%, var(--ink)); }
+  .btn:active { translate: 0 1px; }
+  .btn:disabled { opacity: 0.6; }
+  .btn-quiet { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-quiet:hover { background: var(--brand-soft); }
 }
 
 input[type="number"].no-spin::-webkit-inner-spin-button,
@@ -87,40 +100,152 @@ input[type="number"].no-spin {
   -moz-appearance: textfield;
 }
 
-/* The hero's destination photo (components/DestinationPhoto.tsx). It runs on well below the headline,
-   behind the top of the plan, and fades out slowly into the page's colour. On a laptop it stands to the
-   right and melts into a blur, so a wide screen doesn't cut the subject's top off.
-   --photo is its height: the hero's (HomeView.tsx) and how far it runs on. */
-.hero-band { --photo: 42rem; position: absolute; inset: 0 0 auto; height: calc(var(--photo) + 6rem); overflow: hidden; mask: linear-gradient(#000 55%, transparent); }
-.hero-ambient { object-fit: cover; filter: blur(28px); transform: scale(1.15); }
-.hero-photo { position: absolute; top: 0; right: 0; width: 100%; max-width: none; height: var(--photo); object-fit: cover; mask: linear-gradient(#000 65%, transparent); }
-.hero-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 64%), transparent 76%); }
-@media (min-width: 1024px) {
-  .hero-band { --photo: calc(clamp(28rem, 57svh, 40rem) + 18rem); }
-  .hero-photo { width: 80%; mask: linear-gradient(#000 65%, transparent), linear-gradient(90deg, transparent, #000 38%); mask-composite: intersect; }
+/* The top of the page: a row for the logo, then a band of clear photo where the title stands (components/TripTitle.tsx),
+   then the plan. The band leaves room for the ticket under it on the first screen, and on a phone for the whole form. */
+.trip-page {
+  --top: calc(4rem + env(safe-area-inset-top));
+  --band: clamp(10.5rem, 100svh - 29.5rem, 17rem);
+  --start: calc(var(--top) + var(--band));
 }
-/* Below the hero: a quiet, faded colour from the destination's photo. */
-.trip-page { background: var(--mood); }
+@media (min-width: 64rem) { .trip-page { --top: 4.75rem; --band: clamp(15rem, 100svh - 22.75rem, 24rem); } }
+@media (min-width: 80rem) { .trip-page { --top: 5.75rem; } }
+
+/* The chosen place, once and untouched (components/DestinationPhoto.tsx): clear behind the title, then fading out behind the plan. */
+.scene {
+  --lift: 0rem;
+  position: absolute; inset: calc(-1 * var(--lift)) 0 auto; height: max(var(--start) + 16rem, 100vw); overflow: hidden; opacity: 0; transition: opacity 0.9s ease 0.3s;
+  mask: linear-gradient(#000 calc(var(--lift) + var(--start) - 0.265 * var(--band)), rgb(0 0 0 / 0.32) calc(var(--lift) + var(--start) + 1rem), transparent);
+}
+/* On a tablet or a sideways phone the photo is much taller than the band. When the name belongs on its middle, the photo moves up to it. */
+@media (max-width: 63.99rem) { .scene[data-tall-at^="b"] { --lift: max(0rem, 57vw - var(--start)); } }
+.scene[data-shown="true"] { z-index: 1; opacity: 1; transition-delay: 0s; }
+.scene > img { object-fit: cover; object-position: var(--tall); transform-origin: var(--tall); scale: var(--tall-zoom); }
+.scene[data-shown="true"] > img { animation: towards 7s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+/* A slow step closer to the place. */
+@keyframes towards { from { transform: none; } to { transform: scale(1.035); } }
+@media (min-width: 64rem) {
+  /* Never taller than its width allows: the photo keeps its full width, so the title's corner stays the calm one. */
+  .scene { height: max(var(--start) + 8rem, min(100svh + 6rem, 75rem, 62vw)); mask: linear-gradient(#000 calc(var(--start) - 7rem), rgb(0 0 0 / 0.32) calc(var(--start) + 1rem), transparent); }
+  .scene > img { object-position: var(--wide); transform-origin: var(--wide); scale: var(--wide-zoom); }
+}
+
+/* The title, in plain letters on the calm corner of the photo. Each photo says which corner, and white or dark (components/photos.ts). */
+.trip-title { container-type: inline-size; display: flex; flex-direction: column; height: var(--band); padding: 0.4rem 0.5rem 1.4rem; line-height: 1; color: var(--letters); transition: color 0.5s; }
+.trip-title[data-tall="white"] { --letters: #fff; }
+.trip-title[data-tall="dark"] { --letters: #102628; }
+.trip-title[data-tall-at^="b"] { justify-content: flex-end; }
+/* A name on one line, as big as fits: --most, or less for a long one. lib/lettering.ts says how long it is (--fit). */
+.fitted { font-size: min(var(--most), var(--room) / var(--fit)); font-weight: var(--strong); line-height: 1; white-space: nowrap; }
+.trip-name { --most: min(23cqw, 7rem, 0.6 * var(--band)); --room: 100cqw; --fit: var(--tall-fit); animation: focus-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.trip-line { margin-top: 0.1rem; font-size: clamp(1.25rem, 3.2cqw, 1.6rem); font-weight: 600; line-height: 1.1; animation: tip-text 0.5s ease 0.25s backwards; }
+.trip-headline { font-size: min(3.75rem, 100cqw / 9, 0.27 * var(--band)); line-height: 1.04; }
+.trip-headline > span { display: block; white-space: nowrap; animation: focus-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.trip-headline > span:first-child { margin-left: -0.065em; }
+.trip-headline > span + span { margin-left: -0.035em; animation-delay: 0.12s; }
+@media (min-width: 64rem) {
+  /* The top of the capitals is level with the top of the planner's tag. */
+  .trip-title { padding: 0 0 2.75rem; }
+  .trip-name { --most: min(18cqw, 13rem); --fit: var(--wide-fit); margin-top: -0.09em; }
+  .trip-title[data-wide="white"] { --letters: #fff; }
+  .trip-title[data-wide="dark"] { --letters: #102628; }
+  .trip-title[data-wide-at^="t"] { justify-content: flex-start; }
+  .trip-title[data-wide-at^="b"] { justify-content: flex-end; }
+  .trip-title[data-wide-at$="r"] { align-items: flex-end; text-align: right; }
+  .trip-line { font-size: clamp(1.3rem, 1.95vw, 1.9rem); margin-top: 0.1rem; }
+  .trip-headline { margin-top: -0.11em; font-size: min(100cqw / 9.8, 7.5rem); }
+}
+
+/* Large letters, close together. They fill their line already: a browser set to larger text mustn't push them past the edge. */
+.fitted, .trip-headline { letter-spacing: -0.055em; word-spacing: 0.05em; -webkit-text-size-adjust: none; }
+
+/* The tally (components/Tally.tsx), drawn stroke by stroke. */
+.tally { overflow: visible; }
+.tally > path { stroke-dasharray: 1 2; animation: tally-stroke 0.3s ease-out calc(var(--wait) + var(--n) * var(--pace)) backwards; }
+.tally > .tally-line, .tally-plane { animation: tally-stroke 0.55s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--wait) + 4 * var(--pace) + 120ms) backwards; }
+.tally-plane { animation-name: tally-fly; }
+@keyframes tally-stroke { from { stroke-dashoffset: 1; } }
+@keyframes tally-fly { from { transform: translate(-39px, 31px); opacity: 0; } 25% { opacity: 1; } }
+
+/* A shared link: the start page stays out of sight until the link's trip takes over (app/layout.tsx, Planner.tsx). */
+.opening { display: none; justify-items: center; gap: 1rem; padding-block: 3rem; font-weight: 500; color: var(--muted); }
+html[data-link] .opening { display: grid; }
+html[data-link] .start-here { display: none; }
+html[data-link] :is(.scene, .trip-title > *, .trip-tag-card > *) { visibility: hidden; }
+@media (width < 64rem) { html[data-link] #plan { display: none; } }
+
+/* Phones: title, form, result. Laptops: the form stays at the side, from the top of the photo down. */
+.trip-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) {
+  .trip-grid { grid-template: auto 1fr / minmax(22.5rem, 26.9rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 2.6vw, 2.5rem); }
+  .trip-side { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .trip-title { grid-area: 1 / 2; }
+  .trip-main { grid-area: 2 / 2; }
+}
 @media (width < 64rem) {
-  .trip-page :is(#plan, #start, #trip-results, #ways, #costs, #book, #itinerary, #children, #share) {
+  .trip-page :is(#plan, #start, #trip-results, #compare, #costs, #book, #itinerary, #children, #share) {
     scroll-margin-top: calc(5rem + env(safe-area-inset-top));
   }
-  .trip-page .updating { top: calc(4.5rem + env(safe-area-inset-top)); }
+  .updating { --under: calc(4.5rem + env(safe-area-inset-top)); }
   html:has(.trip-page dialog[open]) { overflow: hidden; }
   /* Room under the page for the price bar at the bottom (components/MobileNav.tsx). */
   .trip-page:has(.price-bar) { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
 }
+/* A short laptop screen (768 lines, less the browser's own bars): the form draws in, so its button stays in view. */
+@media (min-width: 64rem) and (height < 44rem) { .trip-page { --top: 4.75rem; } .trip-tag { --spacing: 0.205rem; } }
+/* "Help me choose" has a row more. */
+@media (min-width: 64rem) and (height < 48.5rem) { .trip-tag:has(.trip-wishes) { --spacing: 0.205rem; } }
+@media (min-width: 64rem) and (height < 44rem) { .trip-tag:has(.trip-wishes) { --spacing: 0.18rem; } }
+@media (width < 64rem) { .trip-tag { margin-bottom: 2rem; } }
 @media (max-width: 639px) {
-  .hero-band::after { background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 24%)); }
   .trip-tag .trip-tag-card { padding-inline: 1rem; }
-  .choice { padding-inline: 0; font-size: clamp(.64rem, 3vw, .81rem); }
 }
 /* The planner stays on screen with its note of tips. Planner.tsx moves --side-top when they're taller than the screen. */
-@media (min-width: 1024px) {
-  .trip-side:not(:has(details[open], .speech, input[type="number"][placeholder])) { position: sticky; top: var(--side-top, 1rem); }
+@media (min-width: 64rem) { .trip-side { position: sticky; top: var(--side-top, 1rem); } }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; }
+.section-title { font-size: 1.55rem; }
+@media (min-width: 64rem) { .section-title { font-size: 1.8rem; } }
+/* A link that leaves the site. */
+.link-out { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.9375rem; font-weight: 500; color: var(--hero-accent); }
+/* Room for a finger around a link in small print, without pushing the text apart. */
+.link-out.tap { padding: 0.65rem 1rem 0.65rem 0; margin-bottom: -0.35rem; }
+a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline-offset: 3px; }
+/* A small photo that opens large, and how many there are. */
+.thumb { position: relative; flex: none; overflow: hidden; border-radius: 0.6rem; background: var(--field); }
+.thumb > img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-count { position: absolute; right: 0.25rem; bottom: 0.25rem; display: flex; align-items: center; gap: 0.2rem; padding: 0.05rem 0.35rem; border-radius: 0.35rem; background: rgb(8 24 25 / 0.82); color: #fff; font-size: 0.75rem; font-weight: 500; }
+.book-row { display: flex; height: 100%; align-items: center; gap: 0.85rem; padding: 0.85rem 1.1rem 0.85rem 0.85rem; border-radius: 1rem; background: var(--field); transition: background 0.2s; }
+.book-row:hover { background: color-mix(in srgb, var(--hero-accent) 14%, var(--field)); }
+
+/* Laptops: what stays at the top of the results while they scroll, over them and taking no room of its own: the ticket's
+   stub once the ticket is out of sight (components/TripBar.tsx), and word of a price on its way. */
+.trip-overlay { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.trip-overlay > * { pointer-events: auto; }
+.trip-bar { display: none; }
+@media (min-width: 64rem) {
+  .trip-bar { display: block; position: sticky; top: 0; height: 0; }
+  .trip-bar-card { display: flex; align-items: center; gap: 1.5rem; padding: 0.7rem 0.75rem 0.7rem 1.5rem; background: var(--card); border-radius: 0 0 1rem 1rem; box-shadow: 0 12px 28px rgb(0 0 0 / 0.45); visibility: hidden; transform: translateY(calc(-100% - 2rem)); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s; }
+  .trip-bar[data-shown="true"] > .trip-bar-card { visibility: visible; transform: none; }
 }
-.trip-tag-card.paper { --card: #faf8f3; }
-.panel { background: var(--card); }
+
+/* Phones: the bar at the top is see-through while it stands on the photo (components/MobileNav.tsx). */
+.top-bar { position: fixed; inset: 0 0 auto; z-index: 40; padding-top: env(safe-area-inset-top); }
+.top-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sand); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity 0.25s; }
+.top-bar[data-solid="true"]::before { opacity: 1; }
+.bar-button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99rem; background: rgb(15 34 35 / 0.78); color: #fff; }
+.bar-pill { width: auto; padding-inline: 1.1rem; font-weight: 500; }
+.price-bar { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.price-bar[data-away="true"] { transform: translateY(100%); }
+@media (min-width: 64rem) { .price-bar { display: none; } }
+
+/* The one question about cookies (components/Analytics.tsx): a corner on a laptop, and above the price bar on a phone. */
+.cookies { position: fixed; z-index: 30; right: 1.25rem; bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; max-width: 36rem; padding: 0.85rem 1rem; font-size: 0.9375rem; line-height: 1.4; box-shadow: 0 14px 34px rgb(0 0 0 / 0.5); }
+.trip-page:has(.cookies) > footer { margin-bottom: 6.5rem; }
+@media (width < 64rem) {
+  .trip-page:has(.cookies) > footer { margin-bottom: 8.5rem; }
+  .cookies { inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); margin-inline: auto; transition: bottom 0.3s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s; }
+  .cookies[data-scrolled="false"] { visibility: hidden; transform: translateY(calc(100% + 2rem)); }
+  .trip-page:has(.price-bar[data-away="false"]) .cookies { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+}
 
 /* The logo (components/Logo.tsx). */
 .luggage-tag { position: relative; transform: rotate(-3deg); transform-origin: 0.95rem 50%; transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35)); }
@@ -132,20 +257,23 @@ input[type="number"].no-spin {
   mask: radial-gradient(circle at 0.95rem 50%, #0000 0.24rem, #000 0.28rem);
 }
 
-/* Real holes where the pass tears: the photo shows through them. Where there's little room (phones,
-   and small laptops with the planner beside it) it tears across, elsewhere down. */
-.pass, .stub {
-  --hole: #0000 12px, #000 12.5px;
-  background: var(--card);
-  mask: radial-gradient(circle at var(--a), var(--hole)), radial-gradient(circle at var(--b), var(--hole));
-  mask-composite: intersect;
-  mask-repeat: no-repeat;
-}
-.pass { --a: 0 100%; --b: 100% 100%; }
-.stub { --a: 0 0; --b: 100% 0; }
+/* The ticket: the route, the price on its stub, then the facts. Where there's little room (phones, and small laptops
+   with the planner beside it) they're one under the other, elsewhere the stub is at the side. Real holes where the
+   stub tears off: the photo shows through them. */
+.trip-ticket { position: relative; display: grid; overflow: hidden; }
+.pass, .stub, .facts { --hole: #0000 12px, #000 12.5px; background: var(--card); mask: radial-gradient(circle at var(--a), var(--hole)), radial-gradient(circle at var(--b), var(--hole)); mask-composite: intersect; mask-repeat: no-repeat; }
+.pass { --a: 0 100%; --b: 100% 100%; display: flex; flex-direction: column; }
+.stub { --a: 0 0; --b: 100% 0; display: grid; grid-template-columns: auto minmax(0, 8.5rem); align-items: end; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 1.1rem 1.25rem; border-top: 2px dashed var(--line); }
+.stub-shares { grid-area: 2 / 1 / 3 / 3; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--line); mask: none; }
+.ticket-price { font-size: 3.1rem; font-weight: var(--strong); line-height: 1; letter-spacing: var(--tight); }
+@media (min-width: 40rem) { .facts { grid-template-columns: auto auto auto auto; justify-content: space-between; padding-inline: 1.75rem; } .stub { padding-inline: 1.75rem; } }
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 1280px) {
-  .pass { --a: 100% 0; --b: 100% 100%; }
-  .stub { --a: 0 0; --b: 0 100%; }
+  .trip-ticket { grid-template: 1fr auto / minmax(0, 1fr) 17.5rem; }
+  .pass { --a: 100% 0; --b: 100% 0; }
+  .facts { --a: 100% 100%; --b: 100% 100%; mask: radial-gradient(circle at var(--a), var(--hole)); }
+  .stub { --a: 0 0; --b: 0 100%; grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 1.25rem 1.5rem; border-top: 0; border-left: 2px dashed var(--line); }
+  .stub .barcode { flex: none; margin-top: auto; }
 }
 
 /* Each way of travelling has its own ticket (components/TripTicket.tsx), known by its outline:
@@ -164,18 +292,21 @@ input[type="number"].no-spin {
 }
 .trip-ticket[data-mode="bus"] > *, .trip-ticket[data-mode="cab"] > * { mask: none; }
 /* The meter: same tokens, dark values. */
-.trip-ticket[data-mode="cab"] .stub { --card: #191a1c; --ink: #f5f5f3; --muted: #b1b1ad; color: var(--ink); border-color: transparent; }
-/* Size the route lettering against the space left beside the price stub. */
+.trip-ticket[data-mode="cab"] .stub { --card: #132a2b; --ink: #f4f8f6; --muted: #b4c8c4; color: var(--ink); border-color: transparent; }
+/* Where it leaves from and where it goes: two names of the same size on one line, sized against the space beside the price stub. */
 .ticket-view {
   container-type: inline-size;
-  position: relative;
-  padding: 1.5rem clamp(1.25rem, 4vw, 1.75rem);
+  display: grid; flex: 1; align-items: center;
+  padding: 1.1rem clamp(1.25rem, 4vw, 1.75rem) 1.2rem;
   background: color-mix(in srgb, var(--brand) 6%, var(--card));
-  border-bottom: 1px solid var(--line);
 }
+.ticket-ends { display: flex; justify-content: space-between; gap: 1.25rem; }
+/* Half the line each, or more for the one that needs it. */
+.ticket-ends > * { flex: 1 1 0; }
+.ticket-end { --most: clamp(2.1rem, 7.4cqi, 3rem); --room: calc(100cqi - 1.5rem); }
 .ticket-route {
   position: absolute;
-  inset: 1.125rem 5rem auto;
+  inset: -0.25rem 3.5rem auto;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -187,20 +318,19 @@ input[type="number"].no-spin {
   border-top: 2px dashed currentColor;
   opacity: 0.45;
 }
-/* Headings that sit straight on the faded photo. */
-.on-veil { color: var(--ink); }
-
 /* The planner: a luggage tag on a string, in paper white so it's the first thing seen on a dark page. */
 .trip-tag { filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.4)); }
-.trip-tag-string { position: absolute; left: 50%; bottom: calc(100% - 1.55rem); width: 3.75rem; height: 5.6rem; margin-left: -1.875rem; pointer-events: none; }
+/* It hangs from the top of the page. On a phone there's a title above it, so only the loop shows. */
+.trip-tag-string { position: absolute; left: 50%; bottom: calc(100% - 1.55rem); width: 3rem; height: 3.1rem; margin-left: -1.5rem; pointer-events: none; }
+@media (min-width: 64rem) { .trip-tag-string { width: 3.75rem; height: calc(var(--top) + 1.75rem); margin-left: -1.875rem; } }
 .trip-tag-card {
-  position: relative; padding: 1.1rem 1.5rem 1.25rem; background: var(--card); border-radius: 1rem;
+  position: relative; padding: 1rem 1.5rem 1.15rem; background: var(--card); border-radius: 1rem;
   clip-path: polygon(2.6rem 0, calc(100% - 2.6rem) 0, 100% 2.6rem, 100% 100%, 0 100%, 0 2.6rem);
 }
 /* The eyelet the string goes through. */
 .trip-tag-card::before {
   content: ""; position: absolute; top: 0.45rem; left: 50%; width: 2rem; height: 2rem; margin-left: -1rem; border-radius: 50%;
-  background: radial-gradient(circle, #0b0b0b 0 34%, var(--hero-accent) 37% 66%, transparent 69%);
+  background: radial-gradient(circle, #0f2223 0 34%, var(--hero-accent) 37% 66%, transparent 69%);
 }
 .entry { background: var(--field); border: 1.5px solid var(--line); border-radius: 0.75rem; outline: none; text-overflow: ellipsis; transition: border-color 0.2s, box-shadow 0.2s; }
 .entry:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
@@ -208,8 +338,8 @@ input[type="number"].no-spin {
 select.entry, .entry-picker { appearance: none; padding-right: 2.4rem; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5d57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.75rem center / 1.2rem no-repeat var(--field); }
 .entry option, .entry optgroup { background: var(--field); color: var(--ink); }
 /* From and To in one box, with the way between them drawn down the side. */
-.route { position: relative; background: var(--field); border: 1.5px solid var(--line); border-radius: 0.75rem; }
-.route-place { position: relative; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: center; padding-left: 2.35rem; }
+.route { position: relative; display: grid; grid-template-columns: minmax(4.95rem, max-content) minmax(0, 1fr); background: var(--field); border: 1.5px solid var(--line); border-radius: 0.75rem; }
+.route-place { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-columns: subgrid; align-items: center; padding-left: 2.35rem; }
 .route-place::before { content: ""; position: absolute; left: 0.8rem; top: 0.95rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 3px solid var(--brand); }
 .route-place:last-child::before { background: radial-gradient(circle, var(--field) 0 22%, var(--brand) 26%); border: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
 .route-place:first-child::after { content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.1rem; bottom: -0.75rem; border-left: 2px dashed color-mix(in srgb, var(--brand) 60%, transparent); }
@@ -218,12 +348,13 @@ select.entry, .entry-picker { appearance: none; padding-right: 2.4rem; cursor: p
 .entry-picker:hover { background-color: color-mix(in srgb, var(--brand) 4%, transparent); }
 .entry-picker:focus-visible { box-shadow: inset 0 0 0 2px var(--brand); }
 /* One choice in a row (components/PlannerForm.tsx). The ways to travel stand side by side with a line between; the styles have a box each. */
-.choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; height: 100%; padding: 0.55rem 0.15rem; border: 1.5px solid transparent; border-radius: 0.6rem; text-align: center; font-size: 0.8125rem; line-height: 1.2; font-weight: 600; color: var(--ink); transition: background 0.2s, border-color 0.2s; }
+.choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; height: 100%; padding: 0.45rem 0.15rem; border: 1.5px solid transparent; border-radius: 0.6rem; text-align: center; font-size: 0.8125rem; line-height: 1.2; font-weight: 500; color: var(--ink); transition: background 0.2s, border-color 0.2s; }
+@media (max-width: 639px) { .choice { padding-inline: 0.1rem; font-size: clamp(0.75rem, 3.2vw, 0.8125rem); letter-spacing: -0.02em; } }
 .choice[data-boxed] { background: var(--field); border-color: var(--line); }
 .choice:hover { background: color-mix(in srgb, var(--brand) 5%, var(--field)); }
-.choice-price { display: grid; font-size: 0.75rem; letter-spacing: -0.02em; }
-.choice-price b { font-weight: 700; color: var(--hero-accent); }
-.choice-price small { font-size: inherit; font-weight: 500; color: var(--muted); }
+.choice-price { display: grid; font-size: 0.75rem; }
+.choice-price b { font-weight: 600; color: var(--hero-accent); }
+.choice-price small { font-size: inherit; font-weight: 400; color: var(--muted); }
 .modes > label { position: relative; }
 .modes > label + label::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; border-left: 1px solid var(--line); }
 .modes > label:has(:checked)::before, .modes > label:has(:checked) + label::before { opacity: 0; }
@@ -233,34 +364,58 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 .choice-tick { position: absolute; top: 0.3rem; right: 0.3rem; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--brand); color: white; }
 /* No way to get there like this: greyed out. A tap says why. */
 .choice[data-off] { color: color-mix(in srgb, var(--muted) 62%, var(--card)); background: none; cursor: not-allowed; }
-/* Who's going (components/Travellers.tsx): a window over the form. Its left is set when it opens. */
-.travellers { position: fixed; top: 50%; translate: -50% -50%; margin: 0; width: min(25rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 1.5rem); overflow-y: auto; background: var(--field); color: var(--ink); border: 0; border-radius: 1rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); }
-.travellers::backdrop { background: rgb(0 0 0 / 0.55); }
-.travellers[open] { animation: tip-text 0.2s ease both; }
+/* What opens over the form (components/PlacePicker.tsx, Travellers.tsx): on a phone a sheet that comes up from the bottom. */
+.sheet { padding: 0; border: 0; background: var(--field); color: var(--ink); }
+.sheet::backdrop { background: rgb(5 18 19 / 0.62); }
+@media (width < 64rem) {
+  .sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 34rem; max-height: 92dvh; border-radius: 1.25rem 1.25rem 0 0; overscroll-behavior: contain; }
+  .sheet[open] { animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .sheet[open]::backdrop { animation: viewer-in 0.25s ease both; }
+  .place-list { height: 92dvh; }
+  .place-rows { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 64rem) {
+  .sheet[open] { animation: tip-text 0.2s ease both; }
+  /* The list hangs under its row, as wide as the From and To box. */
+  .place-list { position: absolute; z-index: 20; inset: calc(100% + 0.3rem) auto auto calc(-4.95rem - 1.5px); margin: 0; width: calc(100% + 4.95rem + 3px); border: 1.5px solid var(--line); border-radius: 0.85rem; box-shadow: 0 16px 34px rgb(18 33 31 / 0.24); }
+  /* Who's going: over the form. Travellers.tsx says where the form is. */
+  .travellers { position: fixed; top: 50%; left: var(--form); translate: -50% -50%; margin: 0; width: 25rem; max-height: calc(100dvh - 1.5rem); overflow-y: auto; border-radius: 1rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); }
+}
 .speech { position: relative; background: var(--ink); color: var(--sand); border-radius: 0.75rem; padding: 0.65rem 0.9rem; font-size: 0.9375rem; font-weight: 500; animation: tip-text 0.25s ease both; }
 .speech::before { content: ""; position: absolute; top: -6px; left: calc(var(--at) - 7px); width: 14px; height: 14px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
-.ticket-button, .coupon {
+.ticket-button {
   --bite: #0000 0.6rem, #000 0.64rem;
   mask: radial-gradient(circle at 0 50%, var(--bite)), radial-gradient(circle at 100% 50%, var(--bite));
   mask-composite: intersect;
   border-radius: 0.6rem;
 }
 .ticket-button:focus-visible { background: var(--brand-dark); text-decoration: underline; text-underline-offset: 4px; }
-.coupon { --bite: #0000 0.8rem, #000 0.84rem; }
 
-/* A slip of paper, on its own or tucked under the boarding pass. */
-.slip { background: #fbf3d9; padding: 0.9rem 1.25rem; border-radius: 3px; box-shadow: 0 8px 18px rgb(0 0 0 / 0.3); }
-.slip-tucked { margin: 0 1.25rem; }
-.slip-tucked + .slip-tucked { margin: 0 2rem; background: #e9efdf; }
-@media (min-width: 640px) { .slip-tucked { margin: 0 2.25rem; } .slip-tucked + .slip-tucked { margin: 0 3.5rem; } }
+/* A slip of paper: a message on its own, or several in one strip hanging from the ticket, with a line to tear along between them. */
+.slip { background: #fbf3d9; padding: 1rem 1.15rem; border-radius: 4px; box-shadow: 0 8px 18px rgb(0 0 0 / 0.3); }
+.slip-title { font-size: 1.25rem; }
+.slips { position: relative; margin-inline: 0.75rem; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.28)); }
+.slips::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 0.8rem; background: linear-gradient(rgb(18 33 31 / 0.17), transparent); pointer-events: none; }
+.slips > .slip { background: var(--card); border-radius: 0; box-shadow: none; }
+.slips > .slip + .slip { border-top: 2px dashed var(--line); }
+.slips > .slip:last-child { border-radius: 0 0 0.75rem 0.75rem; }
+.slips > .slip-saving { background: #e3f2ee; }
+@media (min-width: 40rem) { .slips { margin-inline: 1.75rem; } .slip { padding: 1.1rem 1.5rem; } }
 
-/* A trip that only just fits its days (components/TightTrip.tsx). */
-.tight-trip { container-type: inline-size; border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent); border-top: 3px solid var(--amber); border-radius: 1.25rem; background: radial-gradient(90% 120% at 0 0, color-mix(in srgb, var(--amber) 17%, transparent), transparent 60%), var(--card); }
-.tight-trip-layout { display: grid; gap: 1.25rem; padding: 1.25rem 1rem; }
-@container (min-width: 42rem) { .tight-trip-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; padding: 1.5rem; } }
+/* A trip that only just fits its days, beside a longer one (components/TightTrip.tsx). */
+.tight-trip { container-type: inline-size; border-color: color-mix(in srgb, var(--amber) 55%, transparent); }
+.tight-trip-layout { display: grid; gap: 1.25rem; padding: 1.25rem 1rem 1rem; }
+@container (min-width: 42rem) { .tight-trip-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.25rem 2.5rem; padding: 1.5rem; } }
+.pace { min-width: 0; padding: 0.85rem; border: 1.5px solid transparent; border-radius: 0.85rem; background: var(--field); }
+.pace[data-easier] { border-color: var(--hero-accent); }
+@media (min-width: 40rem) { .pace { padding: 1rem 1.15rem; } }
+/* The days as stops on the way: a ring for a day of travel, filled for a day there. */
+.pace-days { display: flex; justify-content: space-between; max-width: 13rem; margin: 0.8rem 0 1rem; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--hero-accent) 45%, transparent) 0 5px, transparent 5px 10px) 0 50% / 100% 2px no-repeat; }
+.pace-days > li { width: 0.8rem; height: 0.8rem; border: 2.5px solid var(--muted); border-radius: 50%; background: var(--field); }
+.pace-days > [data-there="true"] { border-color: var(--hero-accent); background: var(--hero-accent); }
 
 /* What's good to know about a place (components/Tips.tsx): a note taped under the planner, and a sheet on a phone. */
-.tips-paper { color-scheme: light; --ink: #16302e; --brand: #1f6b66; background: #e3f2ee; color: var(--ink); }
+.tips-paper { color-scheme: light; --ink: #16302e; --hero-accent: #1a5b56; background: #e3f2ee; color: var(--ink); }
 .tips-note { position: relative; margin: 2.25rem 0.5rem 0.5rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 4px; rotate: -1.2deg; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); }
 .tips-note::before { content: ""; position: absolute; top: -0.75rem; left: 50%; width: 5.5rem; height: 1.4rem; margin-left: -2.75rem; rotate: 2deg; background: rgb(240 230 210 / 0.82); }
 .tips-sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 32rem; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 1.5rem 1.5rem 0 0; }
@@ -275,34 +430,58 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 .tips-pop[data-showing="true"] { opacity: 1; visibility: visible; transform: none; }
 .tips-pop::before { content: ""; position: absolute; top: -5px; right: 5.4rem; width: 12px; height: 12px; rotate: 45deg; background: inherit; border-radius: 2px; }
 
-/* The trip's bill, torn off along the bottom (components/CostBreakdown.tsx). */
+/* The trip's bill, torn off along the bottom (components/CostBreakdown.tsx). It ends in the total and the split. */
 .bill {
-  padding: 1.25rem 1.25rem 1.6rem; background: var(--card); border-radius: 1rem 1rem 0 0;
+  padding: 1.35rem 1.15rem 2rem; background: var(--card); border-radius: 1rem 1rem 0 0;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 16px 100% repeat-x;
 }
-@media (min-width: 640px) { .bill { padding: 1.25rem 1.5rem 1.6rem; } }
+@media (min-width: 40rem) { .bill { padding: 1.5rem 1.75rem 2.25rem; } }
+.bill-total { margin-top: 0.25rem; border-top: 2.5px solid var(--ink); }
+.bill-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding-block: 0.6rem; font-weight: 500; }
+.bill-sum > b { font-size: 1.4rem; font-weight: var(--strong); line-height: 1.2; letter-spacing: var(--tight); white-space: nowrap; }
+.bill-sum small { margin-left: 0.2em; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.bill-split { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding-top: 0.35rem; }
+.bill-sum + .bill-split { border-top: 1px solid var(--line); }
+.bill-split > :first-child { padding-block: 0.6rem; }
+.bill-split > :last-child { flex: 1 1 15.5rem; }
+.bill-split .bill-sum > b { font-size: 2rem; }
+.bill-split .bill-sum + .bill-sum { padding-top: 0; font-size: 0.9375rem; }
+.bill-split .bill-sum + .bill-sum > b { font-size: 1.45rem; }
 
-/* Respond to the available result column, which sits beside the planner on laptops. */
+/* The trip's days as milestones along a road (components/Itinerary.tsx): across the top where there's little room, down
+   the side with their titles where there's more. It goes by the width of the results, which sit beside the planner on laptops. */
 #itinerary { container-type: inline-size; }
-.day-rail {
-  position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain;
-  scrollbar-width: thin; border-bottom: 1px solid var(--line);
-}
-.day-rail button {
-  flex: 1 0 auto; padding: .8rem .75rem; min-width: 4.5rem;
-  font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent;
-}
-.day-rail button span { display: none; }
-.day-rail button:hover { background: rgb(255 255 255 / 5%); }
-.day-rail button[aria-current="true"] { color: var(--hero-accent); border-color: currentColor; }
-.day-rail button:focus-visible { outline-offset: -3px; }
+.itinerary-layout { display: grid; gap: 1.1rem; margin-top: 1rem; }
+.day-rail { position: relative; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: -1rem; padding: 0.4rem 1rem 0.5rem; }
+.day-rail::-webkit-scrollbar { display: none; }
+.road { position: relative; display: flex; justify-content: space-between; gap: 0.75rem; width: max-content; min-width: 100%; max-width: none; }
+.road::before { content: ""; position: absolute; z-index: 0; left: -1rem; right: -1rem; top: 1.6rem; height: 1.1rem; background: repeating-linear-gradient(90deg, #f4f8f6 0 0.6rem, transparent 0.6rem 1.25rem) 0.3rem 50% / 100% 3px no-repeat, #40585a; }
+.road > button { position: relative; display: grid; justify-items: center; gap: 0.35rem; min-width: 2.9rem; }
+.milestone { display: grid; grid-template-rows: 1.15rem 1fr; width: 2.75rem; height: 3.4rem; overflow: hidden; border-radius: 1.2rem 1.2rem 0.3rem 0.3rem; background: #faf8f3; color: #12211f; text-align: center; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.milestone > small { padding-top: 0.2rem; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 500; line-height: 1.1; transition: background 0.2s, color 0.2s; }
+.milestone > b { font-size: 1.4rem; font-weight: var(--strong); line-height: 2.25rem; }
+.road > [aria-current="true"] > .milestone { transform: scale(1.14); }
+.road > [aria-current="true"] > .milestone > small { background: var(--amber); color: #2b1c00; }
+.day-name { display: none; }
+.day-date { width: min-content; font-size: 0.8125rem; font-weight: 400; line-height: 1.2; color: var(--muted); }
+.road > [aria-current="true"] > .day-date { color: var(--ink); }
 .stop-thumb { flex: 0 0 clamp(4.5rem, 30cqi, 8.5rem); aspect-ratio: 1.55; }
+.step-dot { flex: none; width: 0.8rem; height: 0.8rem; margin-inline: 0.2rem; border: 2.5px solid var(--hero-accent); border-radius: 50%; }
 @container (min-width: 36rem) {
-  .itinerary-layout { display: grid; grid-template-columns: 29% minmax(0, 1fr); gap: 1.5rem; border-top: 1px solid var(--line); }
-  .day-rail { flex-direction: column; max-height: 25rem; overflow-y: auto; border: 0; border-right: 1px solid var(--line); padding-right: .75rem; margin-top: .75rem; }
-  .day-rail button { flex: none; text-align: left; border-bottom: 1px solid rgb(255 255 255 / 12%); }
-  .day-rail button span { display: block; font-weight: 500; }
-  .day-rail button[aria-current="true"] { background: var(--brand-soft); border-radius: .75rem; border-color: transparent; }
+  .itinerary-layout { grid-template-columns: 31% minmax(0, 1fr); gap: 2rem; margin-top: 1.25rem; }
+  .day-rail { max-height: 33rem; overflow: hidden auto; margin: 0; padding: 0.35rem 0.25rem 0.35rem 0; }
+  .road { flex-direction: column; justify-content: flex-start; gap: 0.35rem; width: auto; min-width: 0; }
+  .road::before { left: 1.425rem; right: auto; top: 1rem; bottom: 1rem; width: 1.1rem; height: auto; background: repeating-linear-gradient(#f4f8f6 0 0.6rem, transparent 0.6rem 1.25rem) 50% 0.2rem / 3px 100% no-repeat, #40585a; }
+  .road > button { grid-template-columns: 2.75rem minmax(0, 1fr); align-content: center; align-items: center; justify-items: start; gap: 0 1rem; min-height: 4.9rem; padding: 0.4rem 0.75rem 0.4rem 0.6rem; border-radius: 0.85rem; text-align: left; line-height: 1.25; color: var(--muted); }
+  /* Up to a week fits without scrolling. */
+  .road:has(> :nth-child(6)) > button { min-height: 4.25rem; }
+  .road > button:hover { color: var(--ink); }
+  .road > [aria-current="true"] { background: linear-gradient(90deg, transparent 2rem, var(--field) 2rem); color: var(--ink); }
+  .road > [aria-current="true"] > .milestone { transform: scale(1.06); transform-origin: 50% 50%; }
+  .milestone { grid-row: span 2; }
+  .day-name { display: block; font-weight: 500; grid-row: span 2; }
+  .day-name:has(+ .day-date) { grid-row: auto; align-self: end; }
+  .day-date { width: auto; align-self: start; }
 }
 .day-picker {
   position: fixed; inset: auto 0 0; margin: auto; background: var(--card); color: var(--ink);
@@ -312,7 +491,7 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 @media (min-width: 640px) { .day-picker { inset: 0; border-radius: 1.5rem; } }
 html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 .day-picker::backdrop { background: rgb(0 0 0 / 65%); }
-.viewer { position: fixed; inset: 0; margin: auto; width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden; background: #101113; color: white; border: 0; }
+.viewer { position: fixed; inset: 0; margin: auto; width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden; background: #0a1819; color: white; border: 0; }
 .viewer::backdrop { background: rgb(0 0 0 / 0.8); }
 .viewer[open] { animation: viewer-in 0.2s ease both; }
 .viewer-box { display: flex; flex-direction: column; height: 100%; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
@@ -327,11 +506,22 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @media (min-width: 640px) { .viewer-arrow { display: grid; } }
 @media (min-width: 1024px) { .viewer { width: min(72rem, 92vw, 135dvh); height: min(50rem, 90dvh); border-radius: 1rem; } }
 @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
-/* A printed photo with its white edge. */
-.print-photo { border: 4px solid #fbf9f3; border-radius: 3px; box-shadow: 0 4px 10px rgb(0 0 0 / 0.15); }
+/* The places to start with (components/StartHere.tsx): photos printed on white paper, with the name written under them. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+@media (width < 64rem) { .chips { flex-wrap: nowrap; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; margin-inline: -0.75rem; padding: 0.25rem 0.75rem; } .chips > * { scroll-margin: 1rem; } .chips::-webkit-scrollbar { display: none; } }
+.chip { flex: none; min-height: 2.75rem; padding: 0 0.85rem; border-radius: 99rem; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent); font-size: 0.9375rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
+.chip:hover { border-color: var(--hero-accent); }
+.chip[aria-pressed="true"] { background: var(--button); color: var(--button-ink); border-color: transparent; }
+.print { display: flex; flex-direction: column; min-width: 0; padding: 0.45rem 0.45rem 0.8rem; border-radius: 4px; background: #fdfcf8; text-align: left; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s; }
+.print > span:not(.print-image) { padding-inline: 0.35rem; }
+.print-image { position: relative; display: block; aspect-ratio: 5 / 4; margin-bottom: 0.7rem; overflow: hidden; background: #d9ddd8; }
+.print-image > img { object-fit: cover; }
+.print:hover { transform: translateY(-4px) rotate(-0.8deg); box-shadow: 0 14px 26px rgb(0 0 0 / 0.42); }
+.print:active { transform: none; }
 
 /* Boarding-pass barcode (decorative) */
 .barcode {
+  height: 2.5rem; flex: 0 1 8.5rem; opacity: 0.85;
   background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px);
 }
 
@@ -341,71 +531,35 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
   from { opacity: 0.15; filter: blur(12px); transform: translateY(0.25em); }
   to { opacity: 1; filter: blur(0); transform: none; }
 }
-.animate-focus-in { display: inline-block; animation: focus-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
 /* The price rolls to its new value like a taxi meter (components/RollingPrice.tsx). */
-.meter-digit { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.meter-digit { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; transition: width 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .meter-digit > span { display: block; transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.meter-digit > span > span { display: block; height: 1em; line-height: 1; }
+.meter-digit > span > span { display: block; height: 1em; line-height: 1; text-align: center; }
 
 @keyframes tip-text { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .animate-tip-text { animation: tip-text 0.5s ease both; }
 
-/* While a trip is worked out (components/Planning.tsx): its costs light up one by one along a route. */
-.planning {
-  position: relative; display: flex; align-items: center; min-height: 26rem; padding: 2rem 1.25rem; overflow: hidden; border-radius: 1.5rem;
-  background: #15171a; color: #fff; text-align: center; text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
-}
-.planning::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / 0.58); }
-.planning > div { z-index: 2; }
-.planning-view { object-fit: cover; animation: planning-view 6s ease-out both; }
-@keyframes planning-view { from { transform: scale(1.18); } to { transform: none; } }
-.planning-route { position: relative; display: flex; justify-content: space-between; max-width: 30rem; margin: 2.25rem auto 1.75rem; padding-inline: 0.6rem; }
-.planning-route::before, .planning-route::after { content: ""; position: absolute; top: 50%; left: 2rem; right: 2rem; border-top: 3px dashed rgb(255 255 255 / 0.4); }
-.planning-route::after { border-top: 3px solid var(--hero-accent); transform: scaleX(calc(var(--step) / 3)); transform-origin: left; transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
-.planning-route > li { position: relative; z-index: 1; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #15171a; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.4); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s; }
-.planning-route > li > img { transition: filter 0.4s, opacity 0.4s; }
-.planning-route > [data-state="next"] > img { filter: grayscale(1); opacity: 0.55; }
-.planning-route > [data-state="now"] { transform: scale(1.3); box-shadow: 0 0 0 3px #fff; }
-.planning-route > [data-state="now"]::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: planning-ring 1.1s ease-out infinite; }
-@keyframes planning-ring { to { transform: scale(1.5); opacity: 0; } }
-.planning-route > [data-state="done"] { box-shadow: 0 0 0 3px var(--hero-accent); }
-@media (min-width: 640px) { .planning-route > li { width: 5rem; height: 5rem; } }
-/* Short waits. */
-.waiting { display: grid; justify-items: center; gap: 1rem; color: var(--muted); font-weight: 500; }
-.waiting img { animation: waiting-hop 1.2s ease-in-out infinite; }
-.waiting img:nth-child(2) { animation-delay: 0.12s; } .waiting img:nth-child(3) { animation-delay: 0.24s; } .waiting img:nth-child(4) { animation-delay: 0.36s; }
-@keyframes waiting-hop { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-0.7rem); } }
-/* A small change to the trip is usually instant, so this only appears if it isn't. */
+/* While a trip is worked out (components/Planning.tsx): what it costs lights up along a line, one every --pace. */
+.counting { --disc: clamp(2.4rem, 14cqi, 4rem); position: relative; display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 500; line-height: 1.2; }
+.counting::before, .counting::after { content: ""; position: absolute; top: calc(var(--disc) / 2 - 1px); left: 1rem; right: 1rem; border-top: 2px dashed color-mix(in srgb, var(--brand) 40%, transparent); }
+.counting::after { border-top: 2px solid var(--brand); transform-origin: 0 0; animation: counting-way calc(var(--pace) * 4) linear both; }
+.counting > li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.5rem; width: var(--disc); white-space: nowrap; animation: counting-step 0.5s ease calc(var(--n) * var(--pace)) both; }
+.counting-photo { width: var(--disc); height: var(--disc); border-radius: 50%; background: var(--card); box-shadow: 0 0 0 2.5px var(--brand); animation: counting-ring 0.4s ease calc(var(--n) * var(--pace)) both; }
+.counting-photo > img { animation: counting-photo 0.4s ease calc(var(--n) * var(--pace)) both; }
+@keyframes counting-way { from { transform: scaleX(0); } }
+@keyframes counting-step { from { color: var(--muted); } 45% { transform: scale(1.12); } }
+@keyframes counting-ring { from { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--brand) 22%, var(--card)); } }
+@keyframes counting-photo { from { filter: grayscale(1); opacity: 0.4; } }
+.trip-ticket[data-counting="places"] { display: block; border-radius: 1.25rem; }
+.trip-ticket[data-counting="places"] > .pass { mask: none; }
+/* A small change to the trip is usually instant: this only appears if it isn't. */
 .updating {
-  position: sticky; top: 1rem; z-index: 10; display: flex; align-items: center; gap: 0.6rem; width: fit-content; height: 2.5rem; margin: 0 auto -2.5rem; padding: 0 1.1rem 0 0.5rem; border-radius: 2rem;
-  background: var(--ink); color: var(--color-sand); font-size: 0.875rem; font-weight: 600; animation: tip-text 0.3s ease 0.25s both;
+  position: sticky; top: var(--under, 4.75rem); display: flex; align-items: center; gap: 0.6rem; width: fit-content; height: 2.75rem; margin: -1.4rem auto 0; padding: 0 1.2rem 0 0.6rem; border-radius: 2rem;
+  background: var(--ink); color: var(--sand); font-weight: 500; box-shadow: 0 8px 22px rgb(0 0 0 / 0.45); animation: tip-text 0.3s ease 0.25s both;
 }
-.updating-coin { animation: coin 1.1s linear infinite; }
-@keyframes coin { to { transform: rotateY(360deg); } }
-
-/* Pass-by (components/PassBy.tsx): the headline shows for a moment, then goes. */
-.pass-by { position: sticky; top: 0; height: 4.5rem; overflow-x: clip; container-type: inline-size; animation: pass-by-fade 5s linear both; }
-.pass-by-no { animation: head-shake 0.9s ease-in-out 0.35s; }
-@keyframes head-shake { 20%, 60% { transform: translateX(-0.16em); } 40%, 80% { transform: translateX(0.16em); } }
-/* Away from its own edge it crosses over content, so it brings a dark ground with it. */
-.pass-by[data-spot="top"], .pass-by[data-spot="bottom"] {
-  overflow: hidden; background: #131416; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 1.25rem 1.25rem;
-}
-.pass-by[data-spot="bottom"] { position: fixed; inset: auto 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-.pass-by-text {
-  position: absolute; inset: 0 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: min(1.6rem, calc(94cqw / (var(--words) * 0.47))); line-height: 1.1; white-space: nowrap;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 2px 18px rgb(0 0 0 / 0.75);
-}
-@media (min-width: 640px) {
-  .pass-by-text { flex-direction: row; gap: 1.75rem; font-size: min(2.75rem, calc((94cqw - 1.75rem) / (var(--all) * 0.47))); }
-}
-@media (min-width: 1024px) { .pass-by[data-spot="bottom"] { display: none; } }
-@keyframes pass-by-fade { 0% { opacity: 0; } 4%, 93% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .chips { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
-  .pass-by { visibility: hidden; }
 }

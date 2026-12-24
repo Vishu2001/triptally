@@ -1,4 +1,13 @@
+import type { IconName } from "@/components/Icon";
 import { CITY_PREFIX, HERE, TOWN, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
+
+/** The ways of travelling, in the order they're offered. */
+export const MODES: { value: Mode; icon: IconName; label: string }[] = [
+  { value: "train", icon: "train", label: "Train" },
+  { value: "bus", icon: "bus", label: "Bus" },
+  { value: "flight", icon: "flight", label: "Flight" },
+  { value: "cab", icon: "cab", label: "Road trip" },
+];
 
 const NAME: Record<Mode, string> = { train: "train", bus: "bus", flight: "flight", cab: "road trip" };
 const NONE: Record<Mode, string> = { train: "There's no train to", bus: "There's no bus to", flight: "There are no flights to", cab: "There's no road trip to" };
@@ -13,6 +22,19 @@ export const daysNeeded = (o: TravelOption) => Number(o.reason?.match(/needs at 
 export function whyNot(place: string, o: TravelOption) {
   const days = daysNeeded(o);
   return days ? `${place} by ${NAME[o.mode]} takes about ${Math.round(o.hoursOneWay)} hours each way. Pick ${days} days or more.` : `${o.reason}.`;
+}
+
+const BY: Record<Mode, string> = { train: "by train", bus: "by bus", flight: "by flight", cab: "by road" };
+const ONLY: Record<Mode, string> = { train: "the train", bus: "the bus", flight: "a flight", cab: "a road trip" };
+
+/** The trip in a few words, e.g. "5 days by bus". */
+export const tripLine = ({ days, selected }: Plan) => `${days} days${selected ? ` ${BY[selected]}` : ""}`;
+
+/** Which way is cheapest and which is quickest, in one sentence. */
+export function compareLine({ cheapest, fastest, options }: Plan) {
+  if (!cheapest || !fastest) return "";
+  if (options.filter((o) => o.available).length === 1) return `Only ${ONLY[cheapest]} works for this trip.`;
+  return cheapest === fastest ? `Cheapest and fastest ${BY[cheapest]}.` : `Cheapest ${BY[cheapest]}, fastest ${BY[fastest]}.`;
 }
 
 /**

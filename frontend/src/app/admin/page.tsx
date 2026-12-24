@@ -4,7 +4,7 @@ import AdminPrices from "@/components/admin/AdminPrices";
 
 // The owner's price editor. Kept out of search results; the API refuses it without the admin token.
 export const metadata: Metadata = {
-  title: "Prices · TripTally admin",
+  title: "TripTally admin",
   robots: { index: false, follow: false },
 };
 

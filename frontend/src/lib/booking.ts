@@ -51,15 +51,15 @@ export function linkFor(line: CostLine, plan: Plan, option: TravelOption): Booki
   if (leg) {
     const [, mode, from, to] = leg;
     if (mode === "Train") {
-      return { photo: "train", what: `Train tickets, ${from} → ${to}`, site: "IRCTC", url: "https://www.irctc.co.in/nget/train-search" };
+      return { photo: "train", what: `Train tickets, ${from} to ${to}`, site: "IRCTC", url: "https://www.irctc.co.in/nget/train-search" };
     }
     if (mode === "Flight") {
       // The airport's city, not always the traveller's: from Ludhiana people fly out of Chandigarh.
       const q = encodeURIComponent(`Flights from ${cityOf(from)} to ${cityOf(to)}${flightDates(plan, option)}`);
-      return { photo: "flight", what: `Flights, ${cityOf(from)} → ${cityOf(to)}`, site: "Google Flights", url: `https://www.google.com/travel/flights?q=${q}` };
+      return { photo: "flight", what: `Flights, ${cityOf(from)} to ${cityOf(to)}`, site: "Google Flights", url: `https://www.google.com/travel/flights?q=${q}` };
     }
     return {
-      photo: "bus", what: `Buses, ${startCity(plan)} → ${cityOf(to)}`, site: "redBus",
+      photo: "bus", what: `Buses, ${startCity(plan)} to ${cityOf(to)}`, site: "redBus",
       url: `https://www.redbus.in/bus-tickets/${slug(startCity(plan))}-to-${slug(cityOf(to))}`,
     };
   }

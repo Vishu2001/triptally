@@ -3,10 +3,12 @@
 import { useState } from "react";
 
 import { addDays, daysBetween, isPlannable, plannableDays } from "@/lib/dates";
+import { useHydrated } from "@/lib/useHydrated";
 import Icon from "./Icon";
 
-/** The "from" field's id, so the banner beside the result can send the traveller here. */
-export const FROM_DATE_ID = "travel-from";
+const FROM_ID = "travel-from";
+/** Asks the planner to unfold, on a phone, so the date fields can be seen. */
+export const OPEN_DATES = "triptally:open-dates";
 
 const MIN_DAYS = 2;
 const MAX_DAYS = 15;
@@ -16,6 +18,7 @@ const MAX_DAYS = 15;
 export default function TravelDates({ start, days, onChange }: {
   start: string; days: number; onChange: (start: string, days: number) => void;
 }) {
+  const hydrated = useHydrated();
   const { min, max } = plannableDays();
   const end = start && addDays(start, days - 1);
 
@@ -27,20 +30,16 @@ export default function TravelDates({ start, days, onChange }: {
   }
 
   return (
-    <details className="group mt-2 sm:mt-3" open={start !== "" || undefined}>
-      {/* A box like Days and Travellers beside it, so it reads as part of the form and not as small print. */}
-      <summary className="entry flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 group-open:hidden [&::-webkit-details-marker]:hidden">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft">
-          <Icon name="calendarPlus" className="size-6 text-hero-accent" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[1.0625rem] leading-snug font-bold">Add travel dates</span>
-          <span className="block text-xs leading-snug text-muted">Optional · prices change by date</span>
-        </span>
-        <span className="flex shrink-0 items-center text-sm font-semibold text-hero-accent">Add <Icon name="next" className="size-4" /></span>
+    <details className="group mt-2.5" open={start !== "" || undefined}>
+      {/* A box like Days and Travellers above it, so it reads as part of the form and not as small print. */}
+      <summary className="entry flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3 py-1.5 group-open:hidden [&::-webkit-details-marker]:hidden">
+        <Icon name="calendarPlus" className="size-5 text-hero-accent" />
+        <span className="font-semibold">Add travel dates</span>
+        <span className="min-w-0 flex-1 text-sm text-muted">Optional</span>
+        <Icon name="next" className="size-4 text-hero-accent" />
       </summary>
-      <div className="grid gap-x-4 gap-y-3 min-[430px]:grid-cols-2">
-        <DateField id={FROM_DATE_ID} label="Leaving" value={start} min={min} max={max}
+      {hydrated && <div className="relative grid gap-x-2.5 gap-y-3 min-[430px]:grid-cols-2">
+        <DateField id={FROM_ID} label="Leaving" value={start} min={min} max={max}
           valid={isPlannable} error="Pick a day from today up to a year ahead."
           onPick={(from) => onChange(from, days)} />
         <DateField id="travel-to" label="Back" value={end}
@@ -48,10 +47,10 @@ export default function TravelDates({ start, days, onChange }: {
           valid={(to) => (start ? to >= addDays(start, MIN_DAYS - 1) && to <= addDays(start, MAX_DAYS - 1) : isPlannable(addDays(to, 1 - days)))}
           error={start ? `Trips can be ${MIN_DAYS} to ${MAX_DAYS} days long.` : "Pick a day up to a year ahead."}
           onPick={pickEnd} />
-      </div>
-      {start && (
-        <button type="button" onClick={() => onChange("", days)} className="mt-2 text-sm font-semibold text-hero-accent underline underline-offset-2">Clear dates</button>
-      )}
+        {start && (
+          <button type="button" onClick={() => onChange("", days)} className="absolute -top-2 -right-2 p-2 text-sm font-medium text-hero-accent underline underline-offset-2">Clear dates</button>
+        )}
+      </div>}
     </details>
   );
 }
@@ -72,7 +71,7 @@ function DateField({ id, label, value, min, max, valid, error, onPick }: {
   const wrong = draft !== "" && !draft.startsWith("0") && !valid(draft);
 
   return (
-    <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-muted">
+    <label className="flex min-w-0 flex-col gap-1.5 text-sm font-medium text-muted">
       {label}
       <input id={id} type="date" value={draft} min={min} max={max} aria-invalid={wrong}
         onChange={(e) => {
@@ -84,4 +83,31 @@ function DateField({ id, label, value, min, max, valid, error, onPick }: {
       {wrong && <span role="alert" className="text-xs font-medium text-coral">{error}</span>}
     </label>
   );
+}
+
+/** From anywhere on the page: takes the traveller to the date fields in the planner and opens the calendar. */
+export function DatesButton({ picked, className = "" }: { picked: boolean; className?: string }) {
+  function goToDates() {
+    window.dispatchEvent(new Event(OPEN_DATES));
+    // The planner unfolds on the next render: wait for it before looking for the field.
+    requestAnimationFrame(() => requestAnimationFrame(focusDates));
+  }
+  return (
+    <button type="button" onClick={goToDates} className={`btn btn-quiet ${className}`}>
+      <Icon name="calendar" /> {picked ? "Change dates" : "Add travel dates"}
+    </button>
+  );
+}
+
+function focusDates() {
+  const field = document.getElementById(FROM_ID) as HTMLInputElement | null;
+  if (!field) return;
+  field.closest("details")?.setAttribute("open", "");
+  field.scrollIntoView({ block: "center" });
+  field.focus({ preventScroll: true });
+  try {
+    field.showPicker();
+  } catch {
+    // Not every browser lets a page open the calendar. The field is focused either way.
+  }
 }

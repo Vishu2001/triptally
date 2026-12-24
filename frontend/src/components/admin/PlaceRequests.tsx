@@ -26,8 +26,8 @@ export default function PlaceRequests({ token }: { token: string }) {
         <ul className="divide-y divide-line">
           {list.map((p) => (
             <li key={p.key} className="flex items-center justify-between gap-4 py-3">
-              <span className="min-w-0 break-words"><b>{p.name}</b> <span className="text-muted">· asked {p.times} time{p.times > 1 ? "s" : ""}</span></span>
-              <button type="button" onClick={() => done(p.key)} className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-hero-accent hover:bg-field">Remove</button>
+              <span className="min-w-0 break-words"><b>{p.name}</b> <span className="text-muted">asked {p.times} time{p.times > 1 ? "s" : ""}</span></span>
+              <button type="button" onClick={() => done(p.key)} className="btn btn-quiet">Remove</button>
             </li>
           ))}
         </ul>

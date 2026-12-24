@@ -30,8 +30,12 @@ export default function StartPicker({ catalog, value, town, locating, list, onLi
   const label = value === HERE ? (locating ? null : town?.name ?? "Your current location") : value === TOWN ? town?.name : starts(catalog).find((s) => s.value === value)?.label;
   const picked = value === TOWN && town ? townValue(town) : value;
 
+  /** The page comes without the cities (app/page.tsx): on a slow phone the list can be opened before they're here. */
+  const early = catalog.cities.length === 0;
+
   function rows(typed: string) {
     if (!typed) {
+      if (early) return { rows: [HERE_ROW], message: "Getting the cities…" };
       const all: PlaceRow[] = starts(catalog).filter((s) => !s.hidden || s.value === value); // one of Delhi's areas, once picked, stays visible
       const mine = value === TOWN && town ? [{ value: picked, label: town.name, note: town.state }] : [];
       return { rows: [HERE_ROW, ...mine, ...all.map(({ value, label }) => ({ value, label }))] };
@@ -40,7 +44,7 @@ export default function StartPicker({ catalog, value, town, locating, list, onLi
     if (found.length) return { rows: found.map(({ value, label, note }) => ({ value, label, note })) };
     return {
       rows: [HERE_ROW],
-      message: towns ? "No town by that name. Check the spelling, try a bigger town nearby, or:"
+      message: towns && !early ? "No town by that name. Check the spelling, try a bigger town nearby, or:"
         : failed ? "Couldn’t load the smaller towns. Try the nearest city, or:" : "Looking…",
     };
   }

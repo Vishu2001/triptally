@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 
-import { tripRange } from "@/lib/dates";
+import { tripSpan } from "@/lib/dates";
 import { inr, TIER_STAYS } from "@/lib/format";
+import { MODES } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
 import type { Town } from "@/lib/towns";
 import { HERE, type Catalog, type Mode, type ModeChoice, type Plan, type TripForm } from "@/lib/types";
+import { useHydrated } from "@/lib/useHydrated";
+import Choice, { ChoiceNote } from "./Choice";
 import MissingPlace from "./MissingPlace";
-import { OPEN_DATES } from "./DateBanner";
 import DestinationPicker from "./DestinationPicker";
 import StartPicker, { type StartList } from "./StartPicker";
-import TravelDates from "./TravelDates";
+import TravelDates, { OPEN_DATES } from "./TravelDates";
 import StepButton from "./StepButton";
 import Travellers from "./Travellers";
 import Icon, { type IconName } from "./Icon";
@@ -24,16 +26,7 @@ export type LocationStatus =
 
 const STAY_ICONS: Record<string, IconName> = { Backpacker: "homestay", Comfort: "hotel", Premium: "pool", Luxury: "palace" };
 
-const MODES: { value: ModeChoice; icon: IconName; label: string }[] = [
-  { value: "any", icon: "money", label: "Best value" },
-  { value: "train", icon: "train", label: "Train" },
-  { value: "bus", icon: "bus", label: "Bus" },
-  { value: "flight", icon: "flight", label: "Flight" },
-  { value: "cab", icon: "cab", label: "Road trip" },
-];
-
-const inputClass =
-  "entry w-full px-3 py-2.5 text-base font-semibold text-ink";
+const CHOICES: { value: ModeChoice; icon: IconName; label: string }[] = [{ value: "any", icon: "money", label: "Best value" }, ...MODES];
 
 type Props = {
   catalog: Catalog;
@@ -70,6 +63,8 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
   const [asking, setAsking] = useState<string | null>(null);
   const origin = location.state === "locating" ? HERE : form.zone;
   const suggesting = form.destination === "";
+  /** Until the page's code has loaded, the button must not send the form by itself: the browser would only reload the page. */
+  const hydrated = useHydrated();
   const waitingForLocation = form.zone === HERE && form.lat === undefined;
   /** Phones only: the travel style, travel by and dates are unfolded. A message about a way to travel unfolds them too. */
   const [more, setMore] = useState(false);
@@ -80,7 +75,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
     return () => window.removeEventListener(OPEN_DATES, unfold);
   }, []);
   const tierLabel = catalog.tiers.find((t) => t.key === form.tier)?.label ?? "Travel style";
-  const modeLabel = MODES.find((m) => m.value === form.mode)?.label ?? "Best value";
+  const modeLabel = CHOICES.find((m) => m.value === form.mode)?.label ?? "Best value";
 
   return (
     <form
@@ -89,7 +84,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
         onSubmit();
       }}
     >
-      <h2 className="mt-6 mb-3 text-center text-2xl font-bold">Plan your trip</h2>
+      <h2 className="mt-7 mb-3 text-center text-2xl">Plan your trip</h2>
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
         <Place label="From">
@@ -108,77 +103,67 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
       )}
 
       {/* How long and who: side by side, so the button stays near the top on a phone. */}
-      <div className="mt-3 grid gap-2 min-[360px]:grid-cols-2 sm:gap-3">
+      <div className="mt-2.5 grid gap-2.5 min-[340px]:grid-cols-2">
         <Duration place={dest} days={form.days} onChange={(d) => set("days", d)} />
         <Travellers value={form} onChange={(group) => onChange({ ...form, ...group })} />
       </div>
 
       {suggesting && (
-        <div className="mt-4 grid grid-cols-2 items-end gap-x-4">
-          <Field label="Kind of trip">
-            <select className={inputClass} value={form.vibe} onChange={(e) => set("vibe", e.target.value)}>
-              <option value="">Open to anything</option>
-              {catalog.vibes.map((v) => <option key={v} value={v}>{v[0].toUpperCase() + v.slice(1)}</option>)}
-            </select>
-          </Field>
-          <Field label={hasChildren(form) ? "Budget per adult" : "Budget each"}>
-            <input
-              type="number" min={0} step={500} placeholder="Any" value={form.budgetPerPerson}
-              onChange={(e) => set("budgetPerPerson", e.target.value)} className={inputClass}
-            />
-          </Field>
+        <div className="trip-wishes mt-2.5 grid grid-cols-2 gap-x-2.5">
+          <select aria-label="Kind of trip" className={`entry w-full px-3 py-2 font-medium ${form.vibe ? "" : "text-muted"}`} value={form.vibe} onChange={(e) => set("vibe", e.target.value)}>
+            <option value="">Kind of trip</option>
+            {catalog.vibes.map((v) => <option key={v} value={v}>{v[0].toUpperCase() + v.slice(1)}</option>)}
+          </select>
+          <label className="entry flex items-center gap-1 px-3 font-medium">
+            <span className={form.budgetPerPerson ? undefined : "text-muted"}>₹</span>
+            <input type="number" min={0} step={500} inputMode="numeric" value={form.budgetPerPerson} onChange={(e) => set("budgetPerPerson", e.target.value)}
+              aria-label={hasChildren(form) ? "Budget per adult" : "Budget per person"} placeholder={hasChildren(form) ? "Budget per adult" : "Budget each"}
+              className="no-spin w-full min-w-0 bg-transparent py-2 outline-none placeholder:text-muted placeholder:opacity-100" />
+          </label>
         </div>
       )}
 
       {/* On a phone the rest folds into one line that says what's picked. A laptop has room for all of it. */}
       {!open && (
         <button type="button" aria-expanded={false} aria-controls="more-options" onClick={() => setMore(true)}
-          className="entry mt-3 flex w-full items-center gap-2 px-3 py-2.5 text-left lg:hidden">
-          <span className="min-w-0 flex-1 truncate text-sm">
-            <span className="text-muted">More options: </span>
-            <b className="font-semibold">{[tierLabel, modeLabel, form.startDate ? tripRange(form.startDate, form.days) : "Dates"].join(" · ")}</b>
+          className="entry mt-2.5 flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left lg:hidden">
+          <span className="min-w-0 flex-1 text-sm leading-snug font-medium min-[390px]:text-[0.9375rem]">
+            {[tierLabel, modeLabel, form.startDate ? tripSpan(form.startDate, form.days) : "any dates"].join(", ")}
           </span>
-          <Icon name="next" className="size-5 shrink-0 text-hero-accent" />
+          <More>More</More>
         </button>
       )}
 
       <div id="more-options" className={open ? undefined : "max-lg:hidden"}>
         <TravelDates start={form.startDate} days={form.days} onChange={(startDate, days) => onChange({ ...form, startDate, days })} />
-        <fieldset className="mt-4 min-w-0 border-t border-line pt-3">
+        <fieldset className="mt-3 min-w-0">
           <Legend icon="hotel" aside={TIER_STAYS[form.tier]}>Travel style</Legend>
-          <div className="grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4 sm:gap-2">
+          <div className="grid grid-cols-2 gap-1.5 min-[22.5rem]:grid-cols-4">
             {catalog.tiers.map((t) => (
-              <Tile key={t.key} name="tier" value={t.key} icon={STAY_ICONS[t.label] ?? "hotel"} label={t.label} title={t.hint} boxed
+              <Choice key={t.key} name="tier" value={t.key} icon={STAY_ICONS[t.label] ?? "hotel"} label={t.label} title={t.hint} boxed
                 checked={form.tier === t.key} onPick={() => set("tier", t.key)} />
             ))}
           </div>
         </fieldset>
 
-        <fieldset id="ways" className="mt-3.5 min-w-0 scroll-mt-20 border-t border-line pt-3">
+        <fieldset className="mt-3 min-w-0">
           <Legend icon="sign" aside={priced && (hasChildren(priced) ? "Price per adult" : "Price per person")}>Travel by</Legend>
           <div className="modes grid grid-cols-5">
-            {MODES.map((m) => (
-              <Tile key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label} {...priceOf(m.value)}
+            {CHOICES.map((m) => (
+              <Choice key={m.value} name="mode" value={m.value} icon={m.icon} label={m.label} {...priceOf(m.value)}
                 off={m.value !== "any" && blocked[m.value] !== undefined}
                 checked={form.mode === m.value} onPick={() => set("mode", m.value)} />
             ))}
           </div>
-          {/* Points up at the one it's about. */}
-          <div role="status">
-            {notice && (
-              <p key={notice.text} className="speech mt-3" style={{ "--at": `${MODES.findIndex((m) => m.value === notice.mode) * 20 + 10}%` } as React.CSSProperties}>
-                {notice.text}
-              </p>
-            )}
-          </div>
+          <ChoiceNote text={notice?.text} at={CHOICES.findIndex((m) => m.value === notice?.mode)} of={CHOICES.length} />
         </fieldset>
       </div>
 
       <button
-        type="submit" disabled={busy || waitingForLocation}
-        className={`mt-5 w-full ticket-button bg-brand py-3 text-lg font-semibold text-white transition hover:bg-brand-dark active:translate-y-px disabled:cursor-wait disabled:opacity-60 ${planned ? "lg:hidden" : ""}`}
+        type={hydrated ? "submit" : "button"} disabled={busy || waitingForLocation}
+        className={`mt-3.5 w-full ticket-button bg-brand py-3 text-lg font-medium text-white transition hover:bg-brand-dark active:translate-y-px disabled:cursor-wait disabled:opacity-60 ${planned ? "lg:hidden" : ""}`}
       >
-        {busy ? "Planning your trip…" : planned ? "See my plan ↓" : suggesting ? "Show me places →" : "Calculate trip cost →"}
+        {busy ? "Doing the maths…" : planned ? "See my plan" : suggesting ? "Show me places" : "Calculate trip cost"}
       </button>
     </form>
   );
@@ -191,7 +176,7 @@ function LocationLine({ status, near }: { status: LocationStatus; near?: string 
     : status.state === "found" ? (near ? "Live location found" : "Live location found, no town close by")
     : status.message;
   return (
-    <span role="status" className={`flex items-center gap-1 pb-2 pl-2 text-xs font-semibold ${status.state === "failed" ? "text-coral" : status.state === "found" ? "text-leaf" : "text-hero-accent"}`}>
+    <span role="status" className={`flex items-center gap-1 pb-2 pl-2 text-xs font-medium ${status.state === "failed" ? "text-coral" : status.state === "found" ? "text-leaf" : "text-hero-accent"}`}>
       {status.state === "found" && <Icon name="check" className="size-3.5 shrink-0" />}
       {text}
     </span>
@@ -202,45 +187,25 @@ function LocationLine({ status, near }: { status: LocationStatus; near?: string 
 function Place({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="route-place">
-      <span className="self-start pt-3 text-sm leading-5 font-semibold text-muted">{label}</span>
+      <span className="self-start pt-3 pr-1.5 text-sm leading-5 font-medium text-muted">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-muted">
-      {label}
-      {children}
-    </label>
-  );
+/** What a row opens: "Edit ›". */
+export function More({ children }: { children: string }) {
+  return <span className="flex shrink-0 items-center text-sm font-medium text-hero-accent">{children} <Icon name="next" className="size-4" /></span>;
 }
 
-/** Floated: a legend can't sit under its fieldset's top line by itself. */
+/** Floated: a legend can't share a line with anything by itself. */
 function Legend({ icon, aside, children }: { icon: IconName; aside?: string | null; children: React.ReactNode }) {
   return (
     <>
-      <legend className="float-left flex items-center gap-2.5 text-[1.0625rem] leading-6 font-bold"><Icon name={icon} className="size-6" />{children}</legend>
-      {aside && <p className="float-right text-sm leading-6 font-medium text-hero-accent">{aside}</p>}
-      <div className="clear-both h-2" />
+      <legend className="float-left flex items-center gap-2 leading-5 font-semibold"><Icon name={icon} className="size-5" />{children}</legend>
+      {aside && <p className="float-right text-sm leading-5 font-medium text-hero-accent">{aside}</p>}
+      <div className="clear-both h-1.5" />
     </>
-  );
-}
-
-/** One choice in a row. */
-function Tile({ name, value, icon, label, price, time, title, checked, boxed = false, off = false, onPick }: {
-  name: string; value: string; icon: IconName; label: string; price?: string; time?: string; title?: string; checked: boolean; boxed?: boolean; off?: boolean; onPick: () => void;
-}) {
-  return (
-    <label className={off ? "cursor-not-allowed" : "cursor-pointer"} title={title}>
-      <input type="radio" name={name} value={value} checked={checked} onChange={onPick} aria-disabled={off} className="sr-only" />
-      <span className="choice" data-boxed={boxed || undefined} data-off={off || undefined}>
-        <Icon name={icon} className="size-7" />{label}
-        {price && <span className="choice-price"><b>{price}</b>{time && <small>{time}</small>}</span>}
-        {boxed && checked && <span className="choice-tick"><Icon name="check" className="size-3" strokeWidth={3.5} /></span>}
-      </span>
-    </label>
   );
 }
 
@@ -253,23 +218,24 @@ function Duration({ place, days, onChange }: { place?: Catalog["destinations"][n
   const best = place?.recommendedDays;
   const rushed = place !== undefined && days < place.minDays;
   return (
-    <div role="group" aria-label="Duration" className="entry flex min-w-0 flex-col justify-between gap-1 px-3 py-2">
+    <div role="group" aria-label="Duration" className="entry @container flex min-w-0 flex-col justify-between gap-1 px-3 py-2">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-sm font-semibold text-muted">Days</p>
+        <p className="text-sm font-medium text-muted">Days</p>
         {best && best !== days && (
-          <button type="button" onClick={() => onChange(best)} className="min-w-0 truncate text-xs text-muted hover:text-ink">
-            {rushed && <b className="font-semibold text-hero-accent">A bit rushed. </b>}
+          <button type="button" onClick={() => onChange(best)} className="relative text-xs whitespace-nowrap text-muted after:absolute after:-inset-x-3 after:-top-3 after:-bottom-1.5 hover:text-ink">
+            {rushed && <b className="font-medium text-coral @max-[8.3rem]:sr-only">Rushed. </b>}
             <span className="underline decoration-dotted underline-offset-3">Best: {best}</span>
           </button>
         )}
       </div>
-      <div className="flex items-center justify-between gap-1">
+      <div className="flex items-center justify-between">
         <StepButton label="Fewer days" disabled={days <= MIN_DAYS} onClick={() => onChange(clamp(days - 1))}>−</StepButton>
-        <label className="flex items-baseline justify-center gap-1 text-[1.0625rem] font-bold">
+        <label className="flex items-baseline justify-center gap-1 text-[1.0625rem] font-semibold">
           <input type="number" min={MIN_DAYS} max={MAX_DAYS} value={days} aria-label="Number of days"
             onChange={(e) => onChange(clamp(Number(e.target.value) || MIN_DAYS))}
             style={{ width: `${String(days).length}ch` }} className="no-spin bg-transparent text-right outline-none" />
-          <span aria-hidden>days</span>
+          {/* The box says "Days" as well: the word goes where there's no room for it. */}
+          <span aria-hidden className="@max-[8.4rem]:hidden">days</span>
         </label>
         <StepButton label="More days" disabled={days >= MAX_DAYS} onClick={() => onChange(clamp(days + 1))}>+</StepButton>
       </div>

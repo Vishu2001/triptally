@@ -41,6 +41,8 @@ const PATHS = {
   bike: "M9.5 16a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM21.5 16a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM6 16l3-7h6l3 7M9 9l3 7 4-5M8 6.5h2.5M15 9l-1-3h2.5",
   shirt: "M8 3 2.5 6.5l2 4L7 9.5V21h10V9.5l2.5 1 2-4L16 3a4 4 0 0 1-8 0Z",
   next: "M9 5l7 7-7 7",
+  out: "M8 16 17 7M9 7h8v8",
+  plus: "M12 5v14M5 12h14",
 } as const;
 
 export type IconName = keyof typeof PATHS;

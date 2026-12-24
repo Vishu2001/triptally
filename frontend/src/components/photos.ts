@@ -2,59 +2,75 @@
 // their licenses (https://unsplash.com/license, https://www.pexels.com/license/), which don't require
 // credit on the page. The source is kept here as our own record.
 // Files live in public/scenes/<key>.jpg.
-// The hero is a wide strip on a laptop and nearly square on a phone, so part of every photo is cut off.
-// focus says which part must stay: the dome, the tiger, the lake.
+// The place's name stands on the photo in plain letters, so each photo says where it has calm room for
+// them, and whether white or dark letters read best there. A laptop shows it wide and a phone tall.
+
+/** One kind of screen: the part of the photo it shows (CSS object-position), the corner the name stands in, its colour, how far to zoom in, and how much of the line is calm there. */
+export type View = [at: string, corner: "tl" | "tr" | "bl" | "br", ink: "white" | "dark", zoom?: number, room?: number];
 
 export type Photo = {
   /** The photographer, where the link doesn't already lead to them. */
   by?: string;
   /** The photo's own page. */
   url: string;
-  /** CSS object-position: the photo's main subject. */
+  /** CSS object-position for small copies: the photo's main subject. */
   focus: string;
+  /** Laptops. */
+  wide: View;
+  /** Phones. */
+  tall: View;
 };
 
 export const PHOTOS: Record<string, Photo> = {
-  agra: { by: "Jovyn Chamb", url: "https://unsplash.com/photos/iWMfiInivp4", focus: "50% 25%" },
-  mussoorie: { url: "https://www.pexels.com/photo/41294497/", focus: "62% 60%" },
-  rishikesh: { by: "Niloy Banerjee", url: "https://unsplash.com/photos/w2uhp5VrF8M", focus: "40% 50%" },
-  manali: { by: "Aditya Chache", url: "https://unsplash.com/photos/iszo8uYFMGY", focus: "60% 40%" },
-  shimla: { by: "Sonalika Mamgain", url: "https://unsplash.com/photos/HYWafH4_EcU", focus: "48% 8%" },
-  nainital: { url: "https://www.pexels.com/photo/16060830/", focus: "44% 50%" },
-  jaipur: { by: "Martijn Vonk", url: "https://unsplash.com/photos/LmCq5FSsQ_Y", focus: "50% 5%" },
-  goa: { by: "Chirayu Sharma", url: "https://unsplash.com/photos/I9qh1Q_tgfU", focus: "80% 35%" },
-  udaipur: { by: "Subhashis Das", url: "https://unsplash.com/photos/Jmfy_ec20bk", focus: "60% 45%" },
-  varanasi: { by: "Martijn Vonk", url: "https://unsplash.com/photos/wloNuC7qKf8", focus: "80% 40%" },
-  amritsar: { by: "Salil", url: "https://unsplash.com/photos/XdiskAdiZto", focus: "54% 58%" },
-  mcleodganj: { by: "Aditya Chache", url: "https://unsplash.com/photos/nGp7qL9N8bY", focus: "65% 60%" },
-  jaisalmer: { by: "Ivy Aralia Nizar", url: "https://unsplash.com/photos/bz0MRsFvAzg", focus: "78% 50%" },
-  leh: { by: "Hans-Jurgen Mager", url: "https://unsplash.com/photos/MrW_AqAFNR0", focus: "60% 38%" },
-  darjeeling: { by: "Neel Chaudhari", url: "https://unsplash.com/photos/NWw5AQOiVOw", focus: "50% 45%" },
-  kasol: { by: "Ashwini Chaudhary", url: "https://unsplash.com/photos/EEsqZyA8b0E", focus: "55% 35%" },
-  corbett: { by: "Upasana Saigal", url: "https://unsplash.com/photos/5Qc9l8tCgqY", focus: "50% 50%" },
-  munnar: { by: "Rohit Dey", url: "https://unsplash.com/photos/vbTM-A1Q5j4", focus: "70% 50%" },
-  ooty: { by: "Harshal More", url: "https://unsplash.com/photos/8dS_mTPZ38w", focus: "40% 70%" },
-  coorg: { by: "Sam Benstan", url: "https://unsplash.com/photos/VpRXOWwAXNc", focus: "32% 70%" },
-  hampi: { by: "Tejj", url: "https://unsplash.com/photos/3Cl0tYGlwVQ", focus: "50% 25%" },
-  pondicherry: { by: "Niranjan B S", url: "https://unsplash.com/photos/PxiAd9EgJjc", focus: "45% 100%" },
-  alleppey: { by: "Abhishek Prasad", url: "https://unsplash.com/photos/ayFW56Rz5Cs", focus: "38% 55%" },
-  wayanad: { by: "Muthabassim ismail", url: "https://unsplash.com/photos/ZxT2QmouAxI", focus: "60% 60%" },
-  kodaikanal: { by: "Priya Singh", url: "https://unsplash.com/photos/cNNIIduVCLs", focus: "50% 45%" },
-  mysuru: { by: "Syed Ali", url: "https://unsplash.com/photos/l2OdGlshGC0", focus: "45% 35%" },
-  rameswaram: { by: "Suriya Narayanan", url: "https://unsplash.com/photos/_Z1NECj4UNY", focus: "45% 50%" },
-  tirupati: { by: "Usha Kiran", url: "https://unsplash.com/photos/GS13wYADhhI", focus: "50% 35%" },
-  mahabaleshwar: { by: "Rahul Singh", url: "https://unsplash.com/photos/XVeHTlMJrbw", focus: "30% 50%" },
-  lonavala: { by: "Ajit Sandhu", url: "https://unsplash.com/photos/g0oaUU2GuFE", focus: "40% 45%" },
-  mountabu: { by: "Romi Kalathiya", url: "https://unsplash.com/photos/VhbG1lx9zKA", focus: "45% 45%" },
-  kutch: { by: "Krunal Lakhatariya", url: "https://unsplash.com/photos/t9FrUnGogPY", focus: "50% 100%" },
-  dwarka: { by: "Jay Pateliya", url: "https://unsplash.com/photos/57yiMVNf6kg", focus: "57% 35%" },
-  khajuraho: { by: "Swapnil Modak", url: "https://unsplash.com/photos/_atezrC_MRc", focus: "30% 40%" },
-  srinagar: { by: "Lalit Regar", url: "https://unsplash.com/photos/WRcvDTY9LRU", focus: "55% 60%" },
-  ayodhya: { by: "Shivam Tiwari", url: "https://unsplash.com/photos/nJSrCrD3QPw", focus: "52% 45%" },
-  pushkar: { by: "Anuj Bansal", url: "https://unsplash.com/photos/WlM-gMrLlTg", focus: "50% 45%" },
-  gangtok: { by: "North Bengal Tourism", url: "https://unsplash.com/photos/E6rnGEJnvYo", focus: "45% 50%" },
-  shillong: { by: "Arghya Mondal", url: "https://unsplash.com/photos/EKJfukTuGRc", focus: "48% 55%" },
-  puri: { by: "anik das", url: "https://unsplash.com/photos/MGCk4knIQFk", focus: "48% 50%" },
-  andaman: { by: "Deepak Kumar", url: "https://unsplash.com/photos/Zwa0f934c2M", focus: "60% 60%" },
-  varkala: { by: "Sreenivas", url: "https://unsplash.com/photos/06nbUMm_vdc", focus: "45% 50%" },
+  agra: { by: "Jovyn Chamb", url: "https://unsplash.com/photos/iWMfiInivp4", focus: "50% 25%", wide: ["100% 0%", "tr", "dark", 1.14], tall: ["40% 0%", "tl", "dark"] },
+  mussoorie: { url: "https://www.pexels.com/photo/41294497/", focus: "62% 60%", wide: ["62% 22%", "tl", "dark"], tall: ["42% 0%", "tl", "dark"] },
+  rishikesh: { by: "Niloy Banerjee", url: "https://unsplash.com/photos/w2uhp5VrF8M", focus: "40% 50%", wide: ["40% 0%", "bl", "white"], tall: ["60% 0%", "bl", "white"] },
+  manali: { by: "Aditya Chache", url: "https://unsplash.com/photos/iszo8uYFMGY", focus: "60% 40%", wide: ["60% 0%", "tl", "dark"], tall: ["70% 0%", "tl", "dark"] },
+  shimla: { by: "Sonalika Mamgain", url: "https://unsplash.com/photos/HYWafH4_EcU", focus: "48% 8%", wide: ["48% 0%", "tr", "white"], tall: ["18% 0%", "tl", "white", 1.08, 0.53] },
+  nainital: { url: "https://www.pexels.com/photo/16060830/", focus: "44% 50%", wide: ["60% 0%", "tl", "dark", 1.12], tall: ["60% 0%", "tl", "dark", 1.1] },
+  jaipur: { by: "Martijn Vonk", url: "https://unsplash.com/photos/LmCq5FSsQ_Y", focus: "50% 5%", wide: ["84% 0%", "tr", "white", 1.4, 0.5], tall: ["0% 0%", "tl", "white", 1.1] },
+  goa: { by: "Chirayu Sharma", url: "https://unsplash.com/photos/I9qh1Q_tgfU", focus: "80% 35%", wide: ["80% 40%", "tl", "dark"], tall: ["70% 0%", "tl", "dark"] },
+  udaipur: { by: "Subhashis Das", url: "https://unsplash.com/photos/Jmfy_ec20bk", focus: "60% 45%", wide: ["40% 48%", "tr", "dark", 1.24], tall: ["100% 60%", "tl", "dark", 1.2] },
+  varanasi: { by: "Martijn Vonk", url: "https://unsplash.com/photos/wloNuC7qKf8", focus: "80% 40%", wide: ["0% 0%", "tl", "dark", 1.15], tall: ["44% 0%", "tl", "dark", 1.08] },
+  amritsar: { by: "Salil", url: "https://unsplash.com/photos/XdiskAdiZto", focus: "54% 58%", wide: ["54% 38%", "tl", "white"], tall: ["54% 0%", "tl", "white"] },
+  mcleodganj: { by: "Aditya Chache", url: "https://unsplash.com/photos/nGp7qL9N8bY", focus: "65% 60%", wide: ["65% 8%", "tl", "dark"], tall: ["40% 0%", "tl", "dark"] },
+  jaisalmer: { by: "Ivy Aralia Nizar", url: "https://unsplash.com/photos/bz0MRsFvAzg", focus: "78% 50%", wide: ["100% 0%", "tr", "dark", 1.12], tall: ["88% 0%", "tl", "dark", 1.12] },
+  leh: { by: "Hans-Jurgen Mager", url: "https://unsplash.com/photos/MrW_AqAFNR0", focus: "60% 38%", wide: ["100% 0%", "tl", "white", 1.12], tall: ["70% 0%", "tl", "white", 1.2] },
+  darjeeling: { by: "Neel Chaudhari", url: "https://unsplash.com/photos/NWw5AQOiVOw", focus: "50% 45%", wide: ["50% 20%", "tl", "dark"], tall: ["60% 0%", "tl", "dark"] },
+  kasol: { by: "Ashwini Chaudhary", url: "https://unsplash.com/photos/EEsqZyA8b0E", focus: "55% 35%", wide: ["55% 0%", "tr", "white"], tall: ["80% 40%", "tl", "white", 1.2] },
+  corbett: { by: "Upasana Saigal", url: "https://unsplash.com/photos/5Qc9l8tCgqY", focus: "50% 50%", wide: ["70% 0%", "tr", "dark", 1.12, 0.9], tall: ["42% 0%", "tl", "white", 1.55] },
+  munnar: { by: "Rohit Dey", url: "https://unsplash.com/photos/vbTM-A1Q5j4", focus: "70% 50%", wide: ["100% 0%", "tl", "dark", 1.12], tall: ["90% 0%", "tl", "dark", 1.1] },
+  ooty: { by: "Harshal More", url: "https://unsplash.com/photos/8dS_mTPZ38w", focus: "40% 70%", wide: ["40% 75%", "tl", "dark", 1.1], tall: ["55% 72%", "tl", "dark", 1.4] },
+  coorg: { by: "Sam Benstan", url: "https://unsplash.com/photos/VpRXOWwAXNc", focus: "32% 70%", wide: ["32% 0%", "tl", "dark"], tall: ["70% 0%", "tl", "dark", 1.2] },
+  hampi: { by: "Tejj", url: "https://unsplash.com/photos/3Cl0tYGlwVQ", focus: "50% 25%", wide: ["50% 20%", "tr", "dark"], tall: ["20% 0%", "tl", "dark", 1, 0.62] },
+  pondicherry: { by: "Niranjan B S", url: "https://unsplash.com/photos/PxiAd9EgJjc", focus: "45% 100%", wide: ["10% 97%", "tl", "dark", 1.45], tall: ["44% 94%", "tl", "dark", 1.6] },
+  alleppey: { by: "Abhishek Prasad", url: "https://unsplash.com/photos/ayFW56Rz5Cs", focus: "38% 55%", wide: ["38% 0%", "tr", "dark"], tall: ["100% 0%", "tl", "dark", 1.45] },
+  wayanad: { by: "Muthabassim ismail", url: "https://unsplash.com/photos/ZxT2QmouAxI", focus: "60% 60%", wide: ["60% 60%", "tl", "dark"], tall: ["60% 0%", "tl", "dark"] },
+  kodaikanal: { by: "Priya Singh", url: "https://unsplash.com/photos/cNNIIduVCLs", focus: "50% 45%", wide: ["50% 20%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"] },
+  mysuru: { by: "Syed Ali", url: "https://unsplash.com/photos/l2OdGlshGC0", focus: "45% 35%", wide: ["67% 10%", "tl", "dark", 1.2, 0.46], tall: ["0% 0%", "tl", "dark", 1.15, 0.72] },
+  rameswaram: { by: "Suriya Narayanan", url: "https://unsplash.com/photos/_Z1NECj4UNY", focus: "45% 50%", wide: ["45% 80%", "tl", "dark"], tall: ["25% 0%", "tl", "dark"] },
+  tirupati: { by: "Usha Kiran", url: "https://unsplash.com/photos/GS13wYADhhI", focus: "50% 35%", wide: ["50% 0%", "tl", "white", 1.22], tall: ["10% 0%", "tl", "white", 1.3] },
+  mahabaleshwar: { by: "Rahul Singh", url: "https://unsplash.com/photos/XVeHTlMJrbw", focus: "30% 50%", wide: ["30% 60%", "tl", "dark"], tall: ["60% 0%", "tl", "dark"] },
+  lonavala: { by: "Ajit Sandhu", url: "https://unsplash.com/photos/g0oaUU2GuFE", focus: "40% 45%", wide: ["40% 80%", "tl", "dark"], tall: ["20% 0%", "tl", "dark"] },
+  mountabu: { by: "Romi Kalathiya", url: "https://unsplash.com/photos/VhbG1lx9zKA", focus: "45% 45%", wide: ["45% 0%", "tl", "dark"], tall: ["80% 0%", "tl", "dark", 1.1] },
+  kutch: { by: "Krunal Lakhatariya", url: "https://unsplash.com/photos/t9FrUnGogPY", focus: "50% 100%", wide: ["50% 100%", "tl", "dark", 1.3], tall: ["50% 100%", "tl", "dark", 1.65] },
+  dwarka: { by: "Jay Pateliya", url: "https://unsplash.com/photos/57yiMVNf6kg", focus: "57% 35%", wide: ["58% 0%", "tr", "white", 1.62], tall: ["46% 0%", "tl", "white", 1.46] },
+  khajuraho: { by: "Swapnil Modak", url: "https://unsplash.com/photos/_atezrC_MRc", focus: "30% 40%", wide: ["30% 20%", "tr", "dark"], tall: ["40% 100%", "bl", "white", 1.25] },
+  srinagar: { by: "Lalit Regar", url: "https://unsplash.com/photos/WRcvDTY9LRU", focus: "55% 60%", wide: ["0% 0%", "tl", "dark", 1.4], tall: ["30% 0%", "tl", "dark", 1.3] },
+  ayodhya: { by: "Shivam Tiwari", url: "https://unsplash.com/photos/nJSrCrD3QPw", focus: "52% 45%", wide: ["52% 0%", "tl", "dark"], tall: ["52% 0%", "tl", "dark", 1.12] },
+  pushkar: { by: "Anuj Bansal", url: "https://unsplash.com/photos/WlM-gMrLlTg", focus: "50% 45%", wide: ["50% 0%", "tl", "dark"], tall: ["70% 0%", "tl", "dark"] },
+  gangtok: { by: "North Bengal Tourism", url: "https://unsplash.com/photos/E6rnGEJnvYo", focus: "45% 50%", wide: ["45% 38%", "tl", "dark"], tall: ["25% 0%", "tl", "dark"] },
+  shillong: { by: "Arghya Mondal", url: "https://unsplash.com/photos/EKJfukTuGRc", focus: "48% 55%", wide: ["80% 80%", "tr", "white", 1.08], tall: ["46% 0%", "tl", "dark", 1.4] },
+  puri: { by: "anik das", url: "https://unsplash.com/photos/MGCk4knIQFk", focus: "48% 50%", wide: ["40% 40%", "tr", "dark", 1.05], tall: ["0% 60%", "bl", "dark", 1.15] },
+  andaman: { by: "Deepak Kumar", url: "https://unsplash.com/photos/Zwa0f934c2M", focus: "60% 60%", wide: ["60% 20%", "tl", "dark"], tall: ["40% 0%", "tl", "dark"] },
+  varkala: { by: "Sreenivas", url: "https://unsplash.com/photos/06nbUMm_vdc", focus: "45% 50%", wide: ["45% 60%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"] },
 };
+
+/** Shown while the traveller hasn't settled on a place: open sea and sky, with calm room for the whole headline. */
+export const ANYWHERE = "rameswaram";
+
+/** A place's photo, or that one. */
+export const photoOf = (key: string) => PHOTOS[key] ?? PHOTOS[ANYWHERE];
+
+/** How wide the photo at the top of the page is drawn. A phone shows a tall slice of it, so its full width is well over the screen's. */
+export const SCENE_SIZES = "(min-width: 1024px) 100vw, 240vw";

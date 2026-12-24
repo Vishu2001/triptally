@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 
 import { inr } from "@/lib/format";
 
-// Kept between mounts: the result is rebuilt for every new plan, and the meter should roll on
-// from the last price instead of starting at zero each time.
+// Kept between mounts: another trip gets a new ticket, and the meter should roll on from the last price instead of
+// starting at zero each time.
 let lastShown = 0;
+
+/** The room each digit takes, from 0 to 9, in letter sizes: a 1 needs less than an 8. */
+const WIDTHS = [0.635, 0.33, 0.57, 0.585, 0.56, 0.58, 0.61, 0.505, 0.56, 0.61];
 
 /** A price whose digits roll to the new amount, like a taxi meter. Screen readers get the plain price. */
 export default function RollingPrice({ amount }: { amount: number }) {
@@ -26,15 +29,15 @@ export default function RollingPrice({ amount }: { amount: number }) {
   const digits = String(shown).padStart(count, "0").slice(-count);
 
   return (
-    <span className="whitespace-nowrap tabular-nums">
+    <span className="whitespace-nowrap">
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {[...text].map((c, i) => {
-          if (!/\d/.test(c)) return <span key={`s${text.length - i}`}>{c}</span>;
+          if (!/\d/.test(c)) return <span key={`s${text.length - i}`} className={c === "₹" ? "mr-[0.03em]" : undefined}>{c}</span>;
           const fromRight = text.slice(i + 1).replace(/\D/g, "").length;
           const digit = Number(digits[count - 1 - fromRight]);
           return (
-            <span key={`d${fromRight}`} className="meter-digit">
+            <span key={`d${fromRight}`} className="meter-digit" style={{ width: `calc(${WIDTHS[digit]}em + var(--tight))` }}>
               <span style={{ transform: `translateY(-${digit}em)` }}>
                 {Array.from({ length: 10 }, (_, n) => <span key={n}>{n}</span>)}
               </span>

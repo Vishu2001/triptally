@@ -37,25 +37,25 @@ export default function MissingPlace({ places, typed, onFound, onClose }: {
     <div className="mt-3 rounded-xl bg-brand-soft p-4">
       {state === "sent" ? (
         <div role="status" className="flex items-center justify-between gap-3">
-          <p data-clarity-mask="true"><b className="font-semibold">Thanks! {name.trim()} is on our list.</b> <span className="text-muted">We add the most wanted places first.</span></p>
-          <button type="button" onClick={onClose} className="shrink-0 font-semibold text-hero-accent underline underline-offset-2">Done</button>
+          <p data-clarity-mask="true"><b className="font-medium">Thanks! {name.trim()} is on our list.</b> <span className="text-muted">We add the most wanted places first.</span></p>
+          <button type="button" onClick={onClose} className="shrink-0 font-medium text-hero-accent underline underline-offset-2">Done</button>
         </div>
       ) : (
         <>
-          <label htmlFor="missing-place" className="block font-semibold">Which place should we add?</label>
+          <label htmlFor="missing-place" className="block font-medium">Which place should we add?</label>
           <div className="mt-2 flex gap-2">
             <input id="missing-place" autoFocus value={name} maxLength={60} placeholder="e.g. Orchha" autoComplete="off"
               onChange={(e) => setName(e.target.value)}
               // It sits inside the planner's form: Enter sends the place, not the plan.
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); send(); } if (e.key === "Escape") onClose(); }}
-              className="entry min-w-0 flex-1 px-3 py-2 font-semibold text-ink" />
+              className="entry min-w-0 flex-1 px-3 py-2 font-medium text-ink" />
             <button type="button" onClick={send} disabled={!name.trim() || state === "sending"}
-              className="rounded-xl bg-brand px-4 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50">
+              className="rounded-xl bg-brand px-4 font-medium text-white transition hover:bg-brand-dark disabled:opacity-50">
               {state === "sending" ? "Sending…" : "Send"}
             </button>
           </div>
           {error && <p role="alert" className="mt-2 text-sm font-medium text-coral">{error}</p>}
-          <button type="button" onClick={onClose} className="mt-2 text-sm font-semibold text-muted underline underline-offset-2">Cancel</button>
+          <button type="button" onClick={onClose} className="-mb-3 min-h-11 pr-4 text-sm font-medium text-muted underline underline-offset-2">Cancel</button>
         </>
       )}
     </div>

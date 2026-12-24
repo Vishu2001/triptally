@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { inr } from "@/lib/format";
+import { tripDay } from "@/lib/dates";
+import { inr, joined } from "@/lib/format";
 import { holdInPlace } from "@/lib/holdInPlace";
 import { photosOf, photoUrl, type DayPhoto } from "@/lib/placePhotos";
 import type { ExtraPlace, ItineraryDay, PlaceIdea, PlanEdits } from "@/lib/types";
@@ -13,6 +14,8 @@ type Props = {
   destination: { key: string; name: string };
   /** Who a price is for: "per person", or "per adult" with children along. */
   who: string;
+  /** The first day's date, once there is one. */
+  start: string | null;
   days: ItineraryDay[];
   ideas: PlaceIdea[];
   edits: PlanEdits;
@@ -21,11 +24,13 @@ type Props = {
   onChange: (edits: PlanEdits) => void;
 };
 
-export default function Itinerary({ destination, who, days, ideas, edits, selectedDay, onSelectDay, onChange }: Props) {
+// The trip day by day: its days stand along a road like milestones, and the chosen one shows its stops.
+export default function Itinerary({ destination, who, start, days, ideas, edits, selectedDay, onSelectDay, onChange }: Props) {
   const [adding, setAdding] = useState(false);
   const [viewing, setViewing] = useState<DayPhoto[] | null>(null);
   const picker = useRef<HTMLDialogElement>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
   const day = days.find((d) => d.day === selectedDay) ?? days.find((d) => d.type === "sight") ?? days[0];
 
   // Scroll only the day selector, never the whole page, when a long trip opens.
@@ -55,43 +60,47 @@ export default function Itinerary({ destination, who, days, ideas, edits, select
     if (index < 0) change({ ...edits, skip: [...edits.skip, name] });
     else change({ ...edits, extras: edits.extras.filter((_, i) => i !== index) });
   };
-  const add = (place: ExtraPlace) => {
+  // The form held the keyboard's place on the page: hand it back to the button that opened it.
+  const close = () => {
     setAdding(false);
+    requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
+  };
+  const add = (place: ExtraPlace) => {
+    close();
     change({ ...edits, extras: [...edits.extras, place] });
   };
   const unit = day.type === "travel" ? "step" : "stop";
 
   return (
-    <section id="itinerary" aria-labelledby="itinerary-title" className="panel min-w-0 rounded-3xl border border-line p-4 sm:p-6">
-      <p className="flex items-center gap-2 text-sm font-semibold text-hero-accent">
-        <Icon name="pin" className="size-4" /> {destination.name} &middot; {days.length} days
-      </p>
-      <h2 id="itinerary-title" className="mt-1 mb-4 text-3xl">Your itinerary</h2>
+    <section id="itinerary" aria-labelledby="itinerary-title" className="panel min-w-0 p-4 sm:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="itinerary-title" className="section-title">Your itinerary</h2>
+        {days.length > 7 && (
+          <button type="button" aria-haspopup="dialog" className="btn btn-quiet shrink-0 px-4! whitespace-nowrap" onClick={() => picker.current?.showModal()}>
+            Day {day.day} of {days.length} <Icon name="next" className="size-4 rotate-90" />
+          </button>
+        )}
+      </div>
       <div className="itinerary-layout">
-        <div ref={rail} role="group" aria-label="Choose a day" className="day-rail">
-          {days.map((d) => (
-            <button key={d.day} type="button" aria-current={d.day === day.day} onClick={() => select(d.day)}>
-              Day {d.day}
-              <span className="mt-1 block text-sm leading-snug">{d.title}</span>
-            </button>
-          ))}
-        </div>
-        <div className="min-w-0 pt-4">
-          <div className="flex items-start justify-between gap-2">
-            <div aria-live="polite" className="min-w-0">
-              <h3 className="text-xl leading-tight sm:text-2xl">{day.title}</h3>
-              <p className="mt-1 text-sm text-muted">{day.type === "free" ? "Nothing planned yet" : day.items.length + " " + unit + (day.items.length === 1 ? "" : "s")}
-                {day.ticketsPerPerson > 0 && <> &middot; tickets about <b className="font-semibold text-ink">{inr(day.ticketsPerPerson)}</b> {who}</>}
-              </p>
-            </div>
-            {days.length > 4 && (
-              <button type="button" aria-haspopup="dialog" className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-line px-3 text-sm font-semibold"
-                onClick={() => picker.current?.showModal()}>
-                Day {day.day} of {days.length} <Icon name="next" className="size-4 rotate-90" />
+        <div ref={rail} className="day-rail">
+          <div role="group" aria-label="Choose a day" className="road">
+            {days.map((d) => (
+              <button key={d.day} type="button" aria-current={d.day === day.day} onClick={() => select(d.day)}>
+                <span className="milestone"><small>Day</small> <b>{d.day}</b></span>
+                <span className="day-name">{joined(d.title)}</span>
+                {start && <span className="day-date">{tripDay(start, d.day)}</span>}
               </button>
-            )}
+            ))}
           </div>
-          <ul className="mt-1 divide-y divide-white/15">
+        </div>
+        <div className="min-w-0">
+          <div aria-live="polite">
+            <h3 className="text-xl sm:text-2xl">{joined(day.title)}</h3>
+            <p className="mt-1 text-sm text-muted">{day.type === "free" ? "Nothing planned yet" : day.items.length + " " + unit + (day.items.length === 1 ? "" : "s")}
+              {day.ticketsPerPerson > 0 && <>, tickets about <b className="font-medium text-ink">{inr(day.ticketsPerPerson)}</b> {who}</>}
+            </p>
+          </div>
+          <ul className="mt-2 divide-y divide-line">
             {day.items.map((item, i) => {
               // Quick stops are embedded in the route instructions on travel days.
               const prefix = day.type === "travel" ? item.match(/^Quick (?:morning )?stop: /)?.[0] : undefined;
@@ -105,13 +114,13 @@ export default function Itinerary({ destination, who, days, ideas, edits, select
             })}
           </ul>
           {slot >= 0 && (adding ? (
-            <AddPlace ideas={freshIdeas} onAdd={(name, feePerPerson) => add({ name, feePerPerson, slot })} onCancel={() => setAdding(false)} />
+            <AddPlace ideas={freshIdeas} onAdd={(place) => add({ ...place, slot })} onCancel={close} />
           ) : (
-            <div className="flex flex-wrap items-center gap-2 border-t border-white/15 pt-2">
+            <div className="flex flex-wrap items-center gap-2 border-t border-line pt-2">
               {day.type === "free" && freshIdeas.slice(0, 3).map((idea) => (
                 <IdeaChip key={idea.name} idea={idea} onPick={() => add({ ...idea, slot })} />
               ))}
-              <button type="button" onClick={() => setAdding(true)} className="min-h-11 font-semibold text-hero-accent hover:underline">+ Add a stop</button>
+              <button ref={opener} type="button" onClick={() => setAdding(true)} className="flex min-h-11 items-center gap-1.5 font-medium text-hero-accent hover:underline"><Icon name="plus" className="size-4.5" />Add a stop</button>
             </div>
           ))}
           {edits.skip.length > 0 && (
@@ -125,12 +134,12 @@ export default function Itinerary({ destination, who, days, ideas, edits, select
       <dialog ref={picker} aria-labelledby="jump-title" className="day-picker" onClick={(e) => { if (e.target === e.currentTarget) picker.current?.close(); }}>
         <div className="p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h3 id="jump-title" className="text-xl">Jump to day</h3>
+            <h3 id="jump-title" className="text-xl">Jump to a day</h3>
             <button type="button" aria-label="Close day picker" className="grid size-11 place-items-center" onClick={() => picker.current?.close()}><Icon name="close" /></button>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {days.map((d) => <button key={d.day} type="button" aria-current={day.day === d.day} onClick={() => select(d.day)}
-              className="min-h-12 rounded-xl border border-line bg-field font-semibold aria-[current=true]:bg-brand aria-[current=true]:text-white">Day {d.day}</button>)}
+              className="min-h-12 rounded-xl border border-line bg-field font-medium aria-[current=true]:border-transparent aria-[current=true]:bg-button aria-[current=true]:text-button-ink">Day {d.day}</button>)}
           </div>
         </div>
       </dialog>
@@ -147,9 +156,9 @@ function Stop({ name, prefix, own, fee, photos, onView, onRemove }: {
   const label = (
     <span className="min-w-0 flex-1 text-left leading-snug [overflow-wrap:anywhere]">
       {prefix && <span className="block text-xs text-muted">{prefix.slice(0, -2)}</span>}
-      <span className="font-semibold">{parts?.[1] ?? name}</span>
+      <span className="font-medium">{parts?.[1] ?? name}</span>
       {parts && <span className="mt-1 block text-sm text-muted">{parts[2]}</span>}
-      {own && <span className="block text-sm text-hero-accent">Your stop{!!fee && <> &middot; {inr(fee)}</>}</span>}
+      {own && <span className="block text-sm text-hero-accent">Your stop{!!fee && <>, {inr(fee)}</>}</span>}
     </span>
   );
   return (
@@ -158,18 +167,16 @@ function Stop({ name, prefix, own, fee, photos, onView, onRemove }: {
         <button type="button" onClick={() => onView(photos)} aria-haspopup="dialog"
           aria-label={`View ${photos.length} ${photos.length === 1 ? "photo" : "photos"} of ${name}`}
           className="group flex min-w-0 flex-1 items-center gap-3 py-1">
-          <span className="stop-thumb relative overflow-hidden rounded-lg bg-field">
+          <span className="thumb stop-thumb">
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local WebP */}
-            <img src={photoUrl(photos[0], "thumb")} alt="" loading="lazy" width={200} height={150} className="size-full object-cover" />
-            <span className="absolute right-1 bottom-1 flex items-center gap-1 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold text-white">
-              <Icon name="camera" className="size-3.5" />{photos.length}
-            </span>
+            <img src={photoUrl(photos[0], "thumb")} alt="" loading="lazy" width={200} height={150} />
+            <span className="thumb-count"><Icon name="camera" className="size-3.5" />{photos.length}</span>
           </span>
           {label}
         </button>
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-3 py-2">
-          <Icon name={onRemove ? "pin" : "check"} className="size-5 text-hero-accent" />{label}
+          {onRemove ? <Icon name="pin" className="size-5 text-hero-accent" /> : <span aria-hidden="true" className="step-dot" />}{label}
         </div>
       )}
       {onRemove && <button type="button" onClick={onRemove} aria-label={`Remove ${name}`} className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-field hover:text-ink">
@@ -179,64 +186,67 @@ function Stop({ name, prefix, own, fee, photos, onView, onRemove }: {
   );
 }
 
-/** A suggested place: tap to use it. Shows the typical ticket, or "free". */
+/** A suggested place: tap to add it to the day. Shows what a ticket usually costs, unless it's free. */
 function IdeaChip({ idea, onPick }: { idea: PlaceIdea; onPick: () => void }) {
   return (
     <button type="button" onClick={onPick}
-      className="inline-flex items-center gap-1.5 rounded-full border border-hero-accent/30 bg-sand px-3 py-1 text-left text-sm transition hover:border-hero-accent hover:bg-brand-soft">
-      <span className="font-semibold text-hero-accent" aria-hidden>+</span>
+      className="chip inline-flex shrink! items-center gap-1.5 py-1.5! text-left leading-snug">
+      <Icon name="plus" className="size-4 text-hero-accent" />
       {idea.name}
-      {idea.feePerPerson > 0 && <span className="text-xs text-muted">~{inr(idea.feePerPerson)}</span>}
+      {idea.feePerPerson > 0 && <span className="font-medium text-muted">{inr(idea.feePerPerson)}</span>}
     </button>
   );
 }
 
-/** The small form for a place of your own: its name, and what a ticket costs (optional). Ideas fill both in. */
-function AddPlace({ ideas, onAdd, onCancel }: { ideas: PlaceIdea[]; onAdd: (name: string, fee: number) => void; onCancel: () => void }) {
+/** Adds a stop to the day: an idea nearby with one tap, or a place of your own with its name and what a ticket costs (optional). */
+function AddPlace({ ideas, onAdd, onCancel }: { ideas: PlaceIdea[]; onAdd: (place: PlaceIdea) => void; onCancel: () => void }) {
   const [name, setName] = useState("");
   const [fee, setFee] = useState("");
+  const form = useRef<HTMLFormElement>(null);
   const clean = name.trim();
   const ticket = Math.min(20000, Math.max(0, Math.round(Number(fee) || 0)));
 
+  // With a mouse, start typing straight away. On a phone that would open the keyboard over the ideas.
+  useEffect(() => {
+    const mouse = window.matchMedia("(pointer: fine)").matches;
+    form.current?.querySelector<HTMLElement>(mouse ? "input" : "button, input")?.focus();
+  }, []);
+
   return (
     <form
+      ref={form}
       onSubmit={(e) => {
         e.preventDefault();
-        if (clean) onAdd(clean.slice(0, 60), ticket);
+        if (clean) onAdd({ name: clean.slice(0, 60), feePerPerson: ticket });
       }}
-      className="mt-2 grid gap-2 rounded-2xl border border-line bg-field p-3 sm:grid-cols-[minmax(0,1fr)_8.5rem]"
+      className="mt-2 grid gap-3 border-t border-line pt-4 sm:grid-cols-[minmax(0,1fr)_9.5rem]"
     >
       {ideas.length > 0 && (
         <div className="sm:col-span-2">
-          <p className="text-xs font-semibold text-muted">Ideas nearby</p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
+          <p className="text-sm font-medium text-muted">Ideas nearby</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {ideas.map((idea) => (
-              <IdeaChip key={idea.name} idea={idea} onPick={() => { setName(idea.name); setFee(String(idea.feePerPerson)); }} />
+              <IdeaChip key={idea.name} idea={idea} onPick={() => onAdd(idea)} />
             ))}
           </div>
         </div>
       )}
-      <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted">
-        Place
-        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="e.g. Dhanaulti day trip"
-          className="w-full min-w-0 rounded-xl border border-line bg-sand px-3 py-2 text-sm font-normal text-ink outline-none focus:border-hero-accent" />
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium text-muted">
+        {ideas.length > 0 ? "Or a place of your own" : "Place"}
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="e.g. Sunset point"
+          className="entry w-full min-w-0 px-3 py-2.5 text-base font-normal text-ink" />
       </label>
-      <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted">
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium text-muted">
         Ticket per person
-        <span className="flex items-center rounded-xl border border-line bg-sand px-3 focus-within:border-hero-accent">
-          <span className="text-sm text-muted">₹</span>
+        <span className="entry flex items-center px-3 text-base">
+          ₹
           <input value={fee} onChange={(e) => setFee(e.target.value.replace(/\D/g, "").slice(0, 5))} inputMode="numeric" placeholder="0"
-            className="w-full bg-transparent py-2 pl-1 text-sm font-normal text-ink outline-none" />
+            className="w-full bg-transparent py-2.5 pl-1 font-normal text-ink outline-none" />
         </span>
       </label>
       <div className="flex gap-2 sm:col-span-2">
-        <button type="submit" disabled={!clean}
-          className="rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-40">
-          Add to this day
-        </button>
-        <button type="button" onClick={onCancel} className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted hover:text-ink">
-          Cancel
-        </button>
+        <button type="submit" disabled={!clean} className="btn">Add to this day</button>
+        <button type="button" onClick={onCancel} className="btn btn-quiet">Cancel</button>
       </div>
     </form>
   );

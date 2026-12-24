@@ -49,22 +49,20 @@ export default function FlightFares({ token, unsaved, onApplied }: { token: stri
                   <li key={r.destination} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
                     <span className="min-w-0">
                       <b>{r.name}</b>
-                      <span className="block text-sm text-muted">{verdict(r)} · {shortDate(r.checkedOn)}</span>
+                      <span className="block text-sm text-muted">{verdict(r)}. Checked on {shortDate(r.checkedOn)}.</span>
                     </span>
-                    <span className="whitespace-nowrap tabular-nums">
-                      {inr(r.current)}{r.found != null && <> → <b className={r.ready ? "text-hero-accent" : ""}>{inr(r.found)}</b></>}
+                    <span className="whitespace-nowrap">
+                      {inr(r.current)}{r.found != null && <> now, <b className={r.ready ? "text-hero-accent" : ""}>{inr(r.found)}</b> found</>}
                     </span>
                   </li>
                 ))}
               </ul>
             )}
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button type="button" disabled={busy !== null || ready === 0 || unsaved} onClick={() => run("apply")}
-              className="rounded-xl bg-ink px-5 py-2.5 font-semibold text-sand disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" disabled={busy !== null || ready === 0 || unsaved} onClick={() => run("apply")} className="btn">
               {busy === "apply" ? "Saving…" : ready === 0 ? "No new fares to use" : `Use ${ready} new fare${ready > 1 ? "s" : ""}`}
             </button>
-            <button type="button" disabled={busy !== null} onClick={() => run("check")}
-              className="rounded-xl border border-line px-4 py-2.5 font-semibold disabled:opacity-50">
+            <button type="button" disabled={busy !== null} onClick={() => run("check")} className="btn btn-quiet">
               {busy === "check" ? "Checking, up to a few minutes…" : "Check now"}
             </button>
             {unsaved && ready > 0 && <span className="text-sm text-muted">Save or discard your own changes first.</span>}

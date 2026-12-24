@@ -8,6 +8,33 @@ export type Place = { name: string; tips: Tip[] };
 /** The destination the planner opens with. */
 export const FIRST_DESTINATION = "mussoorie";
 
+/** The kinds of trips to browse by, and the places for each. */
+export const KINDS: { name: string; places: string[] }[] = [
+  { name: "Mountains", places: "manali leh mussoorie shimla nainital kasol mcleodganj srinagar gangtok darjeeling munnar ooty coorg wayanad kodaikanal shillong mahabaleshwar lonavala mountabu".split(" ") },
+  { name: "Beaches", places: "goa varkala andaman pondicherry puri rameswaram dwarka".split(" ") },
+  { name: "Adventure", places: "rishikesh leh manali kasol andaman corbett jaisalmer kutch mcleodganj wayanad shillong hampi".split(" ") },
+  { name: "Heritage", places: "jaipur agra udaipur hampi jaisalmer varanasi amritsar khajuraho mysuru kutch shimla ayodhya pushkar".split(" ") },
+  { name: "Spiritual", places: "varanasi rishikesh amritsar ayodhya tirupati puri rameswaram dwarka pushkar mcleodganj".split(" ") },
+  { name: "Friends", places: "goa kasol manali rishikesh varkala pondicherry pushkar leh jaisalmer hampi mcleodganj lonavala shillong varanasi corbett".split(" ") },
+  { name: "Couples", places: "udaipur srinagar munnar alleppey andaman goa jaisalmer coorg darjeeling pondicherry ooty nainital mussoorie varkala gangtok kodaikanal mountabu mahabaleshwar agra khajuraho".split(" ") },
+  { name: "Family", places: "jaipur shimla nainital munnar mysuru agra ooty corbett darjeeling alleppey gangtok srinagar puri mussoorie coorg udaipur amritsar kodaikanal mountabu mahabaleshwar lonavala wayanad kutch rameswaram tirupati ayodhya dwarka".split(" ") },
+];
+
+/** What people go there for, in a few words: something the plan itself takes them to. */
+export const HOOKS: Record<string, string> = {
+  agra: "The Taj at sunrise", mussoorie: "Café lanes of Landour", rishikesh: "Rafting on the Ganga", manali: "Snow at Solang Valley",
+  shimla: "Mall Road and Jakhoo", nainital: "Boats on Naini Lake", jaipur: "Forts and bazaars", goa: "Beach shacks, sunsets",
+  udaipur: "Boats on Lake Pichola", varanasi: "Evening Ganga aarti", amritsar: "Golden Temple langar", mcleodganj: "Triund trek, cafés",
+  jaisalmer: "A night in the dunes", leh: "Khardung La, Nubra", darjeeling: "Toy train, tea hills", kasol: "Kheerganga trek",
+  corbett: "Tiger safaris", munnar: "Walks in tea estates", ooty: "Nilgiri toy train", coorg: "Coffee estate walks",
+  hampi: "Coracles and ruins", pondicherry: "French Quarter cafés", alleppey: "Backwater canal rides", wayanad: "Caves and waterfalls",
+  kodaikanal: "Pine forest and lake", mysuru: "Palace and gardens", rameswaram: "Where the road ends", tirupati: "Tirumala darshan",
+  mahabaleshwar: "Views, strawberries", lonavala: "Forts, caves, chikki", mountabu: "Dilwara, Nakki Lake", kutch: "White desert sunsets",
+  dwarka: "Temples by the sea", khajuraho: "Carved stone temples", srinagar: "Shikaras on Dal Lake", ayodhya: "Ram Mandir and Saryu",
+  pushkar: "Lake cafés and camels", gangtok: "Tsomgo Lake and yaks", shillong: "Living root bridges", puri: "Beach and Jagannath",
+  andaman: "Coral and blue water", varkala: "Sunset cliff cafés",
+};
+
 export const PLACES: Record<string, Place> = {
   agra: {
     name: "Agra",

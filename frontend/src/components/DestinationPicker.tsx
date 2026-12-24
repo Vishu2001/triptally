@@ -9,25 +9,25 @@ import PlacePicker, { type PlaceRow } from "./PlacePicker";
 
 /** Not places: the first lets the planner choose, the second opens the box to ask for one. */
 const ANY = "any", MISSING = "missing";
-const ANY_ROW: PlaceRow = { value: ANY, label: "Not sure, help me choose", top: true };
+const ANY_ROW: PlaceRow = { value: ANY, label: "Not sure, help me choose", icon: "sign", top: true };
 
 // Where the trip goes: "" means "not sure, suggest for me".
 export default function DestinationPicker({ catalog, value, onPick, onMissing }: {
   catalog: Catalog; value: string; onPick: (destination: string) => void; onMissing: (name: string) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const label = value === "" ? ANY_ROW.label : catalog.destinations.find((d) => d.key === value)?.name;
+  const label = value === "" ? "Help me choose" : catalog.destinations.find((d) => d.key === value)?.name;
 
-  function rows(typed: string) {
+  function rows(typed: string): { rows: PlaceRow[]; message?: string } {
     const all = [...catalog.destinations].sort((a, b) => a.name.localeCompare(b.name));
-    if (!typed) return { rows: [ANY_ROW, ...all.map((d) => ({ value: d.key, label: d.name })), { value: MISSING, label: "My place isn’t listed…" }] };
+    if (!typed) return { rows: [ANY_ROW, ...all.map((d) => ({ value: d.key, label: d.name, photo: d.key })), { value: MISSING, label: "My place isn’t listed…", icon: "search" }] };
     const found = all.flatMap((d) => {
       const m = match({ name: d.name, also: DESTINATION_ALSO[d.key] ?? [] }, typed);
-      return m ? [{ rank: m.rank, value: d.key, label: d.name, note: m.also }] : [];
+      return m ? [{ rank: m.rank, value: d.key, label: d.name, photo: d.key, note: m.also }] : [];
     });
     const spelled = found.filter((f) => f.rank < 3);
-    if (found.length) return { rows: (spelled.length ? spelled : found).sort((a, b) => a.rank - b.rank).map(({ value, label, note }) => ({ value, label, note })) };
-    return { rows: [{ value: MISSING, label: `Ask us to add “${typed}”` }, { ...ANY_ROW, top: false }], message: "We don’t plan trips there yet." };
+    if (found.length) return { rows: (spelled.length ? spelled : found).sort((a, b) => a.rank - b.rank).map(({ value, label, photo, note }) => ({ value, label, photo, note })) };
+    return { rows: [{ value: MISSING, label: `Ask us to add “${typed}”`, icon: "search" }, { ...ANY_ROW, top: false }], message: "We don’t plan trips there yet." };
   }
 
   return (

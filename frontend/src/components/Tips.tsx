@@ -23,7 +23,7 @@ function TipList({ tips }: { tips: Tip[] }) {
 
 function Title({ id, place }: { id: string; place: string }) {
   return (
-    <h2 id={id} className="flex items-center gap-2 text-lg leading-tight tracking-tight text-brand-dark">
+    <h2 id={id} className="flex items-center gap-2 text-lg leading-tight text-brand-dark">
       <Icon name="bulb" className="size-6" /> Good to know in {place}
     </h2>
   );
@@ -45,7 +45,7 @@ export function TipsNote({ destination }: Props) {
 const popped = new Map<string, number>();
 const TICK = 200;
 const FADE = 350;
-const FIRST_AFTER = 2500;
+const FIRST_AFTER = 1500;
 const NEXT_AFTER = 12000;
 /** Long enough to read without hurrying. */
 const readingTime = (text: string) => 3000 + text.length * 55;
@@ -54,13 +54,19 @@ const readingTime = (text: string) => 3000 + text.length * 55;
 const away = () => document.hidden || window.matchMedia("(min-width: 1024px)").matches
   || document.querySelector("dialog[open]") !== null || (document.activeElement?.matches("input, select, textarea") ?? false);
 
-/** Pops a place's tips up one at a time, with a pause between them and never while the page is being scrolled. */
-function usePopUps(key: string, tips: Tip[]) {
+/** Whether a tip would cover the place's name at the top of the page. */
+function onTitle() {
+  const name = document.querySelector(".trip-title")?.firstElementChild?.getBoundingClientRect();
+  return !!name && name.bottom > 64 && name.top < 190;
+}
+
+/** Pops a place's tips up one at a time, with a pause between them and never while the page is being scrolled. quiet: not now. */
+function usePopUps(key: string, tips: Tip[], quiet: boolean) {
   const [next, setNext] = useState(() => popped.get(key) ?? 0);
   const [showing, setShowing] = useState(false);
 
   useEffect(() => {
-    if (next >= tips.length) return;
+    if (quiet || next >= tips.length) return;
     let up = false;
     let spent = 0;
     let scrolledAt = 0;
@@ -68,7 +74,7 @@ function usePopUps(key: string, tips: Tip[]) {
     const scrolled = () => { scrolledAt = Date.now(); };
     window.addEventListener("scroll", scrolled, { passive: true });
     const timer = setInterval(() => {
-      if (away()) return;
+      if (away() || (!up && onTitle())) return;
       spent += TICK;
       if (!up && spent >= (next === 0 ? FIRST_AFTER : NEXT_AFTER) && Date.now() - scrolledAt > 700) {
         up = true;
@@ -85,8 +91,9 @@ function usePopUps(key: string, tips: Tip[]) {
       clearInterval(timer);
       clearTimeout(fading);
       window.removeEventListener("scroll", scrolled);
+      setShowing(false);
     };
-  }, [key, tips, next]);
+  }, [key, tips, next, quiet]);
 
   const stop = useCallback(() => {
     popped.set(key, tips.length);
@@ -97,16 +104,16 @@ function usePopUps(key: string, tips: Tip[]) {
   return { showing, next, stop };
 }
 
-/** Phones: the tips pop up one by one under a button in the top bar, which opens them all. */
-export function TipsButton({ destination }: Props) {
+/** Phones: the tips pop up one by one under a button in the top bar, which opens them all. quiet: something else needs the top of the screen. */
+export function TipsButton({ destination, quiet }: Props & { quiet: boolean }) {
   const tips = PLACES[destination.key]?.tips;
-  return tips ? <PhoneTips destination={destination} tips={tips} /> : null;
+  return tips ? <PhoneTips destination={destination} tips={tips} quiet={quiet} /> : null;
 }
 
-function PhoneTips({ destination, tips }: Props & { tips: Tip[] }) {
+function PhoneTips({ destination, tips, quiet }: Props & { tips: Tip[]; quiet: boolean }) {
   const sheet = useRef<HTMLDialogElement>(null);
   const touchedAt = useRef(0);
-  const { showing, next, stop } = usePopUps(destination.key, tips);
+  const { showing, next, stop } = usePopUps(destination.key, tips, quiet);
   const left = tips.length - next;
 
   useEffect(() => {
@@ -124,9 +131,9 @@ function PhoneTips({ destination, tips }: Props & { tips: Tip[] }) {
 
   return (
     <div className="relative shrink-0">
-      <button type="button" aria-label={`${tips.length} tips for ${destination.name}`} aria-haspopup="dialog" onClick={open} className="tips-paper relative grid size-11 place-items-center rounded-full">
+      <button type="button" aria-label={`${tips.length} tips for ${destination.name}`} aria-haspopup="dialog" onClick={open} className="tips-paper relative grid size-11 place-items-center rounded-full shadow-[0_2px_10px_rgb(0_0_0/0.35)]">
         <Icon name="bulb" className="size-6 text-brand" />
-        {left > 0 && <span aria-hidden="true" className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-amber text-xs font-bold text-[#2b1c00]">{left}</span>}
+        {left > 0 && <span aria-hidden="true" className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-amber text-xs font-semibold text-[#2b1c00]">{left}</span>}
       </button>
       <div role="status" data-showing={showing} className="tips-paper tips-pop">
         {left > 0 && (
@@ -149,7 +156,7 @@ function PhoneTips({ destination, tips }: Props & { tips: Tip[] }) {
           <span aria-hidden="true" className="mx-auto mb-5 block h-1 w-10 rounded-full bg-brand/40" />
           <Title id="tips-sheet" place={destination.name} />
           <TipList tips={tips} />
-          <button type="button" onClick={close} className="mt-7 min-h-12 w-full rounded-full bg-brand font-semibold text-white transition hover:bg-brand-dark">Got it</button>
+          <button type="button" onClick={close} className="mt-7 min-h-12 w-full rounded-full bg-brand font-medium text-white transition hover:bg-brand-dark">Got it</button>
         </div>
       </dialog>
     </div>

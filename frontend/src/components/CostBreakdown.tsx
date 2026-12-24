@@ -1,9 +1,15 @@
+"use client";
+
+import { useRef } from "react";
+
 import { track } from "@/lib/analytics";
 import { linkFor } from "@/lib/booking";
-import { inr } from "@/lib/format";
-import { hasChildren, party } from "@/lib/party";
+import { inr, plainDetail } from "@/lib/format";
+import { childShares, hasChildren, people } from "@/lib/party";
 import type { CostLine, Plan, TravelOption } from "@/lib/types";
+import { useSeen } from "@/lib/useSeen";
 import Icon, { type IconName } from "./Icon";
+import { Headcount } from "./Tally";
 
 const GROUP_ICONS: Record<string, IconName> = {
   Stay: "hotel",
@@ -13,9 +19,11 @@ const GROUP_ICONS: Record<string, IconName> = {
   Buffer: "reserve",
 };
 
-// The trip's bill: one line per kind of cost, biggest first, the total at the top. Tap a
+// The trip's bill: one line per kind of cost, biggest first, then the total and what it comes to for each person. Tap a
 // line for what's behind it (which cab, how many nights...).
 export default function CostBreakdown({ plan, option }: { plan: Plan; option: TravelOption }) {
+  const split = useRef<HTMLDivElement>(null);
+  const seen = useSeen(split, 0.6);
   const groups = new Map<string, CostLine[]>();
   for (const line of option.lines) groups.set(line.group, [...(groups.get(line.group) ?? []), line]);
   const totals = [...groups]
@@ -24,49 +32,54 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
 
   const iconOf = (group: string) =>
     group === "Getting there & back" ? option.mode : GROUP_ICONS[group] ?? "money";
+  const family = hasChildren(plan);
+  const shares = family
+    ? [{ who: "Each adult", amount: option.perPerson }, ...childShares(plan, option).map((s) => ({ who: `Each ${s.who}, ${s.ages}`, amount: s.amount }))]
+    : [{ who: plan.people === 1 ? "Total for one" : `Split ${plan.people} ways`, amount: option.perPerson }];
 
   return (
-    <section aria-labelledby="costs" className="paper bill">
-      <div className="flex items-start justify-between gap-4 text-2xl leading-8">
-        <h2 id="costs" className="min-w-0">Where your money goes</h2>
-        <span className="shrink-0 font-semibold tracking-tight">{inr(option.total)}</span>
-      </div>
-      {/* Wraps on phones: a family with every age in it needs a line of its own. */}
-      <div className="mt-0.5 flex flex-wrap justify-between gap-x-4 text-sm text-muted">
-        <p>Tap a cost to see what&rsquo;s in it.</p>
-        <p>for {hasChildren(plan) ? party(plan) : plan.people === 1 ? "1 person" : `${plan.people} people`}</p>
-      </div>
-      <div className="mt-2 grid items-start sm:grid-cols-2 sm:gap-x-10">
+    <section aria-labelledby="costs" className="paper bill @container">
+      <h2 id="costs" className="section-title">Where your money goes</h2>
+      <p className="mt-1.5 text-muted">Tap a cost to see what&rsquo;s in it.</p>
+      <div className="mt-3 grid items-start @2xl:grid-cols-2 @2xl:gap-x-10">
         {totals.map((t) => (
-          <details key={t.group} className="group border-b border-dashed border-ink/25">
-            <summary className="flex cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden">
+          <details key={t.group} className="group border-t border-line">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 py-2.5 [&::-webkit-details-marker]:hidden">
               <Icon name={iconOf(t.group)} className="size-5 text-hero-accent" />
               <span className="min-w-0 flex-1 leading-snug font-medium">{t.group}</span>
-              <span className="font-semibold whitespace-nowrap tabular-nums">{inr(t.sum)}</span>
-              <span className="text-muted transition group-open:rotate-180" aria-hidden>▾</span>
+              <span className="font-medium whitespace-nowrap">{inr(t.sum)}</span>
+              <Icon name="next" className="size-4 rotate-90 text-muted transition group-open:-rotate-90" />
             </summary>
-            <ul className="pb-3 sm:pl-9">
+            <ul className="pb-3 sm:pl-8">
               {t.lines.map((l) => {
                 const book = linkFor(l, plan, option);
                 return (
-                  <li key={l.label} className="flex justify-between gap-3 py-2 sm:pr-6 text-sm">
-                    <span className="min-w-0">
-                      {l.label}
-                      <small className="mt-1 block text-[0.8125rem] leading-relaxed text-muted">{l.detail}</small>
-                      {book && (
-                        <a href={book.url} target="_blank" rel="noopener noreferrer" onClick={() => track("book_click", { site: book.site, place: plan.destination.name })}
-                          className="mt-0.5 inline-block text-xs font-semibold text-hero-accent hover:underline">
-                          Book on {book.site} ↗
-                        </a>
-                      )}
-                    </span>
-                    <span className="font-semibold whitespace-nowrap">{inr(l.amount)}</span>
+                  <li key={l.label} className="py-2 pr-7 text-sm">
+                    <p className="flex justify-between gap-4">
+                      <span className="min-w-0 font-medium">{l.label}</span>
+                      <span className="font-medium whitespace-nowrap">{inr(l.amount)}</span>
+                    </p>
+                    <p className="mt-0.5 leading-snug text-muted">{plainDetail(l.detail)}</p>
+                    {book && (
+                      <a href={book.url} target="_blank" rel="noopener noreferrer" onClick={() => track("book_click", { site: book.site, place: plan.destination.name })} className="link-out tap">
+                        Book on {book.site}<Icon name="out" className="size-4" />
+                      </a>
+                    )}
                   </li>
                 );
               })}
             </ul>
           </details>
         ))}
+      </div>
+      <div ref={split} className="bill-total">
+        {plan.people > 1 && <p className="bill-sum"><span>Total for {people(plan.people)}</span><b>{inr(option.total)}</b></p>}
+        <div className="bill-split">
+          {seen ? <Headcount people={plan.people} className="text-ink" /> : <span className="h-9" />}
+          <div>
+            {shares.map((s) => <p key={s.who} className="bill-sum"><span>{s.who}</span><b>{inr(s.amount)}{!family && plan.people > 1 && <small> each</small>}</b></p>)}
+          </div>
+        </div>
       </div>
     </section>
   );

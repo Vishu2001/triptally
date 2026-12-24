@@ -1,27 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { bookingLinks, startCity } from "@/lib/booking";
 import { inr } from "@/lib/format";
-import { hasChildren } from "@/lib/party";
+import { tripLine } from "@/lib/modes";
+import { hasChildren, people, perWho } from "@/lib/party";
 import type { Plan, TravelOption } from "@/lib/types";
-import { OPEN_DATES } from "./DateBanner";
 import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
 import { ShareSheetButton } from "./ShareButton";
 import { TipsButton } from "./Tips";
 
 type Props = {
-  plan: Plan | null; option?: TravelOption; busy: boolean; suggestions: boolean;
+  plan: Plan | null; option?: TravelOption; folded: boolean; busy: boolean; suggestions: boolean;
   /** Opens the form, which is folded away on a phone while a plan is on screen. */
   onEdit: () => void;
 };
 
-const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
-
-export default function MobileNav({ plan, option, busy, suggestions, onEdit }: Props) {
+// Phones only. At the top of the page the buttons stand on the photo; further down they get a bar of their own that
+// says which trip this is.
+export default function MobileNav({ plan, option, folded, busy, suggestions, onEdit }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
+  const [at, setAt] = useState({ top: true, form: true, price: true });
+  useEffect(() => {
+    const look = () => {
+      const form = document.getElementById("plan")?.getBoundingClientRect();
+      const price = document.getElementById("price")?.getBoundingClientRect();
+      const next = {
+        top: window.scrollY < 40,
+        form: !form || form.height === 0 || form.bottom > 80,
+        price: !!price && price.top > 64 && price.bottom < window.innerHeight,
+      };
+      setAt((now) => (now.top === next.top && now.form === next.form && now.price === next.price ? now : next));
+    };
+    const frame = requestAnimationFrame(look);
+    window.addEventListener("scroll", look, { passive: true });
+    window.addEventListener("resize", look);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", look);
+      window.removeEventListener("resize", look);
+    };
+  }, [plan, folded]);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const dismiss = () => menu.current?.close();
@@ -32,17 +53,7 @@ export default function MobileNav({ plan, option, busy, suggestions, onEdit }: P
   // Keep section jumps out of the shared trip URL and the browser's history.
   function jump(id: string) {
     menu.current?.close();
-    if (id === "plan" && plan) return onEdit();
-    if (id === "ways") {
-      // The ways to travel are in the form, which is folded away: unfold it first.
-      window.dispatchEvent(new Event(OPEN_DATES));
-      requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(id)));
-      return;
-    }
-    scrollTo(id);
-  }
-
-  function scrollTo(id: string) {
+    if (id === "plan" && folded) return onEdit();
     const target = document.getElementById(id);
     if (!target) return;
     target.tabIndex = -1;
@@ -52,11 +63,10 @@ export default function MobileNav({ plan, option, busy, suggestions, onEdit }: P
 
   const links: [string, string, IconName][] = [
     ["plan", plan ? "Edit trip" : "Plan your trip", "pin"],
-    ["trip-results", plan ? "Trip summary" : suggestions ? "Suggested trips" : "Browse destinations", "ticket"],
+    ["trip-results", plan ? "Your ticket" : suggestions ? "Suggested trips" : "Browse places", "ticket"],
   ];
-  if (plan) links.push(["ways", "Compare transport", "train"]);
   if (plan && option) {
-    links.push(["itinerary", "Day-by-day itinerary", "calendar"], ["costs", "Cost breakdown", "receipt"]);
+    links.push(["compare", "Compare transport", "train"], ["itinerary", "Day by day", "calendar"], ["food", "What to eat", "utensils"], ["costs", "Trip cost", "receipt"]);
     if (hasChildren(plan)) links.push(["children", "Child fares", "users"]);
     if (bookingLinks(plan, option).length) links.push(["book", "Book this trip", "sign"]);
     links.push(["share", "Share or copy link", "share"]);
@@ -65,60 +75,55 @@ export default function MobileNav({ plan, option, busy, suggestions, onEdit }: P
 
   return (
     <>
-    <div className="fixed inset-x-0 top-0 z-40 bg-[#17181a]/95 pt-[env(safe-area-inset-top)] text-white shadow-md backdrop-blur-md lg:hidden">
+    <div className="top-bar lg:hidden" data-solid={!at.top}>
       <div className="flex h-16 items-center gap-2 px-3">
-        <button type="button" aria-label="Open trip menu" aria-haspopup="dialog"
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10" onClick={() => menu.current?.showModal()}>
+        <button type="button" aria-label="Open trip menu" aria-haspopup="dialog" className="bar-button" onClick={() => menu.current?.showModal()}>
           <Icon name="menu" className="size-6" />
         </button>
-        {plan && option ? (
-          <>
-            {/* The trip in one line: tap it for the summary, Edit for the form. */}
-            <button type="button" className="min-w-0 flex-1 text-left" onClick={() => jump("trip-results")}>
-              {/* A long start is cut short before the destination is. */}
-              <span className="flex gap-1 text-[0.9375rem] font-bold">
-                <span className="min-w-0 truncate">{plan.startTown ?? startCity(plan)}</span>
-                <span className="max-w-[75%] shrink-0 truncate">→ {plan.destination.name}</span>
+        <div className="@container min-w-0 flex-1">
+          {plan && !at.top ? (
+            <button type="button" className="animate-tip-text block w-full text-left" onClick={() => jump("trip-results")}>
+              {/* One line high, and the second line goes on top: where both don't fit, the destination stays and the start goes. */}
+              <span className="flex h-[1.5em] flex-wrap-reverse content-end gap-x-1 overflow-hidden text-[0.9375rem] leading-normal font-semibold">
+                <span className="whitespace-nowrap">{plan.startTown ?? startCity(plan)} to</span>
+                <span className="max-w-full truncate">{plan.destination.name}</span>
               </span>
-              <span className="block truncate text-xs text-white/80">{[`${plan.days} days`, people(plan.people), plan.tier].join(" · ")}</span>
+              <span className="block truncate text-xs text-muted">{plan.days} days, {people(plan.people)}</span>
             </button>
-            <TipsButton key={plan.destination.key} destination={plan.destination} />
-            <button type="button" onClick={onEdit} className="min-h-11 shrink-0 rounded-full border-[1.5px] border-hero-accent px-4 text-sm font-semibold text-hero-accent">Edit</button>
-          </>
-        ) : (
-          <>
-            <div className="origin-left scale-90"><Logo /></div>
-            <button type="button" onClick={() => jump("plan")} className="ml-auto min-h-11 shrink-0 text-sm font-semibold text-hero-accent">Plan trip ↓</button>
-          </>
-        )}
+          ) : <div className="w-fit origin-left scale-90"><Logo /></div>}
+        </div>
+        {plan && <TipsButton key={plan.destination.key} destination={plan.destination} quiet={!folded || busy} />}
+        {plan || suggestions
+          ? <button type="button" onClick={onEdit} className="bar-button bar-pill">Edit</button>
+          : !at.form && <button type="button" onClick={() => jump("plan")} className="btn animate-tip-text px-5">Plan trip</button>}
       </div>
       <dialog ref={menu} aria-labelledby="trip-menu-title" onClick={(e) => { if (e.target === e.currentTarget) menu.current?.close(); }}
         className="paper fixed inset-0 m-0 h-dvh max-h-dvh w-[min(21rem,90vw)] max-w-none overflow-y-auto bg-card backdrop:bg-black/60">
         <div className="min-h-full p-5 pt-[max(1rem,env(safe-area-inset-top))]">
           <div className="flex items-center justify-between">
-            <h2 id="trip-menu-title" className="text-2xl">Trip menu</h2>
-            <button type="button" aria-label="Close trip menu" className="grid size-11 place-items-center" onClick={() => menu.current?.close()}>
+            <h2 id="trip-menu-title" className="text-[1.6rem]">Go to</h2>
+            <button type="button" aria-label="Close trip menu" className="-mr-2 grid size-11 place-items-center rounded-full" onClick={() => menu.current?.close()}>
               <Icon name="close" className="size-6" />
             </button>
           </div>
           <nav aria-label="Trip sections" className="mt-4 divide-y divide-line border-y border-line">
             {links.map(([id, label, icon]) => (
-              <button key={id} type="button" onClick={() => jump(id)} className="flex min-h-13 w-full items-center gap-3 text-left font-semibold">
+              <button key={id} type="button" onClick={() => jump(id)} className="flex min-h-13 w-full items-center gap-3 text-left font-medium">
                 <Icon name={icon} className={id === "home" ? "size-5 -rotate-90 text-brand" : "size-5 text-brand"} />
                 {label}
               </button>
             ))}
           </nav>
-          <Link href="/privacy" onClick={() => menu.current?.close()} className="mt-5 inline-block text-sm text-muted underline">Privacy and cookies</Link>
+          <Link href="/privacy" onClick={() => menu.current?.close()} className="mt-2 inline-flex min-h-11 items-center text-sm text-muted underline">Privacy and cookies</Link>
         </div>
       </dialog>
     </div>
-    {/* The price and the share button sit at the bottom, where a thumb reaches them. */}
+    {/* The price and the share button sit at the bottom, where a thumb reaches them, while the ticket's own price is out of sight. */}
       {plan && option && (
-        <div className="price-bar fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-white/10 bg-[#17181a]/95 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-white backdrop-blur-md lg:hidden">
-          <button type="button" className="min-w-0 flex-1 text-left" onClick={() => jump("costs")}>
-            <span className="block truncate text-xl font-bold">{inr(option.perPerson)} <span className="text-xs font-medium text-white/80">{hasChildren(plan) ? "per adult" : "each"}</span></span>
-            <span className="block truncate text-xs text-white/80">Group total {inr(option.total)}</span>
+        <div className="price-bar lg:hidden" data-away={at.price} inert={at.price}>
+          <button type="button" className="@container min-w-0 flex-1 text-left" onClick={() => jump("costs")}>
+            <span className="block truncate text-[1.45rem] leading-none font-semibold">{inr(option.perPerson)} <span className={`text-sm font-medium text-muted ${hasChildren(plan) ? "@max-[9.4rem]:hidden" : ""}`}>{perWho(plan)}</span></span>
+            <span className="mt-1 block truncate text-sm leading-tight text-muted first-letter:uppercase">{plan.people > 1 ? <><span className="@max-[10.3rem]:hidden">Group </span>total {inr(option.total)}</> : tripLine(plan)}</span>
           </button>
           <ShareSheetButton plan={plan} option={option} disabled={busy} />
         </div>

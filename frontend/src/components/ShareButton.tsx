@@ -4,9 +4,11 @@ import { useState, useSyncExternalStore } from "react";
 
 import { track } from "@/lib/analytics";
 import { inr } from "@/lib/format";
+import { tripLine } from "@/lib/modes";
 import { childShares, hasChildren, party } from "@/lib/party";
 import type { Plan, TravelOption } from "@/lib/types";
 
+import Card from "./Card";
 import Icon from "./Icon";
 
 type Props = { plan: Plan; option: TravelOption };
@@ -51,7 +53,7 @@ function useShare(plan: Plan, option: TravelOption) {
     try {
       await navigator.share({
         title: `${plan.destination.name} trip on TripTally`,
-        text: `${plan.destination.name} · ${plan.days} days · ${party(plan)}\n${shares(plan, option)}, door to door.`,
+        text: `${plan.destination.name}, ${tripLine(plan)}, ${party(plan)}\n${shares(plan, option)}, door to door.`,
         url: link(option),
       });
       track("share", { method: "share sheet", place: plan.destination.name });
@@ -65,13 +67,12 @@ function useShare(plan: Plan, option: TravelOption) {
   return { canShare, copied, share, copy };
 }
 
-/** The share button in the price bar at the bottom of a phone's screen. */
+/** The share button beside a price that stays on screen: the bar at the bottom of a phone, and the stub at the top of a laptop. */
 export function ShareSheetButton({ plan, option, disabled }: Props & { disabled?: boolean }) {
   const { canShare, copied, share } = useShare(plan, option);
   return (
-    <button type="button" disabled={disabled} onClick={share}
-      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark active:translate-y-px disabled:opacity-60">
-      <Icon name="share" className="size-4" />
+    <button type="button" disabled={disabled} onClick={share} className="btn">
+      <Icon name="share" className="size-4.5" />
       {copied ? "Link copied" : canShare ? "Share" : "Copy link"}
     </button>
   );
@@ -81,28 +82,17 @@ export default function ShareButton({ plan, option }: Props) {
   const { canShare, copied, share, copy } = useShare(plan, option);
 
   return (
-    <section id="share" className="flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-line panel p-6 sm:p-7">
-      <div className="relative">
-        <h2 className="text-2xl">Share with your travel group</h2>
-        <p className="mt-1 text-muted">Everyone sees the same plan, and knows their share: {shares(plan, option)}.</p>
-      </div>
-      <div className="relative flex flex-wrap gap-2">
-        {canShare && (
-          <button type="button" onClick={share}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark active:translate-y-px">
-            <Icon name="share" className="size-4" />
-            Share plan
+    <Card id="share" title={plan.people > 1 ? "Share with your travel group" : "Share this plan"}
+      subtitle={plan.people > 1 ? `Everyone sees the same plan, and knows their share: ${shares(plan, option)}.` : "Anyone with the link sees the same plan."}
+      aside={
+        <div className="flex flex-wrap gap-2 whitespace-nowrap max-sm:w-full max-sm:*:flex-1 max-sm:*:px-4">
+          {canShare && <button type="button" onClick={share} className="btn"><Icon name="share" className="size-4.5" />Share plan</button>}
+          <button type="button" onClick={copy} className={`btn ${canShare ? "btn-quiet" : ""}`}>
+            {!canShare && <Icon name="share" className="size-4.5" />}
+            {copied ? "Link copied" : "Copy link"}
           </button>
-        )}
-        <button type="button" onClick={copy}
-          className={canShare
-            ? "rounded-full border border-line bg-field px-5 py-3 font-semibold transition hover:bg-white/15"
-            : "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark active:translate-y-px"}>
-          {!canShare && <Icon name="share" className="size-4" />}
-          {copied ? "Link copied" : "Copy link"}
-        </button>
-      </div>
-      <p aria-live="polite" className="sr-only">{copied ? "Link copied" : ""}</p>
-    </section>
+          <p aria-live="polite" className="sr-only">{copied ? "Link copied" : ""}</p>
+        </div>
+      } />
   );
 }

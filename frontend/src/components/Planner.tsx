@@ -1,28 +1,30 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { api, ApiError } from "@/lib/api";
-import { isPlannable, tripRange } from "@/lib/dates";
-import { shortDate, TIER_STAYS } from "@/lib/format";
+import { isPlannable } from "@/lib/dates";
+import { inr, shortDate } from "@/lib/format";
 import { locate } from "@/lib/location";
-import { blockedModes, whyNot } from "@/lib/modes";
+import { blockedModes, tripLine, whyNot } from "@/lib/modes";
+import { perWho } from "@/lib/party";
 import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
-import DateBanner, { OPEN_DATES } from "./DateBanner";
 import MobileNav from "./MobileNav";
-import PassBy from "./PassBy";
-import Planning, { PLANNING_TIME, Waiting } from "./Planning";
+import Planning, { PLANNING_TIME } from "./Planning";
 import PlannerForm, { type LocationStatus } from "./PlannerForm";
-import Photo from "./Photo";
 import { PHOTOS } from "./photos";
 import StartHere from "./StartHere";
 import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
+import { Counting } from "./Tally";
 import { TipsNote } from "./Tips";
+import { OPEN_DATES } from "./TravelDates";
+import TripBar from "./TripBar";
+import TripTitle from "./TripTitle";
 
 // Every place's photos and dishes come with the result, so its code is fetched along with the first plan.
 const loadPlanResult = () => import("./PlanResult");
@@ -100,20 +102,32 @@ function writeUrl(form: TripForm, plan: Plan) {
   window.history.replaceState(null, "", `?${q}`);
 }
 
-/** Remount the result whenever anything about the plan changes, so no stale selection survives. */
-const planKey = (p: Plan) =>
-  [p.startZone, p.startCity, p.from, p.destination.name, p.tier, p.people, p.children, p.toddlers, p.infants, p.days, p.startDate, p.requestedMode, p.selected, ...p.options.map((o) => o.total)].join("|");
-
 /** Where the trip on screen starts and where it goes: when either changes, it's another trip. */
 const ends = (f: TripForm) => [f.zone, f.lat, f.lng, f.town?.lat, f.town?.lng].join("|");
 
 type Result = { kind: "plan"; plan: Plan } | { kind: "suggestions"; list: Suggestion[] } | null;
 
+/** The API may know a new place before this version of the website has its photo: it waits till both do. */
+const withPhotos = (c: Catalog): Catalog => ({ ...c, destinations: c.destinations.filter((d) => d.key in PHOTOS) });
+
+const smoothly = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as const : "smooth" as const);
+
 // Owns the state: catalog (dropdown data), the form, location, the latest result, loading and errors.
-/** The trip on screen, for the hero's route tag: "DEL → VAR", "3 days · ₹16,857 each, all in". */
-/** onDestinationChange: tells the page which destination is being planned (it picks the photo). */
-export default function Planner({ onDestinationChange }: { onDestinationChange?: (destination: string) => void }) {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
+export default function Planner({ saved, look, bare, onDestinationChange, onOpenLink }: {
+  /** The places and travel styles that came with the page, without the cities. */
+  saved: Catalog | null;
+  /** The place whose photo is up behind the title. */
+  look: string;
+  /** That photo isn't up yet. */
+  bare: boolean;
+  /** Tells the page which destination is being planned (it picks the photo). */
+  onDestinationChange: (destination: string) => void;
+  /** The page was opened from a shared link, for a trip to this place. */
+  onOpenLink: (destination: string) => void;
+}) {
+  const [catalog, setCatalog] = useState<Catalog | null>(() => saved && withPhotos(saved));
+  /** The address has been read: there's a trip in it to show, or there isn't. */
+  const [opened, setOpened] = useState(false);
   const [form, setForm] = useState<TripForm>(DEFAULT_FORM);
   const [location, setLocation] = useState<LocationStatus>({ state: "idle" });
   const [startList, setStartList] = useState<StartList>("closed");
@@ -128,12 +142,13 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
   // A new trip (not a change to the one on screen) gets the full loading scene. This is the trip it's for.
   const [planning, setPlanning] = useState<TripForm | null>(null);
   const [error, setError] = useState("");
-  const resultsRef = useRef<HTMLDivElement>(null);
-  const errorRef = useRef<HTMLParagraphElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
   // The form the result on screen was calculated for, and a counter so only the latest request wins.
   const plannedFor = useRef("");
   const latestRequest = useRef(0);
   const latestPick = useRef(0);
+  /** On its way to the top of the page. */
+  const toTop = useRef(0);
   /** The trip on screen; null when there's none. */
   const shown = useRef<{ destination: string; start: string } | null>(null);
 
@@ -155,13 +170,8 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     const newPlace = shown.current?.destination !== f.destination;
     const fresh = newPlace || shown.current?.start !== ends(f);
     setPlanning(fresh ? f : null);
-    const toResult = () => {
-      if (!scroll) return;
-      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        block: "start",
-      }));
-    };
+    // The trip shows from the top of the page: its place, then its ticket.
+    if (scroll) toTop.current = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: smoothly() }));
     const ask = async (): Promise<Result> => f.destination
       ? { kind: "plan", plan: (await Promise.all([api.plan(f), loadPlanResult()]))[0] }
       : { kind: "suggestions", list: (await api.suggest(f)).filter((s) => s.key in PHOTOS) };
@@ -192,9 +202,9 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
           place: next.plan.destination.name, travel_by: next.plan.selected ?? "none", people: f.people, days: f.days,
         });
       }
-      toResult();
     } catch (e) {
       if (request !== latestRequest.current) return;
+      cancelAnimationFrame(toTop.current); // the message says where to look now
       clearTrip();
       setError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
     } finally {
@@ -213,7 +223,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
 
   useEffect(() => {
     // Wait for the catalog: until then the form holds defaults, not the destination from the link.
-    if (catalog) onDestinationChange?.(form.destination);
+    if (catalog) onDestinationChange(form.destination);
   }, [catalog, form.destination, onDestinationChange]);
 
   // Once a result is on screen, it follows the form: any change (style, mode, travellers, days...)
@@ -225,23 +235,24 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     return () => clearTimeout(timer);
   }, [form, hasResult, run]);
 
-  // The copy of the catalog that ships with the site shows the form at once; the API's fresh one replaces it
-  // when it comes. A shared link is read from whichever comes first, once.
+  // The form shows at once, from what came with the page. The whole catalog follows: the copy saved with the site, then
+  // the API's fresh one. A shared link is read from whichever comes first, once.
   useEffect(() => {
     let linkRead = false;
     let fresh = false;
     const use = (all: Catalog, isFresh: boolean) => {
       if (fresh) return;
       fresh = isFresh;
-      // The API may know a new place before this version of the website has its photo: it waits till both do.
-      const c = { ...all, destinations: all.destinations.filter((d) => d.key in PHOTOS) };
+      const c = withPhotos(all);
       setCatalog(c);
       if (linkRead) return;
       linkRead = true;
+      setOpened(true);
       setError("");
       // Opened from a shared link? Show that plan straight away.
       const shared = formFromUrl(c);
       if (shared) {
+        onOpenLink(shared.destination);
         setForm(shared);
         if (shared.zone) run(shared, { fromLink: true });
       }
@@ -250,17 +261,22 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     api.catalog()
       .then((c) => use(c, true))
       .catch((e) => {
-        if (!linkRead) setError(e instanceof ApiError ? e.message : "Couldn't load the planner.");
+        if (linkRead) return;
+        setOpened(true);
+        setError(e instanceof ApiError ? e.message : "Couldn't load the planner.");
       });
-  }, [run]);
+  }, [run, onOpenLink]);
+
+  // With a shared link the start page is kept out of sight (app/layout.tsx) until its trip is on screen.
+  useLayoutEffect(() => {
+    if (opened) delete document.documentElement.dataset.link;
+  }, [opened]);
 
   // Phones: once there's a plan, the form folds into the top bar's one line, and Edit opens it again.
   const [editing, setEditing] = useState(false);
   const edit = useCallback(() => {
     setEditing(true);
-    requestAnimationFrame(() => document.getElementById("plan")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start",
-    }));
+    requestAnimationFrame(() => document.getElementById("plan")?.scrollIntoView({ behavior: smoothly(), block: "start" }));
   }, []);
   useEffect(() => {
     const openForm = () => setEditing(true);
@@ -304,9 +320,7 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     }
     asked.current = true;
     setStartList("asked");
-    requestAnimationFrame(() => document.getElementById("start")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start",
-    }));
+    requestAnimationFrame(() => document.getElementById("start")?.scrollIntoView({ behavior: smoothly(), block: "start" }));
   }
 
   const plan = result?.kind === "plan" ? result.plan : null;
@@ -360,83 +374,112 @@ export default function Planner({ onDestinationChange }: { onDestinationChange?:
     const next: TripForm = gone ? { ...moved, mode: "any" } : moved;
     setNotice(null);
     setSelectedDay(null);
+    setEditing(false);
     setForm(next);
     go(next);
   }
 
   const blocked = catalog ? blockedModes(catalog, form, plan) : {};
   const option = plan?.options.find((o) => o.mode === plan.selected);
+  // Until something is picked the title is the headline; from then on, the place being planned.
+  const place = result || planning || form.destination !== FIRST_DESTINATION ? catalog?.destinations.find((d) => d.key === (planning ?? form).destination) : undefined;
+  const line = !place ? "See each person’s share of travel, stays and food, door to door."
+    : planning ? `${planning.days} days`
+    : plan ? tripLine(plan)
+    : `Best in ${place.recommendedDays ?? place.idealDays} days`;
+  /** What a screen reader says as the page changes: which trip is being worked out, then what it costs. */
+  const news = planning ? (place ? `Working out your trip to ${place.name}` : "Finding places that fit your trip")
+    : plan ? (option ? `${plan.destination.name}, ${tripLine(plan)}: ${inr(option.perPerson)} ${perWho(plan)}` : plan.note ?? "")
+    : result?.kind === "suggestions" ? `Places that fit your trip: ${result.list.length}` : "";
+  // Phones: once a trip is asked for, the form makes room for it.
+  const folded = (result !== null || planning !== null) && !editing;
 
   return (
-    <div id="plan" className="grid scroll-mt-5 items-start gap-6 lg:grid-cols-[minmax(360px,430px)_1fr] xl:gap-8">
-      <MobileNav plan={planning ? null : plan} option={planning ? undefined : option}
+    <>
+      <MobileNav plan={planning ? null : plan} option={planning ? undefined : option} folded={folded}
         busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
-      <div ref={side} className="trip-side max-lg:contents">
-      <section aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${plan && !planning && !editing ? "max-lg:hidden" : ""}`}>
-        <div className="paper trip-tag-card">
-        {catalog ? (
-          <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} plan={plan} notice={notice}
-            onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => { setEditing(false); go(form); }} />
-        ) : (
-          <div className="grid min-h-60 place-items-center py-6">{!error && <Waiting text="Getting your planner ready…" />}</div>
-        )}
+      <p role="status" className="sr-only">{news}</p>
+      <div className="trip-grid">
+        <TripTitle look={look} bare={bare} name={place?.name ?? null} line={line} />
+
+        <div ref={side} className="trip-side max-lg:contents">
+          <section id="plan" aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${folded ? "max-lg:hidden" : ""}`}>
+            <div className="paper trip-tag-card">
+              {catalog ? (
+                <PlannerForm catalog={catalog} form={form} location={location} startList={startList} busy={busy} planned={hasResult} blocked={blocked} plan={plan} notice={notice}
+                  onChange={changeForm} onPickZone={pickZone} onStartList={setStartList} onSubmit={() => { setEditing(false); go(form); }} />
+              ) : (
+                <div role="status" className="grid min-h-60 place-content-center justify-items-center gap-4 font-medium text-muted">
+                  {!error && <><Counting pace={160} rest={700} className="h-12 text-ink" /> Getting your planner ready…</>}
+                </div>
+              )}
+            </div>
+            {/* On a laptop it hangs from the top of the page. On a phone there's a title above it: a short loop. */}
+            {[["M30 88C4 52 14 6 33 5S54 50 30 88", "lg:hidden"], ["M30 88C16 60 20 28 38 0M30 88C40 62 44 30 50 0", "max-lg:hidden"]].map(([d, at]) => (
+              <svg key={at} className={`trip-tag-string ${at}`} viewBox="0 0 60 90" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d={d} stroke="#000" strokeOpacity="0.45" strokeWidth="4.5" vectorEffect="non-scaling-stroke" />
+                <path d={d} stroke="#f6e7cf" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+              </svg>
+            ))}
+          </section>
+          {plan && !planning && <TipsNote destination={plan.destination} />}
         </div>
-        <svg className="trip-tag-string" viewBox="0 0 60 90" fill="none" aria-hidden="true">
-          <path d="M30 88C16 60 20 28 38 0M30 88C40 62 44 30 50 0" stroke="#000" strokeOpacity="0.45" strokeWidth="4.5" />
-          <path d="M30 88C16 60 20 28 38 0M30 88C40 62 44 30 50 0" stroke="#f6e7cf" strokeWidth="2.4" />
-        </svg>
-      </section>
-      {plan && !planning && <TipsNote destination={plan.destination} />}
-      </div>
 
-      <div className="grid min-w-0 gap-6">
-        {error && <p ref={errorRef} role="alert" className="paper slip font-medium">{error}</p>}
-
-        {/* On phones the form sits right above: leave the pass-by a gap to cross. */}
-        <div className="relative">
-          {plan && option && !planning && <div className="hidden lg:contents"><PassBy plan={plan} option={option} /></div>}
-          {busy && result && !planning && (
-            <p role="status" className="updating">
-              <Photo name="money" className="updating-coin size-6" /> Reworking your budget…
-            </p>
+        <div className="trip-main relative grid min-w-0 content-start gap-6">
+          {/* Stays at the top of the screen while the results scroll under it. */}
+          <div className="trip-overlay">
+            {plan && option && !planning && <TripBar plan={plan} option={option} busy={busy} />}
+            {busy && result && !planning && (
+              <p role="status" className="updating">
+                <Counting pace={150} rest={500} className="h-6" /> Doing the maths…
+              </p>
+            )}
+          </div>
+          <p role="status" className="opening"><Counting pace={160} rest={700} className="h-12 text-ink" /> Opening your plan…</p>
+          {error && (
+            <div ref={errorRef} role="alert" className="paper slip flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+              <p className="min-w-0 flex-1 basis-60 text-lg leading-snug font-medium">{error}</p>
+              <button type="button" onClick={() => (catalog?.cities.length ? go(form) : window.location.reload())} className="btn">Try again</button>
+            </div>
           )}
-          <div id="trip-results" ref={resultsRef} aria-busy={busy}
-            className={`relative grid scroll-mt-18 gap-6 transition-opacity duration-200 ${busy && result && !planning ? "opacity-50" : ""}`}>
+          <div id="trip-results" aria-busy={busy}
+            className={`grid min-w-0 gap-6 transition-opacity duration-200 ${busy && result && !planning ? "opacity-50" : ""}`}>
             {planning && (
-              <Planning place={catalog?.destinations.find((d) => d.key === planning.destination) ?? null} people={planning.people}
-                tier={catalog?.tiers.find((t) => t.key === planning.tier)?.label ?? ""} stays={TIER_STAYS[planning.tier] ?? "places to stay"} />
+              <Planning form={planning} place={place?.name ?? null} tier={catalog?.tiers.find((t) => t.key === planning.tier)?.label ?? ""} />
             )}
             {!result && !planning && catalog && <StartHere destinations={catalog.destinations} onPick={planSuggested} />}
-            {result?.kind === "suggestions" && !planning && <DateBanner start={form.startDate} days={form.days} />}
             {!planning && result?.kind === "plan" && (
+              // Another place starts afresh. A change to this trip leaves what's open, and the keyboard's place, as they were.
               <PlanResult
-                key={planKey(result.plan)}
+                key={result.plan.destination.key}
                 plan={result.plan}
+                mode={form.mode}
+                notice={notice}
                 edits={{ skip: form.skip, extras: form.extras }}
                 selectedDay={selectedDay}
                 onSelectDay={setSelectedDay}
                 onEditsChange={changeEdits}
+                onModeChange={(mode) => changeForm({ ...form, mode })}
                 onOneStopChange={(oneStop) => setForm((f) => ({ ...f, oneStop, mode: "flight" }))}
                 onDaysChange={(days) => setForm((f) => ({ ...f, days }))}
               />
             )}
             {!planning && result?.kind === "suggestions" && (
-              <Suggestions list={result.list} group={form} days={form.days} when={form.startDate && tripRange(form.startDate, form.days)} onPick={planSuggested} />
+              <Suggestions list={result.list} group={form} days={form.days} start={form.startDate} onPick={planSuggested} />
             )}
           </div>
           {result && !planning && catalog?.pricesCheckedOn && (
-            <p className="on-veil mt-5 text-center text-sm">
+            <p className="mx-auto max-w-[70ch] text-center text-sm text-muted">
               {catalog.flightFaresCheckedOn && catalog.flightFaresCheckedOn > catalog.pricesCheckedOn
                 ? <>
                     Flight fares change every day, so we check them daily (last on {shortDate(catalog.flightFaresCheckedOn)}).
                     {" "}Usual train, bus, stay and food prices move slowly, so we review those less often (last on {shortDate(catalog.pricesCheckedOn)}).
                   </>
-                : <>Prices last checked {shortDate(catalog.pricesCheckedOn)}.</>}{" "}
-              Estimates, not live fares.
+                : <>Prices last checked {shortDate(catalog.pricesCheckedOn)}.</>}
             </p>
           )}
         </div>
       </div>
-    </div>
+    </>
   );
 }
