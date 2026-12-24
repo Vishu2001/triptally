@@ -31,10 +31,9 @@ export default function HomeView({ saved }: { saved: Catalog | null }) {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10">
         <DestinationPhoto key={String(linked)} first={linked ? null : FIRST_DESTINATION} destination={destination} onShown={setLook} />
       </div>
-      {/* On phones this row is the bar in MobileNav.tsx. */}
-      <div className="mx-auto flex h-(--top) max-w-[1480px] items-center justify-between px-10 max-lg:invisible">
+      {/* On phones this row is the bar in MobileNav.tsx. The planner fills the other corner. */}
+      <div className="mx-auto flex h-(--top) max-w-[1480px] items-center px-10 max-lg:invisible">
         <Logo />
-        <span className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-medium text-white">From any town in India</span>
       </div>
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">
         <Planner saved={saved} look={look ?? destination} bare={look === null} onDestinationChange={setDestination} onOpenLink={openLink} />

@@ -138,6 +138,8 @@ input[type="number"].no-spin {
 .fitted { font-size: min(var(--most), var(--room) / var(--fit)); font-weight: var(--strong); line-height: 1; white-space: nowrap; }
 .trip-name { --most: min(23cqw, 7rem, 0.6 * var(--band)); --room: 100cqw; --fit: var(--tall-fit); animation: focus-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .trip-line { margin-top: 0.1rem; font-size: clamp(1.25rem, 3.2cqw, 1.6rem); font-weight: 600; line-height: 1.1; animation: tip-text 0.5s ease 0.25s backwards; }
+/* A name that stands low keeps clear of the New trip link beside this line. */
+@media (max-width: 63.99rem) { .trip-title[data-tall-at^="b"] .trip-line { margin-top: 0.6rem; } }
 .trip-headline { font-size: min(3.75rem, 100cqw / 9, 0.27 * var(--band)); line-height: 1.04; }
 .trip-headline > span { display: block; white-space: nowrap; animation: focus-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .trip-headline > span:first-child { margin-left: -0.065em; }
@@ -170,15 +172,19 @@ input[type="number"].no-spin {
 .opening { display: none; justify-items: center; gap: 1rem; padding-block: 3rem; font-weight: 500; color: var(--muted); }
 html[data-link] .opening { display: grid; }
 html[data-link] .start-here { display: none; }
-html[data-link] :is(.scene, .trip-title > *, .trip-tag-card > *) { visibility: hidden; }
+html[data-link] :is(.scene, .trip-title > *, .trip-corner > *, .trip-tag-card > *) { visibility: hidden; }
 @media (width < 64rem) { html[data-link] #plan { display: none; } }
 
 /* Phones: title, form, result. Laptops: the form stays at the side, from the top of the photo down. */
-.trip-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.trip-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.trip-corner { position: absolute; z-index: 1; top: calc(var(--band) - 3.4rem); right: 0.5rem; }
+/* On a dark photo, a thin light edge keeps its shape. */
+.trip-corner > a { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
 @media (min-width: 64rem) {
   .trip-grid { grid-template: auto 1fr / minmax(22.5rem, 26.9rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 2.6vw, 2.5rem); }
   .trip-side { grid-area: 1 / 1 / 3 / 2; align-self: start; }
   .trip-title { grid-area: 1 / 2; }
+  .trip-corner { top: calc(var(--top) / -2); right: 0; translate: 0 -50%; }
   .trip-main { grid-area: 2 / 2; }
 }
 @media (width < 64rem) {
@@ -232,7 +238,8 @@ a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline
 .top-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sand); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity 0.25s; }
 .top-bar[data-solid="true"]::before { opacity: 1; }
 .bar-button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99rem; background: rgb(15 34 35 / 0.78); color: #fff; }
-.bar-pill { width: auto; padding-inline: 1.1rem; font-weight: 500; }
+.bar-pill { width: auto; grid-auto-flow: column; gap: 0.4rem; padding-inline: 1.1rem; font-weight: 500; }
+a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .price-bar { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .price-bar[data-away="true"] { transform: translateY(100%); }
 @media (min-width: 64rem) { .price-bar { display: none; } }
@@ -248,7 +255,7 @@ a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline
 }
 
 /* The logo (components/Logo.tsx). */
-.luggage-tag { position: relative; transform: rotate(-3deg); transform-origin: 0.95rem 50%; transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35)); }
+.luggage-tag { position: relative; display: block; transform: rotate(-3deg); transform-origin: 0.95rem 50%; transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35)); }
 .luggage-tag:hover { transform: rotate(2deg); }
 .luggage-tag-card {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem 0.4rem 1.8rem;

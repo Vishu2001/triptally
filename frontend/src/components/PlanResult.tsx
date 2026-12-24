@@ -5,6 +5,7 @@ import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
 import CostBreakdown from "./CostBreakdown";
 import Itinerary from "./Itinerary";
+import NewTrip from "./NewTrip";
 import OneStop from "./OneStop";
 import TightTrip from "./TightTrip";
 import ShareButton from "./ShareButton";
@@ -73,6 +74,8 @@ export default function PlanResult({ plan, mode, notice, edits, selectedDay, onS
           {/* Once the plan is settled: book it, then tell the group. Each gets a full-width row. */}
           <BookTrip plan={plan} option={option} />
           <ShareButton plan={plan} option={option} />
+          {/* On a phone, tabbing here scrolls it clear of the price bar. */}
+          <NewTrip className="btn btn-quiet justify-self-center max-lg:scroll-mb-28" />
         </>
       )}
     </>

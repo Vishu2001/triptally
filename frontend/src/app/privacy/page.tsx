@@ -23,7 +23,7 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-4xl px-5 pb-16 leading-relaxed">
-      <Link href="/" aria-label="TripTally home" className="mt-3 inline-block lg:mt-5"><Logo /></Link>
+      <div className="mt-3 w-fit lg:mt-5"><Logo /></div>
       <h1 className="mt-10 text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
       <p className="mt-4 mb-10 max-w-[60ch] text-lg">
         There&rsquo;s no sign-up, and we never ask for your name, email or phone number. We don&rsquo;t sell data or show ads.

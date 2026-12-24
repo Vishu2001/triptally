@@ -14,6 +14,7 @@ import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
 import MobileNav from "./MobileNav";
+import NewTrip from "./NewTrip";
 import Planning, { PLANNING_TIME } from "./Planning";
 import PlannerForm, { type LocationStatus } from "./PlannerForm";
 import { PHOTOS } from "./photos";
@@ -392,7 +393,8 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
     : plan ? (option ? `${plan.destination.name}, ${tripLine(plan)}: ${inr(option.perPerson)} ${perWho(plan)}` : plan.note ?? "")
     : result?.kind === "suggestions" ? `Places that fit your trip: ${result.list.length}` : "";
   // Phones: once a trip is asked for, the form makes room for it.
-  const folded = (result !== null || planning !== null) && !editing;
+  const started = result !== null || planning !== null;
+  const folded = started && !editing;
 
   return (
     <>
@@ -401,6 +403,11 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
       <p role="status" className="sr-only">{news}</p>
       <div className="trip-grid">
         <TripTitle look={look} bare={bare} name={place?.name ?? null} line={line} />
+        {/* The corner across from the logo. On a phone that one is taken: there it's the photo's, just above the ticket. */}
+        <div className={`trip-corner ${started && place ? "" : "max-lg:hidden"}`}>
+          {started ? <NewTrip className="bar-button bar-pill" />
+            : <span className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-medium text-white">From any town in India</span>}
+        </div>
 
         <div ref={side} className="trip-side max-lg:contents">
           <section id="plan" aria-label="Plan your trip" className={`trip-tag relative min-w-0 ${folded ? "max-lg:hidden" : ""}`}>

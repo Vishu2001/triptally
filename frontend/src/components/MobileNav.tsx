@@ -9,6 +9,7 @@ import { hasChildren, people, perWho } from "@/lib/party";
 import type { Plan, TravelOption } from "@/lib/types";
 import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
+import NewTrip from "./NewTrip";
 import { ShareSheetButton } from "./ShareButton";
 import { TipsButton } from "./Tips";
 
@@ -107,6 +108,7 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
             </button>
           </div>
           <nav aria-label="Trip sections" className="mt-4 divide-y divide-line border-y border-line">
+            {(plan || suggestions) && <NewTrip className="flex min-h-13 items-center gap-3 font-medium [&>svg]:size-5 [&>svg]:text-brand" />}
             {links.map(([id, label, icon]) => (
               <button key={id} type="button" onClick={() => jump(id)} className="flex min-h-13 w-full items-center gap-3 text-left font-medium">
                 <Icon name={icon} className={id === "home" ? "size-5 -rotate-90 text-brand" : "size-5 text-brand"} />

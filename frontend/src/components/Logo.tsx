@@ -14,10 +14,11 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
   );
 }
 
-/** Hangs from the top of the page by its string, and sways a little when pointed at. In a narrow container it's only the mark. */
+/** Hangs from the top of the page by its string, and sways a little when pointed at. In a narrow container it's only the mark. It leads to the start page, as NewTrip.tsx does. */
 export default function Logo() {
   return (
-    <p className="luggage-tag" aria-label="TripTally">
+    // eslint-disable-next-line @next/next/no-html-link-for-pages
+    <a href="/" className="luggage-tag" aria-label="TripTally home">
       <svg className="absolute bottom-1/2 left-[0.45rem] h-24 w-9 overflow-visible" viewBox="0 0 36 96" fill="none" aria-hidden="true">
         <path d="M9 96C2 70 4 40 16 0M9 96C18 72 20 40 24 0" stroke="#1d120d" strokeOpacity="0.5" strokeWidth="3.4" />
         <path d="M9 96C2 70 4 40 16 0M9 96C18 72 20 40 24 0" stroke="#f6e7cf" strokeWidth="1.8" />
@@ -26,6 +27,6 @@ export default function Logo() {
         <LogoMark className="size-7 sm:size-9" />
         <span className="text-[1.2rem] leading-none font-bold tracking-(--tight) @max-[9.3rem]:hidden sm:text-[1.6rem]">Trip<span className="text-[#d8421a]">Tally</span></span>
       </span>
-    </p>
+    </a>
   );
 }
