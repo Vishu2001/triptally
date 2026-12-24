@@ -14,8 +14,8 @@ import { Info, PassHead } from "./TripTicket";
 const PACE = 500;
 /** One count. A new trip waits at least this long, so it can be seen (Planner.tsx). */
 export const PLANNING_TIME = countTime(PACE);
-/** The answer is nearly always here by now. */
-const LATE = 7000;
+/** The answer is nearly always here by now. After twice as long it can be asked for again: sooner is no use (see app/layout.tsx). */
+const LATE = 5500;
 
 type Props = {
   form: TripForm;
@@ -23,15 +23,17 @@ type Props = {
   tier: string;
   /** null: nothing is picked yet, and it's looking for places to suggest. */
   place: string | null;
+  /** Ask once more, when there's still no answer. */
+  onRetry: () => void;
 };
 
 // Shown while a new trip is worked out, on the same paper as the ticket that takes its place: filled in with what's
 // known already, blank where it isn't. What a trip costs lights up one by one, and each adds a stroke to the tally.
-export default function Planning({ form, tier, place }: Props) {
-  const [late, setLate] = useState(false);
+export default function Planning({ form, tier, place, onRetry }: Props) {
+  const [late, setLate] = useState(0);
   useEffect(() => {
-    const timer = setTimeout(() => setLate(true), LATE);
-    return () => clearTimeout(timer);
+    const timer = setInterval(() => setLate((n) => n + 1), LATE);
+    return () => clearInterval(timer);
   }, []);
 
   const steps: [PhotoName, string][] = [
@@ -47,8 +49,13 @@ export default function Planning({ form, tier, place }: Props) {
     <section className="paper trip-ticket" data-counting={place === null ? "places" : "trip"}>
       {/* The ₹ sign is in a font file of its own: asked for now, it's here when the prices are. */}
       <span aria-hidden="true" className="sr-only">₹</span>
+      <p role="status" className="sr-only">{late > 1 && "Still doing the maths. You can try again."}</p>
       <div className="pass">
-        <PassHead title={late ? "Still doing the maths" : "Doing the maths"}>{form.startDate && tripSpan(form.startDate, form.days)}</PassHead>
+        <PassHead title={late ? "Still doing the maths" : "Doing the maths"}>
+          {late > 1 ? (
+            <button type="button" onClick={() => { setLate(0); onRetry(); }} className="-my-1.5 min-h-9 rounded-full bg-white px-3 text-brand">Try again</button>
+          ) : form.startDate && tripSpan(form.startDate, form.days)}
+        </PassHead>
         <div className="ticket-view">
           <ol aria-hidden="true" className="counting" style={{ "--pace": `${PACE}ms` } as React.CSSProperties}>
             {steps.map(([photo, label], n) => (

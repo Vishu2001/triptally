@@ -171,6 +171,7 @@ input[type="number"].no-spin {
 /* A shared link: the start page stays out of sight until the link's trip takes over (app/layout.tsx, Planner.tsx). */
 .opening { display: none; justify-items: center; gap: 1rem; padding-block: 3rem; font-weight: 500; color: var(--muted); }
 html[data-link] .opening { display: grid; }
+html:not([data-link="late"]) .opening .late, html[data-link="late"] .opening .in-time { display: none; }
 html[data-link] .start-here { display: none; }
 html[data-link] :is(.scene, .trip-title > *, .trip-corner > *, .trip-tag-card > *) { visibility: hidden; }
 @media (width < 64rem) { html[data-link] #plan { display: none; } }

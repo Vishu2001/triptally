@@ -148,24 +148,28 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
   const plannedFor = useRef("");
   const latestRequest = useRef(0);
   const latestPick = useRef(0);
+  /** The trip being asked for is the one from a shared link. */
+  const linked = useRef(false);
   /** On its way to the top of the page. */
   const toTop = useRef(0);
   /** The trip on screen; null when there's none. */
   const shown = useRef<{ destination: string; start: string } | null>(null);
 
   /** Takes the trip off the screen: one that isn't what was asked for looks like a random answer. */
-  const clearTrip = useCallback(() => {
+  const clearTrip = useCallback((keepAddress = false) => {
     latestRequest.current++;
     shown.current = null;
     setResult(null);
     setPlanning(null);
     setBusy(false);
-    window.history.replaceState(null, "", window.location.pathname);
+    if (!keepAddress) window.history.replaceState(null, "", window.location.pathname);
   }, []);
 
   const run = useCallback(async (f: TripForm, { scroll = true, fromLink = false } = {}) => {
     const request = ++latestRequest.current;
-    plannedFor.current = JSON.stringify(f);
+    const asked = JSON.stringify(f);
+    linked.current = fromLink || (linked.current && asked === plannedFor.current);
+    plannedFor.current = asked;
     setBusy(true);
     setError("");
     const newPlace = shown.current?.destination !== f.destination;
@@ -199,14 +203,14 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
           }
         }
         writeUrl(planned, next.plan);
-        if (newPlace) track(fromLink ? "open_plan_link" : "plan_trip", {
+        if (newPlace) track(linked.current ? "open_plan_link" : "plan_trip", {
           place: next.plan.destination.name, travel_by: next.plan.selected ?? "none", people: f.people, days: f.days,
         });
       }
     } catch (e) {
       if (request !== latestRequest.current) return;
       cancelAnimationFrame(toTop.current); // the message says where to look now
-      clearTrip();
+      clearTrip(linked.current); // a link stays in the address, so opening the page again tries it again
       setError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
     } finally {
       if (request === latestRequest.current) {
@@ -313,6 +317,14 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
     asked.current = false;
     run(form);
   }, [form, run]);
+
+  /** Still no answer. A link's page opens afresh; an own trip is asked for again, which leaves the form as it is. */
+  function retry(f: TripForm) {
+    if (linked.current) return window.location.reload();
+    // The plan's own file may be what's stuck: this makes the browser check its connection (app/layout.tsx).
+    fetch("/icon.svg", { cache: "no-store" }).catch(() => {});
+    run(f);
+  }
 
   function go(next: TripForm) {
     if (next.zone) {
@@ -442,7 +454,12 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
               </p>
             )}
           </div>
-          <p role="status" className="opening"><Counting pace={160} rest={700} className="h-12 text-ink" /> Opening your plan…</p>
+          <div className="opening">
+            <Counting pace={160} rest={700} className="h-12 text-ink" />
+            <p role="status"><span className="in-time">Opening your plan…</span><span className="late">Still opening your plan…</span></p>
+            {/* A plain link to the same address, so it works even when none of our code has arrived. */}
+            <a href="" className="btn late">Try again</a>
+          </div>
           {error && (
             <div ref={errorRef} role="alert" className="paper slip flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
               <p className="min-w-0 flex-1 basis-60 text-lg leading-snug font-medium">{error}</p>
@@ -452,7 +469,8 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
           <div id="trip-results" aria-busy={busy}
             className={`grid min-w-0 gap-6 transition-opacity duration-200 ${busy && result && !planning ? "opacity-50" : ""}`}>
             {planning && (
-              <Planning form={planning} place={place?.name ?? null} tier={catalog?.tiers.find((t) => t.key === planning.tier)?.label ?? ""} />
+              <Planning form={planning} place={place?.name ?? null} tier={catalog?.tiers.find((t) => t.key === planning.tier)?.label ?? ""}
+                onRetry={() => retry(planning)} />
             )}
             {!result && !planning && catalog && <StartHere destinations={catalog.destinations} onPick={planSuggested} />}
             {!planning && result?.kind === "plan" && (
