@@ -5,13 +5,14 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.YearMonth;
-import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,7 @@ import org.springframework.stereotype.Service;
 import dev.vishal.triptally.fares.client.FareSource;
 import dev.vishal.triptally.fares.client.FareSourceException;
 import dev.vishal.triptally.fares.model.Ticket;
+import dev.vishal.triptally.planner.model.Leg;
 
 /**
  * Recent fares for a traveller's exact dates, kept in memory for an hour.
@@ -48,6 +50,20 @@ public class DatedFares {
     private record Key(String from, String to, YearMonth month, boolean directOnly) {
     }
 
+    /**
+     * A flight there and back, to look up.
+     *
+     * @param from      airport the trip leaves from, e.g. DEL
+     * @param withStops also look for tickets with a stop
+     */
+    public record ReturnFlight(String from, String to, LocalDate leaving, LocalDate returning, boolean withStops) {
+
+        private Stream<Key> keys() {
+            return Stream.of(true, false).filter(directOnly -> directOnly || withStops).flatMap(directOnly -> Stream.of(
+                    new Key(from, to, YearMonth.from(leaving), directOnly), new Key(to, from, YearMonth.from(returning), directOnly)));
+        }
+    }
+
     /** @param retryAt set after a failure: when to try again */
     private record Entry(Map<LocalDate, Ticket> fares, Instant fetchedAt, Instant retryAt) {
     }
@@ -66,25 +82,14 @@ public class DatedFares {
         this.clock = clock;
     }
 
-    /**
-     * Fetches both directions at once, unless they were fetched within the hour. Never throws.
-     *
-     * @param from     airport the trip leaves from, e.g. DEL
-     * @param withStops also look for tickets with a stop
-     */
-    public void refresh(String from, String to, LocalDate leaving, LocalDate returning, boolean withStops) {
-        List<Key> keys = new ArrayList<>(List.of(
-                new Key(from, to, YearMonth.from(leaving), true), new Key(to, from, YearMonth.from(returning), true)));
-        if (withStops) {
-            keys.add(new Key(from, to, YearMonth.from(leaving), false));
-            keys.add(new Key(to, from, YearMonth.from(returning), false));
-        }
-        load(keys, FRESH);
+    /** Fetches both directions of all these flights at once, unless they were fetched within the hour. Never throws. */
+    public void refresh(Collection<ReturnFlight> flights) {
+        load(flights.stream().flatMap(ReturnFlight::keys).distinct().toList(), FRESH);
     }
 
-    /** Fetches whole months of one direction, unless that was done in the last half day. Never throws. */
-    void refreshMonths(String from, String to, List<YearMonth> months, boolean directOnly) {
-        load(months.stream().map(m -> new Key(from, to, m, directOnly)).toList(), FRESH_ENOUGH);
+    /** Fetches whole months of these routes, one direction, unless that was done in the last half day. Never throws. */
+    void refreshMonths(Collection<Leg.Flight> routes, List<YearMonth> months, boolean directOnly) {
+        load(routes.stream().flatMap(r -> months.stream().map(m -> new Key(r.from(), r.to(), m, directOnly))).toList(), FRESH_ENOUGH);
     }
 
     /** The cheapest recent direct flight on this day. */

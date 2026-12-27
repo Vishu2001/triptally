@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import dev.vishal.triptally.fares.client.FareSource;
 import dev.vishal.triptally.fares.client.FareSourceException;
 import dev.vishal.triptally.fares.model.Ticket;
+import dev.vishal.triptally.fares.service.DatedFares.ReturnFlight;
 
 class DatedFaresTest {
 
@@ -66,8 +68,12 @@ class DatedFaresTest {
         }
     });
 
+    private static ReturnFlight goa(boolean withStops) {
+        return new ReturnFlight("DEL", "GOI", LEAVING, RETURNING, withStops);
+    }
+
     private void refresh() {
-        fares.refresh("DEL", "GOI", LEAVING, RETURNING, false);
+        fares.refresh(List.of(goa(false)));
     }
 
     private Optional<Integer> going(LocalDate day) {
@@ -76,7 +82,7 @@ class DatedFaresTest {
 
     @Test
     void offersAStopOnlyWithABearableLayover() {
-        fares.refresh("DEL", "GOI", LEAVING, RETURNING, true);
+        fares.refresh(List.of(goa(true)));
         assertThat(fares.oneStopOn("DEL", "GOI", LEAVING).map(Ticket::layoverMinutes)).contains(120);
         assertThat(fares.oneStopOn("GOI", "DEL", RETURNING)).isEmpty();
         assertThat(going(LEAVING)).contains(6100); // the direct fare is still there
@@ -88,6 +94,16 @@ class DatedFaresTest {
         assertThat(going(LEAVING)).contains(6100);
         assertThat(fares.on("GOI", "DEL", RETURNING).map(Ticket::price)).contains(7300);
         assertThat(going(LEAVING.minusDays(1))).isEmpty();
+    }
+
+    @Test
+    void asksOnceForWhatSeveralTripsNeed() {
+        ReturnFlight daysLater = new ReturnFlight("DEL", "GOI", LEAVING.plusDays(1), RETURNING.plusDays(9), false);
+        ReturnFlight elsewhere = new ReturnFlight("DEL", "COK", LEAVING, RETURNING, false);
+        fares.refresh(List.of(goa(false), daysLater, elsewhere));
+        assertThat(calls).hasValue(4); // both directions, for two places
+        assertThat(going(LEAVING)).contains(6100);
+        assertThat(fares.on("COK", "DEL", RETURNING).map(Ticket::price)).contains(7300);
     }
 
     @Test

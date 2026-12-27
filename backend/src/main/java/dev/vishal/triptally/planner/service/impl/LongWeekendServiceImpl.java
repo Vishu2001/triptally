@@ -7,7 +7,10 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 
@@ -44,9 +47,9 @@ public class LongWeekendServiceImpl implements LongWeekendService {
     private record Question(LongWeekendRequest request, LocalDateTime hour) {
     }
 
-    private final Map<Question, LongWeekendResponse> answers = Collections.synchronizedMap(new LinkedHashMap<>(KEPT, 0.75f, true) {
+    private final Map<Question, FutureTask<LongWeekendResponse>> answers = Collections.synchronizedMap(new LinkedHashMap<>(KEPT, 0.75f, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<Question, LongWeekendResponse> eldest) {
+        protected boolean removeEldestEntry(Map.Entry<Question, FutureTask<LongWeekendResponse>> eldest) {
             return size() > KEPT;
         }
     });
@@ -56,13 +59,16 @@ public class LongWeekendServiceImpl implements LongWeekendService {
     private final Holidays holidays;
     private final LongWeekends longWeekends;
     private final WeekendTrips trips;
+    private final FareFetcher fares;
 
-    public LongWeekendServiceImpl(CatalogRepository catalog, OriginResolver origins, Holidays holidays, LongWeekends longWeekends, WeekendTrips trips) {
+    public LongWeekendServiceImpl(CatalogRepository catalog, OriginResolver origins, Holidays holidays, LongWeekends longWeekends, WeekendTrips trips,
+                                  FareFetcher fares) {
         this.catalog = catalog;
         this.origins = origins;
         this.holidays = holidays;
         this.longWeekends = longWeekends;
         this.trips = trips;
+        this.fares = fares;
     }
 
     @Override
@@ -70,8 +76,18 @@ public class LongWeekendServiceImpl implements LongWeekendService {
         if (request.lat() != null) {
             return workOut(request);
         }
-        LocalDateTime hour = LocalDateTime.now(TripDay.INDIA).truncatedTo(ChronoUnit.HOURS);
-        return answers.computeIfAbsent(new Question(request, hour), question -> workOut(question.request()));
+        Question question = new Question(request, LocalDateTime.now(TripDay.INDIA).truncatedTo(ChronoUnit.HOURS));
+        FutureTask<LongWeekendResponse> answer = answers.computeIfAbsent(question, q -> new FutureTask<>(() -> workOut(q.request())));
+        answer.run(); // whoever asks first works it out; for the others this does nothing, and they wait for it below
+        try {
+            return answer.get();
+        } catch (ExecutionException e) {
+            answers.remove(question, answer);
+            throw e.getCause() instanceof RuntimeException reason ? reason : new IllegalStateException(e.getCause());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
+        }
     }
 
     private LongWeekendResponse workOut(LongWeekendRequest request) {
@@ -82,16 +98,22 @@ public class LongWeekendServiceImpl implements LongWeekendService {
         if (!holidays.lists().containsKey(list)) {
             throw new UnknownOptionException("list", list);
         }
-        LongWeekends.Year year = longWeekends.in(list);
+        LocalDate today = TripDay.today();
+        List<LongWeekend> weekends = toCome(longWeekends.in(list).weekends(), today);
+        List<LongWeekend> breaks = toCome(longWeekends.in(list).breaks(), today);
+        List<List<TripIdea>> onWeekends = trips.pick(origin, tier, party, today, weekends);
+        List<List<TripIdea>> onBreaks = trips.pick(origin, tier, party, today, breaks);
+        fares.fetch(Stream.of(onWeekends, onBreaks).flatMap(List::stream).flatMap(List::stream).filter(TripIdea::byAir).map(TripIdea::trip).toList(), false);
         return new LongWeekendResponse(origin.label(), list, List.copyOf(holidays.lists().keySet()), holidays.checkedOn(),
-                withTrips(year.weekends(), origin, tier, party), withTrips(year.breaks(), origin, tier, party));
+                toDtos(weekends, onWeekends), toDtos(breaks, onBreaks));
     }
 
-    private List<Weekend> withTrips(List<LongWeekend> all, Origin origin, ComfortTier tier, Party party) {
-        LocalDate today = TripDay.today();
-        List<LongWeekend> weekends = all.stream().filter(w -> !w.from().isBefore(today)).toList();
-        List<List<TripIdea>> ideas = trips.pick(origin, tier, party, today, weekends);
-        return IntStream.range(0, weekends.size()).mapToObj(i -> toDto(weekends.get(i), ideas.get(i))).toList();
+    private static List<LongWeekend> toCome(List<LongWeekend> all, LocalDate today) {
+        return all.stream().filter(w -> !w.from().isBefore(today)).toList();
+    }
+
+    private List<Weekend> toDtos(List<LongWeekend> weekends, List<List<TripIdea>> ideas) {
+        return IntStream.range(0, weekends.size()).mapToObj(i -> toDto(weekends.get(i), trips.withNewFares(ideas.get(i)))).toList();
     }
 
     private Weekend toDto(LongWeekend w, List<TripIdea> ideas) {

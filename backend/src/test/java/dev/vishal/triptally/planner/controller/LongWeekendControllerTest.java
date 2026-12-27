@@ -1,6 +1,7 @@
 package dev.vishal.triptally.planner.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assumptions.assumeThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasItems;
@@ -10,8 +11,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +30,9 @@ import org.springframework.test.web.servlet.ResultActions;
 import com.jayway.jsonpath.JsonPath;
 
 import dev.vishal.triptally.TestcontainersConfiguration;
+import dev.vishal.triptally.common.exception.UnknownOptionException;
 import dev.vishal.triptally.planner.dto.LongWeekendRequest;
+import dev.vishal.triptally.planner.dto.LongWeekendResponse;
 import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.service.LongWeekendService;
 
@@ -106,12 +113,34 @@ class LongWeekendControllerTest {
         }
     }
 
+    private static LongWeekendRequest city(String key) {
+        return new LongWeekendRequest(null, key, null, null, null, null, 4, "standard", null);
+    }
+
     @Test
     void keepsACitysAnswerButNeverSomeonesLocation() {
-        LongWeekendRequest city = new LongWeekendRequest(null, "pune", null, null, null, null, 4, "standard", null);
+        LongWeekendRequest city = city("pune");
         assertThat(service.find(city)).isSameAs(service.find(city));
         LongWeekendRequest location = new LongWeekendRequest(null, null, 18.52, 73.86, null, null, 4, "standard", null);
         assertThat(service.find(location)).isEqualTo(service.find(location)).isNotSameAs(service.find(location));
+    }
+
+    @Test
+    void whenManyAskAtOnceItsWorkedOutOnce() throws Exception {
+        try (ExecutorService threads = Executors.newFixedThreadPool(8)) {
+            List<Future<LongWeekendResponse>> all = threads.invokeAll(Collections.nCopies(8, () -> service.find(city("nagpur"))));
+            LongWeekendResponse first = all.getFirst().get();
+            for (Future<LongWeekendResponse> other : all) {
+                assertThat(other.get()).isSameAs(first);
+            }
+        }
+    }
+
+    @Test
+    void refusesAnUnknownCityEveryTime() {
+        for (int i = 0; i < 2; i++) {
+            assertThatThrownBy(() -> service.find(city("atlantis"))).isInstanceOf(UnknownOptionException.class);
+        }
     }
 
     @Test

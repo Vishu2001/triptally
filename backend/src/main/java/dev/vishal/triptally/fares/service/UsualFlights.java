@@ -3,6 +3,7 @@ package dev.vishal.triptally.fares.service;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,6 +16,7 @@ import dev.vishal.triptally.fares.model.Ticket;
 import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.engine.DatePricing;
 import dev.vishal.triptally.planner.engine.DistanceCalculator;
+import dev.vishal.triptally.planner.model.Leg;
 
 /**
  * What a flight between two airports usually costs, for routes the catalog doesn't list (all but
@@ -48,13 +50,11 @@ public class UsualFlights {
         this.places = places;
     }
 
-    /** Looks for recent tickets on this route, at most twice a day. Never throws. */
-    public void refresh(String from, String to) {
+    /** Looks for recent tickets on these routes, at most twice a day. Never throws. */
+    public void refresh(Collection<Leg.Flight> routes) {
         LocalDate today = TripDay.today();
-        fares.refreshMonths(from, to, months(today), true);
-        if (usual(from, to, true, today).isEmpty()) {
-            fares.refreshMonths(from, to, months(today), false);
-        }
+        fares.refreshMonths(routes, months(today), true);
+        fares.refreshMonths(routes.stream().filter(r -> usual(r.from(), r.to(), true, today).isEmpty()).toList(), months(today), false);
     }
 
     public UsualFlight find(String from, String to) {

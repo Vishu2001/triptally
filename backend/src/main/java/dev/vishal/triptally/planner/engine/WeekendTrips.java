@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.function.BinaryOperator;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Component;
 
@@ -55,6 +56,8 @@ public class WeekendTrips {
     private static final String SEA = "beach";
     private static final Set<Month> RAINS = EnumSet.of(Month.JULY, Month.AUGUST, Month.SEPTEMBER);
 
+    private static final Comparator<TripIdea> SEASON_THEN_PRICE = Comparator.comparing(TripIdea::offSeason).thenComparingInt(TripIdea::perPerson);
+
     private final CatalogRepository catalog;
     private final TravelOptionCalculator calculator;
 
@@ -75,6 +78,18 @@ public class WeekendTrips {
             all.add(new Choice(possible, shown(all, 1), shown(all, 2)).make(weekend.days()));
         }
         return all;
+    }
+
+    /**
+     * The trips of one weekend again, once the fares of its flights were looked up: before that they're priced
+     * at the usual ones, as looking up every place would take too long. A flight that's too dear now is left out.
+     */
+    public List<TripIdea> withNewFares(List<TripIdea> ideas) {
+        int cheapest = ideas.stream().mapToInt(TripIdea::perPerson).min().orElse(0);
+        return ideas.stream()
+                .flatMap(idea -> idea.byAir() ? price(idea.trip(), TravelMode.FLIGHT, idea.offSeason()).stream() : Stream.of(idea))
+                .filter(idea -> !idea.byAir() || idea.perPerson() <= DEAREST_BY_AIR * cheapest)
+                .sorted(SEASON_THEN_PRICE).toList();
     }
 
     /** One way of getting to one place, before anything is priced. */
@@ -116,9 +131,12 @@ public class WeekendTrips {
         if (offSeason && !isPleasant(place, month)) {
             return Optional.empty();
         }
-        return Optional.of(calculator.calculate(new TripQuery(origin, place, tier, party, days, new TripDates(start, today)), way.mode()))
-                .filter(option -> option.available() && !option.rushed())
-                .map(option -> new TripIdea(place, start, days, option, offSeason));
+        return price(new TripQuery(origin, place, tier, party, days, new TripDates(start, today)), way.mode(), offSeason);
+    }
+
+    private Optional<TripIdea> price(TripQuery trip, TravelMode mode, boolean offSeason) {
+        return Optional.of(calculator.calculate(trip, mode)).filter(way -> way.available() && !way.rushed())
+                .map(way -> new TripIdea(trip, way, offSeason));
     }
 
     /** Out of season the plains are too hot before the rains, and the roads in the hills slide during them. The sea is fine. */
@@ -147,7 +165,7 @@ public class WeekendTrips {
 
         List<TripIdea> make(int daysOff) {
             int cheapest = possible.stream().mapToInt(TripIdea::perPerson).min().orElse(0);
-            Predicate<TripIdea> byAir = idea -> idea.way().mode() == TravelMode.FLIGHT;
+            Predicate<TripIdea> byAir = TripIdea::byAir;
             Predicate<TripIdea> byLand = byAir.negate().and(idea -> idea.perPerson() <= DEAREST * cheapest);
             Predicate<TripIdea> offSeason = TripIdea::offSeason;
             if (daysOff >= BIG_TRIP_DAYS) {
@@ -156,7 +174,7 @@ public class WeekendTrips {
             }
             add(IDEAS, byLand.and(offSeason.negate()));
             add(IDEAS, byLand.and(offSeason));
-            return picked.stream().sorted(Comparator.comparing(TripIdea::offSeason).thenComparingInt(TripIdea::perPerson)).toList();
+            return picked.stream().sorted(SEASON_THEN_PRICE).toList();
         }
 
         private void add(int most, Predicate<TripIdea> wanted) {

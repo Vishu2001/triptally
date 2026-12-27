@@ -1,6 +1,7 @@
 package dev.vishal.triptally.fares;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assumptions.assumeThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -13,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -40,6 +42,7 @@ import dev.vishal.triptally.catalog.model.Destination;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
 import dev.vishal.triptally.fares.model.Airports;
+import dev.vishal.triptally.fares.service.DatedFares;
 import dev.vishal.triptally.fares.service.FlightFareUpdater;
 import dev.vishal.triptally.planner.dto.TripDay;
 import tools.jackson.databind.JsonNode;
@@ -72,6 +75,8 @@ class FlightFaresEndToEndTest {
     CatalogRepository catalog;
     @Autowired
     FlightFareUpdater updater;
+    @Autowired
+    DatedFares datedFares;
 
     private static HttpServer startSource() {
         try {
@@ -113,6 +118,7 @@ class FlightFaresEndToEndTest {
     @BeforeEach
     void startClean() throws Exception {
         currency = "inr";
+        ((Map<?, ?>) ReflectionTestUtils.getField(datedFares, "cache")).clear(); // fares are remembered for an hour
         jdbc.sql("delete from flight_fare_check").update();
         mvc.perform(admin(post("/api/admin/catalog/versions/1/restore"))).andExpect(status().isOk());
     }
@@ -254,7 +260,6 @@ class FlightFaresEndToEndTest {
         assertThat(flight.get("priceChanges").get(0).get("reason").asString()).isNotEqualTo("recent fares for this day");
     }
 
-    /** Each test uses its own month, since fares are remembered for an hour. */
     @Test
     void aLongTripIsOfferedACheaperFlightWithAStopAndCanTakeIt() throws Exception {
         fare = 9000;
@@ -287,6 +292,29 @@ class FlightFaresEndToEndTest {
         JsonNode flight = flight("goa", "budget", TripDay.today().plusMonths(6).withDayOfMonth(5), 8, true);
         assertThat(flight.get("oneStop").isNull()).isTrue();
         assertThat(flight.get("lines").toString()).contains("₹9,000 going");
+    }
+
+    /** The list of long weekends looks fares up as a plan does. Otherwise a tap on a trip would show another price. */
+    @Test
+    void aFlightInTheListOfLongWeekendsCostsWhatItsPlanSays() throws Exception {
+        fare = 7000;
+        stopFare = 6000;
+        layover = 90;
+        int flights = 0;
+        for (String start : List.of("\"zone\":\"central\"", "\"city\":\"mumbai\"", "\"lat\":12.037,\"lng\":75.36,\"town\":\"Taliparamba\"")) {
+            JsonNode list = body(post("/api/long-weekends").contentType(MediaType.APPLICATION_JSON)
+                    .content("{%s,\"people\":4,\"tier\":\"standard\"}".formatted(start)));
+            for (JsonNode trip : list.findValues("trips").stream().flatMap(JsonNode::valueStream).filter(t -> t.get("mode").asString().equals("flight")).toList()) {
+                JsonNode plan = body(post("/api/plans").contentType(MediaType.APPLICATION_JSON).content("""
+                        {%s,"destination":"%s","people":4,"days":%d,"tier":"standard","mode":"flight","startDate":"%s"}"""
+                        .formatted(start, trip.get("destination").asString(), trip.get("days").asInt(), trip.get("start").asString())));
+                JsonNode flight = plan.get("options").valueStream().filter(o -> o.get("mode").asString().equals("flight")).findFirst().orElseThrow();
+                assertThat(trip.get("perPerson").asInt()).as("%s from %s", trip, start).isEqualTo(flight.get("perPerson").asInt());
+                assertThat(flight.get("priceChanges").get(0).get("reason").asString()).startsWith("recent fares for this day");
+                flights++;
+            }
+        }
+        assumeThat(flights).isPositive(); // none are left once the holidays in the list have passed
     }
 
     @Test
