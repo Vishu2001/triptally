@@ -519,13 +519,63 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @media (width < 64rem) { .chips { flex-wrap: nowrap; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; margin-inline: -0.75rem; padding: 0.25rem 0.75rem; } .chips > * { scroll-margin: 1rem; } .chips::-webkit-scrollbar { display: none; } }
 .chip { flex: none; min-height: 2.75rem; padding: 0 0.85rem; border-radius: 99rem; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent); font-size: 0.9375rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
 .chip:hover { border-color: var(--hero-accent); }
-.chip[aria-pressed="true"] { background: var(--button); color: var(--button-ink); border-color: transparent; }
+.chip:is([aria-pressed="true"], [aria-current="true"]) { background: var(--button); color: var(--button-ink); border-color: transparent; }
 .print { display: flex; flex-direction: column; min-width: 0; padding: 0.45rem 0.45rem 0.8rem; border-radius: 4px; background: #fdfcf8; text-align: left; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s; }
 .print > span:not(.print-image) { padding-inline: 0.35rem; }
 .print-image { position: relative; display: block; aspect-ratio: 5 / 4; margin-bottom: 0.7rem; overflow: hidden; background: #d9ddd8; }
 .print-image > img { object-fit: cover; }
 .print:hover { transform: translateY(-4px) rotate(-0.8deg); box-shadow: 0 14px 26px rgb(0 0 0 / 0.42); }
 .print:active { transform: none; }
+
+/* The long weekends (components/LongWeekends.tsx). Its band of photo is low, so the first weekend is on the first screen. */
+.weekends-page { --band: 12rem; }
+/* The letters stay clear of the palm, at every width. */
+.weekends-page .trip-headline { font-size: min(4.25rem, 100cqw / 6.5); }
+@media (width < 40rem) { .weekends-page .trip-line { max-width: 9em; } }
+@media (width < 64rem) { .weekends-page .scene > img { object-position: 62% 0%; transform-origin: 62% 0%; scale: 1.12; } }
+.weekends { transition: opacity 0.2s; }
+.weekends[aria-busy="true"] { opacity: 0.4; transition-delay: 0.15s; }
+.weekend { display: grid; align-items: start; gap: 0.9rem; margin-top: 2.5rem; }
+.weekend-trips { display: flex; gap: 0.6rem; overflow-x: auto; scrollbar-width: none; margin-inline: -0.75rem; padding: 0.35rem 0.75rem 1rem; }
+.weekend-trips::-webkit-scrollbar { display: none; }
+.weekend-trips > li { flex: 0 0 9.5rem; }
+@media (min-width: 40rem) and (width < 64rem) { .weekend-trips > li { flex: 1 0 9.5rem; max-width: 15rem; } }
+@media (min-width: 64rem) {
+  .weekends-page { --band: 13rem; }
+  .weekends-page .trip-headline { font-size: min(100cqw / 13, 6.75rem); }
+  .weekends-page .trip-headline > span { display: inline-block; }
+  .weekend { grid-template-columns: 25rem minmax(0, 1fr); gap: 3.5rem; margin-top: 4rem; }
+  .weekend-trips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; overflow: visible; margin: 0; padding: 0; }
+}
+@media (min-width: 64rem) and (width < 80rem) { .weekend { grid-template-columns: 17.5rem minmax(0, 1fr); gap: 1.5rem; } .weekend-trips { gap: 0.6rem; } }
+/* The days off, cut out of a wall calendar: the longer the weekend, the longer the strip. Sundays and holidays are red,
+   and a pen ring marks the day to take off. */
+.calendar-cut { --red: #c4281a; --pen: #2347a6; margin-top: 0.9rem; filter: drop-shadow(0 5px 9px rgb(0 0 0 / 0.4)); }
+.calendar-cut > ol { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 5rem)); width: fit-content; }
+.calendar-cut li { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; min-height: 6.1rem; padding: 0.4rem 0 0.45rem; background: #fdfcf8; box-shadow: inset -1px -1px #ddd8cb; color: #17211f; text-align: center; line-height: 1.12; }
+.calendar-cut span { font-size: 0.8125rem; }
+.calendar-cut b { font-size: 2.2rem; font-weight: 600; line-height: 1.18; letter-spacing: -0.03em; }
+.calendar-cut small { margin-top: 0.15rem; font-size: clamp(0.625rem, 17cqi, 0.75rem); font-weight: 500; }
+.calendar-cut [data-red="true"] { color: var(--red); }
+.calendar-cut .calendar-leave { margin-top: 0.3rem; font-weight: 600; color: var(--pen); rotate: -5deg; }
+.calendar-cut svg { position: absolute; top: 1.2rem; left: 50%; width: min(3.7rem, 96%); height: 3rem; translate: -50% 0; stroke: var(--pen); stroke-width: 2.3; stroke-linecap: round; }
+.weekends-page select.entry { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4c8c4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+/* The first button of the row opens the list of every city. */
+.chip-picker { flex: none; }
+.chip-picker > .chip { white-space: nowrap; }
+.chip-picker > .chip[data-picked="true"] { background: var(--button); color: var(--button-ink); border-color: transparent; }
+@media (min-width: 64rem) { .chip-picker > .place-list { left: 0; width: 22rem; } }
+/* The long weekends of each state, a line for each. */
+.weekend-list { border-top: 1px solid var(--line); }
+.weekend-list > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; cursor: pointer; list-style: none; }
+.weekend-list > summary::-webkit-details-marker { display: none; }
+.weekend-list > summary > span { flex: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+.weekend-list > summary svg { rotate: 90deg; transition: rotate 0.2s; }
+.weekend-list[open] > summary svg { rotate: 270deg; }
+.weekend-list > ul { padding-bottom: 1.25rem; }
+.weekend-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding-block: 0.5rem; }
+.weekend-list li > b { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .weekend-list li { grid-template-columns: minmax(0, 1fr) 11rem 11.5rem; } .weekend-list li > b { grid-column: auto; } }
 
 /* Boarding-pass barcode (decorative) */
 .barcode {

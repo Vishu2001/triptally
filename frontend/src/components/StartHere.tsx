@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type SyntheticEvent } from "react";
 
 import { HOOKS, KINDS } from "@/lib/places";
 import type { Catalog } from "@/lib/types";
+import Icon from "./Icon";
 import { PHOTOS } from "./photos";
 
 /** Enough to choose from without scrolling past dozens of photos; the rest are one tap away. */
@@ -26,8 +28,13 @@ export default function StartHere({ destinations, onPick }: {
   return (
     // min-w-0: inside the page's grid, a wide child would otherwise widen the whole page.
     <section className="start-here min-w-0">
-      <h2 className="text-[1.65rem] lg:text-3xl">Or start with a place</h2>
-      <div role="group" aria-label="Kind of trip" className="chips mt-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6">
+        <h2 className="text-[1.65rem] lg:text-3xl">Or start with a place</h2>
+        <Link href="/long-weekends-2027" className="flex min-h-11 items-center gap-2 font-medium text-hero-accent underline-offset-4 hover:underline">
+          <Icon name="calendar" />Long weekends 2027
+        </Link>
+      </div>
+      <div role="group" aria-label="Kind of trip" className="chips mt-2">
         {[null, ...KINDS.map((k) => k.name)].map((name) => (
           <button key={name ?? "all"} type="button" aria-pressed={kind === name} onFocus={showAll} onClick={(e) => { showAll(e); setKind(name); setAll(false); }} className="chip">
             {name ?? "All"}

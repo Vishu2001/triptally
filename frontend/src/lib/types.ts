@@ -108,6 +108,47 @@ export type Suggestion = {
   via: string;
 };
 
+/** A place to go on a long weekend. start: the day they leave home, which is the evening before when they travel by night. */
+export type WeekendTrip = {
+  destination: string;
+  name: string;
+  start: string;
+  days: number;
+  mode: Mode;
+  hoursOneWay: number;
+  perPerson: number;
+  offSeason: boolean;
+  /** Where it starts, in the one saved list that starts from several cities (scripts/long-weekends.mjs). */
+  city?: string;
+};
+
+export type LongWeekend = {
+  name: string;
+  from: string;
+  to: string;
+  days: number;
+  /** The working days to take off. */
+  leaves: string[];
+  /** Their names, by date. */
+  holidays: Record<string, string>;
+  /** One of them follows the moon, so it can still move by a day. */
+  mayMove: boolean;
+  trips: WeekendTrip[];
+};
+
+export type LongWeekends = {
+  /** Where the trips start, or null for several cities. */
+  from: string | null;
+  /** Whose holidays: "India" or a state, one of `lists`. */
+  list: string;
+  lists: string[];
+  /** When the lists were last compared with the official ones. */
+  checkedOn: string;
+  weekends: LongWeekend[];
+  /** Nine days or more, for two or three leaves. */
+  breaks: LongWeekend[];
+};
+
 /** The biggest group we plan for. */
 export const MAX_PEOPLE = 20;
 

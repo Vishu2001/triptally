@@ -13,8 +13,9 @@ const HERE_ROW: PlaceRow = { value: HERE, label: "Use my current location", icon
 export type StartList = "closed" | "open" | "asked";
 
 // Where the trip starts: the main cities to scroll through, and every town of India to search for.
-export default function StartPicker({ catalog, value, town, locating, list, onList, onPick }: {
-  catalog: Catalog; value: string; town?: Town; locating: boolean; list: StartList; onList: (list: StartList) => void; onPick: (value: string, town?: Town) => void;
+export default function StartPicker({ catalog, value, town, locating, list, chip, onList, onPick }: {
+  catalog: Catalog; value: string; town?: Town; locating: boolean; list: StartList; chip?: { picked: boolean };
+  onList: (list: StartList) => void; onPick: (value: string, town?: Town) => void;
 }) {
   const open = list !== "closed";
   const [towns, setTowns] = useState<Town[] | null>(null);
@@ -57,7 +58,7 @@ export default function StartPicker({ catalog, value, town, locating, list, onLi
 
   return (
     <PlacePicker id="start" end="From" label={label ?? null} labelIcon={value === HERE && !locating ? "pin" : undefined}
-      hint={locating ? "Finding your location…" : "Choose your city"} value={picked}
+      hint={locating ? "Finding your location…" : chip ? "Any city" : "Choose your city"} value={picked} chip={chip}
       open={open} onOpen={(o) => onList(o ? "open" : "closed")} title="Where do you start from?" searchLabel="Search any city or town"
       lead={list === "asked" ? "First, where are you starting from?" : undefined} rows={rows} onPick={pick} />
   );

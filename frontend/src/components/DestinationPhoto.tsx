@@ -5,6 +5,17 @@ import { useEffect, useState } from "react";
 
 import { ANYWHERE, photoOf, PHOTOS, SCENE_SIZES } from "./photos";
 
+/** One place's photo at the top of the page. onReady: it's here, or never will be. */
+export function Scene({ place, shown, onReady }: { place: string; shown: boolean; onReady?: () => void }) {
+  const { wide, tall } = photoOf(place);
+  return (
+    <div className="scene" data-shown={shown} data-tall-at={tall[1]}
+      style={{ "--wide": wide[0], "--wide-zoom": wide[3] ?? 1, "--tall": tall[0], "--tall-zoom": tall[3] ?? 1 } as React.CSSProperties}>
+      <Image src={`/scenes/${place}.jpg`} alt="" fill sizes={SCENE_SIZES} loading="eager" fetchPriority="high" onLoad={onReady} onError={onReady} />
+    </div>
+  );
+}
+
 // The chosen place at the top of the page: one photo, untouched where the title stands, that fades out behind the plan.
 // Each photo loads the first time its place is picked. The last one stays up until the new one is ready, so the page
 // never goes dark in between. onShown says which one is up: the title takes its corner and colour from it.
@@ -26,18 +37,5 @@ export default function DestinationPhoto({ destination, first, onShown }: {
   if (shown !== active && loaded.includes(active)) setShown(active);
   useEffect(() => { if (shown) onShown(shown); }, [shown, onShown]);
 
-  return (
-    <>
-      {visited.map((key) => {
-        const { wide, tall } = photoOf(key);
-        return (
-          <div key={key} className="scene" data-shown={key === shown} data-tall-at={tall[1]}
-            style={{ "--wide": wide[0], "--wide-zoom": wide[3] ?? 1, "--tall": tall[0], "--tall-zoom": tall[3] ?? 1 } as React.CSSProperties}>
-            <Image src={`/scenes/${key}.jpg`} alt="" fill sizes={SCENE_SIZES} loading="eager" fetchPriority="high"
-              onLoad={() => markLoaded(key)} onError={() => markLoaded(key)} />
-          </div>
-        );
-      })}
-    </>
-  );
+  return visited.map((key) => <Scene key={key} place={key} shown={key === shown} onReady={() => markLoaded(key)} />);
 }

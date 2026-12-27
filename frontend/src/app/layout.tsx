@@ -3,6 +3,7 @@ import { Fustat } from "next/font/google";
 import { getImageProps } from "next/image";
 
 import { SCENE_SIZES } from "@/components/photos";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 // One typeface for everything: large letters in a medium weight, close together (--strong and --tight in globals.css).
@@ -14,7 +15,7 @@ const description =
 
 // The preview WhatsApp and others show with a link. Its picture is opengraph-image.jpg, next to this file.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://trip-tally.pages.dev"),   // previews need full addresses
+  metadataBase: new URL(SITE),   // previews need full addresses
   title,
   description,
   openGraph: { type: "website", siteName: "TripTally", locale: "en_IN", title, description },

@@ -115,6 +115,9 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
                 {label}
               </button>
             ))}
+            <Link href="/long-weekends-2027" onClick={() => menu.current?.close()} className="flex min-h-13 items-center gap-3 font-medium">
+              <Icon name="calendarPlus" className="size-5 text-brand" />Long weekends 2027
+            </Link>
           </nav>
           <Link href="/privacy" onClick={() => menu.current?.close()} className="mt-2 inline-flex min-h-11 items-center text-sm text-muted underline">Privacy and cookies</Link>
         </div>

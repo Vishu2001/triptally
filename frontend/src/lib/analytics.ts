@@ -1,12 +1,13 @@
 import { useSyncExternalStore } from "react";
 
+import { HOST } from "./site";
+
 // Microsoft Clarity (recordings of how the site is used) and Google Analytics (how many people plan,
 // share and book, and where they came from). Both only load after a visitor says yes, and only on
 // the real site, so local runs and test builds are never counted.
 
 const CLARITY_ID = "zud2o61a63";
 const GOOGLE_ID = "G-YRGNBL6VCZ";
-const LIVE_HOST = "trip-tally.pages.dev";
 const KEY = "triptally-analytics";
 
 type Choice = "yes" | "no";
@@ -50,7 +51,7 @@ export function choose(choice: Choice) {
     // cookies, and load the page again without either.
     Object.assign(window, { [`ga-disable-${GOOGLE_ID}`]: true });
     for (const name of ["_clck", "_clsk", "_ga", GOOGLE_ID.replace("G-", "_ga_")]) {
-      for (const domain of ["", `; domain=.${LIVE_HOST}`]) document.cookie = `${name}=; max-age=0; path=/${domain}`;
+      for (const domain of ["", `; domain=.${HOST}`]) document.cookie = `${name}=; max-age=0; path=/${domain}`;
     }
     window.location.reload();
     return;
@@ -59,7 +60,7 @@ export function choose(choice: Choice) {
 }
 
 export function startAnalytics() {
-  if (window.location.hostname !== LIVE_HOST) return;
+  if (window.location.hostname !== HOST) return;
   startClarity();
   startGoogle();
 }
@@ -110,7 +111,7 @@ function startGoogle() {
 }
 
 /** The steps we count. Nothing happens unless the visitor said yes. Never pass anything they typed. */
-type Step = "plan_trip" | "open_plan_link" | "share" | "book_click" | "food_view" | "food_tap";
+type Step = "plan_trip" | "open_plan_link" | "share" | "book_click" | "food_view" | "food_tap" | "weekend_trip";
 
 export function track(step: Step, details: Record<string, string | number>) {
   gtag("event", step, details);

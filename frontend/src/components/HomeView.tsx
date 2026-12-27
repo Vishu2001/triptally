@@ -39,7 +39,10 @@ export default function HomeView({ saved }: { saved: Catalog | null }) {
         <Planner saved={saved} look={look ?? destination} bare={look === null} onDestinationChange={setDestination} onOpenLink={openLink} />
       </main>
       <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted lg:px-10">
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</Link>
+        <nav aria-label="More pages" className="flex gap-6">
+          <Link href="/long-weekends-2027" className="underline underline-offset-2 hover:text-ink">Long weekends 2027</Link>
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</Link>
+        </nav>
         <span>
           Prices are planning estimates, not live fares. Towns and distances ©{" "}
           <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2 hover:text-ink">OpenStreetMap</a> contributors.

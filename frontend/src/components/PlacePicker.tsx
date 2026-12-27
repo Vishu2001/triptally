@@ -24,6 +24,8 @@ type Props = {
   searchLabel: string;
   /** Said on top of the list, e.g. why it opened by itself. */
   lead?: string;
+  /** A button beside other chips, instead of a row in the planner's form. picked: it's the chosen one. */
+  chip?: { picked: boolean };
   /** The places for what's typed so far ("" = all of them). message: said above them when nothing matched. */
   rows: (typed: string) => { rows: PlaceRow[]; message?: string };
   onPick: (value: string, typed: string) => void;
@@ -34,7 +36,7 @@ const laptop = () => window.matchMedia("(min-width: 64rem)").matches;
 // One end of the trip: a list with a box on top to search it. It drops down from its row on a laptop, and is a
 // sheet over the whole page on a phone.
 export default function PlacePicker(props: Props) {
-  const { id, end, label, labelIcon, hint, open, onOpen, onPick } = props;
+  const { id, end, label, labelIcon, hint, chip, open, onOpen, onPick } = props;
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -51,14 +53,15 @@ export default function PlacePicker(props: Props) {
   };
 
   return (
-    <div ref={box} id={id} className="relative scroll-mt-24"
+    <div ref={box} id={id} className={`relative scroll-mt-24 ${chip ? "chip-picker" : ""}`}
       // Tabbed on to the next field.
       onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) onOpen(false); }}>
       <button ref={button} type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`${end}: ${label ?? hint}`}
         onClick={() => onOpen(!open)}
         onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); onOpen(true); } }}
-        className="entry-picker w-full py-2.5 pl-2 text-left text-[1.0625rem] leading-6 font-semibold text-ink">
-        {label === null ? <span className="text-muted">{hint}</span>
+        data-picked={chip?.picked}
+        className={chip ? "chip" : "entry-picker w-full py-2.5 pl-2 text-left text-[1.0625rem] leading-6 font-semibold text-ink"}>
+        {label === null ? <span className={chip ? "flex items-center gap-1.5" : "text-muted"}>{chip && <Icon name="search" className="size-4.5" />}{hint}</span>
           : labelIcon ? (
             <span className="flex min-w-0 items-center gap-1.5">
               <Icon name={labelIcon} className="size-5 shrink-0 text-hero-accent" />
@@ -123,7 +126,7 @@ function List({ value, title, searchLabel, lead, rows, onPick, onClose }: Props 
   const top = places.filter((r) => r.top), rest = places.filter((r) => !r.top);
 
   return (
-    <dialog ref={dialog} aria-label={title} onKeyDown={onKeyDown} onClose={onClose} className="place-list sheet"
+    <dialog ref={dialog} aria-label={title} onKeyDown={onKeyDown} onClose={onClose} className="paper place-list sheet"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="flex h-full flex-col p-2 max-lg:px-4 max-lg:pt-3 max-lg:pb-0">
         <div className="mb-2 flex items-center justify-between gap-3 lg:hidden">

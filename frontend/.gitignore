@@ -20,8 +20,9 @@
 # production
 /build
 
-# saved copy of the API catalog, made by scripts/catalog.mjs at build time
+# saved copies of what the API answers, made at build time by scripts/catalog.mjs and scripts/long-weekends.mjs
 /public/catalog.json
+/public/long-weekends/
 
 # misc
 .DS_Store

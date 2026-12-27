@@ -5,9 +5,10 @@
   "scripts": {
     "scenes": "node scripts/scene-sizes.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "weekends": "node scripts/long-weekends.mjs",
     "predev": "npm run scenes",
     "dev": "next dev",
-    "prebuild": "npm run scenes && npm run catalog",
+    "prebuild": "npm run scenes && npm run catalog && npm run weekends",
     "build": "next build",
     "postbuild": "node scripts/inline-styles.mjs",
     "start": "next start",

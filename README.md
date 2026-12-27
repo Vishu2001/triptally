@@ -17,7 +17,7 @@ Plan a trip from any town in India and get an honest per-person cost: the metro 
 ```mermaid
 flowchart LR
     B["Browser"] -->|"page :3000"| FE["Next.js frontend"]
-    B -->|"GET /api/catalog<br/>POST /api/plans<br/>POST /api/suggestions :8080"| BE["Spring Boot API"]
+    B -->|"GET /api/catalog<br/>POST /api/plans<br/>POST /api/suggestions<br/>POST /api/long-weekends :8080"| BE["Spring Boot API"]
     BE --> ENG["Cost engine<br/>(cheapest cab/room mix,<br/>itinerary builder)"]
     ENG --> MEM["Live catalog<br/>(in memory)"]
     MEM --> DB[("Postgres<br/>catalog_version<br/>fares · hotels · sights")]
@@ -53,6 +53,7 @@ Without a token all of this is off and the catalog's prices are used.
 - **What to eat:** local dishes with photos, and places known for them, for every destination
 - **"My place isn't listed":** visitors type the place they want; each is counted (nothing about the visitor is kept) and listed at `/admin`, most wanted first
 - **"Not sure where?":** ranks destinations by vibe, days and budget
+- **Long weekends 2027** (`/long-weekends-2027`): every long weekend, which day to take off, and up to four trips from the visitor's city that fit it, at the price the plan will show. It goes by the holiday list of the city's state (13 states and the central government, each with its source, in `backend/src/main/resources/catalog/holidays.json`)
 - **Share link:** the URL holds the whole plan
 
 ---
@@ -76,15 +77,16 @@ TripTally/
 │       ├── admin/             price editing API (/api/admin/catalog) + token check
 │       ├── fares/             recent flight fares: Travelpayouts client, spike check, nightly job, exact-date lookup
 │       └── planner/           trip planning
-│           ├── controller/    POST /api/plans, POST /api/suggestions
+│           ├── controller/    POST /api/plans, POST /api/suggestions, POST /api/long-weekends
 │           ├── dto/  mapper/  model/
-│           ├── engine/        CheapestComboCalculator, TravelOptionCalculator, ItineraryBuilder, Money
+│           ├── engine/        CheapestComboCalculator, TravelOptionCalculator, ItineraryBuilder, LongWeekends, Money …
 │           └── service/       PlannerService + impl/
 │   ├── src/main/resources/catalog/catalog.json   starting prices (saved as version 1 on an empty database)
+│   ├── src/main/resources/catalog/holidays.json  public holidays, by state
 │   └── src/main/resources/db/migration/          Flyway: the database tables
 └── frontend/                                  Next.js 16 + TypeScript + Tailwind 4
     └── src/
-        ├── app/               layout, page, globals.css (design tokens)
+        ├── app/               layout, page, long-weekends-2027, sitemap, globals.css (design tokens)
         ├── components/        Planner, PlannerForm, PlanResult, TripTicket, CostBreakdown, Itinerary, Suggestions …
         └── lib/               api.ts (API client), types.ts (DTO shapes), format.ts
 ```
@@ -159,6 +161,7 @@ Free services, none with an end date:
 On the server only Caddy can be reached, on ports 80 and 443. It gets the HTTPS certificate by itself.
 
 - **Updates:** every push runs the tests (`.github/workflows/ci.yml`). On `main` the server is then updated if `backend/` or `deploy/` changed, once the four settings listed at the top of that file exist. Cloudflare builds the website by itself.
+- **Saved copies:** each website build asks the backend for the catalog and for the long weekends from 15 big cities, and saves the answers with the site, so both open at once. The backend has to be up to date first: when a change needs both, push `backend/` on its own, wait for it to go live, then push `frontend/`. Without an answer the build still works, and the page asks the backend itself.
 - **Photos of places:** too big for GitHub, so they live in a Cloudflare R2 bucket, `triptally-photos`, bound to the Pages project as `PHOTOS`. `frontend/functions/places` serves them. After adding photos to `frontend/public/places`, run `frontend/scripts/upload-photos.mjs` (how is at the top of that file).
 - **Backups:** every night into `deploy/backups` on the server, 14 kept. The live data is at Neon, so losing the server loses nothing. How to restore one is in `deploy/backup.sh`.
 - **Is it up?** Point an uptime monitor at `https://<API_DOMAIN>/api/health`. It doesn't wake the database.
@@ -172,12 +175,14 @@ Neon's free plan counts the hours the database is awake, so the backend keeps pr
 
 A plan never needs a date: without one it uses the usual prices. Once the traveller adds travel dates in the planner, `DatePricing` adjusts them and the page lists what changed and why:
 
-- **Flights:** how far ahead you book, Friday/Sunday vs midweek, holiday weeks. Each direction is priced for its own day
-- **Buses:** Friday/Sunday and holiday weeks
-- **Hotels:** weekend nights, holiday weeks, off season (outside the destination's best months)
+- **Flights:** how far ahead you book, Friday/Sunday vs midweek, long weekends, holiday weeks. Each direction is priced for its own day
+- **Buses:** Friday/Sunday, long weekends and holiday weeks
+- **Hotels:** weekend nights, long weekends, holiday weeks, off season (outside the destination's best months)
 - **Trains and cabs:** no change, their rates don't depend on the date
 
 These are rules of thumb, not live fares. The percentages and the festival dates are at the top of `planner/engine/DatePricing.java`; add the next year's Holi, Dussehra and Diwali when they're announced.
+
+Long weekends come from the public holidays in `holidays.json`, so they differ from state to state. Add the next year's lists once the governments have published them, and move `checkedOn`.
 
 ---
 

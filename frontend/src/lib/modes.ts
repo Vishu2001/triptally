@@ -24,7 +24,7 @@ export function whyNot(place: string, o: TravelOption) {
   return days ? `${place} by ${NAME[o.mode]} takes about ${Math.round(o.hoursOneWay)} hours each way. Pick ${days} days or more.` : `${o.reason}.`;
 }
 
-const BY: Record<Mode, string> = { train: "by train", bus: "by bus", flight: "by flight", cab: "by road" };
+export const BY: Record<Mode, string> = { train: "by train", bus: "by bus", flight: "by flight", cab: "by road" };
 const ONLY: Record<Mode, string> = { train: "the train", bus: "the bus", flight: "a flight", cab: "a road trip" };
 
 /** The trip in a few words, e.g. "5 days by bus". */
