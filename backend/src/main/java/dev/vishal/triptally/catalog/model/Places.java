@@ -74,6 +74,12 @@ public record Places(
         }
     }
 
+    /** Null for a city that isn't in the file. */
+    public String stateOf(City city) {
+        CityFacts facts = cities.get(city.key());
+        return facts == null ? null : facts.state();
+    }
+
     /** The usual flight as of the day places.json was made: the starting point until newer fares are fetched. */
     public Optional<UsualFlight> flight(String from, String to) {
         return Optional.ofNullable(flights.get(from + "-" + to)).map(f -> new UsualFlight(f.get(0), f.get(1), f.get(2), false));

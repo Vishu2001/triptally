@@ -64,6 +64,11 @@ public class PlanMapper {
                 s.cheapest().perPerson(), s.cheapest().total(), s.cheapest().mode().label());
     }
 
+    /** Our times are estimates: to the half hour is as exact as they get. */
+    public static double halfHours(double hours) {
+        return Math.round(hours * 2) / 2.0;
+    }
+
     private PlanResponse.TravelOptionDto toDto(TravelOption o) {
         return new PlanResponse.TravelOptionDto(
                 o.mode().key(),
@@ -75,8 +80,8 @@ public class PlanMapper {
                 o.perChild(),
                 o.perToddler(),
                 o.perInfant(),
-                Math.round(o.hoursOneWay() * 2) / 2.0,
-                Math.round(o.travelHours() * 2) / 2.0,
+                halfHours(o.hoursOneWay()),
+                halfHours(o.travelHours()),
                 o.nights(),
                 o.overnight(),
                 o.rushed(),

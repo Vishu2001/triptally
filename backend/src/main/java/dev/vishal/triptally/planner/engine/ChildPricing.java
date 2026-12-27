@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import dev.vishal.triptally.catalog.model.ChildFares;
 import dev.vishal.triptally.catalog.model.ChildFares.StateBus;
-import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.planner.model.ChildNote;
 import dev.vishal.triptally.planner.model.Party;
@@ -25,11 +24,9 @@ import dev.vishal.triptally.planner.model.TripQuery;
 public class ChildPricing {
 
     private final ChildFares fares;
-    private final Places places;
 
-    public ChildPricing(ChildFares fares, Places places) {
+    public ChildPricing(ChildFares fares) {
         this.fares = fares;
-        this.places = places;
     }
 
     /** Full fare gets a child a berth of their own, half fare shares a parent's: fine by day, not for a whole night. */
@@ -128,8 +125,7 @@ public class ChildPricing {
     }
 
     private List<StateBus> operators(TripQuery q) {
-        String from = q.origin().isDelhi() ? null : places.cities().get(q.origin().city().key()).state();
-        return fares.busesBetween(from, q.destination().state());
+        return fares.busesBetween(q.origin().state(), q.destination().state());
     }
 
     private int lapFare(TripQuery q) {

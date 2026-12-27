@@ -4,7 +4,6 @@ import static dev.vishal.triptally.planner.engine.Money.inr;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -59,10 +58,6 @@ public class PlannerServiceImpl implements PlannerService {
     static final double MAX_ONE_STOP_HOURS = 12;
     static final int MAX_SUGGESTIONS = 4;
 
-    /** A rushed way saves its hotel nights, which isn't a better price for the same trip. */
-    private static final Comparator<TravelOption> BEST_VALUE =
-            Comparator.comparing(TravelOption::rushed).thenComparingInt(TravelOption::total);
-
     private final CatalogRepository catalog;
     private final OriginResolver origins;
     private final TravelOptionCalculator calculator;
@@ -97,13 +92,13 @@ public class PlannerServiceImpl implements PlannerService {
 
         boolean stopsFit = stopsFit(asked);
         fetchFlightFares(asked, stopsFit);
-        List<TravelOption> direct = priceAllModes(asked);
+        List<TravelOption> direct = calculator.everyWay(asked);
         Optional<TravelOption> withStop = stopsFit ? cheaperWithStop(asked, direct, Boolean.TRUE.equals(request.oneStop())) : Optional.empty();
         List<TravelOption> options = direct.stream()
                 .map(o -> o.mode() == TravelMode.FLIGHT ? withStop.orElse(o) : o).toList();
         // From here on, the query describes the plan that's shown.
         TripQuery query = asked.withOneStop(withStop.isPresent() && withStop.get().oneStop().chosen());
-        Optional<TravelOption> cheapest = options.stream().filter(TravelOption::available).min(BEST_VALUE);
+        Optional<TravelOption> cheapest = options.stream().filter(TravelOption::available).min(TravelOption.BEST_VALUE);
         Optional<TravelOption> fastest = options.stream().filter(TravelOption::available).min(Comparator.comparingDouble(TravelOption::hoursOneWay));
         Optional<TravelOption> preferred = options.stream().filter(o -> o.mode() == requested && o.available()).findFirst();
         TravelOption selected = preferred.or(() -> cheapest).orElse(null);
@@ -202,16 +197,12 @@ public class PlannerServiceImpl implements PlannerService {
         return Optional.of((chosen ? after : before).withOneStop(new OneStopOffer(saving, chosen, after.layovers())));
     }
 
-    private List<TravelOption> priceAllModes(TripQuery query) {
-        return Arrays.stream(TravelMode.values()).map(m -> calculator.calculate(query, m)).toList();
-    }
-
     /** Empty when no travel mode fits the days. */
     private Optional<Suggestion> score(TripQuery query, String vibe, Integer budget) {
         Destination dest = query.destination();
-        Optional<TravelOption> best = priceAllModes(query).stream()
+        Optional<TravelOption> best = calculator.everyWay(query).stream()
                 .filter(TravelOption::available)
-                .min(BEST_VALUE);
+                .min(TravelOption.BEST_VALUE);
         if (best.isEmpty()) {
             return Optional.empty();
         }

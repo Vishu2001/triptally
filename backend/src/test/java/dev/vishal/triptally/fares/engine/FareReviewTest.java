@@ -12,14 +12,16 @@ import org.junit.jupiter.api.Test;
 import dev.vishal.triptally.fares.model.FareCheck;
 import dev.vishal.triptally.fares.model.FareCheck.Status;
 import dev.vishal.triptally.planner.engine.DatePricing;
+import dev.vishal.triptally.planner.engine.RealLongWeekends;
 
 /** One bad night, or a few expensive days, must not change the price on the site. */
 class FareReviewTest {
 
-    private static final LocalDate TODAY = LocalDate.of(2027, 4, 5); // a Monday, with no festival in the weeks used below
+    private static final LocalDate TODAY = LocalDate.of(2027, 6, 7); // a Monday, with no festival or long weekend in the weeks used below
     private static final LocalDate MONDAY = TODAY.plusWeeks(5);
 
-    private final FareReview review = new FareReview(new DatePricing());
+    private final DatePricing pricing = new DatePricing(RealLongWeekends.read());
+    private final FareReview review = new FareReview(pricing);
 
     /** Fares on consecutive Mondays far enough ahead that DatePricing leaves them alone. */
     private static Map<LocalDate, Integer> fares(int... prices) {
@@ -73,7 +75,6 @@ class FareReviewTest {
     void takesOutWhatTheDateAdds() {
         // Tickets for this week cost more because they're booked late: 40% on top of a usual ₹5,000.
         Map<LocalDate, Integer> soon = new TreeMap<>();
-        DatePricing pricing = new DatePricing();
         for (int i = 1; i <= 7; i++) {
             LocalDate day = TODAY.plusDays(i);
             soon.put(day, (int) Math.round(5000 * pricing.flight(day, TODAY).value()));

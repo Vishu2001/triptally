@@ -4,8 +4,10 @@ import static dev.vishal.triptally.planner.engine.Money.inr;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalDouble;
 
 import org.springframework.stereotype.Component;
 
@@ -21,6 +23,7 @@ import dev.vishal.triptally.fares.service.DatedFares;
 import dev.vishal.triptally.planner.model.CostLine;
 import dev.vishal.triptally.planner.model.Leg;
 import dev.vishal.triptally.planner.model.OneStopOffer;
+import dev.vishal.triptally.planner.model.Origin;
 import dev.vishal.triptally.planner.model.Party;
 import dev.vishal.triptally.planner.model.PerHead;
 import dev.vishal.triptally.planner.model.PlanEdits;
@@ -113,6 +116,11 @@ public class TravelOptionCalculator {
         }
     }
 
+    /** One option for each way of travelling, also the ways that don't work. */
+    public List<TravelOption> everyWay(TripQuery q) {
+        return Arrays.stream(TravelMode.values()).map(mode -> calculate(q, mode)).toList();
+    }
+
     public TravelOption calculate(TripQuery q, TravelMode mode) {
         Destination dest = q.destination();
         ComfortTier tier = q.tier();
@@ -135,9 +143,7 @@ public class TravelOptionCalculator {
         }
 
         double mainHours = leg.hours();
-        // Delhi's own distances are all in town.
-        double hoursToHub = publicTransport && !q.origin().isDelhi() ? LegFinder.hoursToHub(q.origin().distanceTo(leg.hubKey())) : 0;
-        double hoursOneWay = publicTransport ? HUB_BUFFER_HOURS + hoursToHub + mainHours + leg.lastMile().hours() : mainHours;
+        double hoursOneWay = doorToDoor(q.origin(), leg, mode);
         Nights split = nights(mode, hoursOneWay, q.days());
         if (split == null) {
             return TravelOption.unavailable(mode, "~%dh each way: needs at least %d days"
@@ -255,7 +261,7 @@ public class TravelOptionCalculator {
             double perNight = beds.cost();
             String average = "";
             if (dates != null) {
-                DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(travelNights), nights, dest.bestMonths());
+                DatePricing.Factor stay = datePricing.hotel(dates.start().plusDays(travelNights), nights, dest.bestMonths(), q.origin().state());
                 perNight = roundTo10(perNight * stay.value());
                 average = " on average";
                 changes.add(new PriceChange("Hotel", stay.percent(), stay.reason()));
@@ -315,6 +321,21 @@ public class TravelOptionCalculator {
                 split.rushed(), easierDays, easierNights,
                 List.copyOf(bill.lines), itinerary.days(), List.copyOf(changes), List.copyOf(layovers), null,
                 children.notes(q, mode, adultFare, travelNights > 0));
+    }
+
+    /** How long the way there takes, door to door; empty when it can't be done this way. Much less work than pricing it. */
+    OptionalDouble hoursOneWay(Origin origin, Destination dest, TravelMode mode) {
+        Leg leg = legs.find(origin, dest, mode).leg();
+        return leg == null ? OptionalDouble.empty() : OptionalDouble.of(doorToDoor(origin, leg, mode));
+    }
+
+    private static double doorToDoor(Origin origin, Leg leg, TravelMode mode) {
+        if (mode == TravelMode.CAB) {
+            return leg.hours();
+        }
+        // Delhi's own distances are all in town.
+        double hoursToHub = origin.isDelhi() ? 0 : LegFinder.hoursToHub(origin.distanceTo(leg.hubKey()));
+        return HUB_BUFFER_HOURS + hoursToHub + leg.hours() + leg.lastMile().hours();
     }
 
     private PerHead ticket(TripQuery q, TravelMode mode, long fare) {
@@ -400,7 +421,7 @@ public class TravelOptionCalculator {
 
     private Ride ride(TripQuery q, Leg leg, Direction direction, LocalDate day, int usual) {
         if (leg.flight() == null) {
-            return new Ride(datePricing.bus(day), leg.hours(), null);
+            return new Ride(datePricing.bus(day, q.origin().state()), leg.hours(), null);
         }
         String from = direction == Direction.GOING ? leg.flight().from() : leg.flight().to();
         String to = direction == Direction.GOING ? leg.flight().to() : leg.flight().from();
@@ -418,7 +439,7 @@ public class TravelOptionCalculator {
         if (leg.stops() > 0 && stopFare.isPresent()) {
             return new Ride(stopFare.get(), stop.get().totalMinutes() / 60.0, stop.get());
         }
-        return new Ride(datePricing.flight(day, q.dates().today()), leg.hours(), null);
+        return new Ride(datePricing.flight(day, q.dates().today(), q.origin().state()), leg.hours(), null);
     }
 
     /** Recent fares are for the cheapest seat; dearer travel styles move by the same share. */

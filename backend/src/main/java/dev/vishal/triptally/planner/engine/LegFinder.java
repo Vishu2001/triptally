@@ -96,7 +96,7 @@ public class LegFinder {
 
     /** The ways of travelling there are from a city, for the form. */
     public List<TravelMode> modes(City city, Destination dest) {
-        Origin origin = new Origin(city.name(), null, city, mainStation(city), Map.of(), false, null, null, null);
+        Origin origin = new Origin(city.name(), null, city, places.stateOf(city), mainStation(city), Map.of(), false, null, null, null);
         return Arrays.stream(TravelMode.values()).filter(m -> find(origin, dest, m).leg() != null).toList();
     }
 

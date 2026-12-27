@@ -1,5 +1,6 @@
 package dev.vishal.triptally.planner.model;
 
+import java.util.Comparator;
 import java.util.List;
 
 import dev.vishal.triptally.catalog.model.TravelMode;
@@ -46,6 +47,10 @@ public record TravelOption(
         OneStopOffer oneStop,
         List<ChildNote> childNotes
 ) {
+
+    /** The cheapest first. A rushed way saves its hotel nights, which isn't a better price for the same trip. */
+    public static final Comparator<TravelOption> BEST_VALUE =
+            Comparator.comparing(TravelOption::rushed).thenComparingInt(TravelOption::total);
 
     public TravelOption withOneStop(OneStopOffer offer) {
         return new TravelOption(mode, available, reason, total, perPerson, perChild, perToddler, perInfant, hoursOneWay, travelHours, nights, overnight, rushed, easierDays, easierNights,

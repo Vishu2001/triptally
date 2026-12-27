@@ -63,7 +63,7 @@ public class OriginResolver {
             return fromCity(city, null, null, null);
         }
         Zone zone = catalog.findZone(zoneKey).orElseThrow(() -> new UnknownOptionException("zone", zoneKey));
-        return new Origin(zone.label(), zone.key(), null, null, zone.distanceKm(), false, null, null, null);
+        return new Origin(zone.label(), zone.key(), null, null, null, zone.distanceKm(), false, null, null, null);
     }
 
     private Origin fromPoint(GeoPoint here, String town, String near) {
@@ -97,7 +97,7 @@ public class OriginResolver {
         Zone nearest = catalog.findZones().stream()
                 .min(Comparator.comparingDouble(z -> distances.straightLineKm(here, z.centre())))
                 .orElseThrow();
-        return new Origin(label(town, near, nearest.label()), nearest.key(), null, null, kmToHub, town == null, here, town, null);
+        return new Origin(label(town, near, nearest.label()), nearest.key(), null, null, null, kmToHub, town == null, here, town, null);
     }
 
     /** @param here the GPS point or town, or null when the city itself was picked from the list */
@@ -113,14 +113,14 @@ public class OriginResolver {
             if (station != null && facts != null && facts.stationKm() != null) {
                 kmToHub.put(station.code(), facts.stationKm());
             }
-            return new Origin(city.name(), null, city, station, kmToHub, false, null, null, null);
+            return new Origin(city.name(), null, city, places.stateOf(city), station, kmToHub, false, null, null, null);
         }
         if (station != null) {
             kmToHub.put(station.code(), distances.roadKm(here, station.location()));
         }
         // Bus stands aren't listed one by one: they're in the middle of the city.
         kmToHub.put(LegFinder.BUS_STAND, distances.roadKm(here, legs.centre(city)));
-        return new Origin(label(town, near, city.name()), null, city, station, kmToHub, town == null, here, town, null);
+        return new Origin(label(town, near, city.name()), null, city, places.stateOf(city), station, kmToHub, town == null, here, town, null);
     }
 
     /** A town far from everything by road, which the map alone doesn't tell. */
@@ -134,7 +134,7 @@ public class OriginResolver {
         if (station != null) {
             kmToHub.put(station.code(), far.cityKm() + (facts.stationKm() == null ? 0 : facts.stationKm()));
         }
-        return new Origin(label(town, near, city.name()), null, city, station, kmToHub, town == null, here, town, far);
+        return new Origin(label(town, near, city.name()), null, city, places.stateOf(city), station, kmToHub, town == null, here, town, far);
     }
 
     private static String label(String town, String near, String nearest) {

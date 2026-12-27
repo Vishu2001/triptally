@@ -20,8 +20,10 @@ import org.springframework.stereotype.Component;
  * Moves a usual price up or down for a travel date. The usual price is the one in the catalog.
  *
  * These are rules of thumb, not live fares: flights cost more at short notice, on Fridays and
- * Sundays and in holiday weeks; hotels on weekends, in holiday weeks and in season. Trains and
- * cabs aren't here because their rates don't depend on the date in our fare tables.
+ * Sundays, on long weekends and in holiday weeks; hotels on weekends, long or not, in holiday weeks
+ * and in season. Trains and cabs aren't here because their rates don't depend on the date in our fare tables.
+ *
+ * Long weekends differ from state to state, so each price also depends on where the travellers live.
  */
 @Component
 public class DatePricing {
@@ -29,6 +31,11 @@ public class DatePricing {
     static final double HOLIDAY_FLIGHT = 1.35;
     static final double HOLIDAY_BUS = 1.30;
     static final double HOLIDAY_HOTEL = 1.35;
+    /**
+     * Flights, buses and hotels alike. Reports from 2024 to 2026: hotels 10 to 27% dearer, private buses
+     * 25 to 100%, flights from no change to double. This stays near the lower end.
+     */
+    static final double LONG_WEEKEND = 1.20;
     static final double WEEKEND_TRAVEL = 1.10;
     static final double MIDWEEK_FLIGHT = 0.95;
     static final double WEEKEND_HOTEL = 1.10;
@@ -60,9 +67,25 @@ public class DatePricing {
     /** "Mar–Jun" inside a destination's best months, e.g. "Mar–Jun, Oct–Feb (snow)". */
     private static final Pattern MONTH_RANGE = Pattern.compile("([A-Z][a-z]{2})\\s*[–-]\\s*([A-Z][a-z]{2})");
 
-    /** One flight on one day, booked today. */
+    private final LongWeekends longWeekends;
+
+    public DatePricing(LongWeekends longWeekends) {
+        this.longWeekends = longWeekends;
+    }
+
+    /** The same, on a route where people from every state fly. */
     public Factor flight(LocalDate day, LocalDate today) {
+        return flight(day, today, null);
+    }
+
+    /**
+     * One flight on one day, booked today.
+     *
+     * @param state where the travellers live, or null
+     */
+    public Factor flight(LocalDate day, LocalDate today, String state) {
         Builder f = new Builder();
+        boolean rush = holiday(day).isPresent() || longWeekends.isBusyDay(day, state);
         long notice = ChronoUnit.DAYS.between(today, day);
         if (notice <= 7) {
             f.times(1.40, "less than 8 days' notice");
@@ -73,25 +96,25 @@ public class DatePricing {
         }
         if (isWeekendTravel(day)) {
             f.times(WEEKEND_TRAVEL, "weekend rush");
-        } else if (day.getDayOfWeek() == DayOfWeek.TUESDAY || day.getDayOfWeek() == DayOfWeek.WEDNESDAY) {
+        } else if (!rush && (day.getDayOfWeek() == DayOfWeek.TUESDAY || day.getDayOfWeek() == DayOfWeek.WEDNESDAY)) {
             f.times(MIDWEEK_FLIGHT, "midweek");
         }
-        holiday(day).ifPresent(h -> f.times(HOLIDAY_FLIGHT, h));
+        f.rush(holiday(day), HOLIDAY_FLIGHT, rush);
         return f.build();
     }
 
     /** One bus ride on one day. */
-    public Factor bus(LocalDate day) {
+    public Factor bus(LocalDate day, String state) {
         Builder f = new Builder();
         if (isWeekendTravel(day)) {
             f.times(WEEKEND_TRAVEL, "weekend rush");
         }
-        holiday(day).ifPresent(h -> f.times(HOLIDAY_BUS, h));
+        f.rush(holiday(day), HOLIDAY_BUS, longWeekends.isBusyDay(day, state));
         return f.build();
     }
 
     /** The whole hotel stay: the average over its nights, since each night has its own price. */
-    public Factor hotel(LocalDate checkIn, int nights, String bestMonths) {
+    public Factor hotel(LocalDate checkIn, int nights, String bestMonths, String state) {
         Set<Month> season = months(bestMonths);
         Set<String> reasons = new LinkedHashSet<>();
         double sum = 0;
@@ -104,7 +127,7 @@ public class DatePricing {
             if (night.getDayOfWeek() == DayOfWeek.FRIDAY || night.getDayOfWeek() == DayOfWeek.SATURDAY) {
                 f.times(WEEKEND_HOTEL, "weekend nights");
             }
-            holiday(night).ifPresent(h -> f.times(HOLIDAY_HOTEL, h));
+            f.rush(holiday(night), HOLIDAY_HOTEL, longWeekends.isBusyNight(night, state));
             sum += f.value;
             reasons.addAll(f.reasons);
         }
@@ -154,6 +177,15 @@ public class DatePricing {
         void times(double factor, String reason) {
             value *= factor;
             reasons.add(reason);
+        }
+
+        /** A festival week is dearer than a long weekend, so where both apply the festival counts. */
+        void rush(Optional<String> festival, double festivalFactor, boolean longWeekend) {
+            if (festival.isPresent()) {
+                times(festivalFactor, festival.get());
+            } else if (longWeekend) {
+                times(LONG_WEEKEND, "long weekend");
+            }
         }
 
         Factor build() {

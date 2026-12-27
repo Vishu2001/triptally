@@ -6,7 +6,7 @@ import java.time.ZoneId;
 /** Which start dates can be planned. "Today" is India's, wherever the server runs. */
 public final class TripDay {
 
-    private static final ZoneId INDIA = ZoneId.of("Asia/Kolkata");
+    public static final ZoneId INDIA = ZoneId.of("Asia/Kolkata");
 
     private TripDay() {
     }

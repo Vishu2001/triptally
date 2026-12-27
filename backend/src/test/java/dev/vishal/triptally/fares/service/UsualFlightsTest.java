@@ -18,6 +18,7 @@ import dev.vishal.triptally.fares.model.Ticket;
 import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.engine.DatePricing;
 import dev.vishal.triptally.planner.engine.DistanceCalculator;
+import dev.vishal.triptally.planner.engine.RealLongWeekends;
 
 class UsualFlightsTest {
 
@@ -51,7 +52,7 @@ class UsualFlightsTest {
     };
 
     private UsualFlight find(Map<String, List<Integer>> saved) {
-        UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(), new DistanceCalculator(),
+        UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(RealLongWeekends.read()), new DistanceCalculator(),
                 new Places(AIRPORTS, Map.of(), Map.of(), List.of(), saved));
         flights.refresh("BOM", "GOI");
         return flights.find("BOM", "GOI");
