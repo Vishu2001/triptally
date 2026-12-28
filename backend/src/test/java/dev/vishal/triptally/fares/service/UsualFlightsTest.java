@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.Places.UsualFlight;
 import dev.vishal.triptally.fares.client.FareSource;
+import dev.vishal.triptally.fares.model.RouteFare;
 import dev.vishal.triptally.fares.model.Ticket;
 import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.engine.DatePricing;
@@ -25,6 +26,7 @@ class UsualFlightsTest {
 
     private static final Map<String, Places.Airport> AIRPORTS = Map.of(
             "BOM", new Places.Airport("Mumbai Airport", 19.0896, 72.8656), "GOI", new Places.Airport("Goa Airport", 15.3808, 73.8314));
+    private static final Leg.Flight MUMBAI_GOA = new Leg.Flight("BOM", "GOI");
 
     private final List<String> asked = new CopyOnWriteArrayList<>();
     private Ticket direct;
@@ -53,9 +55,14 @@ class UsualFlightsTest {
     };
 
     private UsualFlight find(Map<String, List<Integer>> saved) {
+        return find(saved, List.of());
+    }
+
+    private UsualFlight find(Map<String, List<Integer>> saved, List<RouteFare> nightly) {
         UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(RealLongWeekends.read()), new DistanceCalculator(),
-                new Places(AIRPORTS, Map.of(), Map.of(), List.of(), saved));
-        flights.refresh(List.of(new Leg.Flight("BOM", "GOI")));
+                new Places(AIRPORTS, Map.of(), List.of(), Map.of(), List.of(), saved));
+        flights.useNightly(nightly);
+        flights.refresh(List.of(MUMBAI_GOA));
         return flights.find("BOM", "GOI");
     }
 
@@ -97,5 +104,25 @@ class UsualFlightsTest {
             assertThat(f.estimated()).isTrue();
             assertThat(f.fare()).isBetween(3000, 8000);
         });
+    }
+
+    @Test
+    void aRouteLookedUpAtNightNeedsNoLookNow() {
+        direct = new Ticket(9900, 0, 75, 75);
+        UsualFlight found = new UsualFlight(3300, 0, 75, false);
+        assertThat(find(Map.of(), List.of(new RouteFare(MUMBAI_GOA, found, TripDay.today())))).isEqualTo(found);
+        // Too few tickets then means too few tickets now: the saved fare, or an estimate.
+        List<RouteFare> nothing = List.of(new RouteFare(MUMBAI_GOA, null, TripDay.today().minusDays(1)));
+        assertThat(find(Map.of("BOM-GOI", List.of(3600, 0, 80)), nothing).fare()).isEqualTo(3600);
+        assertThat(find(Map.of(), nothing).estimated()).isTrue();
+        assertThat(asked).isEmpty();
+    }
+
+    @Test
+    void aFareFromTheWeekBeforeIsLookedUpAgain() {
+        direct = new Ticket(3500, 0, 75, 75);
+        LocalDate longAgo = TripDay.today().minusDays(UsualFlights.NIGHTLY_GOOD_FOR_DAYS);
+        assertThat(find(Map.of(), List.of(new RouteFare(MUMBAI_GOA, new UsualFlight(9000, 0, 75, false), longAgo))).fare()).isLessThan(4000);
+        assertThat(asked).isNotEmpty();
     }
 }

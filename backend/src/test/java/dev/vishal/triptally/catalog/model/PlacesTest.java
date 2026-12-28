@@ -46,6 +46,21 @@ class PlacesTest {
         });
     }
 
+    /** The page of a place has its price from each of these cities, and a whole trip from its main one. */
+    @Test
+    void everyDestinationHasABigCityItsVisitorsComeFrom() {
+        assertThat(places.bigCities()).hasSize(16).doesNotHaveDuplicates().allSatisfy(key ->
+                assertThat(catalog.cities().stream().anyMatch(c -> c.key().equals(key)) || catalog.zones().stream().anyMatch(z -> z.key().equals(key)))
+                        .as(key).isTrue());
+        assertThat(places.destinations().values()).allSatisfy(facts -> assertThat(places.bigCities()).contains(facts.mainCity()));
+    }
+
+    @Test
+    void theFarDaysAreDaysOfThatPlace() {
+        assertThat(catalog.destinations()).allSatisfy(dest ->
+                assertThat(dest.sights().stream().map(SightDay::title).toList()).as(dest.name()).containsAll(places.destinations().get(dest.key()).farDays()));
+    }
+
     @Test
     void savedFlightsAreBelievable() {
         assertThat(places.flights()).allSatisfy((route, f) -> {

@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.SightDay;
 import dev.vishal.triptally.planner.model.ItineraryDay;
 import dev.vishal.triptally.planner.model.PlanEdits;
@@ -69,6 +70,12 @@ public class ItineraryBuilder {
 
     static final String OPEN_DAY = "Open day";
     static final String OWN_DAY = "Your own day";
+
+    private final Places places;
+
+    public ItineraryBuilder(Places places) {
+        this.places = places;
+    }
 
     public Itinerary build(Destination dest, Journey j) {
         return build(dest, j, PlanEdits.NONE, 1);
@@ -140,8 +147,10 @@ public class ItineraryBuilder {
         } else {
             List<String> items = new ArrayList<>(List.of("Check out after breakfast", j.modeLabel() + " back from " + j.toName(), "Home by night"));
             if (usedSights < dest.sights().size() && j.hoursOneWay() < TravelOptionCalculator.OVERNIGHT_HOURS) {
-                // A short trip still gets one quick stop on the way out
-                dest.sights().get(usedSights).items().stream().filter(item -> !edits.skip().contains(item)).findFirst()
+                // A short trip still gets one quick stop on the way out: the first that's left and isn't far away.
+                Places.DestinationFacts facts = places.destinations().get(dest.key());
+                dest.sights().stream().skip(usedSights).filter(day -> facts == null || !facts.farDays().contains(day.title()))
+                        .flatMap(day -> day.items().stream()).filter(item -> !edits.skip().contains(item)).findFirst()
                         .ifPresent(stop -> items.add(1, "Quick morning stop: " + stop));
             }
             last.add(new Draft("Head home", Type.TRAVEL, items));

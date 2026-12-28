@@ -1,14 +1,7 @@
 package dev.vishal.triptally.planner.service.impl;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -33,27 +26,11 @@ import dev.vishal.triptally.planner.model.Party;
 import dev.vishal.triptally.planner.model.TripIdea;
 import dev.vishal.triptally.planner.service.LongWeekendService;
 
-/**
- * The page is made to be shared, so many people ask the same thing at once. Each answer is kept till the end of the
- * hour, which is as far as a price can be behind. Answers for a point on the map aren't: we promise not to keep where
- * someone is.
- */
+/** Answers are kept for a while, but not for a point on the map: we promise not to keep where someone is. */
 @Service
 public class LongWeekendServiceImpl implements LongWeekendService {
 
-    /** How many answers to keep; the one not asked for the longest makes room. */
-    private static final int KEPT = 100;
-
-    private record Question(LongWeekendRequest request, LocalDateTime hour) {
-    }
-
-    private final Map<Question, FutureTask<LongWeekendResponse>> answers = Collections.synchronizedMap(new LinkedHashMap<>(KEPT, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<Question, FutureTask<LongWeekendResponse>> eldest) {
-            return size() > KEPT;
-        }
-    });
-
+    private final HourlyAnswers<LongWeekendRequest, LongWeekendResponse> answers = new HourlyAnswers<>(this::workOut);
     private final CatalogRepository catalog;
     private final OriginResolver origins;
     private final Holidays holidays;
@@ -73,21 +50,7 @@ public class LongWeekendServiceImpl implements LongWeekendService {
 
     @Override
     public LongWeekendResponse find(LongWeekendRequest request) {
-        if (request.lat() != null) {
-            return workOut(request);
-        }
-        Question question = new Question(request, LocalDateTime.now(TripDay.INDIA).truncatedTo(ChronoUnit.HOURS));
-        FutureTask<LongWeekendResponse> answer = answers.computeIfAbsent(question, q -> new FutureTask<>(() -> workOut(q.request())));
-        answer.run(); // whoever asks first works it out; for the others this does nothing, and they wait for it below
-        try {
-            return answer.get();
-        } catch (ExecutionException e) {
-            answers.remove(question, answer);
-            throw e.getCause() instanceof RuntimeException reason ? reason : new IllegalStateException(e.getCause());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException(e);
-        }
+        return request.lat() == null ? answers.to(request) : workOut(request);
     }
 
     private LongWeekendResponse workOut(LongWeekendRequest request) {

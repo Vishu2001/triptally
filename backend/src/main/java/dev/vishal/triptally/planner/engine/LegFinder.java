@@ -128,6 +128,20 @@ public class LegFinder {
         return Optional.of(new Leg.Flight(city.airport(), there.airport()));
     }
 
+    /** Where a train, bus or flight gets to, and the last stretch from there. From Delhi some flights land closer. */
+    public Optional<Places.Arrival> arrival(Destination dest, TravelMode mode) {
+        Optional<Places.DestinationFacts> facts = Optional.ofNullable(places.destinations().get(dest.key()));
+        Optional<Places.Arrival> fromDelhi = dest.route(mode).filter(r -> r.lastMile() != null).map(r -> new Places.Arrival(r.arrival(), r.lastMile()));
+        return switch (mode) {
+            case TRAIN -> fromDelhi;
+            // Same stand and last stretch as the bus from Delhi; places.json has them for the rest.
+            case BUS -> fromDelhi.or(() -> facts.map(Places.DestinationFacts::bus));
+            // Some places have their own airport, but only with flights from Delhi: places.json says where others land.
+            case FLIGHT -> facts.map(Places.DestinationFacts::fly).or(() -> fromDelhi);
+            case CAB -> Optional.empty();
+        };
+    }
+
     private Leg stored(Route r, Destination dest, TravelMode mode) {
         if (mode == TravelMode.CAB) {
             return new Leg(null, null, dest.name(), r.hours(), null, null, r.km(), false, 0, null, true);
@@ -179,9 +193,7 @@ public class LegFinder {
         if (km.get() > FARTHEST_BUS_KM) {
             return tooFar(km.get());
         }
-        // Same stand and last stretch as the bus from Delhi; places.json has them for the rest.
-        Places.Arrival to = dest.route(TravelMode.BUS).map(r -> new Places.Arrival(r.arrival(), r.lastMile()))
-                .orElse(places.destinations().get(dest.key()).bus());
+        Places.Arrival to = arrival(dest, TravelMode.BUS).orElse(null);
         if (to == null) {
             return noRoute(dest, TravelMode.BUS);
         }
@@ -200,9 +212,7 @@ public class LegFinder {
         if (city == null || there == null) {
             return noRoute(dest, TravelMode.FLIGHT);
         }
-        // Some places have their own airport, but only with flights from Delhi: places.json says where others land.
-        Places.Arrival to = there.fly() != null ? there.fly()
-                : dest.route(TravelMode.FLIGHT).map(r -> new Places.Arrival(r.arrival(), r.lastMile())).orElse(null);
+        Places.Arrival to = arrival(dest, TravelMode.FLIGHT).orElse(null);
         Optional<Leg.Flight> airports = airports(origin, dest);
         if (airports.isEmpty() || to == null) {
             return Found.none("Too close to fly");

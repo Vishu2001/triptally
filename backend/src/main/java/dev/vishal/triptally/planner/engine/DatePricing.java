@@ -148,7 +148,7 @@ public class DatePricing {
     }
 
     /** The months in "Mar–Jun, Oct–Feb (snow)". Empty if the text has none, which means "no off season". */
-    static Set<Month> months(String bestMonths) {
+    public static Set<Month> months(String bestMonths) {
         Set<Month> months = new LinkedHashSet<>();
         Matcher m = MONTH_RANGE.matcher(bestMonths == null ? "" : bestMonths);
         while (m.find()) {

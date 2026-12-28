@@ -7,10 +7,13 @@ import java.util.Optional;
 /**
  * places.json: facts that plans from any city need. Where things are and how far apart, not what
  * they cost: prices stay in the catalog, where the admin page can change them.
+ *
+ * @param bigCities where most trips start: city keys, and a Delhi zone's for Delhi. The page of a place has its price from each
  */
 public record Places(
         Map<String, Airport> airports,
         Map<String, CityFacts> cities,
+        List<String> bigCities,
         Map<String, DestinationFacts> destinations,
         List<FarTown> farTowns,
         Map<String, List<Integer>> flights
@@ -35,13 +38,20 @@ public record Places(
     }
 
     /**
+     * @param mainCity  the big city that many of its visitors come from: the example on its page starts there
      * @param hillHours extra hours the last mountain roads (or town traffic) take
      * @param byRoad    false when the roads aren't a practical way there
      * @param airport   code of the airport to fly into
      * @param fly       where that airport leaves you, when it is not the same as on flights from Delhi
      * @param bus       the same for buses
+     * @param farDays   titles of its sightseeing days that start too far away, or take too long, for a quick stop on the last morning
      */
-    public record DestinationFacts(double lat, double lng, double hillHours, boolean byRoad, String airport, Arrival fly, Arrival bus) {
+    public record DestinationFacts(double lat, double lng, String mainCity, double hillHours, boolean byRoad, String airport, Arrival fly, Arrival bus,
+                                   List<String> farDays) {
+
+        public DestinationFacts {
+            farDays = farDays == null ? List.of() : List.copyOf(farDays);
+        }
 
         public GeoPoint location() {
             return new GeoPoint(lat, lng);

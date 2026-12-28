@@ -16,6 +16,7 @@ import java.time.YearMonth;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -39,18 +40,29 @@ import com.sun.net.httpserver.HttpServer;
 
 import dev.vishal.triptally.TestcontainersConfiguration;
 import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.Places.UsualFlight;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
 import dev.vishal.triptally.fares.model.Airports;
+import dev.vishal.triptally.fares.model.RouteFare;
+import dev.vishal.triptally.fares.repository.RouteFareStore;
 import dev.vishal.triptally.fares.service.DatedFares;
 import dev.vishal.triptally.fares.service.FlightFareUpdater;
+import dev.vishal.triptally.fares.service.RouteFareUpdater;
+import dev.vishal.triptally.fares.service.UsualFlights;
+import dev.vishal.triptally.planner.dto.PlanRequest;
+import dev.vishal.triptally.planner.dto.PlanResponse;
+import dev.vishal.triptally.planner.dto.TripCostResponse;
 import dev.vishal.triptally.planner.dto.TripDay;
+import dev.vishal.triptally.planner.model.Leg;
+import dev.vishal.triptally.planner.service.PlannerService;
+import dev.vishal.triptally.planner.service.TripCostService;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /** From the fare source's HTTP answer to the price on a traveller's plan, with a stand-in for the source. */
 @SpringBootTest(properties = {"app.admin.token=test-admin-token", "app.fares.token=test-fares-token",
-        "app.fares.first-look=PT24H", "app.fares.not-before=00:00"})
+        "app.fares.first-look=PT24H", "app.fares.not-before=00:00", "app.fares.routes-not-before=00:00", "app.fares.routes-pause=PT0S"})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class FlightFaresEndToEndTest {
@@ -63,6 +75,7 @@ class FlightFaresEndToEndTest {
     private static volatile String currency;
     private static volatile String lastToken;
     private static volatile String lastQuery;
+    private static final AtomicInteger asked = new AtomicInteger();
     private static final HttpServer SOURCE = startSource();
 
     @Autowired
@@ -77,11 +90,22 @@ class FlightFaresEndToEndTest {
     FlightFareUpdater updater;
     @Autowired
     DatedFares datedFares;
+    @Autowired
+    RouteFareUpdater routeUpdater;
+    @Autowired
+    RouteFareStore routeFares;
+    @Autowired
+    UsualFlights usualFlights;
+    @Autowired
+    TripCostService tripCosts;
+    @Autowired
+    PlannerService planner;
 
     private static HttpServer startSource() {
         try {
             HttpServer server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
             server.createContext("/aviasales/v3/grouped_prices", exchange -> {
+                asked.incrementAndGet();
                 lastToken = exchange.getRequestHeaders().getFirst("X-Access-Token");
                 lastQuery = exchange.getRequestURI().getQuery();
                 Map<String, String> q = Arrays.stream(exchange.getRequestURI().getQuery().split("&"))
@@ -120,6 +144,9 @@ class FlightFaresEndToEndTest {
         currency = "inr";
         ((Map<?, ?>) ReflectionTestUtils.getField(datedFares, "cache")).clear(); // fares are remembered for an hour
         jdbc.sql("delete from flight_fare_check").update();
+        jdbc.sql("delete from route_fare").update();
+        ((Map<?, ?>) ReflectionTestUtils.getField(routeUpdater, "known")).clear();
+        ReflectionTestUtils.setField(usualFlights, "nightly", Map.of());
         mvc.perform(admin(post("/api/admin/catalog/versions/1/restore"))).andExpect(status().isOk());
     }
 
@@ -315,6 +342,93 @@ class FlightFaresEndToEndTest {
             }
         }
         assumeThat(flights).isPositive(); // none are left once the holidays in the list have passed
+    }
+
+    private void lookAtTheMainRoutes() {
+        ReflectionTestUtils.invokeMethod(routeUpdater, "nightly");
+    }
+
+    private UsualFlight mumbaiGoa() {
+        return usualFlights.find("BOM", "GOI");
+    }
+
+    @Test
+    void looksUpTheMainRoutesOnceANight() {
+        fare = 4400;
+        lookAtTheMainRoutes();
+        List<RouteFare> saved = routeFares.all();
+        // Delhi's own fares are in the catalog. Some places share an airport.
+        assertThat(saved).hasSizeGreaterThan(400).extracting(RouteFare::checkedOn).containsOnly(TripDay.today());
+        assertThat(saved).noneMatch(f -> f.route().from().equals("DEL")).anyMatch(f -> f.route().equals(new Leg.Flight("CCU", "IXB")));
+        // What's saved is what's used, so a restart changes nothing.
+        assertThat(saved).allSatisfy(f -> assertThat(usualFlights.find(f.route().from(), f.route().to())).isEqualTo(f.usual()));
+        assertThat(mumbaiGoa()).satisfies(f -> {
+            assertThat(f.fare()).isBetween(3000, 4400);
+            assertThat(f.estimated()).isFalse();
+        });
+
+        int before = asked.get();
+        lookAtTheMainRoutes();
+        assertThat(asked.get()).isEqualTo(before);
+    }
+
+    @Test
+    void remembersWhereThereAreTooFewTickets() {
+        fare = 0; // no tickets at all
+        stopFare = 0;
+        lookAtTheMainRoutes();
+        assertThat(routeFares.all()).hasSizeGreaterThan(400).extracting(RouteFare::usual).containsOnlyNulls();
+        assertThat(mumbaiGoa().fare()).isPositive(); // the saved fare
+        int before = asked.get();
+        lookAtTheMainRoutes();
+        assertThat(asked.get()).isEqualTo(before);
+    }
+
+    @Test
+    void givesUpOnASourceThatRefusesAndGoesOnLater() {
+        currency = "rub";
+        int before = asked.get();
+        lookAtTheMainRoutes();
+        assertThat(asked.get() - before).isEqualTo(10);
+        assertThat(routeFares.all()).isEmpty();
+
+        currency = "inr";
+        fare = 4400;
+        lookAtTheMainRoutes();
+        assertThat(routeFares.all()).hasSizeGreaterThan(400);
+    }
+
+    @Test
+    void theNextNightBringsNewFares() {
+        fare = 4400;
+        lookAtTheMainRoutes();
+        int before = mumbaiGoa().fare();
+        ((Map<Leg.Flight, RouteFare>) ReflectionTestUtils.getField(routeUpdater, "known"))
+                .replaceAll((route, f) -> new RouteFare(route, f.usual(), f.checkedOn().minusDays(1)));
+        fare = 8800;
+        lookAtTheMainRoutes();
+        assertThat(mumbaiGoa().fare()).isBetween(2 * before - 100, 2 * before + 100);
+        assertThat(routeFares.all()).filteredOn(f -> f.route().equals(new Leg.Flight("BOM", "GOI"))).extracting(RouteFare::usual).containsExactly(mumbaiGoa());
+    }
+
+    /** With real tickets in the prices too, a tap on a price opens a plan that costs the same. */
+    @Test
+    void aFlightOnThePageOfAPlaceCostsWhatItsPlanSays() {
+        fare = 5200;
+        lookAtTheMainRoutes();
+        ((Map<?, ?>) ReflectionTestUtils.getField(ReflectionTestUtils.getField(tripCosts, "toPlaces"), "answers")).clear();
+        TripCostResponse page = tripCosts.to("darjeeling");
+        assertThat(page.flightFaresCheckedOn()).isEqualTo(TripDay.today());
+        int before = asked.get();
+        assertThat(page.from()).filteredOn(from -> from.flight() != null).hasSize(16).allSatisfy(from -> {
+            boolean delhi = from.city().equals("central");
+            PlanResponse plan = planner.plan(new PlanRequest(delhi ? from.city() : null, delhi ? null : from.city(), null, null, null, null, "darjeeling",
+                    page.people(), null, null, null, from.flight().days(), "standard", "flight", null, null, null, null));
+            assertThat(plan.selected()).isEqualTo("flight");
+            assertThat(plan.options()).filteredOn(option -> option.mode().equals("flight")).extracting(PlanResponse.TravelOptionDto::perPerson)
+                    .containsExactly(from.flight().perPerson());
+        });
+        assertThat(asked.get()).isEqualTo(before); // and nobody waited for the source
     }
 
     @Test

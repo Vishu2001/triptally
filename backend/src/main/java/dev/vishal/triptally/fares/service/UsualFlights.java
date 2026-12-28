@@ -4,14 +4,18 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
 import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.Places.UsualFlight;
 import dev.vishal.triptally.fares.engine.FareReview;
+import dev.vishal.triptally.fares.model.RouteFare;
 import dev.vishal.triptally.fares.model.Ticket;
 import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.engine.DatePricing;
@@ -21,7 +25,7 @@ import dev.vishal.triptally.planner.model.Leg;
 /**
  * What a flight between two airports usually costs, for routes the catalog doesn't list (all but
  * Delhi's). In this order: tickets found in the last day, the fare saved in places.json, an
- * estimate by distance.
+ * estimate by distance. The main routes had their tickets looked up at night ({@link RouteFareUpdater}).
  *
  * Like {@link DatedFares}, fetching ({@link #refresh}) and reading ({@link #find}) are separate.
  */
@@ -37,11 +41,19 @@ public class UsualFlights {
     static final double CRUISE_KMPH = 750;
     /** What the cheapest ticket with a stop usually adds. */
     static final double STOP_HOURS = 5;
+    /** When the nightly look hasn't managed a route for this long, its fare is looked up like any other. */
+    static final int NIGHTLY_GOOD_FOR_DAYS = 7;
+
+    /** Where the cheapest tickets of a month come from: {@link DatedFares}, or the source itself. */
+    interface Tickets {
+        Map<LocalDate, Ticket> of(String from, String to, YearMonth month, boolean directOnly);
+    }
 
     private final DatedFares fares;
     private final DatePricing datePricing;
     private final DistanceCalculator distances;
     private final Places places;
+    private volatile Map<Leg.Flight, RouteFare> nightly = Map.of();
 
     public UsualFlights(DatedFares fares, DatePricing datePricing, DistanceCalculator distances, Places places) {
         this.fares = fares;
@@ -53,24 +65,45 @@ public class UsualFlights {
     /** Looks for recent tickets on these routes, at most twice a day. Never throws. */
     public void refresh(Collection<Leg.Flight> routes) {
         LocalDate today = TripDay.today();
-        fares.refreshMonths(routes, months(today), true);
-        fares.refreshMonths(routes.stream().filter(r -> usual(r.from(), r.to(), true, today).isEmpty()).toList(), months(today), false);
+        List<Leg.Flight> others = routes.stream().filter(r -> nightly(r, today).isEmpty()).toList();
+        fares.refreshMonths(others, months(today), true);
+        fares.refreshMonths(others.stream().filter(r -> usual(r, true, today, fares::month).isEmpty()).toList(), months(today), false);
     }
 
     public UsualFlight find(String from, String to) {
         LocalDate today = TripDay.today();
-        return usual(from, to, true, today)
-                .or(() -> usual(from, to, false, today))
+        Leg.Flight route = new Leg.Flight(from, to);
+        Optional<RouteFare> checked = nightly(route, today);
+        return (checked.isPresent() ? checked.map(RouteFare::usual) : usual(route, today, fares::month))
                 .or(() -> places.flight(from, to))
                 .orElseGet(() -> estimate(from, to));
     }
 
+    /** From here on the main routes have these fares, and nobody waits while they're looked up. */
+    void useNightly(Collection<RouteFare> fares) {
+        nightly = fares.stream().collect(Collectors.toUnmodifiableMap(RouteFare::route, f -> f));
+    }
+
+    /** The day the main routes were last looked up, or null. */
+    public LocalDate checkedOn() {
+        return nightly.values().stream().map(RouteFare::checkedOn).max(Comparator.naturalOrder()).orElse(null);
+    }
+
+    private Optional<RouteFare> nightly(Leg.Flight route, LocalDate today) {
+        return Optional.ofNullable(nightly.get(route)).filter(f -> f.checkedOn().isAfter(today.minusDays(NIGHTLY_GOOD_FOR_DAYS)));
+    }
+
+    /** Empty when there are too few tickets to go by. */
+    Optional<UsualFlight> usual(Leg.Flight route, LocalDate today, Tickets tickets) {
+        return usual(route, true, today, tickets).or(() -> usual(route, false, today, tickets));
+    }
+
     /** The middle fare and time over many departure days, so a few odd tickets can't move them. */
-    private Optional<UsualFlight> usual(String from, String to, boolean directOnly, LocalDate today) {
+    private Optional<UsualFlight> usual(Leg.Flight route, boolean directOnly, LocalDate today, Tickets tickets) {
         List<Double> prices = new ArrayList<>();
         List<Integer> minutes = new ArrayList<>();
         for (YearMonth month : months(today)) {
-            fares.month(from, to, month, directOnly).forEach((day, ticket) -> {
+            tickets.of(route.from(), route.to(), month, directOnly).forEach((day, ticket) -> {
                 if (day.isAfter(today) && usable(ticket)) {
                     // A late or holiday booking isn't the usual price: take out what DatePricing adds back for such a day.
                     prices.add(ticket.price() / datePricing.flight(day, today).value());

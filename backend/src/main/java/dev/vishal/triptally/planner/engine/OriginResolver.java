@@ -50,6 +50,11 @@ public class OriginResolver {
         this.legs = legs;
     }
 
+    /** A city, or a Delhi area, by its key alone. */
+    public Origin resolve(String key) {
+        return catalog.findZone(key).isPresent() ? resolve(key, null, null, null, null, null) : resolve(null, key, null, null, null, null);
+    }
+
     /**
      * @param town name of the town at lat/lng when it was picked from the list; null when that's where the traveller is
      * @param near name of the town nearest to the traveller, or null
