@@ -1,11 +1,15 @@
 package dev.vishal.triptally.planner.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -226,13 +230,94 @@ class PlannerControllerTest {
     @Test
     void suggestsMountainTripsWithinBudget() throws Exception {
         postJson("/api/suggestions", """
-                {"zone":"central","people":2,"days":3,"tier":"standard","vibe":"mountains","budgetPerPerson":15000}
+                {"zone":"central","people":4,"days":3,"tier":"standard","vibe":"mountains","budgetPerPerson":15000}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0:3].key", hasItems("mussoorie", "nainital", "shimla")))
+                .andExpect(jsonPath("$[*].key", not(hasItem("agra"))))
+                .andExpect(jsonPath("$[0:3].reasons[-1]", everyItem(is("Fits your budget"))))
+                .andExpect(jsonPath("$[0:3].perPerson", everyItem(lessThanOrEqualTo(15000))));
+    }
+
+    @Test
+    void aBudgetThatsTooSmallStillGetsTheCheapestPlaces() throws Exception {
+        String list = postJson("/api/suggestions", """
+                {"zone":"central","people":4,"days":3,"tier":"standard","vibe":"beach","budgetPerPerson":5000}
                 """)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(4)))
-                .andExpect(jsonPath("$[0].reasons[0]").value("great for mountains"))
-                .andExpect(jsonPath("$[*].perPerson", everyItem(greaterThan(0))))
-                .andExpect(jsonPath("$[0:3].perPerson", everyItem(lessThanOrEqualTo(15000))));
+                .andExpect(jsonPath("$[*].reasons[-1]", everyItem(endsWith(" over your budget"))))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<List<Integer>>read(list, "$[*].perPerson")).isSorted();
+    }
+
+    @Test
+    void aShortDriveComesBeforeAFlightAcrossTheCountry() throws Exception {
+        postJson("/api/suggestions", """
+                {"city":"guwahati","people":4,"days":3,"tier":"standard"}
+                """)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].key").value("shillong"))
+                .andExpect(jsonPath("$[0].reasons", hasSize(0)))
+                .andExpect(jsonPath("$[1].key").value("darjeeling"))
+                .andExpect(jsonPath("$[1].reasons[0]").value("One day there, both nights on the way"));
+    }
+
+    @Test
+    void aWeekIsForAPlaceWithEnoughToSee() throws Exception {
+        String list = postJson("/api/suggestions", """
+                {"zone":"central","people":4,"days":7,"tier":"standard"}
+                """).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<List<String>>read(list, "$[*].key")).startsWith("manali").doesNotContain("agra", "amritsar");
+    }
+
+    @Test
+    void suggestsOnlyTheWayTheyWantToTravel() throws Exception {
+        for (String mode : List.of("train", "flight")) {
+            postJson("/api/suggestions", """
+                    {"city":"pune","people":4,"days":5,"tier":"budget","mode":"%s"}
+                    """.formatted(mode))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$", hasSize(8)))
+                    .andExpect(jsonPath("$[*].mode", everyItem(is(mode))));
+        }
+    }
+
+    /** One tap on a suggestion opens its plan, which has the same price. */
+    @Test
+    void aSuggestionCostsWhatItsPlanSays() throws Exception {
+        for (String trip : List.of("\"zone\":\"central\",\"people\":4,\"days\":3,\"tier\":\"standard\"",
+                "\"city\":\"mumbai\",\"people\":3,\"children\":1,\"days\":4,\"tier\":\"budget\"",
+                "\"city\":\"kochi\",\"people\":2,\"days\":2,\"tier\":\"luxury\",\"startDate\":\"%s\"".formatted(aMonday()))) {
+            String list = postJson("/api/suggestions", "{" + trip + "}").andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            List<java.util.Map<String, Object>> suggestions = JsonPath.read(list, "$");
+            assertThat(suggestions).isNotEmpty();
+            for (java.util.Map<String, Object> s : suggestions) {
+                String way = "$.options[?(@.mode == '%s')]".formatted(s.get("mode"));
+                postJson("/api/plans", "{%s,\"destination\":\"%s\",\"mode\":\"%s\"}".formatted(trip, s.get("key"), s.get("mode")))
+                        .andExpect(jsonPath("$.selected").value(s.get("mode")))
+                        .andExpect(jsonPath(way + ".perPerson").value(s.get("perPerson")))
+                        .andExpect(jsonPath(way + ".nights").value(s.get("nights")));
+            }
+        }
+    }
+
+    @Test
+    void refusesAKindOfTripItDoesntKnow() throws Exception {
+        postJson("/api/suggestions", """
+                {"zone":"central","people":2,"days":3,"tier":"standard","vibe":"moon"}
+                """).andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.vibe").value("Unknown vibe: moon"));
+    }
+
+    @Test
+    void aPlaceCloseByIsNotTightWithADayLess() throws Exception {
+        // Munnar wants 4 days, with a day of travel at each end. From Kochi it's 4 hours by road
+        postJson("/api/plans", """
+                {"city":"kochi","destination":"munnar","people":4,"days":3,"tier":"standard","mode":"cab"}
+                """).andExpect(jsonPath("$.options[3].easierDays").value(0));
+        postJson("/api/plans", """
+                {"city":"bengaluru","destination":"munnar","people":4,"days":3,"tier":"standard","mode":"cab"}
+                """).andExpect(jsonPath("$.options[3].easierDays").value(4));
     }
 
     @Test
@@ -645,7 +730,8 @@ class PlannerControllerTest {
                 {"lat":28.6315,"lng":77.2167,"people":2,"days":3,"tier":"budget","vibe":"heritage"}
                 """)
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].reasons[0]").value("great for heritage"));
+                .andExpect(jsonPath("$[*].key", hasItems("agra", "jaipur")))
+                .andExpect(jsonPath("$[*].key", not(hasItem("rishikesh"))));
     }
 
     /** Two months ahead on a Monday, so only the hotel's season can move the prices. */

@@ -59,9 +59,10 @@ public class PlanMapper {
     }
 
     public SuggestionResponse toResponse(Suggestion s) {
-        Destination d = s.destination();
-        return new SuggestionResponse(d.key(), d.name(), d.emoji(), d.state(), d.bestMonths(), s.score(), s.reasons(),
-                s.cheapest().perPerson(), s.cheapest().total(), s.cheapest().mode().label());
+        Destination d = s.trip().destination();
+        TravelOption way = s.way();
+        return new SuggestionResponse(d.key(), d.name(), d.emoji(), d.state(), d.bestMonths(), s.toKnow(),
+                way.perPerson(), way.total(), way.mode().label(), way.mode().key(), halfHours(way.hoursOneWay()), way.nights());
     }
 
     /** Our times are estimates: to the half hour is as exact as they get. */

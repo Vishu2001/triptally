@@ -19,6 +19,7 @@ import jakarta.validation.constraints.Size;
  *
  * @param vibe            optional: mountains, beach, heritage...
  * @param budgetPerPerson optional: rupees per person, door to door
+ * @param mode            optional: only trips by train, bus, flight or cab. As in {@link PlanRequest}, anything else is all of them
  */
 public record SuggestionRequest(
         /** A Delhi NCR zone key, or null when a city or lat/lng is sent. */
@@ -73,7 +74,9 @@ public record SuggestionRequest(
         Integer budgetPerPerson,
 
         /** The day they leave home, or null for usual prices. Optional. */
-        LocalDate startDate
+        LocalDate startDate,
+
+        String mode
 ) {
 
     /** Bean Validation runs this as a property check ("start"): one starting point is required. */

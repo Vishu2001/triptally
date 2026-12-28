@@ -36,6 +36,11 @@ public class NightsThere {
         this.calculator = calculator;
     }
 
+    /** Enough to see most of the place, without days to fill. */
+    public static int enough(Destination dest) {
+        return Math.min(dest.sights().size(), dest.idealDays());
+    }
+
     /** The cheapest by train, bus or road with at most one night on the way, and nobody drives through that night. */
     public Optional<Trip> byLand(Origin origin, Destination dest, ComfortTier tier, int people, int nights) {
         return Stream.of(TravelMode.TRAIN, TravelMode.BUS, TravelMode.CAB)

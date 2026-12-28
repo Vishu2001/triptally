@@ -79,6 +79,11 @@ public class UsualFlights {
                 .orElseGet(() -> estimate(from, to));
     }
 
+    /** Whether {@link #refresh} would look this route up first: until then, {@link #find} may know only an older fare. */
+    public boolean isUnchecked(Leg.Flight route) {
+        return fares.enabled() && nightly(route, TripDay.today()).isEmpty();
+    }
+
     /** From here on the main routes have these fares, and nobody waits while they're looked up. */
     void useNightly(Collection<RouteFare> fares) {
         nightly = fares.stream().collect(Collectors.toUnmodifiableMap(RouteFare::route, f -> f));

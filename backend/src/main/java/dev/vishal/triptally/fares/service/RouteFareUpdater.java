@@ -32,7 +32,7 @@ import dev.vishal.triptally.planner.model.Leg;
 
 /**
  * Looks up the usual flight fares from the big cities to every place, once a night. The pages of the places show hundreds
- * of them, and the source counts how much we ask in a minute, so this goes slowly: it takes most of an hour. Plans on
+ * of them, and the source counts how much we ask in a minute, so this goes slowly: it takes over an hour. Plans on
  * these routes use the same fares, so a page and its plans agree. Delhi's are {@link FlightFareUpdater}'s work.
  */
 @Service

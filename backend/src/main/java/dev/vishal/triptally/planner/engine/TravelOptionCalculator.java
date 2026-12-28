@@ -58,7 +58,7 @@ public class TravelOptionCalculator {
     static final int LEAST_HOURS_THERE = 10;
     /** The same for two days of travelling with a night in between: some sleep, and a little time around it. */
     static final int LEAST_HOURS_WITH_NIGHT = 14;
-    /** Each way: on a two-day trip, this much leaves no real day there. */
+    /** Each way: on a two-day trip, this much leaves no real day there. With less, the first and last day are mostly spent there. */
     static final double LONG_FOR_TWO_DAYS_HOURS = 5;
     /** Time to reach the station/airport and wait there. */
     static final double HUB_BUFFER_HOURS = 1;
@@ -402,9 +402,14 @@ public class TravelOptionCalculator {
         return days;
     }
 
+    /** With fewer days than this the place is rushed. One that's close by land needs a day less: hardly any is lost on the way. */
+    static int minDays(Destination dest, TravelMode mode, double hoursOneWay) {
+        return dest.minDays() - (mode != TravelMode.FLIGHT && hoursOneWay < LONG_FOR_TWO_DAYS_HOURS ? 1 : 0);
+    }
+
     /** How many days would make this trip comfortable, or 0 when it already is. */
     private static int easierDays(TripQuery q, TravelMode mode, double hoursOneWay, boolean rushed) {
-        int easier = Math.max(q.destination().minDays(), rushed ? 2 + 2 * travelNights(mode, hoursOneWay) : 0);
+        int easier = Math.max(minDays(q.destination(), mode, hoursOneWay), rushed ? 2 + 2 * travelNights(mode, hoursOneWay) : 0);
         if (q.days() == 2 && hoursOneWay >= LONG_FOR_TWO_DAYS_HOURS) {
             easier = Math.max(easier, 3);
         }

@@ -123,7 +123,7 @@ public class WeekendTrips {
         int daysOff = Math.min(weekend.days(), place.recommendedDays());
         int days = way.byNight() ? daysOff + 1 : daysOff;
         LocalDate start = way.byNight() ? weekend.from().minusDays(1) : weekend.from();
-        if (!way.fits(daysOff) || days < place.minDays() || start.isBefore(today)) {
+        if (!way.fits(daysOff) || days < TravelOptionCalculator.minDays(place, way.mode(), way.hours()) || start.isBefore(today)) {
             return Optional.empty();
         }
         Month month = weekend.from().getMonth();

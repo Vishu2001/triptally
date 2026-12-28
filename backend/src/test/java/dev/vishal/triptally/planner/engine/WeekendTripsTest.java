@@ -66,8 +66,7 @@ class WeekendTripsTest {
         eachWeekend((weekend, ideas) -> assertThat(ideas).allSatisfy(idea -> {
             assertThat(idea.start()).isEqualTo(idea.way().overnight() ? weekend.from().minusDays(1) : weekend.from());
             assertThat(idea.start().plusDays(idea.days() - 1)).isBeforeOrEqualTo(weekend.to());
-            assertThat(idea.days()).isGreaterThanOrEqualTo(idea.destination().minDays());
-            assertThat(idea.way().rushed()).isFalse();
+            assertThat(idea.way().easierDays()).isZero(); // enough days for the place, and nothing about it is rushed
         }));
     }
 

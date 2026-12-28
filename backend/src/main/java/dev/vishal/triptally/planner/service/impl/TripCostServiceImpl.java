@@ -86,7 +86,7 @@ public class TripCostServiceImpl implements TripCostService {
     private TripCostResponse workOutTo(String destination) {
         Destination dest = catalog.findDestination(destination).orElseThrow(() -> new UnknownOptionException("destination", destination));
         ComfortTier tier = catalog.findTier(TIER).orElseThrow();
-        int nights = nights(dest);
+        int nights = NightsThere.enough(dest);
         List<From> from = places.bigCities().stream().map(city -> {
             Origin origin = origins.resolve(city);
             return new From(city, nameOf(origin), land(origin, dest, tier, nights), flight(origin, dest, tier, nights));
@@ -104,12 +104,7 @@ public class TripCostServiceImpl implements TripCostService {
         Origin origin = origins.resolve(city);
         ComfortTier tier = catalog.findTier(TIER).orElseThrow();
         return new CityCostsResponse(city, nameOf(origin), PEOPLE, catalog.findDestinations().stream().map(dest -> new CityCostsResponse.Place(
-                dest.key(), dest.name(), nights(dest), land(origin, dest, tier, nights(dest)), flight(origin, dest, tier, nights(dest)))).toList());
-    }
-
-    /** Enough to see most of the place, without days to fill. */
-    private static int nights(Destination dest) {
-        return Math.min(dest.sights().size(), dest.idealDays());
+                dest.key(), dest.name(), NightsThere.enough(dest), land(origin, dest, tier, NightsThere.enough(dest)), flight(origin, dest, tier, NightsThere.enough(dest)))).toList());
     }
 
     private static String nameOf(Origin origin) {

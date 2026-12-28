@@ -59,11 +59,16 @@ class UsualFlightsTest {
     }
 
     private UsualFlight find(Map<String, List<Integer>> saved, List<RouteFare> nightly) {
+        UsualFlights flights = flights(saved, nightly);
+        flights.refresh(List.of(MUMBAI_GOA));
+        return flights.find("BOM", "GOI");
+    }
+
+    private UsualFlights flights(Map<String, List<Integer>> saved, List<RouteFare> nightly) {
         UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(RealLongWeekends.read()), new DistanceCalculator(),
                 new Places(AIRPORTS, Map.of(), List.of(), Map.of(), List.of(), saved));
         flights.useNightly(nightly);
-        flights.refresh(List.of(MUMBAI_GOA));
-        return flights.find("BOM", "GOI");
+        return flights;
     }
 
     @Test
@@ -124,5 +129,14 @@ class UsualFlightsTest {
         LocalDate longAgo = TripDay.today().minusDays(UsualFlights.NIGHTLY_GOOD_FOR_DAYS);
         assertThat(find(Map.of(), List.of(new RouteFare(MUMBAI_GOA, new UsualFlight(9000, 0, 75, false), longAgo))).fare()).isLessThan(4000);
         assertThat(asked).isNotEmpty();
+    }
+
+    /** A list with this route can't promise its price: the plan looks it up first. */
+    @Test
+    void saysWhichFaresAPlanWouldLookUpFirst() {
+        UsualFlight fare = new UsualFlight(3300, 0, 75, false);
+        assertThat(flights(Map.of(), List.of()).isUnchecked(MUMBAI_GOA)).isTrue();
+        assertThat(flights(Map.of(), List.of(new RouteFare(MUMBAI_GOA, fare, TripDay.today()))).isUnchecked(MUMBAI_GOA)).isFalse();
+        assertThat(asked).isEmpty();
     }
 }

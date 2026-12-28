@@ -82,6 +82,11 @@ public class DatedFares {
         this.clock = clock;
     }
 
+    /** False on a computer without the source's key: the usual prices are all there is then. */
+    boolean enabled() {
+        return source.enabled();
+    }
+
     /** Fetches both directions of all these flights at once, unless they were fetched within the hour. Never throws. */
     public void refresh(Collection<ReturnFlight> flights) {
         load(flights.stream().flatMap(ReturnFlight::keys).distinct().toList(), FRESH);

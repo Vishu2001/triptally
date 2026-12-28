@@ -3,7 +3,6 @@ package dev.vishal.triptally.planner.service.impl;
 import static dev.vishal.triptally.planner.engine.Money.inr;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -11,7 +10,6 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import dev.vishal.triptally.catalog.model.Destination;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
 import dev.vishal.triptally.common.exception.UnknownOptionException;
@@ -21,6 +19,7 @@ import dev.vishal.triptally.planner.dto.SuggestionRequest;
 import dev.vishal.triptally.planner.dto.SuggestionResponse;
 import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.engine.OriginResolver;
+import dev.vishal.triptally.planner.engine.Suggestions;
 import dev.vishal.triptally.planner.engine.TravelOptionCalculator;
 import dev.vishal.triptally.planner.mapper.PlanMapper;
 import dev.vishal.triptally.planner.model.OneStopOffer;
@@ -53,18 +52,20 @@ public class PlannerServiceImpl implements PlannerService {
     static final int MIN_ONE_STOP_SAVING = 500;
     /** Door to door, stop included: longer than this stops being one day of travel. */
     static final double MAX_ONE_STOP_HOURS = 12;
-    static final int MAX_SUGGESTIONS = 4;
 
     private final CatalogRepository catalog;
     private final OriginResolver origins;
     private final TravelOptionCalculator calculator;
+    private final Suggestions suggestions;
     private final PlanMapper mapper;
     private final FareFetcher fares;
 
-    public PlannerServiceImpl(CatalogRepository catalog, OriginResolver origins, TravelOptionCalculator calculator, PlanMapper mapper, FareFetcher fares) {
+    public PlannerServiceImpl(CatalogRepository catalog, OriginResolver origins, TravelOptionCalculator calculator, Suggestions suggestions,
+                              PlanMapper mapper, FareFetcher fares) {
         this.catalog = catalog;
         this.origins = origins;
         this.calculator = calculator;
+        this.suggestions = suggestions;
         this.mapper = mapper;
         this.fares = fares;
     }
@@ -142,15 +143,16 @@ public class PlannerServiceImpl implements PlannerService {
                 dates(request.startDate()));
         String vibe = request.vibe() == null || request.vibe().isBlank() ? null : request.vibe();
         Integer budget = request.budgetPerPerson() == null || request.budgetPerPerson() == 0 ? null : request.budgetPerPerson();
-
-        return catalog.findDestinations().stream()
-                .map(dest -> score(base.withDestination(dest), vibe, budget))
-                .flatMap(Optional::stream)
-                .sorted(Comparator.comparingInt(Suggestion::score).reversed()
-                        .thenComparingInt(s -> s.cheapest().perPerson()))
-                .limit(MAX_SUGGESTIONS)
-                .map(mapper::toResponse)
-                .toList();
+        List<TripQuery> trips = catalog.findDestinations().stream().filter(dest -> vibe == null || dest.vibes().contains(vibe))
+                .map(base::withDestination).toList();
+        if (trips.isEmpty()) {
+            throw new UnknownOptionException("vibe", vibe);
+        }
+        TravelMode only = request.mode() == null ? null : TravelMode.fromKey(request.mode()).orElse(null);
+        List<Suggestion> best = suggestions.best(trips, only, budget);
+        // The plan of a trip by air looks up its fares first. With them the list has the same prices.
+        fares.fetch(best.stream().filter(Suggestion::byAir).map(Suggestion::trip).toList(), false);
+        return suggestions.best(best.stream().map(Suggestion::trip).toList(), only, budget).stream().map(mapper::toResponse).toList();
     }
 
     /** Days to spare, and an economy seat: business travellers pay to avoid exactly this. */
@@ -173,42 +175,6 @@ public class PlannerServiceImpl implements PlannerService {
             return Optional.empty();
         }
         return Optional.of((chosen ? after : before).withOneStop(new OneStopOffer(saving, chosen, after.layovers())));
-    }
-
-    /** Empty when no travel mode fits the days. */
-    private Optional<Suggestion> score(TripQuery query, String vibe, Integer budget) {
-        Destination dest = query.destination();
-        Optional<TravelOption> best = calculator.everyWay(query).stream()
-                .filter(TravelOption::available)
-                .min(TravelOption.BEST_VALUE);
-        if (best.isEmpty()) {
-            return Optional.empty();
-        }
-        int score = 0;
-        List<String> reasons = new ArrayList<>();
-        if (vibe != null && dest.vibes().contains(vibe)) {
-            score += 3;
-            reasons.add("great for " + vibe);
-        }
-        if (query.days() >= dest.idealDays() && !best.get().rushed()) {
-            score += 2;
-            reasons.add(query.days() + " days is enough");
-        } else if (query.days() >= dest.minDays()) {
-            score += 1;
-            reasons.add("a bit rushed but doable");
-        } else {
-            score -= 5;
-            reasons.add("rushed: better with " + dest.minDays() + " days");
-        }
-        if (budget != null) {
-            if (best.get().perPerson() <= budget) {
-                score += 2;
-                reasons.add("fits your budget");
-            } else {
-                score -= 3;
-            }
-        }
-        return Optional.of(new Suggestion(dest, score, List.copyOf(reasons), best.get()));
     }
 
     /** Cabs and rooms are shared, so one more person can make it cheaper for everyone. */
