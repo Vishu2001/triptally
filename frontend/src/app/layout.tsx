@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { type: "website", siteName: "TripTally", locale: "en_IN", title, description },
   twitter: { card: "summary_large_image" },
+  verification: { google: "Ez5qJtRr0SNHkxc6ddPs9JDz9AAnRZCH1k7ISFS_VNM" },   // proves to Google Search Console that the site is ours: keep it
 };
 
 const { srcSet } = getImageProps({ src: "/scenes/PLACE.jpg", alt: "", fill: true, sizes: SCENE_SIZES }).props;
