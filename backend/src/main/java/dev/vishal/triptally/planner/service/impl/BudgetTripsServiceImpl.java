@@ -23,6 +23,7 @@ import dev.vishal.triptally.planner.mapper.PlanMapper;
 import dev.vishal.triptally.planner.model.Origin;
 import dev.vishal.triptally.planner.model.Party;
 import dev.vishal.triptally.planner.service.BudgetTripsService;
+import dev.vishal.triptally.planner.service.HourlyAnswers;
 
 /**
  * Nobody waits for flight fares here: looking up dozens of routes for one list would be too much to ask. Those of the

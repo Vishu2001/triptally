@@ -26,7 +26,7 @@ import dev.vishal.triptally.admin.security.AdminTokenInterceptor;
 import dev.vishal.triptally.common.limits.Counter;
 
 /** One visitor can't flood the API or guess the admin token, and nobody else notices. */
-@SpringBootTest(properties = {"app.admin.token=test-admin-token", "app.limits.requests-per-minute=20", "app.limits.places-per-hour=2"})
+@SpringBootTest(properties = {"app.admin.token=test-admin-token", "app.limits.requests-per-minute=20", "app.limits.places-per-hour=2", "app.limits.polls-per-hour=2"})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class LimitsTest {
@@ -64,6 +64,19 @@ class LimitsTest {
                     .andExpect(status().is(expected));
         }
         from("10.0.0.3", get("/api/catalog")).andExpect(status().isOk());
+    }
+
+    @Test
+    void soDoesAskingFriendsToVote() throws Exception {
+        String trips = "{\"city\":\"mumbai\",\"people\":4,\"trips\":[{\"destination\":\"goa\",\"days\":4,\"tier\":\"budget\",\"mode\":\"train\"},"
+                + "{\"destination\":\"jaipur\",\"days\":4,\"tier\":\"budget\",\"mode\":\"train\"}]}";
+        for (int expected : new int[] {201, 201, 429}) {
+            from("10.0.0.6", post("/api/polls").contentType(MediaType.APPLICATION_JSON).content(trips)).andExpect(status().is(expected));
+        }
+        // Looking at one and voting are something else
+        from("10.0.0.6", get("/api/polls/abcdefghij")).andExpect(status().isNotFound());
+        from("10.0.0.6", post("/api/polls/abcdefghij/votes").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"voter\":\"4d1c1a5e-0000-4000-8000-000000000000\",\"name\":\"Aman\",\"place\":\"goa\"}")).andExpect(status().isNotFound());
     }
 
     @Test

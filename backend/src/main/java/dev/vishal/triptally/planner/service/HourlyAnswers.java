@@ -1,4 +1,4 @@
-package dev.vishal.triptally.planner.service.impl;
+package dev.vishal.triptally.planner.service;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
@@ -15,7 +15,7 @@ import dev.vishal.triptally.planner.dto.TripDay;
  * Answers for pages that are made to be shared, where many people ask the same thing at once. Each answer is worked out
  * once and kept till the end of the hour, which is as far as a price can be behind.
  */
-final class HourlyAnswers<Q, A> {
+public final class HourlyAnswers<Q, A> {
 
     /** How many answers to keep; the one not asked for the longest makes room. */
     private static final int KEPT = 100;
@@ -32,11 +32,11 @@ final class HourlyAnswers<Q, A> {
 
     private final Function<Q, A> workOut;
 
-    HourlyAnswers(Function<Q, A> workOut) {
+    public HourlyAnswers(Function<Q, A> workOut) {
         this.workOut = workOut;
     }
 
-    A to(Q question) {
+    public A to(Q question) {
         Asked<Q> asked = new Asked<>(question, LocalDateTime.now(TripDay.INDIA).truncatedTo(ChronoUnit.HOURS));
         FutureTask<A> answer = answers.computeIfAbsent(asked, a -> new FutureTask<>(() -> workOut.apply(a.question())));
         answer.run(); // whoever asks first works it out; for the others this does nothing, and they wait for it below

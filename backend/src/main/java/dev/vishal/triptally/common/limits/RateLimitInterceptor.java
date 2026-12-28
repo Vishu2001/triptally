@@ -1,6 +1,7 @@
 package dev.vishal.triptally.common.limits;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -14,20 +15,33 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Stops one address from keeping the server busy. Generous on purpose: Indian mobile networks put many
  * phones behind one address, and a real visitor makes a handful of requests a minute.
- * Asking for a new place writes to the database, so that has its own, lower limit.
+ * Asking for a new place or for a vote writes to the database, so each of these has its own, lower limit.
  */
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
 
+    /** How often one address may POST to a path in an hour, and what it's told after that. */
+    private record HourlyLimit(String path, int most, String message, Counter counter) {
+
+        HourlyLimit(String path, int most, String message) {
+            this(path, most, message, new Counter(Duration.ofHours(1)));
+        }
+
+        boolean isOver(HttpServletRequest request) {
+            return request.getMethod().equals("POST") && request.getRequestURI().equals(path) && counter.add(request.getRemoteAddr()) > most;
+        }
+    }
+
     private final Counter requests = new Counter(Duration.ofMinutes(1));
-    private final Counter places = new Counter(Duration.ofHours(1));
     private final int requestsPerMinute;
-    private final int placesPerHour;
+    private final List<HourlyLimit> hourly;
 
     public RateLimitInterceptor(@Value("${app.limits.requests-per-minute}") int requestsPerMinute,
-            @Value("${app.limits.places-per-hour}") int placesPerHour) {
+            @Value("${app.limits.places-per-hour}") int placesPerHour, @Value("${app.limits.polls-per-hour}") int pollsPerHour) {
         this.requestsPerMinute = requestsPerMinute;
-        this.placesPerHour = placesPerHour;
+        this.hourly = List.of(
+                new HourlyLimit("/api/place-requests", placesPerHour, "Thanks, that's plenty of places for now. Please try again in an hour."),
+                new HourlyLimit("/api/polls", pollsPerHour, "That's plenty of polls for now. Please try again in an hour."));
     }
 
     @Override
@@ -35,13 +49,12 @@ public class RateLimitInterceptor implements HandlerInterceptor {
         if (CorsUtils.isPreFlightRequest(request)) {
             return true;
         }
-        String visitor = request.getRemoteAddr();
-        if (requests.add(visitor) > requestsPerMinute) {
+        if (requests.add(request.getRemoteAddr()) > requestsPerMinute) {
             throw new TooManyRequestsException("That's a lot of requests at once. Please try again in a minute.");
         }
-        if (request.getRequestURI().equals("/api/place-requests") && places.add(visitor) > placesPerHour) {
-            throw new TooManyRequestsException("Thanks, that's plenty of places for now. Please try again in an hour.");
-        }
+        hourly.stream().filter(limit -> limit.isOver(request)).findFirst().ifPresent(limit -> {
+            throw new TooManyRequestsException(limit.message());
+        });
         return true;
     }
 }

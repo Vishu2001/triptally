@@ -71,16 +71,14 @@ public class PlannerServiceImpl implements PlannerService {
     }
 
     @Override
+    public List<PlanResponse> planAll(List<PlanRequest> requests) {
+        fares.fetch(requests.stream().map(this::query).toList(), false);
+        return requests.stream().map(this::plan).toList();
+    }
+
+    @Override
     public PlanResponse plan(PlanRequest request) {
-        TripQuery asked = new TripQuery(
-                origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near()),
-                catalog.findDestination(request.destination()).orElseThrow(() -> new UnknownOptionException("destination", request.destination())),
-                catalog.findTier(request.tier()).orElseThrow(() -> new UnknownOptionException("tier", request.tier())),
-                Party.of(request.people(), request.children(), request.toddlers(), request.infants()),
-                request.days(),
-                dates(request.startDate()),
-                edits(request),
-                false);
+        TripQuery asked = query(request);
         TravelMode requested = request.mode() == null ? null : TravelMode.fromKey(request.mode()).orElse(null);
 
         boolean stopsFit = stopsFit(asked);
@@ -107,6 +105,18 @@ public class PlannerServiceImpl implements PlannerService {
         return mapper.toResponse(new TripPlan(query, options, requested,
                 mode(selected), cheapest.map(TravelOption::mode).orElse(null), fastest.map(TravelOption::mode).orElse(null),
                 note, groupSizeTip(query, selected)));
+    }
+
+    private TripQuery query(PlanRequest request) {
+        return new TripQuery(
+                origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near()),
+                catalog.findDestination(request.destination()).orElseThrow(() -> new UnknownOptionException("destination", request.destination())),
+                catalog.findTier(request.tier()).orElseThrow(() -> new UnknownOptionException("tier", request.tier())),
+                Party.of(request.people(), request.children(), request.toddlers(), request.infants()),
+                request.days(),
+                dates(request.startDate()),
+                edits(request),
+                false);
     }
 
     /** Only a trip that's too short has hours: the other reasons (no route, already there) aren't about the days. */

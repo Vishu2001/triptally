@@ -16,7 +16,7 @@ public final class TripDay {
     }
 
     /** True for no date at all: picking one is optional. */
-    static boolean inRange(LocalDate start) {
+    public static boolean inRange(LocalDate start) {
         LocalDate today = today();
         return start == null || (!start.isBefore(today) && !start.isAfter(today.plusYears(1)));
     }
