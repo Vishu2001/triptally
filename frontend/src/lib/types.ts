@@ -149,6 +149,40 @@ export type LongWeekends = {
   breaks: LongWeekend[];
 };
 
+/** The cheapest way to have those nights at a place, from one city. perPerson: each of `people` friends' share. */
+export type WayThere = { mode: Mode; hoursOneWay: number; days: number; perPerson: number };
+
+/** By train, bus or road, and by flight. null: nobody goes there like that, or it takes too long. */
+export type WaysThere = { land: WayThere | null; flight: WayThere | null };
+
+/** The same trip with one thing changed. tier and style: how they sleep, as a key and as a name. */
+export type TripVariant = { nights: number; tier: string; style: string; people: number; mode: Mode; days: number; perPerson: number };
+
+/** What a trip to one place costs (app/trips/[place]). */
+export type TripCost = {
+  destination: string;
+  name: string;
+  state: string;
+  nights: number;
+  people: number;
+  /** From each big city, cheapest first. */
+  from: ({ city: string; name: string } & WaysThere)[];
+  /** One of those trips in full, and what it costs with something changed: each list has the trip itself too. */
+  example: { city: string; name: string; days: number; trip: TravelOption; nights: TripVariant[]; styles: TripVariant[]; groups: TripVariant[] };
+  /** What there is to see, a day each. The first ones are in the example. */
+  sights: { title: string; stops: string[]; ticketsPerPerson: number }[];
+  /** Where each way of travelling ends, and the drive from there. fromDelhi: only trips from Delhi end there. */
+  arrivals: { mode: Mode; place: string; km: number; hours: number; fromDelhi: boolean }[];
+  bestMonths: string;
+  /** 1 is January. */
+  goodMonths: number[];
+  pricesCheckedOn: string;
+  flightFaresCheckedOn: string | null;
+};
+
+/** What a trip to every place costs from one city (app/trips). */
+export type CityCosts = { city: string; name: string; people: number; places: ({ destination: string; name: string; nights: number } & WaysThere)[] };
+
 /** The biggest group we plan for. */
 export const MAX_PEOPLE = 20;
 

@@ -35,6 +35,24 @@ export const HOOKS: Record<string, string> = {
   andaman: "Coral and blue water", varkala: "Sunset cliff cafés",
 };
 
+/** Where else to go for the same kind of trip: our own picks. */
+export const SIMILAR: Record<string, string> = {
+  agra: "jaipur khajuraho pushkar amritsar", mussoorie: "nainital shimla rishikesh mcleodganj", rishikesh: "mussoorie kasol varanasi corbett",
+  manali: "kasol leh mcleodganj shimla", shimla: "manali mussoorie nainital darjeeling", nainital: "mussoorie corbett shimla darjeeling",
+  jaipur: "udaipur jaisalmer pushkar agra", goa: "varkala pondicherry andaman puri", udaipur: "jaipur mountabu jaisalmer kutch",
+  varanasi: "ayodhya rishikesh khajuraho puri", amritsar: "mcleodganj varanasi ayodhya agra", mcleodganj: "kasol manali gangtok amritsar",
+  jaisalmer: "kutch udaipur jaipur pushkar", leh: "srinagar manali kasol gangtok", darjeeling: "gangtok shillong munnar shimla",
+  kasol: "manali mcleodganj leh rishikesh", corbett: "nainital rishikesh mussoorie wayanad", munnar: "ooty kodaikanal alleppey wayanad",
+  ooty: "coorg kodaikanal munnar mysuru", coorg: "wayanad ooty mysuru munnar", hampi: "mysuru khajuraho goa jaisalmer",
+  pondicherry: "varkala goa rameswaram hampi", alleppey: "munnar varkala srinagar coorg", wayanad: "coorg ooty munnar shillong",
+  kodaikanal: "munnar ooty coorg mahabaleshwar", mysuru: "coorg hampi ooty tirupati", rameswaram: "tirupati puri dwarka pondicherry",
+  tirupati: "rameswaram puri pondicherry varanasi", mahabaleshwar: "lonavala mountabu ooty kodaikanal", lonavala: "mahabaleshwar goa mountabu coorg",
+  mountabu: "udaipur mahabaleshwar lonavala nainital", kutch: "jaisalmer dwarka udaipur pushkar", dwarka: "kutch puri rameswaram ayodhya",
+  khajuraho: "varanasi agra hampi udaipur", srinagar: "leh manali gangtok darjeeling", ayodhya: "varanasi amritsar puri tirupati",
+  pushkar: "jaipur udaipur jaisalmer rishikesh", gangtok: "darjeeling shillong srinagar leh", shillong: "gangtok darjeeling wayanad coorg",
+  puri: "rameswaram dwarka varanasi goa", andaman: "varkala goa srinagar pondicherry", varkala: "goa alleppey pondicherry andaman",
+};
+
 export const PLACES: Record<string, Place> = {
   agra: {
     name: "Agra",

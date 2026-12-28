@@ -1,3 +1,4 @@
+import { dishesOf } from "@/lib/food";
 import { daysNeeded, whyNot } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
 import type { Mode, ModeChoice, Plan, PlanEdits } from "@/lib/types";
@@ -68,7 +69,7 @@ export default function PlanResult({ plan, mode, notice, edits, selectedDay, onS
         <>
           <Itinerary destination={plan.destination} who={hasChildren(plan) ? "per adult" : "per person"} start={plan.startDate} days={option.itinerary} ideas={plan.destination.morePlaces}
             edits={edits} selectedDay={selectedDay} onSelectDay={onSelectDay} onChange={onEditsChange} />
-          <WhatToEat destination={plan.destination} />
+          <WhatToEat destination={plan.destination} dishes={dishesOf(plan.destination.key)} />
           <CostBreakdown plan={plan} option={option} />
           {hasChildren(plan) && <WithChildren option={option} />}
           {/* Once the plan is settled: book it, then tell the group. Each gets a full-width row. */}

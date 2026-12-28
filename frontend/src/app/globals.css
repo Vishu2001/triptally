@@ -246,13 +246,15 @@ a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 @media (min-width: 64rem) { .price-bar { display: none; } }
 
 /* The one question about cookies (components/Analytics.tsx): a corner on a laptop, and above the price bar on a phone. */
-.cookies { position: fixed; z-index: 30; right: 1.25rem; bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; max-width: 36rem; padding: 0.85rem 1rem; font-size: 0.9375rem; line-height: 1.4; box-shadow: 0 14px 34px rgb(0 0 0 / 0.5); }
+.cookies { position: fixed; z-index: 30; right: 1.25rem; bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; max-width: 36rem; padding: 0.85rem 1rem; font-size: 0.9375rem; line-height: 1.4; box-shadow: 0 14px 34px rgb(0 0 0 / 0.5); transition: bottom 0.3s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s; }
 .trip-page:has(.cookies) > footer { margin-bottom: 6.5rem; }
+:is(.place-page, .trips-page) .cookies[data-scrolled="false"] { visibility: hidden; transform: translateY(calc(100% + 2rem)); }
 @media (width < 64rem) {
   .trip-page:has(.cookies) > footer { margin-bottom: 8.5rem; }
-  .cookies { inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); margin-inline: auto; transition: bottom 0.3s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s; }
+  .cookies { inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); margin-inline: auto; }
   .cookies[data-scrolled="false"] { visibility: hidden; transform: translateY(calc(100% + 2rem)); }
-  .trip-page:has(.price-bar[data-away="false"]) .cookies { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+  .trip-page:has(.price-bar[data-away="false"], .place-plan) .cookies { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+  .trip-page:has(.place-plan):has(.cookies) > footer { margin-bottom: 13rem; }
 }
 
 /* The logo (components/Logo.tsx). */
@@ -515,6 +517,12 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @media (min-width: 1024px) { .viewer { width: min(72rem, 92vw, 135dvh); height: min(50rem, 90dvh); border-radius: 1rem; } }
 @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
 /* The places to start with (components/StartHere.tsx): photos printed on white paper, with the name written under them. */
+/* The pages with ideas, beside "Or start with a place". */
+.idea-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.idea-links > a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 500; color: var(--hero-accent); text-underline-offset: 4px; }
+.idea-links > a:hover { text-decoration: underline; }
+@media (width < 40rem) { .idea-links { gap: 0 1rem; font-size: 0.9375rem; } .idea-links > a { gap: 0.35rem; } .idea-links svg { width: 1.1rem; height: 1.1rem; } }
+
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 @media (width < 64rem) { .chips { flex-wrap: nowrap; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; margin-inline: -0.75rem; padding: 0.25rem 0.75rem; } .chips > * { scroll-margin: 1rem; } .chips::-webkit-scrollbar { display: none; } }
 .chip { flex: none; min-height: 2.75rem; padding: 0 0.85rem; border-radius: 99rem; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent); font-size: 0.9375rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
@@ -576,6 +584,131 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 .weekend-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding-block: 0.5rem; }
 .weekend-list li > b { grid-column: 1 / -1; }
 @media (min-width: 40rem) { .weekend-list li { grid-template-columns: minmax(0, 1fr) 11rem 11.5rem; } .weekend-list li > b { grid-column: auto; } }
+
+/* The page of a place (components/TripCosts.tsx). Its band of photo is low, so the prices are on the first screen. */
+.place-page { --band: 10.75rem; }
+.place-page .trip-name { --most: min(23cqw, 0.52 * var(--band)); }
+@media (width < 40rem) { .place-page .trip-line { max-width: 9em; } }
+@media (min-width: 64rem) {
+  .place-page { --band: 11.75rem; }
+  /* The strip of photo stays clear down to the sign. */
+  .place-page .scene { height: calc(var(--start) + 9rem); mask: linear-gradient(#000 calc(var(--start) - 2rem), transparent); }
+  .place-page .trip-title { padding-bottom: 1.6rem; }
+  .place-page .trip-name { --most: min(18cqw, 0.72 * var(--band)); }
+}
+/* The prices on a green sign, like the ones over a highway (components/PriceSign.tsx). */
+.road-sign { --sign: #0b5c43; --paint: #fafdfb; --faded: #c9e2d7; padding: 0.4rem; border-radius: 1.2rem; background: var(--sign); color: var(--paint); box-shadow: 0 14px 34px rgb(0 0 0 / 0.42); }
+.road-sign-face { padding: 0.95rem 0.8rem 0.4rem; border: 2.5px solid var(--paint); border-radius: 0.85rem; }
+.road-sign-head { container-type: inline-size; }
+.road-sign-head > h2 { display: flex; align-items: center; gap: 0.6rem; font-size: min(1.6rem, (100cqw - 2.1rem) / var(--fit)); white-space: nowrap; font-weight: 600; letter-spacing: -0.015em; }
+.road-sign-head svg { flex: none; width: 1.35rem; height: 1.7rem; fill: currentColor; }
+.road-sign-head > p { margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.35; color: var(--faded); }
+.road-sign table { width: 100%; border-collapse: collapse; }
+.road-sign thead th { padding: 0.7rem 0 0.3rem; font-size: 0.8125rem; font-weight: 500; color: var(--faded); text-align: right; }
+.road-sign tr > th:first-child { text-align: left; }
+/* A link to one city's line keeps what's above it in view: the whole sign, if the screen has room. */
+.road-sign tbody tr { border-top: 1px solid rgb(255 255 255 / 0.2); scroll-margin-top: 60svh; }
+.road-sign tbody tr:target { background: rgb(255 255 255 / 0.16); }
+.road-sign tbody th { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.road-sign td { width: 6.6rem; text-align: right; color: var(--faded); }
+.road-sign td > a { display: grid; justify-items: end; align-content: center; min-height: 3.1rem; padding: 0.2rem 0; border-radius: 0.4rem; line-height: 1.2; }
+.road-sign td b { font-size: 1.0625rem; font-weight: 500; }
+.road-sign td > a[data-cheaper="true"] b { font-weight: 700; color: var(--paint); }
+.road-sign td > a > span { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; }
+.road-sign td > a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.road-sign :focus-visible { outline-color: var(--paint); }
+.road-sign-foot { display: grid; border-top: 1px solid rgb(255 255 255 / 0.2); font-weight: 500; }
+.road-sign-foot > * { display: flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 3rem; }
+.road-sign-foot > * + * { border-top: 1px solid rgb(255 255 255 / 0.2); }
+@media (width < 64rem) {
+  .road-sign table + table > thead { display: none; }
+  .road-sign table + table > tbody > tr:first-child { border-top: 1px solid rgb(255 255 255 / 0.2); }
+  .road-sign-halves:not([data-all="true"]):not(:has(table + table :target)) > table + table { display: none; }
+}
+@media (min-width: 64rem) {
+  .road-sign { padding: 0.5rem; }
+  .road-sign tbody tr { scroll-margin-top: calc(100svh - 5rem); }
+  .road-sign-face { padding: 0.95rem 1.5rem 0.55rem; }
+  .road-sign-head { container-type: normal; display: flex; align-items: center; gap: 2rem; }
+  .road-sign-head > h2 { flex: none; font-size: 1.9rem; }
+  .road-sign-head > p { flex: 1; margin: 0; }
+  .road-sign-plate { flex: none; padding: 0.45rem 1rem; border-radius: 0.5rem; background: var(--paint); color: var(--sign); font-weight: 600; }
+  .road-sign-halves { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; align-items: start; }
+  .road-sign thead th { padding: 0.45rem 0 0.15rem; font-size: 0.875rem; }
+  .road-sign :is(thead th, td) { width: 11.75rem; text-align: left; }
+  .road-sign td > a { grid-template-columns: 4.6rem 1fr; justify-items: start; align-items: center; gap: 0.75rem; min-height: 2.4rem; padding: 0; }
+  .road-sign td > a > span { font-size: 0.9375rem; }
+  .road-sign tr > th:first-child { width: auto; }
+  .road-sign-foot { display: none; }
+}
+/* A small laptop. */
+@media (64rem <= width < 80rem) {
+  .road-sign-face { padding-inline: 1.1rem; }
+  .road-sign-halves { gap: 0 2rem; }
+  .road-sign :is(thead th, td) { width: 9.25rem; }
+  .road-sign td > a { grid-template-columns: minmax(4rem, max-content) 1fr; gap: 0.4rem; }
+  .road-sign :is(tbody th, td b) { font-size: 1rem; }
+  .road-sign td > a > span { font-size: 0.875rem; }
+}
+
+/* Every place with its price (components/AllTrips.tsx): prints on a laptop, and on a phone one sheet of paper, like a travel agent's list of rates. */
+.trips-page .trip-line { max-width: none; }
+@media (min-width: 64rem) { .trips-page { --band: 11rem; } }
+@media (min-width: 90rem) { .all-trips-chips { gap: 0.3rem; } .all-trips-chips > .chip { min-height: 2.5rem; padding-inline: 0.62rem; font-size: 0.875rem; } }
+.all-trips-chips + .all-trips-chips { margin-top: 0.4rem; }
+.all-trips { display: grid; margin-top: 1.25rem; }
+.all-trips-name { font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
+.all-trips-price { line-height: 1.2; white-space: nowrap; }
+.all-trips-price > b { font-size: 1.3rem; font-weight: 600; }
+.all-trips small, .all-trips-way { font-size: 0.875rem; line-height: 1.3; color: var(--muted); }
+@media (width < 40rem) {
+  .all-trips { overflow: hidden; border-radius: 4px; box-shadow: 0 8px 20px rgb(0 0 0 / 0.35); }
+  .all-trips .print { display: grid; grid-template: auto auto / 5.4rem minmax(0, 1fr) auto; align-content: center; gap: 0.1rem 0.6rem; padding: 0.45rem 0.6rem 0.45rem 0.45rem; border-radius: 0; box-shadow: none; }
+  .all-trips .print:hover { transform: none; }
+  .all-trips > li + li { border-top: 1px solid #dfe0d8; }
+  .all-trips .print > span:not(.print-image) { padding: 0; }
+  .all-trips .print-image { grid-row: 1 / 3; aspect-ratio: 4 / 3; margin: 0; }
+  .all-trips-name { align-self: end; }
+  .all-trips-price { align-self: end; }
+  .all-trips-price > small { display: none; }
+  .all-trips-way { grid-column: 2 / 4; }
+}
+@media (min-width: 40rem) {
+  .all-trips { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+  .all-trips-price { margin-top: 0.4rem; }
+  .all-trips-way { margin-top: 0.25rem; }
+}
+
+/* The same trip with one thing changed: its price beside the others. */
+.changes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.7rem; }
+.changes a { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; height: 100%; padding: 0.6rem min(0.55rem, 1.8vw) 0.65rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--card); line-height: 1.2; transition: background 0.2s, border-color 0.2s; }
+.changes a:hover { border-color: var(--hero-accent); }
+.changes a > span { font-size: 0.8125rem; letter-spacing: -0.015em; color: var(--muted); }
+.changes a > b { font-size: clamp(0.875rem, 4vw, 1.0625rem); font-weight: 600; letter-spacing: -0.02em; }
+.changes [aria-current] { border-color: var(--hero-accent); background: var(--field); }
+.changes [aria-current] > span { color: var(--ink); }
+@media (min-width: 64rem) { .changes { gap: 0.75rem; } .changes a { padding: 0.8rem 0.7rem 0.85rem; border-radius: 0.9rem; } .changes a > span { font-size: 0.9375rem; } .changes a > b { font-size: 1.15rem; } }
+@media (min-width: 80rem) { .changes a { padding-inline: 1.1rem; } .changes a > span { font-size: 1rem; } .changes a > b { font-size: 1.45rem; } }
+
+/* The days there: a milestone and its stops for each. What a longer stay adds has a hollow one. */
+.there { display: grid; gap: 2.25rem; margin-top: 1.75rem; }
+.there-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.9rem; font-size: 0.9375rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 13 4 4; }
+.there-stops .thumb { display: grid; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 0.45rem; }
+.there [data-extra="true"] .milestone { grid-template-rows: 1.5rem 1fr; background: transparent; box-shadow: inset 0 0 0 2px var(--hero-accent); color: var(--ink); }
+.there [data-extra="true"] .milestone > small { padding-top: 0.55rem; background: transparent; color: var(--muted); }
+.there [data-extra="true"] .milestone > b { line-height: 1.7rem; }
+@media (min-width: 64rem) { .there { grid-template-columns: repeat(var(--n), minmax(0, 27rem)); gap: 2.5rem 1.75rem; } }
+@media (64rem <= width < 80rem) { .there-stops { font-size: 0.875rem; } }
+@media (64rem <= width < 90rem) { .there:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 27rem)); } }
+@media (min-width: 80rem) { .there { column-gap: 2.5rem; } }
+
+/* The months, the good ones filled. */
+.months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem; margin-top: 1.15rem; }
+.months > li { display: grid; place-items: center; height: 2.6rem; border-radius: 0.5rem; background: var(--card); font-size: 0.9375rem; color: var(--muted); }
+.months > [data-good="true"] { background: var(--hero-accent); color: var(--button-ink); font-weight: 600; }
+
+/* On a phone the way into the planner stays at hand under the sign. */
+.place-plan { position: sticky; bottom: 0; z-index: 20; margin: 2.5rem -0.75rem -2.5rem; padding: 0.65rem 0.75rem max(0.65rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--sand) 35%); }
 
 /* Boarding-pass barcode (decorative) */
 .barcode {

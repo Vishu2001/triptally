@@ -10,7 +10,8 @@ import { WEEKEND_CITIES, WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mj
 /** A city's key ("mumbai", or "central" for Delhi) as the start of a trip. */
 export const cityStart = (key: string): Start => ({ zone: key === "central" ? key : CITY_PREFIX + key });
 
-const startToUrl = ({ zone, town }: Start): Record<string, string> =>
+/** A start as it is in an address. */
+export const startToUrl = ({ zone, town }: Start): Record<string, string> =>
   town ? townToUrl(town) : zone.startsWith(CITY_PREFIX) ? { city: zone.slice(CITY_PREFIX.length) } : { zone };
 
 /** The page's address holds the start and the list, so a shared link opens the same. */

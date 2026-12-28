@@ -5,40 +5,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PLACES, type Tip } from "@/lib/places";
 import type { Plan } from "@/lib/types";
 import Icon from "./Icon";
+import TipsNote, { TipList, TipsTitle } from "./TipsNote";
 
 type Props = { destination: Plan["destination"] };
 
-function TipList({ tips }: { tips: Tip[] }) {
-  return (
-    <ul className="mt-4 grid gap-4">
-      {tips.map(([icon, text]) => (
-        <li key={text} className="flex items-start gap-3 text-sm leading-snug">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-brand"><Icon name={icon} className="size-[1.125rem]" /></span>
-          <span className="min-w-0 flex-1 pt-1">{text}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Title({ id, place }: { id: string; place: string }) {
-  return (
-    <h2 id={id} className="flex items-center gap-2 text-lg leading-tight text-brand-dark">
-      <Icon name="bulb" className="size-6" /> Good to know in {place}
-    </h2>
-  );
-}
-
 /** Laptops: a note taped under the planner. */
-export function TipsNote({ destination }: Props) {
+export function PlannerTips({ destination }: Props) {
   const tips = PLACES[destination.key]?.tips;
-  if (!tips) return null;
-  return (
-    <aside aria-labelledby="tips-note" className="tips-paper tips-note hidden lg:block">
-      <Title id="tips-note" place={destination.name} />
-      <TipList tips={tips} />
-    </aside>
-  );
+  return tips ? <TipsNote place={destination.name} tips={tips} className="hidden lg:block" /> : null;
 }
 
 // How many of a place's tips have popped up this visit: they don't come twice.
@@ -154,7 +128,7 @@ function PhoneTips({ destination, tips, quiet }: Props & { tips: Tip[]; quiet: b
         onTouchEnd={(e) => { if (sheet.current?.scrollTop === 0 && e.changedTouches[0].clientY - touchedAt.current > 60) close(); }}>
         <div className="px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <span aria-hidden="true" className="mx-auto mb-5 block h-1 w-10 rounded-full bg-brand/40" />
-          <Title id="tips-sheet" place={destination.name} />
+          <TipsTitle id="tips-sheet" place={destination.name} />
           <TipList tips={tips} />
           <button type="button" onClick={close} className="mt-7 min-h-12 w-full rounded-full bg-brand font-medium text-white transition hover:bg-brand-dark">Got it</button>
         </div>

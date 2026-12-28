@@ -1,4 +1,4 @@
-import { CITY_PREFIX, HERE, TOWN, type Catalog, type LongWeekends, type Plan, type Suggestion, type TripForm } from "./types";
+import { CITY_PREFIX, HERE, TOWN, type Catalog, type CityCosts, type LongWeekends, type Plan, type Suggestion, type TripCost, type TripForm } from "./types";
 import { WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 
 // Where the Spring Boot API lives. Locally: http://localhost:8080.
@@ -65,6 +65,14 @@ export const api = {
 
   /** From one of WEEKEND_CITIES. */
   savedLongWeekends: (city: string) => saved<LongWeekends>(`/long-weekends/${city}.json`),
+
+  /** What a trip to one place costs, from every big city. */
+  tripCost: (place: string) => call<TripCost>(`/api/trip-costs/${place}`),
+
+  /** What a trip to every place costs, from one of TRIP_CITIES. */
+  cityCosts: (city: string) => call<CityCosts>(`/api/trip-costs?city=${city}`),
+
+  savedCityCosts: (city: string) => saved<CityCosts>(`/trip-costs/from-${city}.json`),
 
   /** Ask for a place that isn't in the list. */
   requestPlace: (name: string) => call("/api/place-requests", { name }),

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { choose, startAnalytics, useChoice } from "@/lib/analytics";
 
-/** A phone has no spare corner: there it waits until the page has been scrolled this far, clear of the form's button. */
+/** A phone has no spare corner: there it waits until the page has been scrolled this far, clear of the form's button. So it does on the pages with trip costs, where it would cover prices. */
 const SCROLLED = 60;
 
 // Asks once, in a corner, without blocking the planner. Both answers are equally easy to give.

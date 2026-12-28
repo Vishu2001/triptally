@@ -9,6 +9,7 @@ import { addDays, isPlannable } from "@/lib/dates";
 import { inr } from "@/lib/format";
 import { locate } from "@/lib/location";
 import { cityStart, dayOfMonth, daySpan, daysOff, fromUrl, listName, savedCopy, toUrl, tripLink, tripWay, weekday } from "@/lib/longWeekends";
+import { slideToPicked } from "@/lib/slideToPicked";
 import { nearestTown, type Town } from "@/lib/towns";
 import { HERE, TOWN, type Catalog, type LongWeekend, type LongWeekends as Answer } from "@/lib/types";
 import { useHydrated } from "@/lib/useHydrated";
@@ -148,11 +149,8 @@ function From({ start, name, onPick }: { start: Start | null; name: string | nul
 
   // Until the list of cities is here, a city from a shared link has the name the API gave it.
   const zone = start?.zone ?? "";
-  // On a phone the row slides sideways: what's picked, here or by a shared link, comes into view.
   const row = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    row.current?.querySelector(".chip:is([aria-current=true], [data-picked=true])")?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, [zone]);
+  useEffect(() => slideToPicked(row.current, ".chip:is([aria-current=true], [data-picked=true])"), [zone]);
   const town = start?.town ?? (catalog === NO_PLACES && start && !button && name ? { name, state: "", lat: 0, lng: 0, also: [] } : undefined);
   return (
     <div>

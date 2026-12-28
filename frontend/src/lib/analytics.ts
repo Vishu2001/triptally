@@ -95,7 +95,7 @@ function pageAddress() {
 }
 
 function startGoogle() {
-  if (window.dataLayer) return;
+  if (window.dataLayer) return gtag("set", { page_location: pageAddress() }); // already running, and another page has opened
   window.dataLayer = [];
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
   // Before "js", which already sends the page view: set any later, Google gets the full address.

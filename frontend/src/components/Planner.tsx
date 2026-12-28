@@ -22,7 +22,7 @@ import StartHere from "./StartHere";
 import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
 import { Counting } from "./Tally";
-import { TipsNote } from "./Tips";
+import { PlannerTips } from "./Tips";
 import { OPEN_DATES } from "./TravelDates";
 import TripBar from "./TripBar";
 import TripTitle from "./TripTitle";
@@ -441,7 +441,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
               </svg>
             ))}
           </section>
-          {plan && !planning && <TipsNote destination={plan.destination} />}
+          {plan && !planning && <PlannerTips destination={plan.destination} />}
         </div>
 
         <div className="trip-main relative grid min-w-0 content-start gap-6">

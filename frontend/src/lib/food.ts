@@ -4,23 +4,7 @@
 // it's a guide, not a menu. The photos are from Wikimedia Commons, like the places' (see placePhotos.ts); a dish
 // without one there has none. Photos in food/ are shared by every destination that has the dish.
 
-import type { PlacePhoto } from "./placePhotos";
-
-export type Eatery = { name: string; area: string };
-
-export type Dish = {
-  name: string;
-  kind: "Veg" | "Egg" | "Non-veg";
-  about: string;
-  /** What to expect to pay, e.g. "₹35–50 each". */
-  price?: string;
-  photos?: PlacePhoto[];
-  eateries: Eatery[];
-};
-
-/** Opens the place on Google Maps. */
-export const mapUrl = (eatery: Eatery, destination: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${eatery.name}, ${eatery.area}, ${destination}`)}`;
+import type { Dish } from "./dish";
 
 export const dishesOf = (destination: string): Dish[] => DISHES[destination] ?? [];
 

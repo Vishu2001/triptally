@@ -17,7 +17,7 @@ Plan a trip from any town in India and get an honest per-person cost: the metro 
 ```mermaid
 flowchart LR
     B["Browser"] -->|"page :3000"| FE["Next.js frontend"]
-    B -->|"GET /api/catalog<br/>POST /api/plans<br/>POST /api/suggestions<br/>POST /api/long-weekends :8080"| BE["Spring Boot API"]
+    B -->|"GET /api/catalog<br/>GET /api/trip-costs<br/>POST /api/plans<br/>POST /api/suggestions<br/>POST /api/long-weekends :8080"| BE["Spring Boot API"]
     BE --> ENG["Cost engine<br/>(cheapest cab/room mix,<br/>itinerary builder)"]
     ENG --> MEM["Live catalog<br/>(in memory)"]
     MEM --> DB[("Postgres<br/>catalog_version<br/>fares · hotels · sights")]
@@ -28,9 +28,10 @@ The browser calls the API directly (CORS allows `localhost:3000`). Prices come f
 
 **Where prices live:** Postgres, one row per *version* of the catalog (a JSONB document with every fare, hotel rate, distance and sight fee, plus the date the prices were checked and a note). The newest row is live; older rows are the history. The API keeps the live version in memory, so plans never wait on a query. On an empty database, `catalog.json` is saved as version 1. Editing prices at `/admin` saves a new version (checked first, so a typo can't break plans) and swaps it in at once; other servers sharing the database pick it up within 5 minutes. The site shows "Prices last checked <date>" from the live version.
 
-**Flight fares (optional, needs `TRAVELPAYOUTS_TOKEN`):** recent non-stop fares from the Travelpayouts Data API are used in two ways.
+**Flight fares (optional, needs `TRAVELPAYOUTS_TOKEN`):** recent fares from the Travelpayouts Data API are used in these ways.
 
 - *No travel dates:* a daily job (3:30 am India time, or as soon after as the server is on) reads fares for the next few months on every route, takes out what the date itself adds, and keeps the median as the usual fare. A change of more than 40% against the last 7 nights is held until it lasts 3 nights, so a spike never reaches the site. With Docker, new fares go live by themselves once a day; set `FARES_AUTO_APPLY=false` to approve them at `/admin` instead. Either way they're saved as a new catalog version.
+- *From the other big cities:* after that job (from 4:15 am) a second one looks up the usual fare between 15 big cities and every place, a few hundred routes. It goes slowly, as the API counts requests by the minute, and takes over an hour. The pages of the places show these fares and the plans use the same ones, so both agree. They're in the table `route_fare`.
 - *Exact dates:* the plan uses the recent fare for those days, fetched on request and kept for an hour. If there's none, the usual fare and the date rules apply.
 - *Longer trips (7+ days, or more days than the place needs):* with dates, flights with one stop are offered when the layover is 45 minutes to 4 hours and the whole trip gets at least ₹500 cheaper per person. The plan starts with direct flights; the traveller switches.
 
@@ -53,6 +54,8 @@ Without a token all of this is off and the catalog's prices are used.
 - **What to eat:** local dishes with photos, and places known for them, for every destination
 - **"My place isn't listed":** visitors type the place they want; each is counted (nothing about the visitor is kept) and listed at `/admin`, most wanted first
 - **"Not sure where?":** ranks destinations by vibe, days and budget
+- **A page for each place** (`/trips/goa`): what a trip there costs each person from 16 big cities, where the money goes, what changes the price, what fits in those nights, what to eat and when to go. Every price opens its plan, which shows the same price
+- **Trips from your city** (`/trips`): every place with its price from one city, cheapest first
 - **Long weekends 2027** (`/long-weekends-2027`): every long weekend, which day to take off, and up to four trips from the visitor's city that fit it, at the price the plan will show. It goes by the holiday list of the city's state (13 states and the central government, each with its source, in `backend/src/main/resources/catalog/holidays.json`)
 - **Share link:** the URL holds the whole plan
 
@@ -75,18 +78,18 @@ TripTally/
 │       │   └── service/       CatalogService + impl/
 │       ├── places/            places visitors asked for: public POST, admin list
 │       ├── admin/             price editing API (/api/admin/catalog) + token check
-│       ├── fares/             recent flight fares: Travelpayouts client, spike check, nightly job, exact-date lookup
+│       ├── fares/             recent flight fares: Travelpayouts client, spike check, nightly jobs, exact-date lookup
 │       └── planner/           trip planning
-│           ├── controller/    POST /api/plans, POST /api/suggestions, POST /api/long-weekends
+│           ├── controller/    POST /api/plans, POST /api/suggestions, POST /api/long-weekends, GET /api/trip-costs
 │           ├── dto/  mapper/  model/
 │           ├── engine/        CheapestComboCalculator, TravelOptionCalculator, ItineraryBuilder, LongWeekends, Money …
-│           └── service/       PlannerService + impl/
+│           └── service/       PlannerService, LongWeekendService, TripCostService + impl/
 │   ├── src/main/resources/catalog/catalog.json   starting prices (saved as version 1 on an empty database)
 │   ├── src/main/resources/catalog/holidays.json  public holidays, by state
 │   └── src/main/resources/db/migration/          Flyway: the database tables
 └── frontend/                                  Next.js 16 + TypeScript + Tailwind 4
     └── src/
-        ├── app/               layout, page, long-weekends-2027, sitemap, globals.css (design tokens)
+        ├── app/               layout, page, trips, long-weekends-2027, sitemap, globals.css (design tokens)
         ├── components/        Planner, PlannerForm, PlanResult, TripTicket, CostBreakdown, Itinerary, Suggestions …
         └── lib/               api.ts (API client), types.ts (DTO shapes), format.ts
 ```
@@ -161,7 +164,7 @@ Free services, none with an end date:
 On the server only Caddy can be reached, on ports 80 and 443. It gets the HTTPS certificate by itself.
 
 - **Updates:** every push runs the tests (`.github/workflows/ci.yml`). On `main` the server is then updated if `backend/` or `deploy/` changed, once the four settings listed at the top of that file exist. Cloudflare builds the website by itself.
-- **Saved copies:** each website build asks the backend for the catalog and for the long weekends from 15 big cities, and saves the answers with the site, so both open at once. The backend has to be up to date first: when a change needs both, push `backend/` on its own, wait for it to go live, then push `frontend/`. Without an answer the build still works, and the page asks the backend itself.
+- **Saved copies:** each website build asks the backend for the catalog, the long weekends from 15 big cities and what a trip to each place costs, and saves the answers with the site, so the pages open at once and search engines can read them. The backend has to be up to date first: when a change needs both, push `backend/` on its own, wait for it to go live, then push `frontend/`. Without an answer the build still works, and the pages ask the backend themselves.
 - **Photos of places:** too big for GitHub, so they live in a Cloudflare R2 bucket, `triptally-photos`, bound to the Pages project as `PHOTOS`. `frontend/functions/places` serves them. After adding photos to `frontend/public/places`, run `frontend/scripts/upload-photos.mjs` (how is at the top of that file).
 - **Backups:** every night into `deploy/backups` on the server, 14 kept. The live data is at Neon, so losing the server loses nothing. How to restore one is in `deploy/backup.sh`.
 - **Is it up?** Point an uptime monitor at `https://<API_DOMAIN>/api/health`. It doesn't wake the database.

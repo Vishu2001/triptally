@@ -80,7 +80,10 @@ export default async function LongWeekendsPage() {
         </section>
       </main>
       <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted lg:px-10">
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</Link>
+        <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips from your city</Link>
+          <Link href="/privacy" prefetch={false} className="underline underline-offset-2 hover:text-ink">Privacy</Link>
+        </nav>
         <span>
           Prices are planning estimates, not live fares. Towns and distances ©{" "}
           <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2 hover:text-ink">OpenStreetMap</a> contributors.

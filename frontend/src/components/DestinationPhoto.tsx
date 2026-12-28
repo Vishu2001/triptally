@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 
 import { ANYWHERE, photoOf, PHOTOS, SCENE_SIZES } from "./photos";
 
-/** One place's photo at the top of the page. onReady: it's here, or never will be. */
-export function Scene({ place, shown, onReady }: { place: string; shown: boolean; onReady?: () => void }) {
-  const { wide, tall } = photoOf(place);
+/** One place's photo at the top of the page. strip: this is the place's own page. onReady: it's here, or never will be. */
+export function Scene({ place, shown, strip = false, onReady }: { place: string; shown: boolean; strip?: boolean; onReady?: () => void }) {
+  const { tall, ...photo } = photoOf(place), wide = strip ? photo.strip : photo.wide;
   return (
     <div className="scene" data-shown={shown} data-tall-at={tall[1]}
       style={{ "--wide": wide[0], "--wide-zoom": wide[3] ?? 1, "--tall": tall[0], "--tall-zoom": tall[3] ?? 1 } as React.CSSProperties}>

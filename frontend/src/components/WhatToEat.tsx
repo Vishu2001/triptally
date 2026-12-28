@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
-import { dishesOf, mapUrl, type Dish } from "@/lib/food";
-import { photoUrl, type DayPhoto, type PlacePhoto } from "@/lib/placePhotos";
+import { mapUrl, type Dish } from "@/lib/dish";
+import { photoUrl, type DayPhoto, type PlacePhoto } from "@/lib/photo";
 import { useSeen } from "@/lib/useSeen";
 import Card from "./Card";
 import Icon from "./Icon";
@@ -16,8 +16,7 @@ const FIRST = 4;
 // The local dishes worth trying, and where. Shown only for destinations we've written it for.
 // Each dish is one short row; tapping it opens the full note and the places to try it,
 // and tapping its photo shows the photos large.
-export default function WhatToEat({ destination }: { destination: { key: string; name: string } }) {
-  const dishes = dishesOf(destination.key);
+export default function WhatToEat({ destination, dishes }: { destination: { name: string }; dishes: Dish[] }) {
   const list = useRef<HTMLDivElement>(null);
   // One more than that isn't worth a button.
   const [all, setAll] = useState(dishes.length <= FIRST + 1);

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { licenseUrl, photoPage, photoUrl, type DayPhoto } from "@/lib/placePhotos";
+import { licenseUrl, photoPage, photoUrl, type DayPhoto } from "@/lib/photo";
 import Icon from "./Icon";
 
 /** How far a finger has to pull the photo down to close the viewer. */

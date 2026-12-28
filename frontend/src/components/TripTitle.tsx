@@ -10,15 +10,17 @@ const fit = (name: string | null, [, , , , room = 1]: View) => lengthOf(name ?? 
 
 // The page's heading, straight on the photo: the headline to begin with, then the place's name as large as fits.
 // look: the photo on screen. It says which corner is calm, and whether white or dark letters read best there.
-export default function TripTitle({ look, bare, name, line }: {
+export default function TripTitle({ look, strip = false, bare, name, line }: {
   look: string;
+  /** This is the place's own page, with a thin strip of that photo on a laptop. */
+  strip?: boolean;
   /** That photo isn't up yet: the title stands on the dark page. */
   bare: boolean;
   /** null: nothing is picked yet. */
   name: string | null;
   line: string;
 }) {
-  const { wide, tall } = photoOf(look);
+  const { tall, ...photo } = photoOf(look), wide = strip ? photo.strip : photo.wide;
   return (
     <header className="trip-title" data-wide={bare ? "white" : wide[2]} data-wide-at={wide[1]} data-tall={bare ? "white" : tall[2]} data-tall-at={tall[1]}>
       {name === null ? (

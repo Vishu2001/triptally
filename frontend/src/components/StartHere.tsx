@@ -30,9 +30,10 @@ export default function StartHere({ destinations, onPick }: {
     <section className="start-here min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-6">
         <h2 className="text-[1.65rem] lg:text-3xl">Or start with a place</h2>
-        <Link href="/long-weekends-2027" className="flex min-h-11 items-center gap-2 font-medium text-hero-accent underline-offset-4 hover:underline">
-          <Icon name="calendar" />Long weekends 2027
-        </Link>
+        <nav aria-label="Trip ideas" className="idea-links">
+          <Link href="/trips"><Icon name="sign" />Trips from your city</Link>
+          <Link href="/long-weekends-2027"><Icon name="calendar" />Long weekends 2027</Link>
+        </nav>
       </div>
       <div role="group" aria-label="Kind of trip" className="chips mt-2">
         {[null, ...KINDS.map((k) => k.name)].map((name) => (
