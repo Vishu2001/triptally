@@ -1,15 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 
 import { either, inr } from "@/lib/format";
 import { BY } from "@/lib/modes";
+import { calm, smoothly } from "@/lib/motion";
 import { perWho } from "@/lib/party";
-import { tripLink } from "@/lib/polls";
+import { standing, tripLink, voteLater } from "@/lib/polls";
+import { signIn, useCanSignIn } from "@/lib/signIn";
 import { halves } from "@/lib/tripCosts";
 import type { Poll } from "@/lib/types";
+import GoogleButton from "./GoogleButton";
 import Icon from "./Icon";
 import { Headcount } from "./Tally";
 
@@ -19,8 +22,11 @@ const tidy = (name: string) => name.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}\
 /** Enough names to know who's who. */
 const NAMES = 12;
 
-/** Letters. More than this beside the button would be a narrow column of names. */
-const LONG = 32;
+/** With more votes than this for one place, the strokes get smaller for all of them. */
+const MANY = 10;
+
+/** Pixels kept free above the place they voted for: the line that says who's ahead stays in sight. */
+const ABOVE = 96;
 
 /** Who voted for it, "You" first. */
 function names(votes: string[], mine: string | null) {
@@ -28,18 +34,34 @@ function names(votes: string[], mine: string | null) {
   return either(all.length > NAMES ? [...all.slice(0, NAMES), `${all.length - NAMES} more`] : all, "and");
 }
 
+/** What gets another place in the list slides there, so it's clear what moved. */
+function useSliding(list: RefObject<HTMLUListElement | null>) {
+  const before = useRef({ width: 0, at: new Map<Element, [number, number]>() });
+  useLayoutEffect(() => {
+    const ul = list.current;
+    if (!ul) return;
+    const { width, at } = before.current, now = new Map<Element, [number, number]>(), still = calm() || width !== ul.offsetWidth;
+    for (const li of ul.querySelectorAll<HTMLElement>(":scope > li")) {
+      const x = li.offsetLeft, y = li.offsetTop, [oldX, oldY] = at.get(li) ?? [x, y];
+      now.set(li, [x, y]);
+      if (!still && (x !== oldX || y !== oldY)) li.animate([{ transform: `translate(${oldX - x}px, ${oldY - y}px)` }, { transform: "none" }], { duration: 550, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+    }
+    before.current = { width: ul.offsetWidth, at: now };
+  });
+}
+
 // The places of a poll, as prints. Every friend's vote is a stroke of the pen under the one they'd like, and the fifth goes
-// across, like the tally in the logo.
-export default function Ballot({ poll, picked, open, name, asks, focus, onVote }: {
+// across, like the tally in the logo. The place with the most votes comes first, on yellow paper.
+export default function Ballot({ poll, picked, name, asks, tapped, focus, onVote }: {
   poll: Poll;
-  /** The place this browser voted for. */
+  /** The place they voted for. */
   picked: string | null;
-  /** The votes are shown: they've voted, or asked to see them. */
-  open: boolean;
-  /** What they typed the last time, or "". */
+  /** Their account's, what they typed the last time, or "". */
   name: string;
-  /** Voting asks for a name first. The example on the start page doesn't. */
+  /** Voting asks who they are first. The example on the start page doesn't, and whoever is signed in is known. */
   asks: boolean;
+  /** Back from signing in: the place they had tapped. Signed in now, it gets their vote. Otherwise it asks again. */
+  tapped: string | null;
   /** Which part of each place's photo to show. */
   focus: Record<string, string>;
   /** place: null takes the vote back. Throws what went wrong. */
@@ -47,10 +69,20 @@ export default function Ballot({ poll, picked, open, name, asks, focus, onVote }
 }) {
   /** The place they tapped, while we ask who they are. */
   const [naming, setNaming] = useState<string | null>(null);
+  /** They'd rather type a name than sign in. */
+  const [typing, setTyping] = useState(false);
   const [typed, setTyped] = useState<string | null>(null);
+  const canSignIn = useCanSignIn();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<{ at: string; text: string } | null>(null);
   const list = useRef<HTMLUListElement>(null);
+
+  const { places, most, ahead } = standing(poll), fresh = most === 0;
+  // Nothing moves away under someone who's typing.
+  const ranked = places.map((p) => p.trip.destination).join(" ");
+  const [order, setOrder] = useState(ranked);
+  if (order !== ranked && naming === null) setOrder(ranked);
+  useSliding(list);
 
   /** at: the place whose button was tapped, where what happens shows. */
   async function send(at: string, place: string | null, who: string) {
@@ -59,8 +91,13 @@ export default function Ballot({ poll, picked, open, name, asks, focus, onVote }
     try {
       await onVote(place, who);
       flushSync(() => { setNaming(null); setTyped(null); setBusy(null); });
+      const ul = list.current, li = ul?.querySelector<HTMLElement>(`[data-place="${at}"]`);
+      if (!ul || !li) return;
       // The field they typed in is gone: the keyboard goes on from the button that took its place.
-      list.current?.querySelector<HTMLElement>(`[data-place="${at}"] .ballot-button`)?.focus({ preventScroll: true });
+      li.querySelector<HTMLElement>(".ballot-button")?.focus({ preventScroll: true });
+      // On a phone it may have moved out of sight, to the top.
+      const top = ul.getBoundingClientRect().top + li.offsetTop;
+      if (top < 0 || top > window.innerHeight - ABOVE) window.scrollBy({ top: top - ABOVE, behavior: smoothly() });
     } catch (e) {
       setError({ at, text: e instanceof Error ? e.message : "Something went wrong. Please try again." });
       setBusy(null);
@@ -73,6 +110,16 @@ export default function Ballot({ poll, picked, open, name, asks, focus, onVote }
     setError(null);
     setNaming(place);
   }
+  const goOn = useEffectEvent((place: string) => {
+    if (!asks) return void send(place, place, name);
+    setNaming(place);
+    list.current?.querySelector(`[data-place="${place}"]`)?.scrollIntoView({ block: "center" });
+  });
+  useEffect(() => {
+    if (!tapped) return;
+    const soon = setTimeout(() => goOn(tapped));
+    return () => clearTimeout(soon);
+  }, [tapped]);
   function submit(place: string) {
     const who = tidy(typed ?? name);
     if (busy) return;
@@ -80,46 +127,51 @@ export default function Ballot({ poll, picked, open, name, asks, focus, onVote }
     void send(place, place, who);
   }
 
-  const trips = poll.trips.map((t) => {
-    const its = poll.votes.filter((v) => v.place === t.destination).map((v) => v.name), mine = picked === t.destination;
-    return { t, mine, its: its.length, who: names(its, mine ? name : null) };
-  });
   return (
-    <ul ref={list} className="ballot" data-count={trips.length} data-long={open && trips.some((t) => t.who.length > LONG)}>
-      {trips.map(({ t, mine, its, who }) => {
-        const asking = naming === t.destination && !mine, wrong = error?.at === t.destination && error.text, what = `what-${t.destination}`;
+    <ul ref={list} className="ballot" data-count={poll.trips.length} data-fresh={fresh} data-small={most > MANY}>
+      {order.split(" ").flatMap((place) => places.find((p) => p.trip.destination === place) ?? []).map(({ trip: t, votes }) => {
+        const place = t.destination, its = votes.length, mine = picked === place, first = !fresh && its === most;
+        const asking = naming === place && !mine, wrong = error?.at === place && error.text, what = `what-${place}`;
         return (
-          <li key={t.destination} data-place={t.destination} data-picked={mine} className="paper ballot-print">
+          <li key={place} data-place={place} data-ahead={first} data-many={its > 5} className="paper ballot-print">
             <a href={tripLink(poll, t)} className="ballot-trip">
-              <span className="print-image"><Image src={`/scenes/${t.destination}.jpg`} alt="" fill sizes="(min-width: 48rem) 420px, 130px" style={{ objectPosition: focus[t.destination] }} /></span>
+              <span className="print-image">
+                <Image src={`/scenes/${place}.jpg`} alt="" fill sizes="(min-width: 48rem) 420px, 130px" style={{ objectPosition: focus[place] }} />
+                {first && <span className="ballot-tag">{ahead.length > 1 ? "Tied" : "Most votes"}</span>}
+              </span>
               <span className="ballot-name">{t.name}</span>
               <span className="ballot-price">{t.perPerson === null ? "Not possible any more" : <><b>{inr(t.perPerson)}</b> {perWho(poll)}</>}</span>
-              {t.perPerson !== null && <span className="ballot-way">{t.days} days, {halves(t.hoursOneWay)} h {BY[t.mode]}</span>}
-              <span className="ballot-plan">See the plan</span>
+              <span className="ballot-more">
+                {t.perPerson !== null && <span className="ballot-way">{t.days} days, {halves(t.hoursOneWay)} h {BY[t.mode]}</span>}
+                <span className="ballot-plan">See the plan</span>
+              </span>
             </a>
-            <div className="ballot-vote">
-              <div className="ballot-row" data-open={open}>
-                {open && (
-                  <div className="ballot-tally" data-votes={its}>
-                    {its > 0 && <Headcount people={its} size="h-9 lg:h-11" />}
-                    <p data-clarity-mask="true">{its === 0 ? <span className="text-muted">No votes yet</span> : <><span className="sr-only">{its === 1 ? "1 vote: " : `${its} votes: `}</span>{who}</>}</p>
-                  </div>
-                )}
-                {asking ? (
-                  <form className="ballot-form" onSubmit={(e) => { e.preventDefault(); submit(t.destination); }}>
-                    <input autoFocus aria-label="Your first name" placeholder="First name" value={typed ?? name} onChange={(e) => setTyped(e.target.value)} maxLength={24}
-                      autoComplete="given-name" autoCapitalize="words" enterKeyHint="send" aria-describedby={wrong ? what : undefined} aria-invalid={wrong ? true : undefined} data-clarity-mask="true" className="entry" />
-                    <button type="submit" disabled={busy !== null} className="btn">Vote</button>
-                  </form>
-                ) : (
-                  <button type="button" aria-pressed={mine} aria-label={mine ? `Your pick: ${t.name}. Tap to take it back` : open ? `Pick this: ${t.name}` : undefined}
-                    disabled={busy !== null || (t.perPerson === null && !mine)} onClick={() => tap(t.destination)}
-                    className={`btn ballot-button ${mine ? "ballot-mine" : picked ? "btn-quiet" : ""}`}>
-                    {mine ? <><Icon name="check" className="size-4.5" strokeWidth="2.5" />Your pick</> : open ? "Pick this" : `Pick ${t.name}`}
-                  </button>
-                )}
-                {wrong && <p id={what} role="alert" className="ballot-error">{wrong}</p>}
-              </div>
+            {its > 0 && <Headcount people={its} className="ballot-tally" size="h-(--stroke)" />}
+            {!fresh && (
+              <p className="ballot-names" data-clarity-mask="true">
+                {its === 0 ? <span className="text-muted">No votes yet</span> : <><span className="sr-only">{its === 1 ? "1 vote: " : `${its} votes: `}</span>{names(votes, mine ? name : null)}</>}
+              </p>
+            )}
+            <div className="ballot-act" data-asking={asking}>
+              {asking && canSignIn && !typing ? (
+                <div className="ballot-who">
+                  <GoogleButton autoFocus onClick={() => { voteLater(poll.id, place); void signIn(); }} />
+                  <button type="button" onClick={() => setTyping(true)} className="text-button">or just type your name</button>
+                </div>
+              ) : asking ? (
+                <form className="ballot-form" onSubmit={(e) => { e.preventDefault(); submit(place); }}>
+                  <input autoFocus aria-label="Your first name" placeholder="First name" value={typed ?? name} onChange={(e) => setTyped(e.target.value)} maxLength={24}
+                    autoComplete="given-name" autoCapitalize="words" enterKeyHint="send" aria-describedby={wrong ? what : undefined} aria-invalid={wrong ? true : undefined} data-clarity-mask="true" className="entry" />
+                  <button type="submit" disabled={busy !== null} className="btn">Vote</button>
+                </form>
+              ) : (
+                <button type="button" aria-pressed={mine} aria-label={mine ? `Your pick: ${t.name}. Tap to take it back` : fresh ? undefined : `Pick this: ${t.name}`}
+                  disabled={busy !== null || (t.perPerson === null && !mine)} onClick={() => tap(place)}
+                  className={`btn ballot-button ${picked && !mine ? "btn-quiet" : ""}`}>
+                  {mine ? <><Icon name="check" className="size-4.5" strokeWidth="2.5" />Your pick</> : fresh ? `Pick ${t.name}` : "Pick this"}
+                </button>
+              )}
+              {wrong && <p id={what} role="alert" className="ballot-error">{wrong}</p>}
             </div>
           </li>
         );

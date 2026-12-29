@@ -7,13 +7,13 @@ import { previewOf, savedBudgetTrips } from "@/lib/savedTrips";
 import type { Poll } from "@/lib/types";
 
 const title = "Vote with friends on where to go: a trip poll with prices";
-const description = "Can’t agree on a trip? Pick 2 to 5 places, send one link on WhatsApp and let your friends vote. Each place shows what it costs per person. No login.";
+const description = "Can’t agree on a trip? Pick 2 to 5 places, send one link on WhatsApp and let your friends vote. Each place shows what it costs per person.";
 
 // Not one fixed address for the page (canonical, og:url): an app that follows it would drop the vote from a shared link.
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { type: "website", siteName: "TripTally", locale: "en_IN", title: "Where should we go?", description: "Tap the place you’d like. No login needed.", ...previewOf("vote", "Where should we go? Vote with friends") },
+  openGraph: { type: "website", siteName: "TripTally", locale: "en_IN", title: "Where should we go?", description: "Tap the place you’d like.", ...previewOf("vote", "Where should we go? Vote with friends") },
 };
 
 const FOCUS = Object.fromEntries(Object.entries(PHOTOS).map(([place, { focus }]) => [place, focus]));

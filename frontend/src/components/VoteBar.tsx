@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { accountApi } from "@/lib/accountApi";
 import { track } from "@/lib/analytics";
-import { api, type Start } from "@/lib/api";
+import type { Start } from "@/lib/api";
 import { either } from "@/lib/format";
 import { LEAST_PLACES, MOST_PLACES, startPicking, stopPicking, togglePick, usePicks, type PickedTrip } from "@/lib/picks";
 import { pollLink, remember } from "@/lib/polls";
@@ -51,7 +52,7 @@ export default function VoteBar({ start, group, shown, focus }: {
     setBusy(true);
     setError("");
     try {
-      const poll = await api.newPoll(start, group, trips.map(({ destination, days, tier, mode, startDate, oneStop }) => ({ destination, days, tier, mode, startDate, oneStop })));
+      const poll = await accountApi.newPoll(start, group, trips.map(({ destination, days, tier, mode, startDate, oneStop }) => ({ destination, days, tier, mode, startDate, oneStop })));
       remember(poll, { asked: true });
       track("new_vote", { places: trips.length });
       window.location.assign(pollLink(poll.id));

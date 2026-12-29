@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import { useAccount } from "@/lib/account";
+import { accountApi } from "@/lib/accountApi";
 import { track } from "@/lib/analytics";
-import { api, ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/api";
 import { either, inr } from "@/lib/format";
+import { smoothly } from "@/lib/motion";
 import { perWho } from "@/lib/party";
 import { startPicking, stopPicking } from "@/lib/picks";
-import { invitation, pollLink, remember, standing, tripLink, useMyVotes, verdict, voters, whatsApp } from "@/lib/polls";
+import { invitation, news, openWhatsApp, pollLink, remember, standing, takeTapped, tripLink, useMyVotes, verdict } from "@/lib/polls";
+import { signOut } from "@/lib/signIn";
 import type { Poll } from "@/lib/types";
 import Analytics from "./Analytics";
 import Ballot from "./Ballot";
@@ -17,6 +21,7 @@ import Logo from "./Logo";
 import { SharePageButton, useShare } from "./ShareButton";
 import { Counting } from "./Tally";
 import TripTitle from "./TripTitle";
+import YourPolls from "./YourPolls";
 
 /** Seconds until an open page looks for new votes: soon at first, then less often while nothing happens. */
 const SOON = 7, LATE = 60;
@@ -35,10 +40,10 @@ export default function VoteView({ example, focus }: {
   const [poll, setPoll] = useState<Poll | null>(null);
   /** What the link led to; null until it's known. */
   const [found, setFound] = useState<"start" | "poll" | "gone" | "failed" | null>(null);
-  /** They'd rather see the votes first. */
-  const [peek, setPeek] = useState(false);
   /** The place whose photo is up. */
   const [look, setLook] = useState<string | null>(null);
+  /** Back from signing in: the place they had tapped. */
+  const [tapped, setTapped] = useState<string | null>(null);
   /** Goes up with every vote from here: an answer that was asked for before it is out of date. */
   const voted = useRef(0);
 
@@ -47,7 +52,8 @@ export default function VoteView({ example, focus }: {
     const wanted = new URLSearchParams(window.location.search).get("p");
     if (!wanted) return setFound("start");
     try {
-      setPoll(await api.poll(wanted));
+      setPoll(await accountApi.poll(wanted));
+      setTapped(takeTapped(wanted));
       setFound("poll");
     } catch (e) {
       setFound(e instanceof ApiError && e.status === 404 ? "gone" : "failed");
@@ -62,13 +68,13 @@ export default function VoteView({ example, focus }: {
     if (found) delete document.documentElement.dataset.link;
   }, [found]);
 
-  const votes = useMyVotes(), mine = id ? votes[id] : undefined;
-  const name = mine?.name ?? Object.values(votes).filter((v) => v.name).sort((a, b) => b.at - a.at)[0]?.name ?? "";
-  const picked = (mine?.place && poll?.votes.some((v) => v.place === mine.place && v.name === mine.name) && mine.place) || null;
-  const shown = picked !== null || peek;
+  const votes = useMyVotes(), mine = id ? votes[id] : undefined, account = useAccount();
+  // A vote this phone gave before they signed in still counts as theirs. The next one takes its place.
+  const before = mine?.place && poll?.votes.some((v) => v.place === mine.place && v.name === mine.name) ? mine : null;
+  const picked = poll?.mine ?? before?.place ?? null;
+  const name = (poll?.mine ? null : before?.name) ?? account?.name ?? mine?.name ?? Object.values(votes).filter((v) => v.name).sort((a, b) => b.at - a.at)[0]?.name ?? "";
   const { ahead, most, over } = poll ? standing(poll) : { ahead: [], most: 0, over: false };
-
-  const won = shown && over ? ahead[0] : null, revealed = won !== null && look === won.destination;
+  const won = over ? ahead[0] : null, revealed = won !== null && look === won.destination;
 
   // A poll is between friends: not for a list of search results.
   const places = poll && either(poll.trips.map((t) => t.name));
@@ -96,7 +102,7 @@ export default function VoteView({ example, focus }: {
       if (document.visibilityState === "visible") {
         const then = voted.current;
         try {
-          const now = await api.poll(id), votes = JSON.stringify(now.votes);
+          const now = await accountApi.poll(id), votes = JSON.stringify(now.votes);
           if (over) return;
           if (then === voted.current) setPoll(now);
           if (votes !== before) wait = SOON;
@@ -128,24 +134,23 @@ export default function VoteView({ example, focus }: {
     if (!poll) return;
     const { voter } = remember(poll, {}); // the number is kept before it's used, so trying again is the same vote
     voted.current++;
-    const now = await api.vote(poll.id, voter, who, place);
+    const now = await accountApi.vote(poll.id, voter, who, place);
     voted.current++;
     remember(poll, { name: who, place });
     setPoll(now);
     // This vote decided it: the place that won shows at the top of the page.
-    if (place && standing(now).over) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" }));
-    }
+    if (place && standing(now).over) requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: smoothly() }));
     track("vote", { place: poll.trips.find((t) => t.destination === place)?.name ?? "none" });
   }
 
-  const given = poll?.votes.length ?? 0, going = poll ? voters(poll) : 0, all = poll !== null && given >= going, level = either(ahead.map((t) => t.name), "and");
-  const count = !poll ? "" : given === 0 ? "No votes yet. Tap the place you’d like."
-    : !shown ? `${given === 1 ? "1 friend has" : `${given} friends have`} voted. Pick yours, then see theirs.`
-    : won ? `${won.name} wins ${score(most, given)}.`
-    : ahead.length > 1 ? `${level} have ${most} ${most === 1 ? "vote" : "votes"} each. ${all ? "You can still change your pick." : `${given} of ${going} have voted.`}`
-    : `${level} is ahead. ${given} of ${going} have voted.`;
+  /** Someone else has the phone now. The vote stays, as a friend's. */
+  function leave() {
+    voted.current++; // an answer on its way still says it's theirs
+    signOut();
+    setPoll(poll && { ...poll, mine: null });
+  }
+
+  const given = poll?.votes.length ?? 0, now = poll && news(poll), tie = now?.headline.endsWith(" each");
   const line = poll ? `${poll.people === 1 ? "A trip" : `For ${poll.people} friends`}, from ${poll.from}` : "Let your friends vote.";
   /** Nobody else has voted: it hasn't been sent yet. */
   const fresh = asked && poll !== null && poll.votes.every((v) => v.name === mine?.name);
@@ -166,7 +171,7 @@ export default function VoteView({ example, focus }: {
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">
         {revealed ? <TripTitle look={won.destination} strip bare={false} name={won.name} /> : (
           <header className="trip-title" data-wide="dark" data-wide-at="tl" data-tall="dark" data-tall-at="tl">
-            <h1 className="trip-headline"><span>{shown && all && ahead.length > 1 ? "It’s a tie" : "Where should we go?"}</span></h1>
+            <h1 className="trip-headline"><span>{tie ? "It’s a tie" : "Where should we go?"}</span></h1>
             <p className="trip-line">{line}</p>
           </header>
         )}
@@ -177,7 +182,7 @@ export default function VoteView({ example, focus }: {
           <a href="" className="btn late">Try again</a>
         </div>
 
-        {found === "poll" && poll ? (
+        {found === "poll" && poll && now ? (
           <>
             {fresh && (
               <div className="paper slip vote-send">
@@ -194,14 +199,19 @@ export default function VoteView({ example, focus }: {
                 </div>
               </div>
             )}
-            <div className={won ? "sr-only" : "vote-count"}>
-              <p role="status">{count}</p>
-              {!shown && given > 0 && <button type="button" onClick={() => setPeek(true)}>Show me now</button>}
+            <div role="status" className={won ? "sr-only" : "vote-count"}>
+              <h2>{now.headline}</h2>
+              <p>{now.line}</p>
             </div>
-            <Ballot poll={poll} picked={picked} open={shown} name={name} asks focus={focus} onVote={vote} />
-            {shown && !fresh && !won && (
+            <Ballot poll={poll} picked={picked} name={name} asks={!account} tapped={tapped} focus={focus} onVote={vote} />
+            {account && (
+              <p className="vote-who" data-clarity-mask="true">
+                You vote as {account.name}. <button type="button" onClick={leave} className="text-button">Not you? Sign out</button>
+              </p>
+            )}
+            {picked && !fresh && !won && (
               <div className="vote-more">
-                <p>{all ? "Ask them to have another look." : "Someone hasn’t voted? Send them the link."}</p>
+                <p>{tie ? "Ask them to have another look." : "Someone hasn’t voted? Send them the link."}</p>
                 <Send title="Where should we go?" text={invitation(poll)} link={pollLink(poll.id)} />
               </div>
             )}
@@ -213,7 +223,7 @@ export default function VoteView({ example, focus }: {
             </p>
             {found === "gone" ? <Start>Start a new poll</Start> : <a href="" className="btn">Try again</a>}
           </div>
-        ) : <Beginning example={example} focus={focus} votes={votes} />}
+        ) : <Beginning example={example} focus={focus} />}
       </main>
       <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted lg:px-10">
         <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
@@ -236,7 +246,7 @@ const Start = ({ children }: { children: React.ReactNode }) => (
 
 /** link: without the site's address. */
 const WhatsApp = ({ text, link, className = "", children }: { text: string; link: string; className?: string; children: React.ReactNode }) => (
-  <a href={whatsApp(text, link)} target="_blank" rel="noopener noreferrer" onClick={() => track("share", { method: "WhatsApp", place: "vote" })} className={`btn ${className}`}>{children}</a>
+  <button type="button" onClick={() => { openWhatsApp(text, link); track("share", { method: "WhatsApp", place: "vote" }); }} className={`btn ${className}`}>{children}</button>
 );
 
 /** The way to a chat with friends: most of them are on WhatsApp. */
@@ -252,29 +262,21 @@ function Send({ title, text, link }: { title: string; text: string; link: string
 }
 
 /** Without a link: how it works, with a poll to try, and the polls this browser knows. */
-function Beginning({ example, focus, votes }: { example: Poll | null; focus: Record<string, string>; votes: ReturnType<typeof useMyVotes> }) {
+function Beginning({ example, focus }: { example: Poll | null; focus: Record<string, string> }) {
   const [trial, setTrial] = useState(example);
   const [picked, setPicked] = useState<string | null>(null);
-  const recent = Object.entries(votes).sort(([, a], [, b]) => b.at - a.at).slice(0, 5);
   return (
     <div className="start-here">
       <div className="paper slip vote-send">
-        <p>Pick 2 to 5 places and send your friends one link. Everyone taps the one they’d like. No login.</p>
+        <p>Pick 2 to 5 places and send your friends one link. Everyone taps the one they’d like.</p>
         <Start>Pick the places</Start>
       </div>
-      {recent.length > 0 && (
-        <section className="mt-10">
-          <h2 className="text-[1.65rem] lg:text-3xl">Your polls</h2>
-          <ul className="mt-3 divide-y divide-line border-y border-line">
-            {recent.map(([id, vote]) => <li key={id}><a href={pollLink(id)} className="flex min-h-12 items-center font-medium text-hero-accent hover:underline">{vote.places}</a></li>)}
-          </ul>
-        </section>
-      )}
+      <YourPolls focus={focus} />
       {trial && example && (
         <section className="mt-10 lg:mt-12">
           <h2 className="text-[1.65rem] lg:text-3xl">What your friends see</h2>
           <p className="mt-1.5 text-muted">Go on, tap one.</p>
-          <Ballot poll={trial} picked={picked} open={picked !== null} name="You" asks={false} focus={focus} onVote={async (place) => {
+          <Ballot poll={trial} picked={picked} name="You" asks={false} tapped={null} focus={focus} onVote={async (place) => {
             setPicked(place);
             setTrial({ ...example, votes: place ? [...example.votes, { name: "You", place }] : example.votes });
           }} />

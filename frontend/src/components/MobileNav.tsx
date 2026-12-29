@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useAccount } from "@/lib/account";
 import { bookingLinks, startCity } from "@/lib/booking";
 import { inr } from "@/lib/format";
 import { tripLine } from "@/lib/modes";
+import { smoothly } from "@/lib/motion";
+import { useMyTrips } from "@/lib/myTrips";
 import { hasChildren, people, perWho } from "@/lib/party";
 import type { Plan, TravelOption } from "@/lib/types";
 import Icon, { type IconName } from "./Icon";
@@ -12,6 +15,7 @@ import Logo from "./Logo";
 import NewTrip from "./NewTrip";
 import { ShareSheetButton } from "./ShareButton";
 import { TipsButton } from "./Tips";
+import { YourTripsPill } from "./YourTrips";
 
 type Props = {
   plan: Plan | null; option?: TravelOption; folded: boolean; busy: boolean; suggestions: boolean;
@@ -24,6 +28,7 @@ type Props = {
 export default function MobileNav({ plan, option, folded, busy, suggestions, onEdit }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState({ top: true, form: true, price: true });
+  const trips = useMyTrips(), account = useAccount();
   useEffect(() => {
     const look = () => {
       const form = document.getElementById("plan")?.getBoundingClientRect();
@@ -59,7 +64,7 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
     if (!target) return;
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    target.scrollIntoView({ block: "start", behavior: smoothly() });
   }
 
   const links: [string, string, IconName][] = [
@@ -72,6 +77,7 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
     if (bookingLinks(plan, option).length) links.push(["book", "Book this trip", "sign"]);
     links.push(["share", "Share or copy link", "share"]);
   }
+  if ((trips.length || account) && !plan && !suggestions) links.push(["your-trips", "Your trips", "bookmark"]);
   links.push(["home", "Back to top", "next"]);
 
   return (
@@ -96,7 +102,8 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
         {plan && <TipsButton key={plan.destination.key} destination={plan.destination} quiet={!folded || busy} />}
         {plan || suggestions
           ? <button type="button" onClick={onEdit} className="bar-button bar-pill">Edit</button>
-          : !at.form && <button type="button" onClick={() => jump("plan")} className="btn animate-tip-text px-5">Plan trip</button>}
+          : !at.form ? <button type="button" onClick={() => jump("plan")} className="btn animate-tip-text px-5">Plan trip</button>
+          : <YourTripsPill className="bar-button bar-pill" onJump={() => jump("your-trips")} />}
       </div>
       <dialog ref={menu} aria-labelledby="trip-menu-title" onClick={(e) => { if (e.target === e.currentTarget) menu.current?.close(); }}
         className="paper fixed inset-0 m-0 h-dvh max-h-dvh w-[min(21rem,90vw)] max-w-none overflow-y-auto bg-card backdrop:bg-black/60">

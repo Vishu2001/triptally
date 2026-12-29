@@ -89,6 +89,12 @@ body {
   .btn:disabled { opacity: 0.6; }
   .btn-quiet { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
   .btn-quiet:hover { background: var(--brand-soft); }
+  /* Google wants it white, with its logo in colour and dark letters. */
+  .google-button { border: 1px solid #747775; background: #fff; color: #1f1f1f; padding-inline: 1.15rem; white-space: nowrap; }
+  .google-button:hover { background: #f2f4f3; }
+  /* A button in a line of text. */
+  .text-button { min-height: 2.75rem; font-weight: 500; color: var(--hero-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .text-button:hover { color: var(--ink); }
 }
 
 input[type="number"].no-spin::-webkit-inner-spin-button,
@@ -172,8 +178,8 @@ input[type="number"].no-spin {
 .opening { display: none; justify-items: center; gap: 1rem; padding-block: 3rem; font-weight: 500; color: var(--muted); }
 html[data-link] .opening { display: grid; }
 html:not([data-link="late"]) .opening .late, html[data-link="late"] .opening .in-time { display: none; }
-html[data-link] .start-here { display: none; }
-html[data-link] :is(.scene, .trip-title > *, .trip-corner > *, .trip-tag-card > *) { visibility: hidden; }
+html[data-link] :is(.start-here, .your-trips) { display: none; }
+html[data-link] :is(.scene, .trip-title > *, .trip-corner > *, .trip-tag-card > *, .sign-in-pill) { visibility: hidden; }
 @media (width < 64rem) { html[data-link] #plan { display: none; } }
 
 /* Phones: title, form, result. Laptops: the form stays at the side, from the top of the photo down. */
@@ -185,11 +191,11 @@ html[data-link] :is(.scene, .trip-title > *, .trip-corner > *, .trip-tag-card > 
   .trip-grid { grid-template: auto 1fr / minmax(22.5rem, 26.9rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 2.6vw, 2.5rem); }
   .trip-side { grid-area: 1 / 1 / 3 / 2; align-self: start; }
   .trip-title { grid-area: 1 / 2; }
-  .trip-corner { top: calc(var(--top) / -2); right: 0; translate: 0 -50%; }
+  .trip-corner { display: flex; align-items: center; gap: 0.6rem; top: calc(var(--top) / -2); right: 0; translate: 0 -50%; }
   .trip-main { grid-area: 2 / 2; }
 }
 @media (width < 64rem) {
-  .trip-page :is(#plan, #start, #trip-results, #compare, #costs, #book, #itinerary, #children, #share) {
+  .trip-page :is(#plan, #start, #trip-results, #your-trips, #compare, #costs, #book, #itinerary, #children, #share) {
     scroll-margin-top: calc(5rem + env(safe-area-inset-top));
   }
   .updating { --under: calc(4.5rem + env(safe-area-inset-top)); }
@@ -240,6 +246,11 @@ a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline
 .top-bar[data-solid="true"]::before { opacity: 1; }
 .bar-button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99rem; background: rgb(15 34 35 / 0.78); color: #fff; }
 .bar-pill { width: auto; grid-auto-flow: column; gap: 0.4rem; padding-inline: 1.1rem; font-weight: 500; }
+.bar-pill > :is(.initial, .google-chip) { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-left: -0.65rem; border-radius: 50%; }
+.bar-pill > .initial { background: var(--amber); color: #0f2223; font-weight: 600; line-height: 1; }
+.bar-pill > .google-chip { background: #fff; }
+.sign-in-pill { transition: opacity 0.4s; }
+.sign-in-pill[data-ready="false"] { visibility: hidden; opacity: 0; }
 @media (width < 22.5rem) { .bar-pill { padding-inline: 0.6rem; } } /* the smallest phones */
 a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .price-bar { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -682,6 +693,27 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
   .all-trips-way { margin-top: 0.25rem; }
 }
 
+/* The trips someone planned before, on the start page (components/YourTrips.tsx), and the way to have them everywhere. Flat, so a
+   laptop's first screen has all of it. */
+.your-trips { margin-top: 0.25rem; }
+.your-trips > .all-trips { margin-top: 0.9rem; }
+.your-trip { position: relative; }
+.your-trip .print { display: grid; grid-template: auto auto / 5.4rem minmax(0, 1fr) auto; align-content: center; gap: 0.1rem 0.6rem; padding: 0.45rem 3rem 0.45rem 0.45rem; }
+.your-trip .print:hover { transform: none; }
+.your-trip .print:hover > .all-trips-name { text-decoration: underline; text-underline-offset: 4px; }
+.your-trip .print > span:not(.print-image) { padding: 0; }
+.your-trip .print-image { grid-row: 1 / 3; aspect-ratio: 4 / 3; margin: 0; }
+.your-trip :is(.all-trips-name, .all-trips-price) { align-self: end; margin: 0; }
+.your-trip .all-trips-way { grid-column: 2 / 4; margin: 0; }
+.your-trip-remove { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 2.75rem; color: #58605c; }
+.your-trip-remove:hover { color: #12211f; }
+.sign-in-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin-top: 1rem; }
+@media (min-width: 40rem) {
+  .your-trips > .all-trips { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 0.75rem; }
+  .your-trip .print { grid-template-columns: 6.5rem minmax(0, 1fr) auto; column-gap: 0.85rem; padding: 0.5rem 3.25rem 0.5rem 0.5rem; }
+  .your-trip-remove { width: 3rem; }
+}
+
 /* Where a budget takes you (components/BudgetTrips.tsx). The photo is a wall in Pondicherry: it ends where the road begins,
    and the scooter that was parked there drives along the budget (components/BudgetRoad.tsx). */
 .budget-page {
@@ -848,55 +880,71 @@ html[data-link] .vote-page :is(.scene, .trip-headline) { visibility: visible; }
 .vote-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .vote-buttons > .btn { white-space: nowrap; }
 @media (width < 40rem) { .vote-buttons { width: 100%; } .vote-buttons > .btn { flex: 1; padding-inline: 1rem; } }
-.vote-count { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: 1rem; font-size: 1.0625rem; line-height: 1.35; font-weight: 500; }
-.vote-count > button { min-height: 2rem; color: var(--hero-accent); text-decoration: underline; text-underline-offset: 4px; }
-.ballot { display: grid; gap: 0.75rem; margin-top: 0.9rem; }
-.ballot-print { display: flex; flex-direction: column; padding: 0.45rem; border-radius: 4px; background: #fdfcf8; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); }
-.ballot-print[data-picked="true"] { box-shadow: 0 0 0 3px #8edbd0, 0 6px 16px rgb(0 0 0 / 0.3); }
-.ballot-trip { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-content: center; column-gap: 0.85rem; }
-.ballot-trip > .print-image { grid-row: 1 / 5; aspect-ratio: 5 / 4; margin: 0; }
+.vote-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1rem; margin-top: 0.75rem; }
+.vote-count > h2 { font-size: 1.65rem; }
+.vote-count > p { font-size: 1.0625rem; color: var(--muted); }
+.ballot { --stroke: 3.5rem; position: relative; display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+.ballot[data-small="true"] { --stroke: 2.25rem; }
+.ballot-print { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.75rem; padding: 0.45rem; border-radius: 4px; background: #fdfcf8; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); transition: background 0.4s; }
+/* The most votes: on yellow paper. */
+.ballot-print[data-ahead="true"] { --line: rgb(18 33 31 / 0.28); background: #ffe3a6; }
+.ballot-tag { position: absolute; top: 0.35rem; left: 0; padding: 0.1rem 0.5rem 0.1rem 0.35rem; border-radius: 0 99rem 99rem 0; background: var(--amber); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
+.ballot-trip { display: grid; grid-column: 1 / -1; grid-template-columns: 7rem minmax(0, 1fr); align-content: center; column-gap: 0.85rem; }
+.ballot-trip > .print-image { grid-row: 1 / 4; aspect-ratio: 5 / 4; margin: 0; }
 .ballot-name { align-self: end; font-size: 1.3rem; font-weight: 600; line-height: 1.15; letter-spacing: var(--tight); }
 .ballot-price { font-size: 0.9375rem; line-height: 1.3; }
 .ballot-price > b { font-size: 1.125rem; font-weight: 600; }
+.ballot-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; align-self: start; }
 .ballot-way { font-size: 0.875rem; line-height: 1.3; color: var(--muted); }
 .ballot-plan { font-size: 0.9375rem; font-weight: 500; line-height: 1.6; color: var(--hero-accent); text-decoration: underline; text-underline-offset: 3px; }
-.ballot-vote { display: grid; container-type: inline-size; margin-top: auto; padding: 0.55rem 0.1rem 0.1rem; }
-.ballot-row { display: grid; grid-template-rows: 1fr; align-items: center; gap: 0.5rem 0.75rem; }
-.ballot-row[data-open="true"] { grid-template-columns: minmax(0, 1fr) auto; }
-.ballot-row > :is(.ballot-form, .ballot-error) { grid-column: 1 / -1; }
-.ballot-tally { align-self: stretch; display: grid; align-content: start; gap: 0.15rem; min-height: 3.75rem; padding-left: 0.35rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
-.ballot-tally[data-votes="0"] { align-content: center; }
-.ballot-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
-.ballot-form > input { min-height: 2.75rem; padding-inline: 0.85rem; font-size: 1rem; }
+/* The strokes, who they are, and the button: next to each other on a phone. */
+.ballot-tally { grid-column: 1; margin-top: -0.2rem; padding: 0.3rem 0 0.1rem 0.15rem; } /* the plane needs room above the strokes */
+.ballot-names { grid-column: 2; min-width: 0; padding: 0.6rem 0 0.15rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.ballot-trip + .ballot-names { grid-column: 1 / 3; padding-left: 0.2rem; }
+.ballot-act { grid-column: 3; padding-top: 0.55rem; }
+.ballot[data-fresh="true"] .ballot-act, .ballot-act[data-asking="true"] { grid-column: 1 / -1; }
+.ballot[data-fresh="true"] .ballot-button { width: 100%; }
+.ballot-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1rem; }
+.ballot-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ballot-form > input { flex: 1 1 7rem; width: auto; min-width: 0; min-height: 2.75rem; padding-inline: 0.85rem; font-size: 1rem; }
+.ballot-form > .btn { flex: 1 0 auto; padding-inline: 1.15rem; }
 .ballot-button { padding-inline: 1.15rem; }
-/* In a narrow print the names go above the button. */
-@container (width < 14rem) {
-  .ballot-row[data-open="true"] { grid-template-columns: minmax(0, 1fr); }
-  .ballot-form > input { padding-inline: 0.6rem; }
-  .ballot-form > .btn { padding-inline: 0.85rem; }
-}
-@container (width < 19rem) { .ballot[data-long="true"] .ballot-row { grid-template-columns: minmax(0, 1fr); } }
-.ballot-mine { background: var(--brand-soft); color: var(--hero-accent); }
-.ballot-mine:hover { background: color-mix(in srgb, var(--brand) 18%, transparent); }
-.ballot-error { padding-left: 0.35rem; font-weight: 500; line-height: 1.3; color: var(--coral); }
+.ballot-error { padding: 0.45rem 0.35rem 0.1rem; font-weight: 500; line-height: 1.3; color: var(--coral); }
+/* Many strokes take the row, and the names the next one. */
+.ballot-print[data-many="true"] > .ballot-tally { grid-column: 1 / 3; }
+.ballot-print[data-many="true"] > .ballot-names { grid-column: 1 / -1; grid-row: 3; padding: 0.3rem 0 0.15rem 0.2rem; }
+.vote-who { margin-top: 1rem; }
+/* The polls this browser knows: each in small, with its strokes. */
+.polls { display: grid; gap: 0.75rem; margin-top: 0.9rem; }
+.poll-card { display: grid; grid-template-rows: auto auto 1fr; height: 100%; padding: 0.85rem 1rem 0.9rem; border-radius: 4px; background: #fdfcf8; line-height: 1.3; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); }
+.poll-card > b { font-size: 1.3rem; font-weight: 600; line-height: 1.15; letter-spacing: var(--tight); }
+.poll-card:hover > b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.poll-places { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; min-height: 5.6rem; margin-top: 0.7rem; }
+.poll-places > span { display: grid; align-content: start; gap: 0.45rem; }
+.poll-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #d9ddd8; }
+.poll-photo > img { object-fit: cover; }
+@media (min-width: 64rem) { .polls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
 .vote-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
 @media (min-width: 48rem) {
-  .ballot { --columns: 3; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 1rem; }
+  .ballot { --stroke: 5rem; --columns: 3; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 1rem; }
+  .ballot[data-small="true"] { --stroke: 2.75rem; }
   .ballot:is([data-count="2"], [data-count="4"]) { --columns: 2; }
   .ballot[data-count="2"], .vote-page:has(.ballot[data-count="2"]) .vote-send { max-width: 56rem; }
-  .ballot-print { padding: 0.55rem 0.55rem 0.75rem; }
-  .ballot-trip { display: flex; flex-direction: column; }
-  .ballot-trip > .print-image { height: clamp(8.5rem, 100svh - 35.5rem, 17rem); aspect-ratio: auto; margin-bottom: 0.7rem; }
+  .ballot-print { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; padding: 0.55rem; }
+  .ballot-tally { grid-row: 2; align-self: start; margin-top: -0.35rem; padding: 0.3rem 0 0 0.35rem; }
+  .ballot-names { grid-row: 2; padding: 0.75rem 0.35rem 0 0; }
+  .ballot-print:not([data-many="true"]) > .ballot-tally + .ballot-names { display: grid; align-content: center; align-self: start; min-height: var(--stroke); padding-top: 0; }
+  .ballot-trip + .ballot-names, .ballot-print[data-many="true"] > .ballot-names { padding-left: 0.35rem; }
+  .ballot-act { grid-column: 1 / -1; grid-row: 4; align-self: end; padding: 0.7rem 0.3rem 0.3rem; }
+  .ballot-button { width: 100%; }
+  .ballot-tag { top: 0.5rem; padding: 0.15rem 0.65rem 0.15rem 0.45rem; font-size: 0.875rem; }
+  .ballot-trip { display: flex; flex-direction: column; align-self: start; }
+  .ballot-trip > .print-image { height: clamp(8.5rem, 100svh - 37.5rem, 17rem); aspect-ratio: auto; margin-bottom: 0.7rem; }
   .ballot-trip > span:not(.print-image) { align-self: start; padding-inline: 0.35rem; }
   .ballot-name { font-size: 1.5rem; }
   .ballot-price > b { font-size: 1.3rem; }
-  .ballot-vote { padding: 0.75rem 0.35rem 0; }
-  .ballot-tally { padding-left: 0; }
   /* The strokes start at the same height in all of them. */
-  @supports (grid-template-rows: subgrid) {
-    .ballot-print { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
-    .ballot-vote { margin-top: 0; }
-  }
+  @supports (grid-template-rows: subgrid) { .ballot-print { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; } }
 }
 @media (min-width: 64rem) { .ballot[data-count="4"] { --columns: 4; } }
 @media (min-width: 80rem) { .ballot[data-count="5"] { --columns: 5; } .vote-page .vote-question > .scene { height: max(34rem, 39.3vw); } }
@@ -905,9 +953,9 @@ html[data-link] .vote-page :is(.scene, .trip-headline) { visibility: visible; }
   .vote-page .trip-headline { font-size: min(100cqw / 17, 5.25rem); }
   .vote-question > .scene { --lift: max(0rem, 12vw - 10.6rem); height: max(29.5rem, 39.3vw); }
   .vote-question > .scene > img { object-position: 0% 0%; transform-origin: 0% 0%; }
-  .vote-count { margin-top: 0.4rem; font-size: 1.125rem; }
+  .vote-count { margin-top: 0.3rem; }
+  .vote-count > h2 { font-size: 1.9rem; }
   .vote-send { margin-top: 0; margin-bottom: 1.25rem; }
-  .ballot-tally { min-height: 4.4rem; }
 }
 
 /* The price rolls to its new value like a taxi meter (components/RollingPrice.tsx). */

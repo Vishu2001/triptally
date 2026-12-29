@@ -26,19 +26,34 @@ export default function PrivacyPage() {
       <div className="mt-3 w-fit lg:mt-5"><Logo /></div>
       <h1 className="mt-10 text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
       <p className="mt-4 mb-10 max-w-[60ch] text-lg">
-        There&rsquo;s no sign-up, and we never ask for your email or phone number. Only a poll with friends asks for a first name.
-        We don&rsquo;t sell data or show ads.
+        Everything here works without an account, and we never ask for your email or phone number. We don&rsquo;t sell data or show ads.
       </p>
 
       <Part title="Your trip">
-        <p>What you pick (places, people, days, dates) goes to our server to work out the cost. We don&rsquo;t save it there, unless you put it into a poll.</p>
+        <p>What you pick (places, people, days, dates) goes to our server to work out the cost. We don&rsquo;t save it there, unless you put it into a poll or sign in.</p>
+        <p>Your browser remembers your last trip to each place, so it&rsquo;s there the next time you visit. You can take it off the list.</p>
         <p>It&rsquo;s also in the page&rsquo;s address, so you can share the plan. Anyone with that link can see the plan.</p>
       </Part>
 
       <Part title="Your location">
         <p>
           Only if you choose &ldquo;Use my current location&rdquo;. It&rsquo;s used to work out your way to the station or airport,
-          and never saved. A shared link only shows your area or city.
+          and never saved. A shared link or a saved trip only has your area or city.
+        </p>
+      </Part>
+
+      <Part title="Signing in with Google">
+        <p>
+          Google sends us your name, a link to your photo and a number that stands for your Google account. We keep the number and your
+          first name, and nothing else of it. We never see your password or your email address.
+        </p>
+        <p>
+          Your account also keeps your last trip to each place, and which polls you started or voted in, so you find them on all your
+          devices. Each device stays signed in for a year, or until you sign out.
+        </p>
+        <p>
+          &ldquo;Delete my account&rdquo;, below your trips, deletes all of that, and your votes. The polls you started stay for your
+          friends until their 90 days are over. Two weeks later it&rsquo;s gone from our backups too.
         </p>
       </Part>
 
@@ -49,7 +64,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           It&rsquo;s deleted 90 days after it was made, and from our backups two weeks later. Your browser remembers the polls
-          you opened to vote, and your name for the next one.
+          you started or voted in, and your name for the next one.
         </p>
       </Part>
 
@@ -61,7 +76,7 @@ export default function PrivacyPage() {
         <p>If you accept, two tools show us how the site is used. Both use cookies to recognise a returning visitor.</p>
         <p>
           <b className="font-medium text-ink">Microsoft Clarity</b> records clicks, scrolling, the pages and plans you open, your type
-          of device and roughly where you are. What you type into boxes is hidden, and so are the names in a poll, but a place you add to your plan can be seen, because
+          of device and roughly where you are. What you type into boxes is hidden, and so are people&rsquo;s names, but a place you add to your plan can be seen, because
           it&rsquo;s in the plan&rsquo;s address. We watch some recordings to find what&rsquo;s confusing. Most are deleted after 30 days,
           and a few are kept for up to 9 months.
         </p>

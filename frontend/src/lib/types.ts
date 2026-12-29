@@ -213,6 +213,23 @@ export type Poll = Group & {
   /** perPerson: null when the trip can't be made any more. */
   trips: (PollTrip & { name: string; nights: number; hoursOneWay: number; perPerson: number | null })[];
   votes: { name: string; place: string }[];
+  /** What the account that asks voted for, on any device. */
+  mine?: string | null;
+};
+
+/** A trip someone planned: the last one to this place. */
+export type SavedTrip = {
+  place: string;
+  /** The plan's address, after the "?". It has the city or town they start from, never their own position. */
+  link: string;
+  days: number;
+  mode: Mode;
+  /** What it cost each of them that day. Opening it works out today's price. */
+  perPerson: number;
+  /** A friend sent the link: where it starts and who's going says nothing about this traveller. */
+  shared: boolean;
+  /** When it was planned, in milliseconds since 1970. */
+  at: number;
 };
 
 /** What a trip to every place costs from one city (app/trips). */

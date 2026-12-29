@@ -10,6 +10,8 @@ import { isPlannable } from "@/lib/dates";
 import { inr, shortDate } from "@/lib/format";
 import { locate } from "@/lib/location";
 import { blockedModes, tripLine, whyNot } from "@/lib/modes";
+import { smoothly } from "@/lib/motion";
+import { lastOwnTrip, saveTrip, syncTrips } from "@/lib/myTrips";
 import { perWho } from "@/lib/party";
 import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
@@ -28,6 +30,7 @@ import { PlannerTips } from "./Tips";
 import { OPEN_DATES } from "./TravelDates";
 import TripBar from "./TripBar";
 import TripTitle from "./TripTitle";
+import YourTrips, { YourTripsPill } from "./YourTrips";
 
 // Every place's photos and dishes come with the result, so its code is fetched along with the first plan.
 const loadPlanResult = () => import("./PlanResult");
@@ -41,11 +44,11 @@ const MODES: TripForm["mode"][] = ["any", "train", "bus", "flight", "cab"];
 const clamp = (n: number, min: number, max: number, fallback: number) => (Number.isFinite(n) && n > 0 ? Math.min(max, Math.max(min, Math.round(n))) : fallback);
 
 /**
- * Reads a shared link. Every value is checked against the catalog: a stale or edited link
+ * Reads a plan's link. Every value is checked against the catalog: a stale or edited link
  * (e.g. zone=undefined) falls back to the default instead of reaching the API.
  */
-function formFromUrl(catalog: Catalog): TripForm | null {
-  const q = new URLSearchParams(window.location.search);
+function formFromUrl(catalog: Catalog, address = window.location.search): TripForm | null {
+  const q = new URLSearchParams(address);
   const pick = (value: string | null, allowed: string[], fallback: string) => (value && allowed.includes(value) ? value : fallback);
   const destination = q.get("destination");
   if (!destination || !catalog.destinations.some((d) => d.key === destination)) return null;
@@ -68,6 +71,14 @@ function formFromUrl(catalog: Catalog): TripForm | null {
     extras: q.getAll("add").map(placeFromUrl).filter((p): p is ExtraPlace => p !== null).slice(0, 20),
   };
   return form.mode !== "any" && blockedModes(catalog, form, null)[form.mode] ? { ...form, mode: "any" } : form;
+}
+
+/** For whoever has been here before: where they start, who's going and how they travel, as in the last trip they planned. */
+function formFromLastTrip(catalog: Catalog): TripForm {
+  const last = lastOwnTrip(), before = last && formFromUrl(catalog, last.link);
+  if (!before) return DEFAULT_FORM;
+  const { zone, town, people, children, toddlers, infants, days, tier } = before;
+  return { ...DEFAULT_FORM, zone, town, people, children, toddlers, infants, days, tier };
 }
 
 /** A link from before children were counted has none: everyone pays as an adult, as they did. */
@@ -98,6 +109,9 @@ function writeUrl(form: TripForm, plan: Plan) {
   window.history.replaceState(null, "", `?${q}`);
 }
 
+/** The page was opened from another site or an app: its link is someone else's. */
+const fromOutside = () => !document.referrer.startsWith(window.location.origin);
+
 /** Where the trip in the form starts, as others may see it: for a place found by GPS that's the nearest town. */
 const openStart = ({ zone, town }: TripForm): Start | null => (town ? { zone: TOWN, town } : zone === HERE ? null : { zone });
 
@@ -112,8 +126,6 @@ type Result = { kind: "plan"; plan: Plan } | { kind: "suggestions"; list: Sugges
 
 /** The API may know a new place before this version of the website has its photo: it waits till both do. */
 const withPhotos = (c: Catalog): Catalog => ({ ...c, destinations: c.destinations.filter((d) => d.key in PHOTOS) });
-
-const smoothly = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as const : "smooth" as const);
 
 // Owns the state: catalog (dropdown data), the form, location, the latest result, loading and errors.
 export default function Planner({ saved, look, bare, onDestinationChange, onOpenLink }: {
@@ -205,6 +217,8 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
           }
         }
         writeUrl(planned, next.plan);
+        const way = next.plan.options.find((o) => o.mode === next.plan.selected);
+        if (way) saveTrip({ place: f.destination, link: window.location.search.slice(1), days: f.days, mode: way.mode, perPerson: way.perPerson, shared: linked.current && fromOutside(), at: Date.now() });
         if (newPlace) track(linked.current ? "open_plan_link" : "plan_trip", {
           place: next.plan.destination.name, travel_by: next.plan.selected ?? "none", people: f.people, days: f.days,
         });
@@ -262,6 +276,10 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
         onOpenLink(shared.destination);
         setForm(shared);
         if (shared.zone) run(shared, { fromLink: true });
+      } else {
+        const fill = () => setForm((now) => (now === DEFAULT_FORM ? formFromLastTrip(c) : now)); // unless they've started already
+        fill();
+        syncTrips().then(fill, () => {}); // what they planned on another device
       }
     };
     api.savedCatalog().then((c) => use(c, false)).catch(() => {});
@@ -394,6 +412,18 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
     go(next);
   }
 
+  /** One of the trips they planned before. False: the cities aren't here yet, and without them its start can't be read. */
+  function openTrip(link: string) {
+    const saved = catalog?.cities.length ? formFromUrl(catalog, link) : null;
+    if (!saved) return false;
+    setNotice(null);
+    setSelectedDay(null);
+    setEditing(false);
+    setForm(saved);
+    go(saved);
+    return true;
+  }
+
   const blocked = catalog ? blockedModes(catalog, form, plan) : {};
   const option = plan?.options.find((o) => o.mode === plan.selected);
   // Until something is picked the title is the headline; from then on, the place being planned.
@@ -420,7 +450,12 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
         {/* The corner across from the logo. On a phone that one is taken: there it's the photo's, just above the ticket. */}
         <div className={`trip-corner ${started && place ? "" : "max-lg:hidden"}`}>
           {started ? <NewTrip className="bar-button bar-pill" />
-            : <span className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-medium text-white">From any town in India</span>}
+            : (
+              <>
+                <span className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-medium text-white">From any town in India</span>
+                <YourTripsPill className="bar-button bar-pill" onJump={() => document.getElementById("your-trips")?.scrollIntoView({ block: "start", behavior: smoothly() })} />
+              </>
+            )}
         </div>
 
         <div ref={side} className="trip-side max-lg:contents">
@@ -474,7 +509,12 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
               <Planning form={planning} place={place?.name ?? null} tier={catalog?.tiers.find((t) => t.key === planning.tier)?.label ?? ""}
                 onRetry={() => retry(planning)} />
             )}
-            {!result && !planning && catalog && <StartHere destinations={catalog.destinations} onPick={planSuggested} />}
+            {!result && !planning && catalog && (
+              <>
+                <YourTrips destinations={catalog.destinations} onOpen={openTrip} />
+                <StartHere destinations={catalog.destinations} onPick={planSuggested} />
+              </>
+            )}
             {!planning && result?.kind === "plan" && (
               // Another place starts afresh. A change to this trip leaves what's open, and the keyboard's place, as they were.
               <PlanResult
