@@ -121,7 +121,7 @@ function Chips({ label, picked, all, href, onPick }: { label: string; picked: st
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => slideToPicked(row.current), [picked]);
   return (
-    <div ref={row} role="group" aria-label={label} className="chips all-trips-chips items-center">
+    <div ref={row} role="group" aria-label={label} className="chips all-trips-chips items-baseline">
       <span aria-hidden="true" className="mr-1 w-11 shrink-0 text-lg font-medium">{label}</span>
       {all.map(([key, name]) => {
         const next = picked === key ? null : key;

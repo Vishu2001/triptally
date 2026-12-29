@@ -77,7 +77,7 @@ export default function PlanResult({ plan, mode, notice, edits, selectedDay, onS
           <BookTrip plan={plan} option={option} />
           <ShareButton plan={plan} option={option} />
           {/* On a phone, tabbing here scrolls it clear of the price bar. */}
-          <NewTrip className="btn btn-quiet justify-self-center max-lg:scroll-mb-28" />
+          <NewTrip className="btn btn-quiet justify-self-center max-lg:scroll-mb-28 [&>svg]:-ml-0.75" />
         </>
       )}
     </>

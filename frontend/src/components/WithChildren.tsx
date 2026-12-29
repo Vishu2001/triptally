@@ -12,7 +12,7 @@ export default function WithChildren({ option }: { option: TravelOption }) {
       <ul className="grid gap-x-10 gap-y-5 @2xl:grid-cols-2">
         {option.childNotes.map((n) => (
           <li key={n.text} className="flex gap-3 leading-relaxed">
-            <Icon name={ABOUT[n.text.split(": ")[0]] ?? option.mode} className="mt-0.5 size-5 text-hero-accent" />
+            <Icon name={ABOUT[n.text.split(": ")[0]] ?? option.mode} className="mt-0.75 size-5 text-hero-accent" />
             <span className="min-w-0">
               {n.text}
               {n.url && <a href={n.url} target="_blank" rel="noopener noreferrer" className="link-out tap flex! w-fit">{n.source}<Icon name="out" className="size-4" /></a>}

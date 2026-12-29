@@ -81,7 +81,7 @@ export function ShareSheetButton({ plan, option, disabled }: Props & { disabled?
   const { canShare, copied, share } = useShare(trip({ plan, option }));
   return (
     <button type="button" disabled={disabled} onClick={share} className="btn">
-      <Icon name="share" className="size-4.5" />
+      <Icon name="share" className="-ml-0.5 size-4.5" />
       {copied ? "Link copied" : canShare ? "Share" : "Copy link"}
     </button>
   );
@@ -92,7 +92,7 @@ export function SharePageButton({ title, text }: { title: string; text: string }
   const { copied, share } = useShare({ title, text, link: () => window.location.href.split("#")[0], what: title });
   return (
     <button type="button" onClick={share} aria-label="Share this page" className="bar-button bar-pill max-sm:px-3!">
-      <Icon name="share" className="size-5" />
+      <Icon name="share" className="size-5 sm:-ml-0.5" />
       <span aria-live="polite" className={copied ? "" : "max-sm:hidden"}>{copied ? "Link copied" : "Share"}</span>
     </button>
   );
@@ -118,9 +118,9 @@ export default function ShareButton({ plan, option }: Props) {
       subtitle={plan.people > 1 ? `Everyone sees the same plan, and knows their share: ${shares(plan, option)}.` : "Anyone with the link sees the same plan."}
       aside={
         <div className="flex flex-wrap gap-2 whitespace-nowrap max-sm:w-full max-sm:*:flex-1 max-sm:*:px-4">
-          {canShare && <button type="button" onClick={share} className="btn"><Icon name="share" className="size-4.5" />Share plan</button>}
+          {canShare && <button type="button" onClick={share} className="btn"><Icon name="share" className="-ml-0.5 size-4.5" />Share plan</button>}
           <button type="button" onClick={copy} className={`btn ${canShare ? "btn-quiet" : ""}`}>
-            {!canShare && <Icon name="share" className="size-4.5" />}
+            {!canShare && <Icon name="share" className="-ml-0.5 size-4.5" />}
             {copied ? "Link copied" : "Copy link"}
           </button>
           <p aria-live="polite" className="sr-only">{copied ? "Link copied" : ""}</p>

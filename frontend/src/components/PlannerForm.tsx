@@ -134,7 +134,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
       {!open && (
         <button type="button" aria-expanded={false} aria-controls="more-options" onClick={() => setMore(true)}
           className="entry mt-2.5 flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left lg:hidden">
-          <span className="min-w-0 flex-1 text-sm leading-snug font-medium min-[390px]:text-[0.9375rem]">
+          <span className="min-w-0 flex-1 text-sm font-medium">
             {[tierLabel, modeLabel, form.startDate ? tripSpan(form.startDate, form.days) : "any dates"].join(", ")}
           </span>
           <More>More</More>
@@ -189,7 +189,7 @@ function LocationLine({ status, town, area }: { status: LocationStatus; town?: s
     : `${(area && [status.around, town].filter(Boolean).join(", ")) || "Found you"}, to within ${far(status.within)}`;
   return (
     <span role="status" className={`flex items-start gap-1 pb-2 pl-2 text-xs font-medium ${status.state === "failed" ? "text-coral" : status.state === "locating" ? "text-hero-accent" : rough ? "text-muted" : "text-leaf"}`}>
-      {status.state === "found" && !rough && <Icon name="check" className="mt-px size-3.5 shrink-0" />}
+      {status.state === "found" && !rough && <Icon name="check" className="mt-[0.1rem] size-3.5 shrink-0" />}
       {text}
     </span>
   );
@@ -199,7 +199,7 @@ function LocationLine({ status, town, area }: { status: LocationStatus; town?: s
 function Place({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="route-place">
-      <span className="self-start pt-3 pr-1.5 text-sm leading-5 font-medium text-muted">{label}</span>
+      <span className="pr-1.5 text-sm font-medium text-muted">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -207,14 +207,14 @@ function Place({ label, children }: { label: string; children: React.ReactNode }
 
 /** What a row opens: "Edit ›". */
 export function More({ children }: { children: string }) {
-  return <span className="flex shrink-0 items-center text-sm font-medium text-hero-accent">{children} <Icon name="next" className="size-4" /></span>;
+  return <span className="flex shrink-0 items-center text-sm font-medium text-hero-accent">{children} <Icon name="next" className="-mr-1.25 size-4" /></span>;
 }
 
 /** Floated: a legend can't share a line with anything by itself. */
 function Legend({ icon, aside, children }: { icon: IconName; aside?: string | null; children: React.ReactNode }) {
   return (
     <>
-      <legend className="float-left flex items-center gap-2 leading-5 font-semibold"><Icon name={icon} className="size-5" />{children}</legend>
+      <legend className="float-left flex items-center gap-2 leading-5 font-semibold"><Icon name={icon} className="-ml-0.5 size-5" />{children}</legend>
       {aside && <p className="float-right text-sm leading-5 font-medium text-hero-accent">{aside}</p>}
       <div className="clear-both h-1.5" />
     </>
@@ -241,15 +241,15 @@ function Duration({ place, days, onChange }: { place?: Catalog["destinations"][n
         )}
       </div>
       <div className="flex items-center justify-between">
-        <StepButton label="Fewer days" disabled={days <= MIN_DAYS} onClick={() => onChange(clamp(days - 1))}>−</StepButton>
-        <label className="flex items-baseline justify-center gap-1 text-[1.0625rem] font-semibold">
+        <StepButton label="Fewer days" sign="minus" disabled={days <= MIN_DAYS} onClick={() => onChange(clamp(days - 1))} />
+        <label className="flex items-baseline justify-center gap-1 text-[1.0625rem] leading-9 font-semibold">
           <input type="number" min={MIN_DAYS} max={MAX_DAYS} value={days} aria-label="Number of days"
             onChange={(e) => onChange(clamp(Number(e.target.value) || MIN_DAYS))}
             style={{ width: `${String(days).length}ch` }} className="no-spin bg-transparent text-right outline-none" />
           {/* The box says "Days" as well: the word goes where there's no room for it. */}
           <span aria-hidden className="@max-[8.4rem]:hidden">days</span>
         </label>
-        <StepButton label="More days" disabled={days >= MAX_DAYS} onClick={() => onChange(clamp(days + 1))}>+</StepButton>
+        <StepButton label="More days" sign="plus" disabled={days >= MAX_DAYS} onClick={() => onChange(clamp(days + 1))} />
       </div>
     </div>
   );

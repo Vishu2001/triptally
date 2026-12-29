@@ -41,7 +41,7 @@ export default function VoteBar({ start, group, shown, focus }: {
   if (!picks) {
     return (
       <div className="vote-bar">
-        <button type="button" onClick={() => startPicking(start)} className="btn"><Tally count={4} pace={0} className="h-4" />Let friends vote</button>
+        <button type="button" onClick={() => startPicking(start)} className="btn"><Tally count={4} pace={0} className="-ml-0.5 h-4 -translate-y-px" />Let friends vote</button>
       </div>
     );
   }

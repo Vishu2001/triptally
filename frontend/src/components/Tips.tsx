@@ -115,7 +115,7 @@ function PhoneTips({ destination, tips, quiet }: Props & { tips: Tip[]; quiet: b
           <>
             <button type="button" tabIndex={showing ? 0 : -1} onClick={open} className="flex min-w-0 flex-1 items-start gap-3 py-3 pl-3 text-left text-sm leading-snug">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-brand"><Icon name={tips[next][0]} className="size-[1.125rem]" /></span>
-              <span className="min-w-0 pt-1">{tips[next][1]}</span>
+              <span className="min-w-0 pt-[0.35rem]">{tips[next][1]}</span>
             </button>
             <button type="button" tabIndex={showing ? 0 : -1} aria-label="Stop showing tips" onClick={stop} className="grid size-11 shrink-0 place-items-center">
               <Icon name="close" className="size-4 opacity-60" />

@@ -199,7 +199,7 @@ function GettingThere({ cost }: { cost: TripCost }) {
       <ul className="mt-4">
         {cost.arrivals.map(({ mode, place, km, hours, fromDelhi }) => (
           <li key={mode + place} className="flex items-start gap-3.5 border-t border-line py-3 leading-snug">
-            <Icon name={mode} className="mt-0.5 size-6 text-hero-accent" />
+            <Icon name={mode} className="-mt-px size-6 text-hero-accent" />
             <span><span className="font-medium">{TO[mode]} {place}</span><span className="mt-0.5 block text-sm text-muted">Then {km} km by cab, about {drive(hours)}{fromDelhi && ". Only from Delhi"}</span></span>
           </li>
         ))}
@@ -242,9 +242,11 @@ function SimilarPlaces({ cost, similar, first }: { cost: TripCost; similar: Simi
             <li key={key}>
               <a href={`/trips/${key}${way ? `#${lineOf(city)}` : ""}`} className="paper print h-full">
                 <span className="print-image"><Image src={`/scenes/${key}.jpg`} alt="" fill sizes="(min-width: 64rem) 330px, 170px" style={{ objectPosition: focus }} /></span>
-                <span className="text-lg leading-tight font-semibold">{other}</span>
-                <span className="mt-0.5 text-sm leading-snug text-muted">{hook}</span>
-                {way && <span className="mt-auto pt-2 leading-snug"><b className="block text-[1.3rem] font-semibold">{inr(way.perPerson)}</b><span className="text-sm text-muted">{trip.nights} nights, from {name}</span></span>}
+                <span>
+                  <span className="block text-lg leading-tight font-semibold">{other}</span>
+                  <span className="mt-0.5 block text-sm leading-snug text-muted">{hook}</span>
+                </span>
+                {way && <span className="print-foot pt-2 leading-snug"><b className="block text-[1.3rem] font-semibold">{inr(way.perPerson)}</b><span className="text-sm text-muted">{trip.nights} nights, from {name}</span></span>}
               </a>
             </li>
           );

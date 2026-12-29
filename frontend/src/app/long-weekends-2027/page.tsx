@@ -62,7 +62,7 @@ export default async function LongWeekendsPage() {
             <div className="mt-6 grid items-start gap-x-10 lg:grid-cols-2">
               {lists.map(({ list, weekends }) => (
                 <details key={list} className="weekend-list">
-                  <summary><h3 className="text-xl">{listName(list)}</h3><span>{weekends.length} long weekends<Icon name="next" className="size-4" /></span></summary>
+                  <summary><h3 className="text-xl">{listName(list)}</h3><span>{weekends.length} long weekends<Icon name="next" className="-mr-0.75 size-4" /></span></summary>
                   <ul>
                     {weekends.map((w) => <li key={w.from}><b className="font-medium">{w.name}</b><span>{daySpan(w.from, w.to)}</span><span className="text-muted">{daysOff(w)}</span></li>)}
                   </ul>

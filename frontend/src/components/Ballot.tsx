@@ -168,7 +168,7 @@ export default function Ballot({ poll, picked, name, asks, tapped, focus, onVote
                 <button type="button" aria-pressed={mine} aria-label={mine ? `Your pick: ${t.name}. Tap to take it back` : fresh ? undefined : `Pick this: ${t.name}`}
                   disabled={busy !== null || (t.perPerson === null && !mine)} onClick={() => tap(place)}
                   className={`btn ballot-button ${picked && !mine ? "btn-quiet" : ""}`}>
-                  {mine ? <><Icon name="check" className="size-4.5" strokeWidth="2.5" />Your pick</> : fresh ? `Pick ${t.name}` : "Pick this"}
+                  {mine ? <><Icon name="check" className="-ml-0.75 size-4.5" strokeWidth="2.5" />Your pick</> : fresh ? `Pick ${t.name}` : "Pick this"}
                 </button>
               )}
               {wrong && <p id={what} role="alert" className="ballot-error">{wrong}</p>}

@@ -57,7 +57,7 @@ export default function FromCity({ cities, start, name, href, ownPages = false, 
   const town = start?.town ?? (catalog === NO_PLACES && start && !button && name ? { name, state: "", lat: 0, lng: 0, also: [] } : undefined);
   return (
     <div>
-      <div ref={row} role="group" aria-label="From" className="chips items-center">
+      <div ref={row} role="group" aria-label="From" className="chips items-baseline">
         <span aria-hidden="true" className="mr-1 text-lg font-medium">From</span>
         <StartPicker catalog={catalog} value={locating ? HERE : !start || button ? "" : town ? TOWN : zone} town={town} locating={locating}
           list={list} chip={{ picked: start !== null && !button }} onList={setList} onPick={pick} />

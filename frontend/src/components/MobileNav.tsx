@@ -83,13 +83,13 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
   return (
     <>
     <div className="top-bar lg:hidden" data-solid={!at.top}>
-      <div className="flex h-16 items-center gap-2 px-3">
+      <div className="flex h-16 items-center gap-2 px-3 sm:px-5">
         <button type="button" aria-label="Open trip menu" aria-haspopup="dialog" className="bar-button" onClick={() => menu.current?.showModal()}>
           <Icon name="menu" className="size-6" />
         </button>
         <div className="@container min-w-0 flex-1">
           {plan && !at.top ? (
-            <button type="button" className="animate-tip-text block w-full text-left" onClick={() => jump("trip-results")}>
+            <button type="button" className="animate-tip-text block w-full pb-0.5 text-left" onClick={() => jump("trip-results")}>
               {/* One line high, and the second line goes on top: where both don't fit, the destination stays and the start goes. */}
               <span className="flex h-[1.5em] flex-wrap-reverse content-end gap-x-1 overflow-hidden text-[0.9375rem] leading-normal font-semibold">
                 <span className="whitespace-nowrap">{plan.startTown ?? startCity(plan)} to</span>
@@ -110,7 +110,7 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
         <div className="min-h-full p-5 pt-[max(1rem,env(safe-area-inset-top))]">
           <div className="flex items-center justify-between">
             <h2 id="trip-menu-title" className="text-[1.6rem]">Go to</h2>
-            <button type="button" aria-label="Close trip menu" className="-mr-2 grid size-11 place-items-center rounded-full" onClick={() => menu.current?.close()}>
+            <button type="button" aria-label="Close trip menu" className="-mr-3.75 grid size-11 place-items-center rounded-full" onClick={() => menu.current?.close()}>
               <Icon name="close" className="size-6" />
             </button>
           </div>

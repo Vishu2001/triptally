@@ -52,7 +52,8 @@ export default function Travellers({ value, onChange }: { value: Group; onChange
           <More>Edit</More>
         </span>
         <span className="block w-full min-w-0">
-          <span className="block text-[1.0625rem] leading-snug font-semibold">{travellers(value.people)}</span>
+          {/* As high as the − and + beside it, so both numbers stand on one line. */}
+          <span className={`block text-[1.0625rem] font-semibold ${hasChildren(value) ? "leading-snug" : "leading-9"}`}>{travellers(value.people)}</span>
           {hasChildren(value) && <span className="block text-xs leading-snug text-muted">{party(value)}</span>}
         </span>
       </button>
@@ -61,26 +62,26 @@ export default function Travellers({ value, onChange }: { value: Group; onChange
         // A click beside the window lands on the dialog itself.
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="p-4 max-lg:pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <div className="flex items-center gap-3 px-1 pb-2">
+          <div className="flex items-center gap-3 pb-2">
             <h2 id="travellers" className="flex-1 text-2xl">Who&rsquo;s going?</h2>
-            <button type="button" aria-label="Close without changing" onClick={close} className="-mr-2 grid size-11 place-items-center rounded-full hover:bg-brand-soft">
+            <button type="button" aria-label="Close without changing" onClick={close} className="-mr-1 grid size-11 place-items-center rounded-full hover:bg-brand-soft">
               <Icon name="close" className="size-6" />
             </button>
           </div>
           {AGES.map(({ key, label, note, min }) => (
-            <div key={key} role="group" aria-label={label} className="flex items-center justify-between gap-3 border-t border-line px-1 py-2.5">
+            <div key={key} role="group" aria-label={label} className="flex items-center justify-between gap-3 border-t border-line py-2.5">
               <span className="min-w-0">
                 <span className="block leading-snug font-semibold">{label}</span>
                 <span className="block text-sm leading-snug text-muted">{note}</span>
               </span>
               <span className="flex shrink-0 items-center gap-2">
-                <StepButton label={`Fewer ${key}`} disabled={ages[key] <= min} onClick={() => setAges({ ...ages, [key]: ages[key] - 1 })}>−</StepButton>
+                <StepButton label={`Fewer ${key}`} sign="minus" disabled={ages[key] <= min} onClick={() => setAges({ ...ages, [key]: ages[key] - 1 })} />
                 <output aria-live="polite" className="w-7 text-center text-lg font-semibold">{ages[key]}</output>
-                <StepButton label={`More ${key}`} disabled={people >= MAX_PEOPLE} onClick={() => setAges({ ...ages, [key]: ages[key] + 1 })}>+</StepButton>
+                <StepButton label={`More ${key}`} sign="plus" disabled={people >= MAX_PEOPLE} onClick={() => setAges({ ...ages, [key]: ages[key] + 1 })} />
               </span>
             </div>
           ))}
-          {ages.infants > ages.adults && <p role="status" className="px-1 pb-2 text-sm text-muted">Airlines allow one infant per adult, so we&rsquo;ll count a seat for each.</p>}
+          {ages.infants > ages.adults && <p role="status" className="pb-2 text-sm text-muted">Airlines allow one infant per adult, so we&rsquo;ll count a seat for each.</p>}
           <button type="button" onClick={done} className="btn mt-2 min-h-12 w-full text-[1.0625rem]">Done, {travellers(people)}</button>
         </div>
       </dialog>

@@ -20,9 +20,9 @@ export default function CreditsPage() {
   const places = Object.entries(PLACES).map(([key, { name }]) => ({ key, name, ...PHOTOS[key] })).sort((a, b) => a.name.localeCompare(b.name));
   return (
     <>
-      <main className="mx-auto w-full max-w-4xl px-5 pb-10 leading-relaxed">
+      <main className="mx-auto w-full max-w-4xl px-3 pb-10 leading-relaxed sm:px-5">
         <div className="mt-3 w-fit lg:mt-5"><Logo /></div>
-        <h1 className="mt-10 text-5xl lg:mt-14 lg:text-7xl">Photo credits</h1>
+        <h1 className="mt-10 -ml-[0.065em] text-5xl lg:mt-14 lg:text-7xl">Photo credits</h1>
         <p className="mt-4 max-w-[60ch] text-lg">Each place&rsquo;s photo was taken and shared by someone who went there. We only cropped them to fit.</p>
         <ul className="mt-10 gap-x-12 sm:columns-2">
           {places.map(({ key, name, by, url, license }) => (
@@ -41,7 +41,7 @@ export default function CreditsPage() {
         </p>
         <Link href="/" className="btn mt-10">Plan a trip</Link>
       </main>
-      <Footer here="/credits" />
+      <Footer here="/credits" narrow />
     </>
   );
 }

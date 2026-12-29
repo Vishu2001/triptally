@@ -61,11 +61,11 @@ export default function PlacePicker(props: Props) {
         onKeyDown={(e) => { if (!open && e.key === "ArrowDown") { e.preventDefault(); onOpen(true); } }}
         data-picked={chip?.picked}
         className={chip ? "chip" : "entry-picker w-full py-2.5 pl-2 text-left text-[1.0625rem] leading-6 font-semibold text-ink"}>
-        {label === null ? <span className={chip ? "flex items-center gap-1.5" : "text-muted"}>{chip && <Icon name="search" className="size-4.5" />}{hint}</span>
+        {label === null ? <span className={chip ? "flex items-center gap-1.5" : "text-muted"}>{chip && <Icon name="search" className="-ml-0.5 size-4.5" />}{chip ? <span className="self-baseline">{hint}</span> : hint}</span>
           : labelIcon ? (
             <span className="flex min-w-0 items-center gap-1.5">
               <Icon name={labelIcon} className="size-5 shrink-0 text-hero-accent" />
-              <span className="line-clamp-2 leading-snug">{label}</span>
+              <span className="line-clamp-2 self-baseline leading-snug">{label}</span>
             </span>
           ) : label}
       </button>
@@ -120,7 +120,7 @@ function List({ value, title, searchLabel, lead, rows, onPick, onClose }: Props 
       {r.photo && <Image src={`/scenes/${r.photo}.jpg`} alt="" width={56} height={40} sizes="56px" className="h-9 w-13 shrink-0 rounded-md object-cover max-lg:h-11 max-lg:w-16" />}
       {r.icon && <Icon name={r.icon} className={`size-5 shrink-0 text-hero-accent ${r.photo === undefined && places.some((p) => p.photo) ? "mx-4 max-lg:mx-5.5" : ""}`} />}
       <span className="min-w-0 flex-1 leading-snug">{r.label}{r.note && <span className="ml-2 text-sm font-normal text-muted">{r.note}</span>}</span>
-      {r.value === value && <Icon name="check" className="size-5 shrink-0 text-hero-accent" strokeWidth={2.5} aria-label="picked" aria-hidden={undefined} role="img" />}
+      {r.value === value && <Icon name="check" className="-mr-0.75 size-5 shrink-0 text-hero-accent" strokeWidth={2.5} aria-label="picked" aria-hidden={undefined} role="img" />}
     </div>
   );
   const top = places.filter((r) => r.top), rest = places.filter((r) => !r.top);
@@ -131,7 +131,7 @@ function List({ value, title, searchLabel, lead, rows, onPick, onClose }: Props 
       <div className="flex h-full flex-col p-2 max-lg:px-4 max-lg:pt-3 max-lg:pb-0">
         <div className="mb-2 flex items-center justify-between gap-3 lg:hidden">
           <h2 className="text-2xl">{lead ?? title}</h2>
-          <button type="button" aria-label="Close the list" onClick={onClose} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full"><Icon name="close" className="size-6" /></button>
+          <button type="button" aria-label="Close the list" onClick={onClose} className="-mr-3.75 focus-visible:-outline-offset-2 grid size-11 shrink-0 place-items-center rounded-full"><Icon name="close" className="size-6" /></button>
         </div>
         {lead && <p className="px-2 pt-1 pb-2 font-medium max-lg:hidden">{lead}</p>}
         <div className="entry flex items-center gap-2 px-3">
@@ -142,7 +142,7 @@ function List({ value, title, searchLabel, lead, rows, onPick, onClose }: Props 
             className="w-full min-w-0 bg-transparent py-2 font-medium outline-none placeholder:font-normal placeholder:text-muted max-lg:py-3" />
           {typed && (
             <button type="button" aria-label="Clear search" onClick={() => { setTyped(""); search.current?.focus(); }}
-              className="-mr-2 grid size-9 shrink-0 place-items-center text-muted hover:text-ink"><Icon name="close" className="size-4" strokeWidth={2.2} /></button>
+              className="-mr-2.75 grid size-9 shrink-0 place-items-center text-muted hover:text-ink"><Icon name="close" className="size-4" strokeWidth={2.2} /></button>
           )}
         </div>
         <div ref={list} id={`${id}-list`} role="listbox" aria-label={title} className="place-rows relative mt-1.5 scroll-pt-14 overflow-y-auto overscroll-contain lg:max-h-72 max-lg:min-h-0 max-lg:flex-1">

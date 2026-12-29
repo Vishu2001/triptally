@@ -33,10 +33,9 @@ export default function TravelDates({ start, days, onChange }: {
     <details className="group mt-2.5" open={start !== "" || undefined}>
       {/* A box like Days and Travellers above it, so it reads as part of the form and not as small print. */}
       <summary className="entry flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3 py-1.5 group-open:hidden [&::-webkit-details-marker]:hidden">
-        <Icon name="calendarPlus" className="size-5 text-hero-accent" />
-        <span className="font-semibold">Add travel dates</span>
-        <span className="min-w-0 flex-1 text-sm text-muted">Optional</span>
-        <Icon name="next" className="size-4 text-hero-accent" />
+        <Icon name="calendarPlus" className="-ml-0.5 size-5 text-hero-accent" />
+        <span className="flex min-w-0 flex-1 items-baseline gap-2.5"><span className="font-semibold">Add travel dates</span><span className="text-sm text-muted">Optional</span></span>
+        <Icon name="next" className="-mr-1.25 size-4 text-hero-accent" />
       </summary>
       {hydrated && <div className="relative grid gap-x-2.5 gap-y-3 min-[430px]:grid-cols-2">
         <DateField id={FROM_ID} label="Leaving" value={start} min={min} max={max}
@@ -94,7 +93,7 @@ export function DatesButton({ picked, className = "" }: { picked: boolean; class
   }
   return (
     <button type="button" onClick={goToDates} className={`btn btn-quiet ${className}`}>
-      <Icon name="calendar" /> {picked ? "Change dates" : "Add travel dates"}
+      <Icon name="calendar" className="-ml-0.5 size-5" /> {picked ? "Change dates" : "Add travel dates"}
     </button>
   );
 }

@@ -76,7 +76,7 @@ function Price({ way, none, cheaper, href }: { way: WayThere | null; none: strin
     <td>
       <a href={href} data-cheaper={cheaper}>
         <b>{inr(way.perPerson)}</b>
-        <span><Icon name={way.mode} className="size-4" /><span className="sr-only">{BY[way.mode]}, </span>{halves(way.hoursOneWay)} h</span>
+        <span><Icon name={way.mode} className="size-4" /><span className="sr-only">{BY[way.mode]}, </span><span className="self-baseline">{halves(way.hoursOneWay)} h</span></span>
       </a>
     </td>
   );

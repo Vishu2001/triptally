@@ -184,9 +184,9 @@ function Count({ value, unit, least, most, fewer, more, onChange }: {
 }) {
   return (
     <div className="budget-count">
-      <StepButton label={fewer} disabled={value <= least} onClick={() => onChange(value - 1)}>−</StepButton>
+      <StepButton label={fewer} sign="minus" disabled={value <= least} onClick={() => onChange(value - 1)} />
       <span aria-live="polite"><b>{value}</b> {unit}</span>
-      <StepButton label={more} disabled={value >= most} onClick={() => onChange(value + 1)}>+</StepButton>
+      <StepButton label={more} sign="plus" disabled={value >= most} onClick={() => onChange(value + 1)} />
     </div>
   );
 }

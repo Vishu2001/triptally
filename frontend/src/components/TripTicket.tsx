@@ -59,7 +59,7 @@ export default function TripTicket({ plan, option }: { plan: Plan; option: Trave
 /** The strip along the top. */
 export function PassHead({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3 bg-brand px-5 py-2.5 text-white sm:px-7">
+    <div className="flex items-baseline justify-between gap-3 bg-brand px-5 py-2.5 text-white sm:px-7">
       <h2 className="text-lg">{title}</h2>
       <span className="text-sm font-medium whitespace-nowrap">{children}</span>
     </div>

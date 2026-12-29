@@ -49,7 +49,7 @@ export default function WhatToEat({ destination, dishes }: { destination: { name
                       </span>
                       <span className="mt-1 line-clamp-2 text-sm leading-snug text-muted group-open:hidden">{d.about}</span>
                     </span>
-                    <Icon name="next" className="mt-0.5 size-4 rotate-90 text-muted transition group-open:-rotate-90" />
+                    <Icon name="next" className="mt-[0.1rem] -mr-0.75 size-4 rotate-90 text-muted transition group-open:-rotate-90" />
                   </summary>
                   <p className="mt-1 text-sm leading-relaxed text-muted">{d.about}</p>
                   {d.eateries.length > 0 && (
@@ -103,7 +103,7 @@ const MARK_COLORS: Record<Dish["kind"], string> = { Veg: "#4caf50", Egg: "#e0a92
 /** The mark every Indian menu uses: a dot in a square. */
 function KindMark({ kind }: { kind: Dish["kind"] }) {
   return (
-    <svg role="img" aria-label={kind} viewBox="0 0 14 14" className="size-3.5 shrink-0 translate-y-0.5" style={{ color: MARK_COLORS[kind] }}>
+    <svg role="img" aria-label={kind} viewBox="0 0 14 14" className="size-3.5 shrink-0 translate-y-[0.09rem]" style={{ color: MARK_COLORS[kind] }}>
       <title>{kind}</title>
       <rect x="1" y="1" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <circle cx="7" cy="7" r="3" fill="currentColor" />

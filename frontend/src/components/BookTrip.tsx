@@ -23,7 +23,7 @@ export default function BookTrip({ plan, option }: { plan: Plan; option: TravelO
                 <span className="block leading-snug font-medium [overflow-wrap:anywhere]">{l.what}</span>
                 <span className="text-sm text-muted">on {l.site}</span>
               </span>
-              <span className="link-out text-base">Book<Icon name="out" className="size-4.5" /></span>
+              <span className="link-out text-base">Book<Icon name="out" className="-mr-1 size-4.5" /></span>
             </a>
           </li>
         ))}

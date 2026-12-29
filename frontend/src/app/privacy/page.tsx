@@ -13,7 +13,7 @@ const LINK = "text-hero-accent underline underline-offset-2";
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-x-10 gap-y-3 border-t border-line py-7 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <section className="grid gap-x-10 gap-y-3 border-t border-line py-7 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-baseline">
       <h2 className="text-2xl">{title}</h2>
       <div className="space-y-3 text-muted">{children}</div>
     </section>
@@ -22,9 +22,9 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 pb-16 leading-relaxed">
+    <main className="mx-auto w-full max-w-4xl px-3 pb-16 leading-relaxed sm:px-5">
       <div className="mt-3 w-fit lg:mt-5"><Logo /></div>
-      <h1 className="mt-10 text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
+      <h1 className="mt-10 -ml-[0.065em] text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
       <p className="mt-4 mb-10 max-w-[60ch] text-lg">
         Everything here works without an account, and we never ask for your email or phone number. We don&rsquo;t sell data or show ads.
       </p>

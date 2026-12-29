@@ -79,7 +79,7 @@ export default function Itinerary({ destination, photos, who, start, days, ideas
         <h2 id="itinerary-title" className="section-title">Your itinerary</h2>
         {days.length > 7 && (
           <button type="button" aria-haspopup="dialog" className="btn btn-quiet shrink-0 px-4! whitespace-nowrap" onClick={() => picker.current?.showModal()}>
-            Day {day.day} of {days.length} <Icon name="next" className="size-4 rotate-90" />
+            Day {day.day} of {days.length} <Icon name="next" className="-mr-0.75 size-4 rotate-90" />
           </button>
         )}
       </div>
@@ -122,7 +122,7 @@ export default function Itinerary({ destination, photos, who, start, days, ideas
               {day.type === "free" && freshIdeas.slice(0, 3).map((idea) => (
                 <IdeaChip key={idea.name} idea={idea} onPick={() => add({ ...idea, slot })} />
               ))}
-              <button ref={opener} type="button" onClick={() => setAdding(true)} className="flex min-h-11 items-center gap-1.5 font-medium text-hero-accent hover:underline"><Icon name="plus" className="size-4.5" />Add a stop</button>
+              <button ref={opener} type="button" onClick={() => setAdding(true)} className="flex min-h-11 items-center gap-1.5 font-medium text-hero-accent hover:underline"><Icon name="plus" className="-ml-0.75 size-4.5" />Add a stop</button>
             </div>
           ))}
           {edits.skip.length > 0 && (
@@ -178,10 +178,10 @@ function Stop({ name, prefix, own, fee, photos, onView, onRemove }: {
         </button>
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-3 py-2">
-          {onRemove ? <Icon name="pin" className="size-5 text-hero-accent" /> : <span aria-hidden="true" className="step-dot" />}{label}
+          {onRemove ? <Icon name="pin" className="-ml-0.75 size-5 text-hero-accent" /> : <span aria-hidden="true" className="step-dot" />}{label}
         </div>
       )}
-      {onRemove && <button type="button" onClick={onRemove} aria-label={`Remove ${name}`} className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-field hover:text-ink">
+      {onRemove && <button type="button" onClick={onRemove} aria-label={`Remove ${name}`} className="-mr-4.25 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-field hover:text-ink">
         <Icon name="close" className="size-4" />
       </button>}
     </li>
@@ -193,7 +193,7 @@ function IdeaChip({ idea, onPick }: { idea: PlaceIdea; onPick: () => void }) {
   return (
     <button type="button" onClick={onPick}
       className="chip inline-flex shrink! items-center gap-1.5 py-1.5! text-left leading-snug">
-      <Icon name="plus" className="size-4 text-hero-accent" />
+      <Icon name="plus" className="-ml-0.5 size-4 text-hero-accent" />
       {idea.name}
       {idea.feePerPerson > 0 && <span className="font-medium text-muted">{inr(idea.feePerPerson)}</span>}
     </button>

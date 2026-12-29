@@ -136,7 +136,7 @@ input[type="number"].no-spin {
 }
 
 /* The title, in plain letters on the calm corner of the photo. Each photo says which corner, and white or dark (components/photos.ts). */
-.trip-title { container-type: inline-size; display: flex; flex-direction: column; height: var(--band); padding: 0.4rem 0.5rem 1.4rem; line-height: 1; color: var(--letters); transition: color 0.5s; }
+.trip-title { container-type: inline-size; display: flex; flex-direction: column; height: var(--band); padding: 0.4rem 0.5rem 1.4rem 0; line-height: 1; color: var(--letters); transition: color 0.5s; }
 .trip-title[data-tall="white"] { --letters: #fff; }
 .trip-title[data-tall="dark"] { --letters: #102628; }
 .trip-title[data-tall-at^="b"] { justify-content: flex-end; }
@@ -163,8 +163,9 @@ input[type="number"].no-spin {
   .trip-headline { margin-top: -0.11em; font-size: min(100cqw / 9.8, 7.5rem); }
 }
 
-/* Large letters, close together. They fill their line already: a browser set to larger text mustn't push them past the edge. */
-.fitted, .trip-headline { letter-spacing: -0.055em; word-spacing: 0.05em; -webkit-text-size-adjust: none; }
+/* Large letters, close together. They fill their line already: a browser set to larger text mustn't push them past the edge.
+   A little higher than the middle of their line, so a title stands close to what's above it and has air below. */
+.fitted, .trip-headline { position: relative; top: -0.075em; letter-spacing: -0.055em; word-spacing: 0.05em; -webkit-text-size-adjust: none; }
 
 /* The tally (components/Tally.tsx), drawn stroke by stroke. */
 .tally { overflow: visible; }
@@ -184,7 +185,7 @@ html[data-link] :is(.scene, .trip-title > *, .trip-corner > *, .trip-tag-card > 
 
 /* Phones: title, form, result. Laptops: the form stays at the side, from the top of the photo down. */
 .trip-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
-.trip-corner { position: absolute; z-index: 1; top: calc(var(--band) - 3.4rem); right: 0.5rem; }
+.trip-corner { position: absolute; z-index: 1; top: calc(var(--band) - 3.4rem); right: 0; }
 /* On a dark photo, a thin light edge keeps its shape. */
 .trip-corner > a { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
 @media (min-width: 64rem) {
@@ -226,7 +227,7 @@ a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline
 .thumb { position: relative; flex: none; overflow: hidden; border-radius: 0.6rem; background: var(--field); }
 .thumb > img { width: 100%; height: 100%; object-fit: cover; }
 .thumb-count { position: absolute; right: 0.25rem; bottom: 0.25rem; display: flex; align-items: center; gap: 0.2rem; padding: 0.05rem 0.35rem; border-radius: 0.35rem; background: rgb(8 24 25 / 0.82); color: #fff; font-size: 0.75rem; font-weight: 500; }
-.book-row { display: flex; height: 100%; align-items: center; gap: 0.85rem; padding: 0.85rem 1.1rem 0.85rem 0.85rem; border-radius: 1rem; background: var(--field); transition: background 0.2s; }
+.book-row { display: flex; height: 100%; align-items: center; gap: 0.85rem; padding: 0.85rem; border-radius: 1rem; background: var(--field); transition: background 0.2s; }
 .book-row:hover { background: color-mix(in srgb, var(--hero-accent) 14%, var(--field)); }
 
 /* Laptops: what stays at the top of the results while they scroll, over them and taking no room of its own: the ticket's
@@ -287,7 +288,8 @@ a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .pass { --a: 0 100%; --b: 100% 100%; display: flex; flex-direction: column; }
 .stub { --a: 0 0; --b: 100% 0; display: grid; grid-template-columns: auto minmax(0, 8.5rem); align-items: end; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 1.1rem 1.25rem; border-top: 2px dashed var(--line); }
 .stub-shares { grid-area: 2 / 1 / 3 / 3; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--line); mask: none; }
+.stub > .barcode { margin-bottom: 0.3rem; } /* its foot is level with the words beside it */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; padding: 1.1rem 1.25rem 1.15rem; border-top: 1px solid var(--line); mask: none; }
 .ticket-price { font-size: 3.1rem; font-weight: var(--strong); line-height: 1; letter-spacing: var(--tight); }
 @media (min-width: 40rem) { .facts { grid-template-columns: auto auto auto auto; justify-content: space-between; padding-inline: 1.75rem; } .stub { padding-inline: 1.75rem; } }
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 1280px) {
@@ -295,7 +297,7 @@ a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
   .pass { --a: 100% 0; --b: 100% 0; }
   .facts { --a: 100% 100%; --b: 100% 100%; mask: radial-gradient(circle at var(--a), var(--hole)); }
   .stub { --a: 0 0; --b: 0 100%; grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 1.25rem 1.5rem; border-top: 0; border-left: 2px dashed var(--line); }
-  .stub .barcode { flex: none; margin-top: auto; }
+  .stub > .barcode { flex: none; margin-top: auto; }
 }
 
 /* Each way of travelling has its own ticket (components/TripTicket.tsx), known by its outline:
@@ -328,7 +330,7 @@ a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .ticket-end { --most: clamp(2.1rem, 7.4cqi, 3rem); --room: calc(100cqi - 1.5rem); }
 .ticket-route {
   position: absolute;
-  inset: -0.25rem 3.5rem auto;
+  inset: -0.32rem 3.5rem auto;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -357,20 +359,20 @@ a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .entry { background: var(--field); border: 1.5px solid var(--line); border-radius: 0.75rem; outline: none; text-overflow: ellipsis; transition: border-color 0.2s, box-shadow 0.2s; }
 .entry:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
 .entry:focus, .entry:focus-within, summary.entry:focus-visible { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
-select.entry, .entry-picker { appearance: none; padding-right: 2.4rem; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5d57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.75rem center / 1.2rem no-repeat var(--field); }
+select.entry, .entry-picker { appearance: none; padding-right: 2.4rem; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5d57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E") right 0.75rem center / 1.2rem no-repeat var(--field); }
 .entry option, .entry optgroup { background: var(--field); color: var(--ink); }
 /* From and To in one box, with the way between them drawn down the side. */
 .route { position: relative; display: grid; grid-template-columns: minmax(4.95rem, max-content) minmax(0, 1fr); background: var(--field); border: 1.5px solid var(--line); border-radius: 0.75rem; }
-.route-place { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-columns: subgrid; align-items: center; padding-left: 2.35rem; }
-.route-place::before { content: ""; position: absolute; left: 0.8rem; top: 0.95rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 3px solid var(--brand); }
-.route-place:last-child::before { background: radial-gradient(circle, var(--field) 0 22%, var(--brand) 26%); border: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.route-place { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-columns: subgrid; align-items: baseline; padding-left: 2.35rem; }
+.route-place::before { content: ""; position: absolute; left: 0.8rem; top: 0.94rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 3px solid var(--brand); }
+.route-place:last-child::before { top: calc(0.94rem + 1px); background: radial-gradient(circle, var(--field) 0 22%, var(--brand) 26%); border: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
 .route-place:first-child::after { content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.1rem; bottom: -0.75rem; border-left: 2px dashed color-mix(in srgb, var(--brand) 60%, transparent); }
 .route-place + .route-place > div { border-top: 1px solid var(--line); }
 .entry-picker { background-color: transparent; border-radius: 0.6rem; outline: none; }
 .entry-picker:hover { background-color: color-mix(in srgb, var(--brand) 4%, transparent); }
 .entry-picker:focus-visible { box-shadow: inset 0 0 0 2px var(--brand); }
 /* One choice in a row (components/PlannerForm.tsx). The ways to travel stand side by side with a line between; the styles have a box each. */
-.choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; height: 100%; padding: 0.45rem 0.15rem; border: 1.5px solid transparent; border-radius: 0.6rem; text-align: center; font-size: 0.8125rem; line-height: 1.2; font-weight: 500; color: var(--ink); transition: background 0.2s, border-color 0.2s; }
+.choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; height: 100%; padding: 0.5rem 0.15rem 0.4rem; border: 1.5px solid transparent; border-radius: 0.6rem; text-align: center; font-size: 0.8125rem; line-height: 1.2; font-weight: 500; color: var(--ink); transition: background 0.2s, border-color 0.2s; }
 @media (max-width: 639px) { .choice { padding-inline: 0.1rem; font-size: clamp(0.75rem, 3.2vw, 0.8125rem); letter-spacing: -0.02em; } }
 .choice[data-boxed] { background: var(--field); border-color: var(--line); }
 .choice:hover { background: color-mix(in srgb, var(--brand) 5%, var(--field)); }
@@ -480,7 +482,7 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 .road::before { content: ""; position: absolute; z-index: 0; left: -1rem; right: -1rem; top: 1.6rem; height: 1.1rem; background: repeating-linear-gradient(90deg, #f4f8f6 0 0.6rem, transparent 0.6rem 1.25rem) 0.3rem 50% / 100% 3px no-repeat, #40585a; }
 .road > button { position: relative; display: grid; justify-items: center; gap: 0.35rem; min-width: 2.9rem; }
 .milestone { display: grid; grid-template-rows: 1.15rem 1fr; width: 2.75rem; height: 3.4rem; overflow: hidden; border-radius: 1.2rem 1.2rem 0.3rem 0.3rem; background: #faf8f3; color: #12211f; text-align: center; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.milestone > small { padding-top: 0.2rem; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 500; line-height: 1.1; transition: background 0.2s, color 0.2s; }
+.milestone > small { display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 500; line-height: 1.1; transition: background 0.2s, color 0.2s; }
 .milestone > b { font-size: 1.4rem; font-weight: var(--strong); line-height: 2.25rem; }
 .road > [aria-current="true"] > .milestone { transform: scale(1.14); }
 .road > [aria-current="true"] > .milestone > small { background: var(--amber); color: #2b1c00; }
@@ -530,7 +532,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
 /* The places to start with (components/StartHere.tsx): photos printed on white paper, with the name written under them. */
 /* The pages with ideas, beside "Or start with a place". */
-.idea-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.idea-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-left: -2px; }
 .idea-links > a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 500; color: var(--hero-accent); text-underline-offset: 4px; }
 .idea-links > a:hover { text-decoration: underline; }
 @media (width < 40rem) { .idea-links { gap: 0 1rem; font-size: 0.9375rem; } .idea-links > a { gap: 0.35rem; } .idea-links svg { width: 1.1rem; height: 1.1rem; } }
@@ -559,7 +561,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 .weekend { display: grid; align-items: start; gap: 0.9rem; margin-top: 2.5rem; }
 .weekend-trips { display: flex; gap: 0.6rem; overflow-x: auto; scrollbar-width: none; margin-inline: -0.75rem; padding: 0.35rem 0.75rem 1rem; }
 .weekend-trips::-webkit-scrollbar { display: none; }
-.weekend-trips > li { flex: 0 0 9.5rem; }
+.weekend-trips > li { flex: 0 0 10rem; } /* room for "Mahabaleshwar", so all are equally wide */
 @media (min-width: 40rem) and (width < 64rem) { .weekend-trips > li { flex: 1 0 9.5rem; max-width: 15rem; } }
 @media (min-width: 64rem) {
   .weekends-page { --band: 13rem; }
@@ -569,11 +571,20 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
   .weekend-trips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; overflow: visible; margin: 0; padding: 0; }
 }
 @media (min-width: 64rem) and (width < 80rem) { .weekend { grid-template-columns: 17.5rem minmax(0, 1fr); gap: 1.5rem; } .weekend-trips { gap: 0.6rem; } }
+.weekend-trips .print-foot { margin-top: auto; }
+/* The cards share their rows, so the prices are level even where one of the names takes two lines. */
+@supports (grid-template-rows: subgrid) {
+  .weekend-trips { display: grid; grid-template-rows: repeat(4, auto); row-gap: 0; }
+  .weekend-trips > li, .weekend-trips .print { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .weekend-trips .print-foot { margin-top: 0; }
+  @media (width < 64rem) { .weekend-trips { grid-auto-flow: column; grid-auto-columns: 10rem; } .weekend-trips > li { max-width: none; } }
+  @media (min-width: 40rem) and (width < 64rem) { .weekend-trips { grid-auto-columns: minmax(10rem, 15rem); } }
+}
 /* The days off, cut out of a wall calendar: the longer the weekend, the longer the strip. Sundays and holidays are red,
    and a pen ring marks the day to take off. */
 .calendar-cut { --red: #c4281a; --pen: #2347a6; margin-top: 0.9rem; filter: drop-shadow(0 5px 9px rgb(0 0 0 / 0.4)); }
 .calendar-cut > ol { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 5rem)); width: fit-content; }
-.calendar-cut li { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; min-height: 6.1rem; padding: 0.4rem 0 0.45rem; background: #fdfcf8; box-shadow: inset -1px -1px #ddd8cb; color: #17211f; text-align: center; line-height: 1.12; }
+.calendar-cut li { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; min-height: 6.1rem; padding: 0.45rem 0 0.4rem; background: #fdfcf8; box-shadow: inset -1px -1px #ddd8cb; color: #17211f; text-align: center; line-height: 1.12; }
 .calendar-cut span { font-size: 0.8125rem; }
 .calendar-cut b { font-size: 2.2rem; font-weight: 600; line-height: 1.18; letter-spacing: -0.03em; }
 .calendar-cut small { margin-top: 0.15rem; font-size: clamp(0.625rem, 17cqi, 0.75rem); font-weight: 500; }
@@ -588,9 +599,9 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 @media (min-width: 64rem) { .chip-picker > .place-list { left: 0; width: 22rem; } }
 /* The long weekends of each state, a line for each. */
 .weekend-list { border-top: 1px solid var(--line); }
-.weekend-list > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; cursor: pointer; list-style: none; }
+.weekend-list > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; gap: 1rem; min-height: 3.4rem; cursor: pointer; list-style: none; }
 .weekend-list > summary::-webkit-details-marker { display: none; }
-.weekend-list > summary > span { flex: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+.weekend-list > summary > span { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
 .weekend-list > summary svg { rotate: 90deg; transition: rotate 0.2s; }
 .weekend-list[open] > summary svg { rotate: 270deg; }
 .weekend-list > ul { padding-bottom: 1.25rem; }
@@ -649,7 +660,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
   .road-sign-halves { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; align-items: start; }
   .road-sign thead th { padding: 0.45rem 0 0.15rem; font-size: 0.875rem; }
   .road-sign :is(thead th, td) { width: 11.75rem; text-align: left; }
-  .road-sign td > a { grid-template-columns: 4.6rem 1fr; justify-items: start; align-items: center; gap: 0.75rem; min-height: 2.4rem; padding: 0; }
+  .road-sign td > a { grid-template-columns: 4.6rem 1fr; justify-items: start; align-items: baseline; gap: 0.75rem; min-height: 2.4rem; padding: 0; }
   .road-sign td > a > span { font-size: 0.9375rem; }
   .road-sign tr > th:first-child { width: auto; }
   .road-sign-foot { display: none; }
@@ -681,8 +692,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
   .all-trips > li + li { border-top: 1px solid #dfe0d8; }
   .all-trips .print > span:not(.print-image) { padding: 0; }
   .all-trips .print-image { grid-row: 1 / 3; aspect-ratio: 4 / 3; margin: 0; }
-  .all-trips-name { align-self: end; }
-  .all-trips-price { align-self: end; }
+  .all-trips-name, .all-trips-price { align-self: last baseline; }
   .all-trips-price > small { display: none; }
   .all-trips-way { grid-column: 2 / 4; }
   @media (width < 22.5rem) { .all-trips .print { grid-template-columns: 4rem minmax(0, 1fr) auto; } .all-trips-name { font-size: 1rem; } }
@@ -703,7 +713,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 .your-trip .print:hover > .all-trips-name { text-decoration: underline; text-underline-offset: 4px; }
 .your-trip .print > span:not(.print-image) { padding: 0; }
 .your-trip .print-image { grid-row: 1 / 3; aspect-ratio: 4 / 3; margin: 0; }
-.your-trip :is(.all-trips-name, .all-trips-price) { align-self: end; margin: 0; }
+.your-trip :is(.all-trips-name, .all-trips-price) { align-self: last baseline; margin: 0; }
 .your-trip .all-trips-way { grid-column: 2 / 4; margin: 0; }
 .your-trip-remove { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 2.75rem; color: #58605c; }
 .your-trip-remove:hover { color: #12211f; }
@@ -796,7 +806,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 .budget-results[data-live="true"] .all-trips > li { animation: tip-text 0.35s ease backwards; }
 /* Each budget with the places it adds. */
 .budget-ladder { margin-top: 1rem; border-bottom: 1px solid var(--line); }
-.budget-ladder > li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0 1rem; padding-block: 0.7rem; border-top: 1px solid var(--line); }
+.budget-ladder > li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); align-items: baseline; gap: 0 1rem; padding-block: 0.7rem; border-top: 1px solid var(--line); }
 .budget-ladder > li > a { display: grid; align-content: start; min-height: 2.75rem; line-height: 1.25; }
 .budget-ladder > li > a > b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--hero-accent); }
 .budget-ladder > li > a:hover > b { text-decoration: underline; text-underline-offset: 4px; }
@@ -808,13 +818,13 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 
 /* The same trip with one thing changed: its price beside the others. */
 .changes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.7rem; }
-.changes a { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; height: 100%; padding: 0.6rem min(0.55rem, 1.8vw) 0.65rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--card); line-height: 1.2; transition: background 0.2s, border-color 0.2s; }
+.changes a { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; height: 100%; padding: 0.64rem min(0.55rem, 1.8vw) 0.61rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--card); line-height: 1.2; transition: background 0.2s, border-color 0.2s; }
 .changes a:hover { border-color: var(--hero-accent); }
 .changes a > span { font-size: clamp(0.6875rem, 3.55vw, 0.8125rem); letter-spacing: -0.015em; color: var(--muted); }
 .changes a > b { font-size: clamp(0.875rem, 4vw, 1.0625rem); font-weight: 600; letter-spacing: -0.02em; }
 .changes [aria-current] { border-color: var(--hero-accent); background: var(--field); }
 .changes [aria-current] > span { color: var(--ink); }
-@media (min-width: 64rem) { .changes { gap: 0.75rem; } .changes a { padding: 0.8rem 0.7rem 0.85rem; border-radius: 0.9rem; } .changes a > span { font-size: 0.9375rem; } .changes a > b { font-size: 1.15rem; } }
+@media (min-width: 64rem) { .changes { gap: 0.75rem; } .changes a { padding: 0.9rem 0.7rem 0.75rem; border-radius: 0.9rem; } .changes a > span { font-size: 0.9375rem; } .changes a > b { font-size: 1.15rem; } }
 @media (min-width: 80rem) { .changes a { padding-inline: 1.1rem; } .changes a > span { font-size: 1rem; } .changes a > b { font-size: 1.45rem; } }
 
 /* The days there: a milestone and its stops for each. What a longer stay adds has a hollow one. */
@@ -889,17 +899,17 @@ html[data-link] .vote-page :is(.scene, .trip-headline) { visibility: visible; }
 /* The most votes: on yellow paper. */
 .ballot-print[data-ahead="true"] { --line: rgb(18 33 31 / 0.28); background: #ffe3a6; }
 .ballot-tag { position: absolute; top: 0.35rem; left: 0; padding: 0.1rem 0.5rem 0.1rem 0.35rem; border-radius: 0 99rem 99rem 0; background: var(--amber); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
-.ballot-trip { display: grid; grid-column: 1 / -1; grid-template-columns: 7rem minmax(0, 1fr); align-content: center; column-gap: 0.85rem; }
-.ballot-trip > .print-image { grid-row: 1 / 4; aspect-ratio: 5 / 4; margin: 0; }
-.ballot-name { align-self: end; font-size: 1.3rem; font-weight: 600; line-height: 1.15; letter-spacing: var(--tight); }
-.ballot-price { font-size: 0.9375rem; line-height: 1.3; }
+.ballot-trip { display: grid; grid-column: 1 / -1; grid-template: 1fr auto auto auto 1fr / 7rem minmax(0, 1fr); column-gap: 0.85rem; } /* the lines stay together, halfway up the photo */
+.ballot-trip > .print-image { grid-row: 1 / 6; aspect-ratio: 5 / 4; margin: 0; }
+.ballot-name { grid-area: 2 / 2; font-size: 1.3rem; font-weight: 600; line-height: 1.15; letter-spacing: var(--tight); }
+.ballot-price { grid-area: 3 / 2; font-size: 0.9375rem; line-height: 1.3; }
 .ballot-price > b { font-size: 1.125rem; font-weight: 600; }
-.ballot-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; align-self: start; }
+.ballot-more { grid-area: 4 / 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; }
 .ballot-way { font-size: 0.875rem; line-height: 1.3; color: var(--muted); }
 .ballot-plan { font-size: 0.9375rem; font-weight: 500; line-height: 1.6; color: var(--hero-accent); text-decoration: underline; text-underline-offset: 3px; }
 /* The strokes, who they are, and the button: next to each other on a phone. */
 .ballot-tally { grid-column: 1; margin-top: -0.2rem; padding: 0.3rem 0 0.1rem 0.15rem; } /* the plane needs room above the strokes */
-.ballot-names { grid-column: 2; min-width: 0; padding: 0.6rem 0 0.15rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.ballot-names { grid-column: 2; min-width: 0; padding: 0.7rem 0 0.15rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
 .ballot-trip + .ballot-names { grid-column: 1 / 3; padding-left: 0.2rem; }
 .ballot-act { grid-column: 3; padding-top: 0.55rem; }
 .ballot[data-fresh="true"] .ballot-act, .ballot-act[data-asking="true"] { grid-column: 1 / -1; }
@@ -933,7 +943,8 @@ html[data-link] .vote-page :is(.scene, .trip-headline) { visibility: visible; }
   .ballot-print { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; padding: 0.55rem; }
   .ballot-tally { grid-row: 2; align-self: start; margin-top: -0.35rem; padding: 0.3rem 0 0 0.35rem; }
   .ballot-names { grid-row: 2; padding: 0.75rem 0.35rem 0 0; }
-  .ballot-print:not([data-many="true"]) > .ballot-tally + .ballot-names { display: grid; align-content: center; align-self: start; min-height: var(--stroke); padding-top: 0; }
+  /* Beside the middle of the strokes, which stand low in their drawing: the plane needs room above them. */
+  .ballot-print:not([data-many="true"]) > .ballot-tally + .ballot-names { display: grid; align-content: center; align-self: start; min-height: var(--stroke); padding-top: calc(var(--stroke) / 7); }
   .ballot-trip + .ballot-names, .ballot-print[data-many="true"] > .ballot-names { padding-left: 0.35rem; }
   .ballot-act { grid-column: 1 / -1; grid-row: 4; align-self: end; padding: 0.7rem 0.3rem 0.3rem; }
   .ballot-button { width: 100%; }

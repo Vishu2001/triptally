@@ -461,7 +461,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
         <TripTitle look={look} bare={bare} name={place?.name ?? null} line={line} />
         {/* The corner across from the logo. On a phone that one is taken: there it's the photo's, just above the ticket. */}
         <div className={`trip-corner ${started && place ? "" : "max-lg:hidden"}`}>
-          {started ? <NewTrip className="bar-button bar-pill" />
+          {started ? <NewTrip className="bar-button bar-pill [&>svg]:-ml-0.75" />
             : (
               <>
                 <span className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-medium text-white">From any town in India</span>

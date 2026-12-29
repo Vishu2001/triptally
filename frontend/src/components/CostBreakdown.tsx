@@ -48,7 +48,7 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
               <Icon name={iconOf(t.group)} className="size-5 text-hero-accent" />
               <span className="min-w-0 flex-1 leading-snug font-medium">{t.group}</span>
               <span className="font-medium whitespace-nowrap">{inr(t.sum)}</span>
-              <Icon name="next" className="size-4 rotate-90 text-muted transition group-open:-rotate-90" />
+              <Icon name="next" className="-mr-0.75 size-4 rotate-90 text-muted transition group-open:-rotate-90" />
             </summary>
             <ul className="pb-3 sm:pl-8">
               {t.lines.map((l) => {
@@ -75,7 +75,8 @@ export default function CostBreakdown({ plan, option }: { plan: Plan; option: Tr
       <div ref={split} className="bill-total">
         {plan.people > 1 && <p className="bill-sum"><span>Total for {people(plan.people)}</span><b>{inr(option.total)}</b></p>}
         <div className="bill-split">
-          {seen ? <Headcount people={plan.people} className="text-ink" /> : <span className="h-9" />}
+          {/* Its place is kept until it's seen, and then it's drawn. */}
+          <Headcount key={String(seen)} people={plan.people} className={`text-ink ${plan.people < 5 ? "-ml-1" : ""} ${seen ? "" : "invisible"}`} />
           <div>
             {shares.map((s) => <p key={s.who} className="bill-sum"><span>{s.who}</span><b>{inr(s.amount)}{!family && plan.people > 1 && <small> each</small>}</b></p>)}
           </div>
