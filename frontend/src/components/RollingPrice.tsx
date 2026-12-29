@@ -12,8 +12,8 @@ let lastShown = 0;
 const WIDTHS = [0.635, 0.33, 0.57, 0.585, 0.56, 0.58, 0.61, 0.505, 0.56, 0.61];
 
 /** A price whose digits roll to the new amount, like a taxi meter. Screen readers get the plain price. */
-export default function RollingPrice({ amount }: { amount: number }) {
-  const [shown, setShown] = useState(lastShown);
+export default function RollingPrice({ amount, from }: { amount: number; /** What it rolls from the first time. */ from?: number }) {
+  const [shown, setShown] = useState(from ?? lastShown);
 
   useEffect(() => {
     // After the first paint, so the browser has a starting position to roll from.

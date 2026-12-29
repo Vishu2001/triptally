@@ -1,18 +1,11 @@
 import { api, type Start } from "./api";
 import { addDays, daysBetween } from "./dates";
 import { BY } from "./modes";
-import { townFromUrl, townToUrl } from "./towns";
-import { CITY_PREFIX, TOWN, type LongWeekend, type WeekendTrip } from "./types";
+import { cityStart, startFromUrl, startToUrl } from "./start";
+import type { LongWeekend, WeekendTrip } from "./types";
 import { WEEKEND_CITIES, WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 
 // The long weekends page (app/long-weekends-2027): its address, its data, and how dates and trips are said.
-
-/** A city's key ("mumbai", or "central" for Delhi) as the start of a trip. */
-export const cityStart = (key: string): Start => ({ zone: key === "central" ? key : CITY_PREFIX + key });
-
-/** A start as it is in an address. */
-export const startToUrl = ({ zone, town }: Start): Record<string, string> =>
-  town ? townToUrl(town) : zone.startsWith(CITY_PREFIX) ? { city: zone.slice(CITY_PREFIX.length) } : { zone };
 
 /** The page's address holds the start and the list, so a shared link opens the same. */
 export const toUrl = (start: Start | null, list: string | null) => {
@@ -21,9 +14,7 @@ export const toUrl = (start: Start | null, list: string | null) => {
 };
 
 export function fromUrl(): { start: Start | null; list: string | null } {
-  const q = new URLSearchParams(window.location.search);
-  const town = townFromUrl(q), key = q.get("city") ?? q.get("zone") ?? "";
-  const start = town ? { zone: TOWN, town } : !/^[a-z]+$/.test(key) ? null : q.has("city") ? { zone: CITY_PREFIX + key } : { zone: key };
+  const q = new URLSearchParams(window.location.search), start = startFromUrl(q);
   return { start, list: start && q.get("list") };
 }
 

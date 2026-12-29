@@ -88,7 +88,7 @@ export function ShareSheetButton({ plan, option, disabled }: Props & { disabled?
 export function SharePageButton({ title, text }: { title: string; text: string }) {
   const { copied, share } = useShare({ title, text, link: () => window.location.href.split("#")[0], what: title });
   return (
-    <button type="button" onClick={share} aria-label="Share this page" className="bar-button bar-pill max-sm:px-3">
+    <button type="button" onClick={share} aria-label="Share this page" className="bar-button bar-pill max-sm:px-3!">
       <Icon name="share" className="size-5" />
       <span aria-live="polite" className={copied ? "" : "max-sm:hidden"}>{copied ? "Link copied" : "Share"}</span>
     </button>

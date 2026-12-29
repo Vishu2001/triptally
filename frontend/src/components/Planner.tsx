@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 import { track } from "@/lib/analytics";
 import { api, ApiError } from "@/lib/api";
+import { FIRST_WISH, toUrl } from "@/lib/budgetTrips";
 import { isPlannable } from "@/lib/dates";
 import { inr, shortDate } from "@/lib/format";
 import { locate } from "@/lib/location";
@@ -102,6 +103,10 @@ function writeUrl(form: TripForm, plan: Plan) {
   form.extras.forEach((p) => q.append("add", placeToUrl(p)));
   window.history.replaceState(null, "", `?${q}`);
 }
+
+/** The page with every place by budget, for the trip in the form. From a place found by GPS it's the nearest town. */
+const budgetPage = ({ zone, town, days, people, budgetPerPerson }: TripForm) =>
+  toUrl(town ? { zone: TOWN, town } : zone === HERE ? null : { zone }, { budget: Number(budgetPerPerson) || FIRST_WISH.budget, days, people });
 
 /** Where the trip on screen starts and where it goes: when either changes, it's another trip. */
 const ends = (f: TripForm) => [f.zone, f.lat, f.lng, f.town?.lat, f.town?.lng].join("|");
@@ -381,8 +386,8 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
   };
   const changeEdits = (edits: PlanEdits) => setForm((f) => ({ ...f, ...edits }));
 
-  function planSuggested(destination: string) {
-    const moved = { ...form, destination, oneStop: false, skip: [], extras: [] };
+  function planSuggested(destination: string, mode: TripForm["mode"] = form.mode) {
+    const moved = { ...form, destination, mode, oneStop: false, skip: [], extras: [] };
     const gone = catalog && moved.mode !== "any" && blockedModes(catalog, moved, null)[moved.mode];
     const next: TripForm = gone ? { ...moved, mode: "any" } : moved;
     setNotice(null);
@@ -490,7 +495,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
               />
             )}
             {!planning && result?.kind === "suggestions" && (
-              <Suggestions list={result.list} group={form} days={form.days} start={form.startDate} onPick={planSuggested} />
+              <Suggestions list={result.list} group={form} days={form.days} start={form.startDate} budgets={budgetPage(form)} onPick={planSuggested} />
             )}
           </div>
           {result && !planning && catalog?.pricesCheckedOn && (

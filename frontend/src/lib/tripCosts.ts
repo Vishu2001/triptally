@@ -1,4 +1,5 @@
-import { cityStart, startToUrl } from "./longWeekends";
+import type { Start } from "./api";
+import { cityStart, startToUrl } from "./start";
 import type { CostLine, Mode, TripCost, WaysThere } from "./types";
 import { WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 
@@ -6,9 +7,9 @@ import { WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 // and how the prices are said.
 
 /** The address that opens the plan a price comes from: exactly that trip, so the plan shows the same price. */
-export const planLink = (place: string, city: string, trip: { days: number; mode: Mode; people?: number; tier?: string }) =>
+export const planLink = (place: string, from: string | Start, trip: { days: number; mode: Mode; people?: number; tier?: string }) =>
   `/?${new URLSearchParams({
-    ...startToUrl(cityStart(city)), destination: place, people: String(trip.people ?? WEEKEND_PEOPLE), days: String(trip.days), tier: trip.tier ?? WEEKEND_TIER, mode: trip.mode,
+    ...startToUrl(typeof from === "string" ? cityStart(from) : from), destination: place, people: String(trip.people ?? WEEKEND_PEOPLE), days: String(trip.days), tier: trip.tier ?? WEEKEND_TIER, mode: trip.mode,
   })}`;
 
 /** The cheaper way there. */

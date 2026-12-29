@@ -3,6 +3,7 @@
 export function slideToPicked(row: HTMLElement | null, picked = "[aria-current=true]") {
   const chip = row?.querySelector(picked);
   if (!row || !chip) return;
-  const all = row.getBoundingClientRect(), one = chip.getBoundingClientRect();
-  row.scrollBy({ left: one.left + one.width / 2 - all.left - all.width / 2 });
+  const all = row.getBoundingClientRect(), one = chip.getBoundingClientRect(), left = row.scrollLeft + one.left - all.left;
+  // In view from the start, with a bit of the next one: then the start is the best place, where the row's label is.
+  row.scrollTo({ left: left + one.width + 48 <= all.width ? 0 : left + (one.width - all.width) / 2 });
 }

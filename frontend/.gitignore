@@ -20,10 +20,11 @@
 # production
 /build
 
-# saved copies of what the API answers, made at build time by scripts/catalog.mjs, long-weekends.mjs and trip-costs.mjs
+# saved copies of what the API answers, made at build time by the scripts of the same names
 /public/catalog.json
 /public/long-weekends/
 /public/trip-costs/
+/public/budgets/
 
 # misc
 .DS_Store

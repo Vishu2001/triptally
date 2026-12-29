@@ -7,20 +7,17 @@ import { track } from "@/lib/analytics";
 import { api, ApiError, type Start } from "@/lib/api";
 import { addDays, isPlannable } from "@/lib/dates";
 import { inr } from "@/lib/format";
-import { locate } from "@/lib/location";
-import { cityStart, dayOfMonth, daySpan, daysOff, fromUrl, listName, savedCopy, toUrl, tripLink, tripWay, weekday } from "@/lib/longWeekends";
-import { slideToPicked } from "@/lib/slideToPicked";
-import { nearestTown, type Town } from "@/lib/towns";
-import { HERE, TOWN, type Catalog, type LongWeekend, type LongWeekends as Answer } from "@/lib/types";
+import { dayOfMonth, daySpan, daysOff, fromUrl, listName, savedCopy, toUrl, tripLink, tripWay, weekday } from "@/lib/longWeekends";
+import { cityStart } from "@/lib/start";
+import type { LongWeekend, LongWeekends as Answer } from "@/lib/types";
 import { useHydrated } from "@/lib/useHydrated";
 import { WEEKEND_CITIES, WEEKEND_PEOPLE } from "@/lib/weekendCities.mjs";
+import FromCity from "./FromCity";
 import { PHOTOS } from "./photos";
-import StartPicker, { type StartList } from "./StartPicker";
 
 /** The cities with a button of their own; the others are in the list behind the first one. */
-const BUTTONS = WEEKEND_CITIES.slice(0, 11).map(([key, name]) => ({ zone: cityStart(key).zone, name }));
+const BUTTONS = WEEKEND_CITIES.slice(0, 11);
 const NAMES = Object.fromEntries(WEEKEND_CITIES);
-const NO_PLACES: Catalog = { zones: [], cities: [], tiers: [], destinations: [], vibes: [], pricesCheckedOn: "", flightFaresCheckedOn: null };
 
 /** What's on screen: the answer for this start (null: from several cities). */
 type Shown = { start: Start | null; answer: Answer };
@@ -87,7 +84,7 @@ export default function LongWeekends({ first }: { first: Answer | null }) {
 
   return (
     <>
-      <From start={start} name={shown?.start === start ? shown?.answer.from ?? null : null} onPick={(next) => show(next, null)} />
+      <FromCity cities={BUTTONS} start={start} name={shown?.start === start ? shown?.answer.from ?? null : null} href={(next) => toUrl(next, null)} onPick={(next) => show(next, null)} />
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-10 gap-y-1.5 text-muted max-lg:text-sm">
         {shown?.start ? (
           <label className="flex items-center gap-2.5">Holidays in
@@ -117,61 +114,6 @@ export default function LongWeekends({ first }: { first: Answer | null }) {
         )}
       </div>
     </>
-  );
-}
-
-/** Where the trips start. name: what the API calls a start that has no button. */
-function From({ start, name, onPick }: { start: Start | null; name: string | null; onPick: (start: Start | null) => void }) {
-  const [list, setList] = useState<StartList>("closed");
-  const [catalog, setCatalog] = useState(NO_PLACES);
-  const [locating, setLocating] = useState(false);
-  const [message, setMessage] = useState("");
-  const open = list !== "closed";
-  useEffect(() => {
-    if (open && !catalog.cities.length) api.savedCatalog().catch(() => api.catalog()).then(setCatalog, () => {});
-  }, [open, catalog]);
-
-  const button = BUTTONS.some((b) => b.zone === start?.zone);
-  async function pick(zone: string, town?: Town) {
-    setMessage("");
-    if (zone !== HERE) return onPick({ zone, town });
-    setLocating(true);
-    try {
-      const here = await locate();
-      const near = await nearestTown(here.lat, here.lng);
-      if (near) onPick({ zone: TOWN, town: near });
-      else setMessage("We couldn’t find a town near you. Pick one from the list.");
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Couldn’t find you. Pick a city or town.");
-    }
-    setLocating(false);
-  }
-
-  // Until the list of cities is here, a city from a shared link has the name the API gave it.
-  const zone = start?.zone ?? "";
-  const row = useRef<HTMLDivElement>(null);
-  useEffect(() => slideToPicked(row.current, ".chip:is([aria-current=true], [data-picked=true])"), [zone]);
-  const town = start?.town ?? (catalog === NO_PLACES && start && !button && name ? { name, state: "", lat: 0, lng: 0, also: [] } : undefined);
-  return (
-    <div>
-      <div ref={row} role="group" aria-label="From" className="chips items-center">
-        <span aria-hidden="true" className="mr-1 text-lg font-medium">From</span>
-        <StartPicker catalog={catalog} value={locating ? HERE : !start || button ? "" : town ? TOWN : zone} town={town} locating={locating}
-          list={list} chip={{ picked: start !== null && !button }} onList={setList} onPick={pick} />
-        {BUTTONS.map((b) => {
-          const picked = zone === b.zone, next = picked ? null : { zone: b.zone };
-          // Links, so a tap counts while the page is still loading. For search engines they're all this one page: nofollow.
-          return (
-            <a key={b.zone} href={toUrl(next, null)} rel="nofollow" aria-current={picked || undefined} className="chip inline-flex items-center" onClick={(e) => {
-              if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a new tab
-              e.preventDefault();
-              onPick(next);
-            }}>{b.name}</a>
-          );
-        })}
-      </div>
-      {message && <p role="alert" className="mt-2 font-medium text-coral">{message}</p>}
-    </div>
   );
 }
 

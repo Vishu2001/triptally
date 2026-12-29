@@ -240,6 +240,7 @@ a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline
 .top-bar[data-solid="true"]::before { opacity: 1; }
 .bar-button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99rem; background: rgb(15 34 35 / 0.78); color: #fff; }
 .bar-pill { width: auto; grid-auto-flow: column; gap: 0.4rem; padding-inline: 1.1rem; font-weight: 500; }
+@media (width < 22.5rem) { .bar-pill { padding-inline: 0.6rem; } } /* the smallest phones */
 a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .price-bar { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .price-bar[data-away="true"] { transform: translateY(100%); }
@@ -525,6 +526,7 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 @media (width < 64rem) { .chips { flex-wrap: nowrap; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; margin-inline: -0.75rem; padding: 0.25rem 0.75rem; } .chips > * { scroll-margin: 1rem; } .chips::-webkit-scrollbar { display: none; } }
+@media (40rem <= width < 64rem) { .chips { margin-inline: -1.25rem; padding-inline: 1.25rem; } }
 .chip { flex: none; min-height: 2.75rem; padding: 0 0.85rem; border-radius: 99rem; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent); font-size: 0.9375rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
 .chip:hover { border-color: var(--hero-accent); }
 .chip:is([aria-pressed="true"], [aria-current="true"]) { background: var(--button); color: var(--button-ink); border-color: transparent; }
@@ -672,12 +674,105 @@ html:has(.viewer[open], .day-picker[open]) { overflow: hidden; }
   .all-trips-price { align-self: end; }
   .all-trips-price > small { display: none; }
   .all-trips-way { grid-column: 2 / 4; }
+  @media (width < 22.5rem) { .all-trips .print { grid-template-columns: 4rem minmax(0, 1fr) auto; } .all-trips-name { font-size: 1rem; } }
 }
 @media (min-width: 40rem) {
   .all-trips { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1rem; margin-top: 1.75rem; }
   .all-trips-price { margin-top: 0.4rem; }
   .all-trips-way { margin-top: 0.25rem; }
 }
+
+/* Where a budget takes you (components/BudgetTrips.tsx). The photo is a wall in Pondicherry: it ends where the road begins,
+   and the scooter that was parked there drives along the budget (components/BudgetRoad.tsx). */
+.budget-page {
+  --band: 11.25rem; --scooter: 3.75rem; --lane: 1.9rem; --edge: 0.75rem;
+  --ride: calc(var(--scooter) * 0.81 - 0.1rem + env(safe-area-inset-top)); /* the scooter, down to the road */
+}
+.budget-page { overflow-x: clip; }
+@media (40rem <= width < 64rem) { .budget-page { --edge: 1.25rem; } }
+.budget-page .trip-headline { font-size: min(4.25rem, 100cqw / 7.1); }
+.budget-page .trip-line { max-width: none; text-wrap: balance; }
+.budget-wall { position: relative; }
+.budget-wall > .scene { inset: calc(-1 * var(--top)) calc(50% - 50vw) calc(-1 * var(--ride) - 0.5rem); z-index: -1; height: auto; mask: none; }
+.budget-wall > .scene > img { object-position: 40% 87%; transform-origin: 40% 87%; scale: 1.14; }
+.budget-page .chips > span { color: #102628; }
+.budget-page .chips + [role="alert"] { position: absolute; z-index: 25; padding: 0.5rem 0.9rem; border-radius: 0.75rem; background: var(--card); }
+/* On the road, --at goes from 0 to 1: from half a scooter after its start to half a scooter before its end. --stop is from one budget to the next. */
+.budget-bar { display: contents; }
+.budget-road { position: sticky; top: 0; z-index: 20; padding-top: var(--ride); }
+.budget-lane { --stop: calc((100% - var(--scooter)) / 32); position: relative; height: var(--lane); background: linear-gradient(90deg, transparent 25%, #f4f8f6 25% 75%, transparent 75%) calc(var(--scooter) / 2) 62% / var(--stop) 2px repeat-x; }
+.budget-lane::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--edge)); z-index: -1; background: #40585a; }
+:is(.budget-lane, .budget-places) > *, .budget-scooter, .budget-tag { position: absolute; left: calc(var(--scooter) / 2 + var(--at) * (100% - var(--scooter))); }
+.budget-lane > span { top: 62%; translate: -50% -50%; min-width: calc(6 * var(--stop)); background: #40585a; text-align: center; font-size: clamp(0.6875rem, 3.5vw, 0.8125rem); font-weight: 600; line-height: 1; letter-spacing: -0.01em; color: #f4f8f6; }
+.budget-places { position: absolute; inset: 100% 0 auto; height: 0; transition: opacity 0.2s; }
+.budget-places > i { top: calc(0.5rem + var(--row) * 0.44rem); width: 0.32rem; height: 0.32rem; margin-left: -0.16rem; border-radius: 50%; background: rgb(255 255 255 / 0.26); transition: background 0.2s, box-shadow 0.2s; }
+.budget-places > [data-lit="true"] { background: var(--amber); box-shadow: 0 0 0.4rem color-mix(in srgb, var(--amber) 65%, transparent); }
+.budget-scooter { bottom: calc(var(--lane) - 0.5rem); width: var(--scooter); height: auto; max-width: none; translate: -50%; pointer-events: none; transition: left 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* Out of sight, but as wide as the scooter: a finger that takes the scooter takes this. */
+.budget-road > input { position: absolute; inset: 0 0 auto; z-index: 1; width: 100%; height: calc(100% + 1rem); margin: 0; opacity: 0; appearance: none; cursor: grab; touch-action: pan-y; }
+.budget-road > input:active { cursor: grabbing; }
+.budget-road > input::-webkit-slider-runnable-track { height: 100%; }
+.budget-road > input::-webkit-slider-thumb { appearance: none; width: var(--scooter); height: 100%; }
+.budget-road > input::-moz-range-track { height: 100%; background: none; }
+.budget-road > input::-moz-range-thumb { width: var(--scooter); height: 100%; border: 0; border-radius: 0; }
+.budget-road:has(:focus-visible) > .budget-lane { outline: 3px solid var(--hero-accent); outline-offset: 2px; }
+/* While it stays at the top of the screen it has a strip of the page behind it, and the amount rides along: the headline is out of sight. */
+.budget-road::before, .budget-bar::before { position: absolute; inset: 0 calc(-1 * var(--edge)) 0; z-index: -1; background: var(--sand); box-shadow: 0 8px 16px rgb(0 0 0 / 0.4); opacity: 0; transition: opacity 0.15s; }
+.budget-road::before { content: ""; }
+.budget-tag { bottom: calc(var(--lane) + 0.5rem); margin-left: calc(var(--scooter) / 2 + 0.4rem); font-size: 0.875rem; line-height: 1.15; white-space: nowrap; color: var(--muted); opacity: 0; transition: opacity 0.15s, left 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.budget-tag > b { display: block; font-size: 1.1875rem; font-weight: 600; line-height: 1.05; color: var(--ink); }
+.budget-tag[data-left="true"] { margin-left: calc(var(--scooter) / -2 - 0.4rem); translate: -100%; text-align: right; }
+.budget-bar[data-stuck="true"] .budget-tag, .budget-bar[data-stuck="true"] .budget-road::before, .budget-bar[data-stuck="true"]::before { opacity: 1; }
+.budget-bar[data-stuck="true"] .budget-places, .budget-bar[data-stuck="true"] .budget-note { opacity: 0; }
+/* How long, and how many. */
+.budget-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 2.9rem; }
+.budget-count { display: flex; align-items: center; justify-content: space-between; min-height: 2.9rem; padding: 0.25rem; border: 1.5px solid var(--line); border-radius: 99rem; background: var(--card); white-space: nowrap; }
+.budget-count b { font-weight: 600; }
+.budget-note { font-size: 0.875rem; line-height: 1.4; color: var(--muted); transition: opacity 0.15s; }
+.budget-counts > .budget-note { grid-column: 1 / -1; text-wrap: pretty; }
+.budget-results { margin-top: 1.4rem; }
+.budget-page .print-image { aspect-ratio: 3 / 2; }
+.budget-page .all-trips-price > small { display: inline; }
+.budget-group { margin-top: 2.25rem; }
+.budget-group:first-of-type { margin-top: 0.75rem; }
+.budget-group > .all-trips { margin-top: 0.9rem; }
+/* The first moment: the scooter drives in, and the lamps light up behind it. */
+.budget-road[data-taken="false"] > .budget-scooter { animation: drive-in 1.2s cubic-bezier(0.25, 0.6, 0.3, 1) 0.3s backwards; }
+.budget-road[data-taken="false"] [data-lit="true"] { animation: lamp-on 0.4s ease calc(0.35s + var(--at) * 4s) backwards; }
+@keyframes drive-in { from { left: calc(var(--scooter) / -2); } }
+@keyframes lamp-on { from { background: rgb(255 255 255 / 0.26); box-shadow: none; } }
+@media (min-width: 64rem) {
+  .budget-page { --band: 8.75rem; --scooter: 5.5rem; --lane: 3.6rem; --edge: 0rem; }
+  .budget-page .trip-headline { font-size: min(100cqw / 16, 5.75rem); }
+  .budget-wall > .scene > img { object-position: 0% 30%; transform-origin: 0% 30%; scale: 1.16; }
+  .budget-bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; }
+  .budget-bar::before { content: ""; inset-inline: -100vw; }
+  .budget-bar::after { content: ""; position: absolute; inset: auto -100vw 0; z-index: -1; height: var(--lane); background: #40585a; }
+  .budget-road { position: relative; }
+  .budget-road::before, .budget-lane::before { content: none; }
+  .budget-lane > span { min-width: calc(2 * var(--stop)); font-size: 1rem; }
+  .budget-places > i { --at: var(--at-wide) !important; top: calc(0.6rem + var(--row-wide) * 0.6rem); width: 0.42rem; height: 0.42rem; margin-left: -0.21rem; }
+  .budget-tag { font-size: 0.9375rem; }
+  .budget-tag > b { font-size: 1.375rem; }
+  .budget-counts { position: relative; grid-template-columns: auto auto; margin: 0 0 0.35rem; }
+  .budget-count { gap: 0.6rem; }
+  .budget-count > span { min-width: 4.5rem; text-align: center; }
+  .budget-counts > .budget-note { position: absolute; top: calc(100% + 0.95rem); right: 0; width: 100%; text-align: right; text-wrap: balance; }
+  .budget-results { margin-top: 3.35rem; }
+}
+/* What's new for another budget comes in softly. */
+.budget-results[data-live="true"] .all-trips > li { animation: tip-text 0.35s ease backwards; }
+/* Each budget with the places it adds. */
+.budget-ladder { margin-top: 1rem; border-bottom: 1px solid var(--line); }
+.budget-ladder > li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0 1rem; padding-block: 0.7rem; border-top: 1px solid var(--line); }
+.budget-ladder > li > a { display: grid; align-content: start; min-height: 2.75rem; line-height: 1.25; }
+.budget-ladder > li > a > b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--hero-accent); }
+.budget-ladder > li > a:hover > b { text-decoration: underline; text-underline-offset: 4px; }
+.budget-ladder small { font-size: 0.875rem; color: var(--muted); }
+.budget-ladder > li > p { line-height: 1.75; }
+.budget-ladder > li > p a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hero-accent) 45%, transparent); text-underline-offset: 4px; }
+.budget-ladder > li > p a:hover { text-decoration-color: currentColor; }
+@media (min-width: 64rem) { .budget-ladder > li { grid-template-columns: 11rem minmax(0, 1fr); } .budget-ladder > li > a { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 0.75rem; min-height: 0; } }
 
 /* The same trip with one thing changed: its price beside the others. */
 .changes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.7rem; }

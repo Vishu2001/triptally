@@ -1,4 +1,4 @@
-import { CITY_PREFIX, HERE, TOWN, type Catalog, type CityCosts, type LongWeekends, type Plan, type Suggestion, type TripCost, type TripForm } from "./types";
+import { CITY_PREFIX, HERE, TOWN, type BudgetTrips, type Catalog, type CityCosts, type LongWeekends, type Plan, type Suggestion, type TripCost, type TripForm } from "./types";
 import { WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 
 // Where the Spring Boot API lives. Locally: http://localhost:8080.
@@ -74,6 +74,12 @@ export const api = {
 
   savedCityCosts: (city: string) => saved<CityCosts>(`/trip-costs/from-${city}.json`),
 
+  /** Every sensible trip from this start, for any budget and any number of days. */
+  budgetTrips: (from: Start, people: number) => call<BudgetTrips>("/api/budget-trips", { ...start(from), people }),
+
+  /** From one of TRIP_CITIES, for WEEKEND_PEOPLE. */
+  savedBudgetTrips: (city: string) => saved<BudgetTrips>(`/budgets/${city}.json`),
+
   /** Ask for a place that isn't in the list. */
   requestPlace: (name: string) => call("/api/place-requests", { name }),
 
@@ -81,6 +87,6 @@ export const api = {
     call<Suggestion[]>("/api/suggestions", {
       ...start(f), ...group(f), days: f.days, tier: f.tier,
       vibe: f.vibe || null, budgetPerPerson: f.budgetPerPerson ? Number(f.budgetPerPerson) : null,
-      startDate: f.startDate || null,
+      startDate: f.startDate || null, mode: f.mode,
     }),
 };

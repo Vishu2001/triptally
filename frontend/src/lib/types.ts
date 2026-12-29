@@ -95,17 +95,18 @@ export type Plan = Group & {
   tip: string | null;
 };
 
+/** A place for "not sure, help me choose". mode: the way of travelling that suits the trip best. */
 export type Suggestion = {
   key: string;
   name: string;
-  emoji: string;
   state: string;
   bestMonths: string;
-  score: number;
+  /** What to know about this trip, a few words each. Can be empty. */
   reasons: string[];
   perPerson: number;
-  total: number;
-  via: string;
+  mode: Mode;
+  hoursOneWay: number;
+  nights: number;
 };
 
 /** A place to go on a long weekend. start: the day they leave home, which is the evening before when they travel by night. */
@@ -179,6 +180,22 @@ export type TripCost = {
   pricesCheckedOn: string;
   flightFaresCheckedOn: string | null;
 };
+
+/** Every sensible trip from one start, for any budget and any number of days (app/budget-trips). */
+export type BudgetTrips = {
+  from: string;
+  people: number;
+  places: { destination: string; name: string; /** 1 is January. */ goodMonths: number[]; ways: BudgetWay[] }[];
+};
+
+/** about: nobody looked this flight's fare up lately, so its plan can come to another price. */
+export type BudgetWay = { mode: Mode; hoursOneWay: number; about: boolean; stays: BudgetStay[] };
+
+/**
+ * nights: 0 is one day there, between two nights on the way. tight: a lot of it is spent on the way, or the place deserves
+ * more days (easierDays, or 0). prices: what each person pays, by travel style.
+ */
+export type BudgetStay = { nights: number; days: number; tight: boolean; easierDays: number; prices: Record<string, number> };
 
 /** What a trip to every place costs from one city (app/trips). */
 export type CityCosts = { city: string; name: string; people: number; places: ({ destination: string; name: string; nights: number } & WaysThere)[] };

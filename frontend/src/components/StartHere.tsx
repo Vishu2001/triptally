@@ -31,6 +31,7 @@ export default function StartHere({ destinations, onPick }: {
       <div className="flex flex-wrap items-center justify-between gap-x-6">
         <h2 className="text-[1.65rem] lg:text-3xl">Or start with a place</h2>
         <nav aria-label="Trip ideas" className="idea-links">
+          <Link href="/budget-trips"><Icon name="money" />Trips by budget</Link>
           <Link href="/trips"><Icon name="sign" />Trips from your city</Link>
           <Link href="/long-weekends-2027"><Icon name="calendar" />Long weekends 2027</Link>
         </nav>
