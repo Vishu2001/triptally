@@ -8,6 +8,7 @@ import { api, ApiError, type Start } from "@/lib/api";
 import { BUDGETS, byNight, cheapestTrips, cityOf, FIRST_WISH, fromUrl, LEAST_DAYS, MOST_DAYS, pick, savedCopy, season, toUrl, type BudgetTrip, type Wish } from "@/lib/budgetTrips";
 import { inr, TIER_STAYS } from "@/lib/format";
 import { BY } from "@/lib/modes";
+import { MOST_PLACES, togglePick, usePicks, type PickedTrip } from "@/lib/picks";
 import { cityStart } from "@/lib/start";
 import { halves, planLink } from "@/lib/tripCosts";
 import { MAX_PEOPLE, type BudgetTrips as Answer } from "@/lib/types";
@@ -17,6 +18,7 @@ import BudgetRoad from "./BudgetRoad";
 import FromCity from "./FromCity";
 import RollingPrice from "./RollingPrice";
 import StepButton from "./StepButton";
+import VoteBar, { PickMark } from "./VoteBar";
 
 /** A big city before any is picked: what each of its places costs for FIRST_WISH, cheapest first, and whose photo it has. */
 export type CityIdea = { city: string; name: string; photo: string; places: { name: string; price: number }[] };
@@ -163,6 +165,8 @@ export default function BudgetTrips({ city, first, cities, focus, wall }: {
           {others.map((g) => <Group key={g.tier} title={`${g.trips.length} in ${stay(g.tier)}`} trips={g.trips} first={FIRST} shown={shown} wish={wish} focus={focus} />)}
           {picked.over.length > 0 && <Group title="For a little more" trips={picked.over} first={FIRST} shown={shown} wish={wish} focus={focus} />}
           {picked.tight.length > 0 && <Group title="Possible, but tight" trips={picked.tight} first={FIRST} shown={shown} wish={wish} focus={focus} />}
+          <VoteBar start={shown.start} group={{ people: shown.people, children: 0, toddlers: 0, infants: 0 }} focus={focus}
+            shown={[...picked.groups.flatMap((g) => g.trips), ...picked.over, ...picked.tight].map(asPick)} />
           <Ladder trips={cheapest} href={(to) => toUrl(start, { ...wish, budget: to })} onPick={(to) => { change({ budget: to }); window.scrollTo({ top: 0 }); }} />
         </div>
       )}
@@ -187,20 +191,26 @@ function Count({ value, unit, least, most, fewer, more, onChange }: {
   );
 }
 
-/** Some of the places, as prints with their price. A tap opens exactly that trip. */
+const asPick = ({ destination, name, days, tier, mode }: BudgetTrip): PickedTrip => ({ destination, name, days, tier, mode, startDate: null, oneStop: false });
+
+/** Some of the places, as prints with their price. A tap opens exactly that trip, or picks it for a vote. */
 function Group({ title, trips, first, shown, wish, focus }: { title?: string; trips: BudgetTrip[]; first: number; shown: Shown; wish: Wish; focus: Record<string, string> }) {
   const [all, setAll] = useState(false);
   const month = useHydrated() ? new Date().getMonth() + 1 : null; // the page was built in another one
   const some = all || trips.length <= first + 1 ? trips : trips.slice(0, first);
+  const picks = usePicks(shown.start)?.map((t) => t.destination);
   return (
     <section className="budget-group">
       {title && <h3 className="text-xl lg:text-2xl">{title}</h3>}
       <ul className="all-trips">
-        {some.map((t) => (
-          <li key={t.destination}>
-            <a href={planLink(t.destination, shown.start, { days: t.days, mode: t.mode, people: shown.people, tier: t.tier })}
-              onClick={() => track("budget_trip", { place: t.name, budget: wish.budget })} className="paper print h-full">
-              <span className="print-image"><Image src={`/scenes/${t.destination}.jpg`} alt="" fill sizes="(min-width: 40rem) 250px, 110px" style={{ objectPosition: focus[t.destination] }} /></span>
+        {some.map((t) => {
+          const mine = picks?.includes(t.destination) ?? false;
+          const card = (
+            <>
+              <span className="print-image">
+                <Image src={`/scenes/${t.destination}.jpg`} alt="" fill sizes="(min-width: 40rem) 250px, 110px" style={{ objectPosition: focus[t.destination] }} />
+                {picks && <PickMark picked={mine} />}
+              </span>
               <span className="all-trips-name">{t.name}</span>
               <span className="all-trips-price">{t.about && <small>about </small>}<b>{inr(t.about ? Math.round(t.price / 100) * 100 : t.price)}</b></span>
               <span className="all-trips-way">
@@ -209,9 +219,19 @@ function Group({ title, trips, first, shown, wish, focus }: { title?: string; tr
                 {t.tight && <b className="block">{t.nights === 0 ? "One day there" : t.easierDays ? `Better with ${t.easierDays} days` : `A long way for ${t.days} days`}</b>}
                 {month && !t.goodMonths.includes(month) && <span className="block">Best {season(t.goodMonths)}</span>}
               </span>
-            </a>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={t.destination}>
+              {picks ? (
+                <button type="button" aria-pressed={mine} disabled={!mine && picks.length >= MOST_PLACES} onClick={() => togglePick(shown.start, asPick(t))} className="paper print h-full w-full">{card}</button>
+              ) : (
+                <a href={planLink(t.destination, shown.start, { days: t.days, mode: t.mode, people: shown.people, tier: t.tier })}
+                  onClick={() => track("budget_trip", { place: t.name, budget: wish.budget })} className="paper print h-full">{card}</a>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {some.length < trips.length && <button type="button" onClick={() => setAll(true)} className="btn btn-quiet mx-auto mt-4 flex">Show all {trips.length}</button>}
     </section>
@@ -246,10 +266,11 @@ function Ladder({ trips, href, onPick }: { trips: BudgetTrip[]; href: (budget: n
 
 /** Before a city is picked: how many places the budget opens from each. */
 function Cities({ cities, wish, focus, onPick }: { cities: CityIdea[]; wish: Wish; focus: Record<string, string>; onPick: (start: Start) => void }) {
+  const forPoll = usePicks(null) !== null;
   return (
     <section className="mt-6 lg:mt-8">
       <h2 className="text-[1.65rem] lg:text-3xl">Pick your city</h2>
-      <p className="budget-note">For {FIRST_WISH.people} friends and up to {FIRST_WISH.days} days.</p>
+      <p className="budget-note">{forPoll ? "Then tap the places for your poll." : `For ${FIRST_WISH.people} friends and up to ${FIRST_WISH.days} days.`}</p>
       <ul className="all-trips">
         {cities.map(({ city, name, photo, places: all }) => {
           const fit = all.filter((p) => p.price <= wish.budget), start = cityStart(city);

@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/Icon";
+import { either } from "./format";
 import { CITY_PREFIX, HERE, TOWN, type Catalog, type Mode, type Plan, type TravelOption, type TripForm } from "./types";
 
 /** The ways of travelling, in the order they're offered. */
@@ -12,8 +13,6 @@ export const MODES: { value: Mode; icon: IconName; label: string }[] = [
 const NAME: Record<Mode, string> = { train: "train", bus: "bus", flight: "flight", cab: "road trip" };
 const NONE: Record<Mode, string> = { train: "There's no train to", bus: "There's no bus to", flight: "There are no flights to", cab: "There's no road trip to" };
 const ALL = Object.keys(NAME) as Mode[];
-
-const list = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} or ${words.at(-1)}`);
 
 /** How many days this way of travelling needs, when the trip is too short for it. */
 export const daysNeeded = (o: TravelOption) => Number(o.reason?.match(/needs at least (\d+) days/)?.[1]) || null;
@@ -52,7 +51,7 @@ export function blockedModes(catalog: Catalog, form: TripForm, plan: Plan | null
   for (const m of ALL) {
     if (!modes.includes(m)) {
       blocked[m] = modes.length === 0 ? `You're already in ${dest.name}.`
-        : `${NONE[m]} ${dest.name}${city ? ` from ${city.label}` : ""}. Go by ${list(modes.map((x) => NAME[x]))}.`;
+        : `${NONE[m]} ${dest.name}${city ? ` from ${city.label}` : ""}. Go by ${either(modes.map((x) => NAME[x]))}.`;
     }
   }
   const current = plan?.destination.key === dest.key && plan.days === form.days && plan.tier === catalog.tiers.find((t) => t.key === form.tier)?.label;

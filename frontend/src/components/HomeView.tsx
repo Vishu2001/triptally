@@ -42,6 +42,7 @@ export default function HomeView({ saved }: { saved: Catalog | null }) {
         <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/trips" className="underline underline-offset-2 hover:text-ink">Trips from your city</Link>
           <Link href="/budget-trips" className="underline underline-offset-2 hover:text-ink">Trips by budget</Link>
+          <Link href="/vote" className="underline underline-offset-2 hover:text-ink">Vote with friends</Link>
           <Link href="/long-weekends-2027" className="underline underline-offset-2 hover:text-ink">Long weekends 2027</Link>
           <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</Link>
         </nav>

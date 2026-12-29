@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, type Start } from "@/lib/api";
 import { FIRST_WISH, toUrl } from "@/lib/budgetTrips";
 import { isPlannable } from "@/lib/dates";
 import { inr, shortDate } from "@/lib/format";
@@ -13,6 +13,7 @@ import { blockedModes, tripLine, whyNot } from "@/lib/modes";
 import { perWho } from "@/lib/party";
 import { FIRST_DESTINATION } from "@/lib/places";
 import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
+import { planToUrl } from "@/lib/tripCosts";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
 import MobileNav from "./MobileNav";
 import NewTrip from "./NewTrip";
@@ -91,22 +92,18 @@ function writeUrl(form: TripForm, plan: Plan) {
   const start: Record<string, string> =
     form.town && (form.zone === TOWN || (form.zone === HERE && !plan.startZone)) ? townToUrl(form.town)
     : plan.startCity ? { city: plan.startCity } : { zone: plan.startZone ?? "" };
-  const q = new URLSearchParams({
-    ...start, destination: form.destination, people: String(form.people), days: String(form.days), tier: form.tier, mode: form.mode,
-  });
-  if (form.children) q.set("children", String(form.children));
-  if (form.toddlers) q.set("toddlers", String(form.toddlers));
-  if (form.infants) q.set("infants", String(form.infants));
-  if (form.startDate) q.set("date", form.startDate);
-  if (form.oneStop) q.set("stops", "1");
+  const q = planToUrl(form.destination, start, form);
   form.skip.forEach((s) => q.append("skip", s));
   form.extras.forEach((p) => q.append("add", placeToUrl(p)));
   window.history.replaceState(null, "", `?${q}`);
 }
 
-/** The page with every place by budget, for the trip in the form. From a place found by GPS it's the nearest town. */
-const budgetPage = ({ zone, town, days, people, budgetPerPerson }: TripForm) =>
-  toUrl(town ? { zone: TOWN, town } : zone === HERE ? null : { zone }, { budget: Number(budgetPerPerson) || FIRST_WISH.budget, days, people });
+/** Where the trip in the form starts, as others may see it: for a place found by GPS that's the nearest town. */
+const openStart = ({ zone, town }: TripForm): Start | null => (town ? { zone: TOWN, town } : zone === HERE ? null : { zone });
+
+/** The page with every place by budget, for the trip in the form. */
+const budgetPage = (form: TripForm) =>
+  toUrl(openStart(form), { budget: Number(form.budgetPerPerson) || FIRST_WISH.budget, days: form.days, people: form.people });
 
 /** Where the trip on screen starts and where it goes: when either changes, it's another trip. */
 const ends = (f: TripForm) => [f.zone, f.lat, f.lng, f.town?.lat, f.town?.lng].join("|");
@@ -495,7 +492,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
               />
             )}
             {!planning && result?.kind === "suggestions" && (
-              <Suggestions list={result.list} group={form} days={form.days} start={form.startDate} budgets={budgetPage(form)} onPick={planSuggested} />
+              <Suggestions list={result.list} group={form} days={form.days} tier={form.tier} start={form.startDate} from={openStart(form)} budgets={budgetPage(form)} onPick={planSuggested} />
             )}
           </div>
           {result && !planning && catalog?.pricesCheckedOn && (

@@ -111,7 +111,7 @@ function startGoogle() {
 }
 
 /** The steps we count. Nothing happens unless the visitor said yes. Never pass anything they typed. */
-type Step = "plan_trip" | "open_plan_link" | "share" | "book_click" | "food_view" | "food_tap" | "weekend_trip" | "budget_trip";
+type Step = "plan_trip" | "open_plan_link" | "share" | "book_click" | "food_view" | "food_tap" | "weekend_trip" | "budget_trip" | "new_vote" | "vote";
 
 export function track(step: Step, details: Record<string, string | number>) {
   gtag("event", step, details);

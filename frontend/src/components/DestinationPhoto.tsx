@@ -19,8 +19,10 @@ export function Scene({ place, shown, strip = false, onReady }: { place: string;
 // The chosen place at the top of the page: one photo, untouched where the title stands, that fades out behind the plan.
 // Each photo loads the first time its place is picked. The last one stays up until the new one is ready, so the page
 // never goes dark in between. onShown says which one is up: the title takes its corner and colour from it.
-export default function DestinationPhoto({ destination, first, onShown }: {
+export default function DestinationPhoto({ destination, strip, first, onShown }: {
   destination: string;
+  /** As on a place's own page. */
+  strip?: boolean;
   /** The photo in the page's HTML. null: there's none to start with. */
   first: string | null;
   onShown: (key: string) => void;
@@ -37,5 +39,5 @@ export default function DestinationPhoto({ destination, first, onShown }: {
   if (shown !== active && loaded.includes(active)) setShown(active);
   useEffect(() => { if (shown) onShown(shown); }, [shown, onShown]);
 
-  return visited.map((key) => <Scene key={key} place={key} shown={key === shown} onReady={() => markLoaded(key)} />);
+  return visited.map((key) => <Scene key={key} place={key} strip={strip} shown={key === shown} onReady={() => markLoaded(key)} />);
 }

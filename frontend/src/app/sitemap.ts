@@ -11,5 +11,5 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const places = Object.keys(PLACES).map((place) => `/trips/${place}`);
   const budgets = TRIP_CITIES.map(([city]) => `/budget-trips/${slugOf(city)}`);
-  return ["/", "/trips", "/long-weekends-2027", "/budget-trips", ...budgets, ...places, "/privacy"].map((page) => ({ url: SITE + page }));
+  return ["/", "/trips", "/long-weekends-2027", "/vote", "/budget-trips", ...budgets, ...places, "/privacy"].map((page) => ({ url: SITE + page }));
 }

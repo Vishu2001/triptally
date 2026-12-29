@@ -18,7 +18,8 @@ export default function TripTitle({ look, strip = false, bare, name, line }: {
   bare: boolean;
   /** null: nothing is picked yet. */
   name: string | null;
-  line: string;
+  /** The small text under it. */
+  line?: string;
 }) {
   const { tall, ...photo } = photoOf(look), wide = strip ? photo.strip : photo.wide;
   return (
@@ -36,7 +37,7 @@ export default function TripTitle({ look, strip = false, bare, name, line }: {
           <h1 key={look + name} className="fitted trip-name" style={{
             "--wide-fit": fit(name, wide), "--tall-fit": fit(name, tall), marginLeft: startOf(name), marginRight: endOf(name), marginBottom: below(name),
           } as React.CSSProperties}>{name}</h1>
-          <p key={line} className="trip-line">{line}</p>
+          {line && <p key={line} className="trip-line">{line}</p>}
         </>
       )}
     </header>

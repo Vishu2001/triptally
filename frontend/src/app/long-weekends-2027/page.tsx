@@ -83,6 +83,7 @@ export default async function LongWeekendsPage() {
         <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips from your city</Link>
           <Link href="/budget-trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips by budget</Link>
+          <Link href="/vote" prefetch={false} className="underline underline-offset-2 hover:text-ink">Vote with friends</Link>
           <Link href="/privacy" prefetch={false} className="underline underline-offset-2 hover:text-ink">Privacy</Link>
         </nav>
         <span>

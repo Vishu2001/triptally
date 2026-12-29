@@ -26,11 +26,12 @@ export default function PrivacyPage() {
       <div className="mt-3 w-fit lg:mt-5"><Logo /></div>
       <h1 className="mt-10 text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
       <p className="mt-4 mb-10 max-w-[60ch] text-lg">
-        There&rsquo;s no sign-up, and we never ask for your name, email or phone number. We don&rsquo;t sell data or show ads.
+        There&rsquo;s no sign-up, and we never ask for your email or phone number. Only a poll with friends asks for a first name.
+        We don&rsquo;t sell data or show ads.
       </p>
 
       <Part title="Your trip">
-        <p>What you pick (places, people, days, dates) goes to our server to work out the cost. We don&rsquo;t save it there.</p>
+        <p>What you pick (places, people, days, dates) goes to our server to work out the cost. We don&rsquo;t save it there, unless you put it into a poll.</p>
         <p>It&rsquo;s also in the page&rsquo;s address, so you can share the plan. Anyone with that link can see the plan.</p>
       </Part>
 
@@ -38,6 +39,17 @@ export default function PrivacyPage() {
         <p>
           Only if you choose &ldquo;Use my current location&rdquo;. It&rsquo;s used to work out your way to the station or airport,
           and never saved. A shared link only shows your area or city.
+        </p>
+      </Part>
+
+      <Part title="Polls with friends">
+        <p>
+          A poll saves its trips, the city or town they start from, and the first name and the pick of everyone who votes. Anyone with its
+          link can see all of that, so send it only to your friends.
+        </p>
+        <p>
+          It&rsquo;s deleted 90 days after it was made, and from our backups two weeks later. Your browser remembers the polls
+          you opened to vote, and your name for the next one.
         </p>
       </Part>
 
@@ -49,14 +61,14 @@ export default function PrivacyPage() {
         <p>If you accept, two tools show us how the site is used. Both use cookies to recognise a returning visitor.</p>
         <p>
           <b className="font-medium text-ink">Microsoft Clarity</b> records clicks, scrolling, the pages and plans you open, your type
-          of device and roughly where you are. What you type into boxes is hidden, but a place you add to your plan can be seen, because
+          of device and roughly where you are. What you type into boxes is hidden, and so are the names in a poll, but a place you add to your plan can be seen, because
           it&rsquo;s in the plan&rsquo;s address. We watch some recordings to find what&rsquo;s confusing. Most are deleted after 30 days,
           and a few are kept for up to 9 months.
         </p>
         <p>
           <b className="font-medium text-ink">Google Analytics</b> counts visits, where they came from, the type of device, and the city
-          they&rsquo;re roughly from. It also counts which places are planned, for how many people and days, and when a plan is shared or a
-          booking link is opened. It isn&rsquo;t used for ads. What it keeps about a visitor is deleted 14 months after their last visit.
+          they&rsquo;re roughly from. It also counts which places are planned or picked in a poll, for how many people and days, and when a plan is
+          shared or a booking link is opened. It isn&rsquo;t used for ads. What it keeps about a visitor is deleted 14 months after their last visit.
         </p>
         <p>
           They handle this data under the privacy rules of{" "}
@@ -84,7 +96,7 @@ export default function PrivacyPage() {
           <a href="https://github.com/Vishu2001/triptally/issues" target="_blank" rel="noopener noreferrer" className={LINK}>Ask on GitHub</a>.
           Questions there are public, so please don&rsquo;t include anything private.
         </p>
-        <p className="text-sm">Last changed on 17 December 2026.</p>
+        <p className="text-sm">Last changed on 29 December 2026.</p>
       </Part>
 
       <div className="border-t border-line pt-8"><Link href="/" className="btn">Plan a trip</Link></div>

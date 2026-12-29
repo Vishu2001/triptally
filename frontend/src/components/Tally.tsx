@@ -44,12 +44,12 @@ export function Counting({ pace, rest, className }: { pace: number; rest: number
 }
 
 /** One stroke for everyone in a group, in fives. */
-export function Headcount({ people, className = "" }: { people: number; className?: string }) {
+export function Headcount({ people, className = "", size = "h-9" }: { people: number; className?: string; size?: string }) {
   const pace = Math.min(140, 900 / people);
   return (
     <span className={`flex flex-wrap items-end gap-x-3 gap-y-1.5 ${className}`} aria-hidden="true">
       {Array.from({ length: Math.ceil(people / 5) }, (_, i) => (
-        <Tally key={i} count={Math.min(5, people - i * 5)} pace={pace} wait={i * 5 * pace} className="h-9" />
+        <Tally key={i} count={Math.min(5, people - i * 5)} pace={pace} wait={i * 5 * pace} className={size} />
       ))}
     </span>
   );

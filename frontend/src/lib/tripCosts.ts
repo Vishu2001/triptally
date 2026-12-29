@@ -1,16 +1,25 @@
 import type { Start } from "./api";
 import { cityStart, startToUrl } from "./start";
-import type { CostLine, Mode, TripCost, WaysThere } from "./types";
+import type { CostLine, Group, ModeChoice, TripCost, WaysThere } from "./types";
 import { WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 
 // The page of each place (app/trips/[place]) and the list of them all (app/trips): links to the plans behind the prices,
 // and how the prices are said.
 
+type LinkedTrip = Partial<Group> & { days: number; mode: ModeChoice; tier?: string; startDate?: string | null; oneStop?: boolean };
+
+/** A plan as it is in an address. The planner reads it back (components/Planner.tsx). */
+export function planToUrl(place: string, start: Record<string, string>, { people = WEEKEND_PEOPLE, days, tier = WEEKEND_TIER, mode, startDate, oneStop, ...ages }: LinkedTrip) {
+  const q = new URLSearchParams({ ...start, destination: place, people: String(people), days: String(days), tier, mode });
+  for (const age of ["children", "toddlers", "infants"] as const) if (ages[age]) q.set(age, String(ages[age]));
+  if (startDate) q.set("date", startDate);
+  if (oneStop) q.set("stops", "1");
+  return q;
+}
+
 /** The address that opens the plan a price comes from: exactly that trip, so the plan shows the same price. */
-export const planLink = (place: string, from: string | Start, trip: { days: number; mode: Mode; people?: number; tier?: string }) =>
-  `/?${new URLSearchParams({
-    ...startToUrl(typeof from === "string" ? cityStart(from) : from), destination: place, people: String(trip.people ?? WEEKEND_PEOPLE), days: String(trip.days), tier: trip.tier ?? WEEKEND_TIER, mode: trip.mode,
-  })}`;
+export const planLink = (place: string, from: string | Start, trip: LinkedTrip) =>
+  `/?${planToUrl(place, startToUrl(typeof from === "string" ? cityStart(from) : from), trip)}`;
 
 /** The cheaper way there. */
 export const cheapest = ({ land, flight }: WaysThere) => (!land || (flight && flight.perPerson < land.perPerson) ? flight : land);

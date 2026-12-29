@@ -1,4 +1,4 @@
-import { CITY_PREFIX, HERE, TOWN, type BudgetTrips, type Catalog, type CityCosts, type LongWeekends, type Plan, type Suggestion, type TripCost, type TripForm } from "./types";
+import { CITY_PREFIX, HERE, TOWN, type BudgetTrips, type Catalog, type CityCosts, type Group, type LongWeekends, type Plan, type Poll, type PollTrip, type Suggestion, type TripCost, type TripForm } from "./types";
 import { WEEKEND_PEOPLE, WEEKEND_TIER } from "./weekendCities.mjs";
 
 // Where the Spring Boot API lives. Locally: http://localhost:8080.
@@ -48,7 +48,7 @@ async function saved<T>(file: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-const group = (f: TripForm) => ({ people: f.people, children: f.children, toddlers: f.toddlers, infants: f.infants });
+const group = (f: Group) => ({ people: f.people, children: f.children, toddlers: f.toddlers, infants: f.infants });
 
 export const api = {
   catalog: () => call<Catalog>("/api/catalog"),
@@ -79,6 +79,14 @@ export const api = {
 
   /** From one of TRIP_CITIES, for WEEKEND_PEOPLE. */
   savedBudgetTrips: (city: string) => saved<BudgetTrips>(`/budgets/${city}.json`),
+
+  /** Starts a vote among friends on two to five trips. from: never the traveller's own position. */
+  newPoll: (from: Start, who: Group, trips: PollTrip[]) => call<Poll>("/api/polls", { ...start(from), ...group(who), trips }),
+
+  poll: (id: string) => call<Poll>(`/api/polls/${encodeURIComponent(id)}`),
+
+  /** voter: made up by this browser. The same one again changes its vote, and place null takes it back. */
+  vote: (id: string, voter: string, name: string, place: string | null) => call<Poll>(`/api/polls/${encodeURIComponent(id)}/votes`, { voter, name, place }),
 
   /** Ask for a place that isn't in the list. */
   requestPlace: (name: string) => call("/api/place-requests", { name }),

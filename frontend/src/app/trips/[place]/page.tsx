@@ -61,6 +61,7 @@ export default async function PlacePage({ params }: PageProps<"/trips/[place]">)
         <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">All places</Link>
           <Link href="/budget-trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips by budget</Link>
+          <Link href="/vote" prefetch={false} className="underline underline-offset-2 hover:text-ink">Vote with friends</Link>
           <Link href="/long-weekends-2027" prefetch={false} className="underline underline-offset-2 hover:text-ink">Long weekends 2027</Link>
           <Link href="/privacy" prefetch={false} className="underline underline-offset-2 hover:text-ink">Privacy</Link>
         </nav>

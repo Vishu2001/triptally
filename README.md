@@ -17,7 +17,7 @@ Plan a trip from any town in India and get an honest per-person cost: the metro 
 ```mermaid
 flowchart LR
     B["Browser"] -->|"page :3000"| FE["Next.js frontend"]
-    B -->|"GET /api/catalog<br/>GET /api/trip-costs<br/>POST /api/plans<br/>POST /api/suggestions<br/>POST /api/budget-trips<br/>POST /api/long-weekends :8080"| BE["Spring Boot API"]
+    B -->|"GET /api/catalog<br/>GET /api/trip-costs<br/>POST /api/plans<br/>POST /api/suggestions<br/>POST /api/budget-trips<br/>POST /api/long-weekends<br/>/api/polls :8080"| BE["Spring Boot API"]
     BE --> ENG["Cost engine<br/>(cheapest cab/room mix,<br/>itinerary builder)"]
     ENG --> MEM["Live catalog<br/>(in memory)"]
     MEM --> DB[("Postgres<br/>catalog_version<br/>fares · hotels · sights")]
@@ -55,6 +55,7 @@ Without a token all of this is off and the catalog's prices are used.
 - **"My place isn't listed":** visitors type the place they want; each is counted (nothing about the visitor is kept) and listed at `/admin`, most wanted first
 - **"Not sure where?":** the places that suit the kind of trip, the days and the budget best, each with the way of travel and the price its plan will show
 - **Trips by budget** (`/budget-trips`, and one page for each of 16 big cities): every place that ₹2,000 to ₹50,000 a person pays for, with the nights, the way there and the price. All the trips of a city come in one answer, so changing the budget or the days shows the new ones at once
+- **Vote with friends** (`/vote`): pick two to five trips and send one link. Nobody signs in: a friend taps the place they'd like and types a first name, and every vote is a stroke of the pen under that place. Once everyone who's going has voted, the winner takes over the page with a button to its plan
 - **A page for each place** (`/trips/goa`): what a trip there costs each person from 16 big cities, where the money goes, what changes the price, what fits in those nights, what to eat and when to go. Every price opens its plan, which shows the same price
 - **Trips from your city** (`/trips`): every place with its price from one city, cheapest first
 - **Long weekends 2027** (`/long-weekends-2027`): every long weekend, which day to take off, and up to four trips from the visitor's city that fit it, at the price the plan will show. It goes by the holiday list of the city's state (13 states and the central government, each with its source, in `backend/src/main/resources/catalog/holidays.json`)
@@ -79,6 +80,7 @@ TripTally/
 │       │   └── service/       CatalogService + impl/
 │       ├── places/            places visitors asked for: public POST, admin list
 │       ├── admin/             price editing API (/api/admin/catalog) + token check
+│       ├── polls/             votes among friends on where to go: public, no accounts, deleted after 90 days
 │       ├── fares/             recent flight fares: Travelpayouts client, spike check, nightly jobs, exact-date lookup
 │       └── planner/           trip planning
 │           ├── controller/    POST /api/plans, POST /api/suggestions, POST /api/budget-trips, POST /api/long-weekends, GET /api/trip-costs
@@ -90,7 +92,7 @@ TripTally/
 │   └── src/main/resources/db/migration/          Flyway: the database tables
 └── frontend/                                  Next.js 16 + TypeScript + Tailwind 4
     └── src/
-        ├── app/               layout, page, trips, budget-trips, long-weekends-2027, sitemap, globals.css (design tokens)
+        ├── app/               layout, page, trips, budget-trips, vote, long-weekends-2027, sitemap, globals.css (design tokens)
         ├── components/        Planner, PlannerForm, PlanResult, TripTicket, CostBreakdown, Itinerary, Suggestions …
         └── lib/               api.ts (API client), types.ts (DTO shapes), format.ts
 ```
@@ -169,7 +171,7 @@ On the server only Caddy can be reached, on ports 80 and 443. It gets the HTTPS 
 - **Photos of places:** too big for GitHub, so they live in a Cloudflare R2 bucket, `triptally-photos`, bound to the Pages project as `PHOTOS`. `frontend/functions/places` serves them. After adding photos to `frontend/public/places`, run `frontend/scripts/upload-photos.mjs` (how is at the top of that file).
 - **Backups:** every night into `deploy/backups` on the server, 14 kept. The live data is at Neon, so losing the server loses nothing. How to restore one is in `deploy/backup.sh`.
 - **Is it up?** Point an uptime monitor at `https://<API_DOMAIN>/api/health`. It doesn't wake the database.
-- **Limits:** one address gets 240 requests a minute and 20 place requests an hour. Ten wrong admin tokens lock it out of `/admin` for 15 minutes.
+- **Limits:** one address gets 240 requests a minute, and 20 place requests and 20 new polls an hour. All visitors together can make 500 polls a day. Ten wrong admin tokens lock it out of `/admin` for 15 minutes.
 
 Neon's free plan counts the hours the database is awake, so the backend keeps prices in memory and leaves it asleep most of the day.
 

@@ -118,6 +118,9 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
             <Link href="/budget-trips" onClick={() => menu.current?.close()} className="flex min-h-13 items-center gap-3 font-medium">
               <Icon name="money" className="size-5 text-brand" />Trips by budget
             </Link>
+            <Link href="/vote" onClick={() => menu.current?.close()} className="flex min-h-13 items-center gap-3 font-medium">
+              <Icon name="users" className="size-5 text-brand" />Vote with friends
+            </Link>
             <Link href="/trips" onClick={() => menu.current?.close()} className="flex min-h-13 items-center gap-3 font-medium">
               <Icon name="mountain" className="size-5 text-brand" />Trips from your city
             </Link>

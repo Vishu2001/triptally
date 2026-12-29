@@ -197,6 +197,24 @@ export type BudgetWay = { mode: Mode; hoursOneWay: number; about: boolean; stays
  */
 export type BudgetStay = { nights: number; days: number; tight: boolean; easierDays: number; prices: Record<string, number> };
 
+/** One of the trips friends vote on. mode: how its plan goes there. */
+export type PollTrip = { destination: string; days: number; tier: string; mode: Mode; /** "2027-01-23", or null for usual prices. */ startDate: string | null; oneStop: boolean };
+
+/** "Where should we go?": a vote among friends (app/vote). votes: in the order they were given. */
+export type Poll = Group & {
+  id: string;
+  from: string;
+  /** The start as it's in the link to a plan: one of these, or a town with its place on the map. */
+  zone: string | null;
+  city: string | null;
+  town: string | null;
+  lat: number | null;
+  lng: number | null;
+  /** perPerson: null when the trip can't be made any more. */
+  trips: (PollTrip & { name: string; nights: number; hoursOneWay: number; perPerson: number | null })[];
+  votes: { name: string; place: string }[];
+};
+
 /** What a trip to every place costs from one city (app/trips). */
 export type CityCosts = { city: string; name: string; people: number; places: ({ destination: string; name: string; nights: number } & WaysThere)[] };
 

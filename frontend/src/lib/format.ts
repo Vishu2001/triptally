@@ -7,6 +7,9 @@ export const inr = (amount: number) => "₹" + Math.round(amount).toLocaleString
 export const plainDetail = (detail: string) =>
   detail.replace(/\b(\d+) (\w+)\(s\)/g, (_, n: string, word: string) => `${n} ${word}${n === "1" ? "" : "s"}`).replaceAll(" · ", ", ");
 
+/** "Goa, Manali or Ooty". */
+export const either = (words: string[], or = "or") => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} ${or} ${words.at(-1)}`);
+
 /** Words joined by a dash stay on one line ("Oct–Feb", "Leh–Ladakh"), by a word joiner after it. */
 export const joined = (text: string) => text.replaceAll("–", "–\u2060");
 

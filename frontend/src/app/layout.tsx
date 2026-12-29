@@ -27,7 +27,7 @@ const { srcSet } = getImageProps({ src: "/scenes/PLACE.jpg", alt: "", fill: true
 
 /**
  * Runs before anything is drawn. A shared link opens a trip, so the start page mustn't show first (Planner.tsx, globals.css),
- * and the trip's own photo (DestinationPhoto.tsx) is fetched right away.
+ * and the trip's own photo (DestinationPhoto.tsx) is fetched right away. So does the link to a vote (VoteView.tsx).
  *
  * Until the page's files are all here: when none has arrived for 10 seconds, the connection has probably died. A browser only
  * doubts a connection after 10 silent seconds too, so asking for one small file then makes it check, and replace a dead one.
@@ -36,8 +36,8 @@ const { srcSet } = getImageProps({ src: "/scenes/PLACE.jpg", alt: "", fill: true
 const FIRST = `{
   const page = document.documentElement;
   const place = location.search.match(/[?&]destination=([a-z]+)/)?.[1];
+  if (place || (location.pathname.startsWith("/vote") && location.search.includes("p="))) page.dataset.link = "";
   if (place) {
-    page.dataset.link = "";
     document.head.append(Object.assign(document.createElement("link"), {
       rel: "preload", as: "image", fetchPriority: "high", imageSizes: ${JSON.stringify(SCENE_SIZES)}, imageSrcset: ${JSON.stringify(srcSet)}.replaceAll("PLACE", place),
     }));

@@ -4,8 +4,11 @@ import { useState, useSyncExternalStore } from "react";
 
 import { track } from "@/lib/analytics";
 import { inr } from "@/lib/format";
+import { BUDGETS, LEAST_DAYS, MOST_DAYS, toUrl } from "@/lib/budgetTrips";
 import { tripLine } from "@/lib/modes";
 import { childShares, hasChildren, party } from "@/lib/party";
+import { startPicking } from "@/lib/picks";
+import { startFromUrl } from "@/lib/start";
 import type { Plan, TravelOption } from "@/lib/types";
 
 import Card from "./Card";
@@ -42,7 +45,7 @@ const trip = ({ plan, option }: Props): Shared => ({
 });
 
 /** Opens the phone's share sheet so any app can be picked; where there is none, copies the link. */
-function useShare({ title, text, link, what }: Shared) {
+export function useShare({ title, text, link, what }: Shared) {
   const canShare = useShareSheet();
   const [copied, setCopied] = useState(false);
 
@@ -95,6 +98,18 @@ export function SharePageButton({ title, text }: { title: string; text: string }
   );
 }
 
+/** Puts this plan into a vote, and opens the list with other places for the same money. */
+function letFriendsVote({ plan, option }: Props) {
+  const q = new URLSearchParams(window.location.search), start = startFromUrl(q); // the address never has the traveller's own position
+  startPicking(start, [{
+    destination: plan.destination.key, name: plan.destination.name, days: plan.days, tier: q.get("tier") ?? "standard", mode: option.mode,
+    startDate: plan.startDate, oneStop: option.oneStop?.chosen ?? false, planned: true,
+  }]);
+  window.location.assign(toUrl(start, {
+    budget: BUDGETS.find((b) => b >= option.perPerson) ?? BUDGETS[BUDGETS.length - 1], days: Math.min(Math.max(plan.days, LEAST_DAYS), MOST_DAYS), people: plan.people,
+  }));
+}
+
 export default function ShareButton({ plan, option }: Props) {
   const { canShare, copied, share, copy } = useShare(trip({ plan, option }));
 
@@ -110,6 +125,14 @@ export default function ShareButton({ plan, option }: Props) {
           </button>
           <p aria-live="polite" className="sr-only">{copied ? "Link copied" : ""}</p>
         </div>
-      } />
+      }>
+      {/* The list to pick from has prices for grown-ups only. */}
+      {plan.people > 1 && !hasChildren(plan) && (
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line pt-4">
+          <p className="min-w-0 flex-1 basis-72 leading-snug">Not everyone wants {plan.destination.name}? Add a few other places and vote.</p>
+          <button type="button" onClick={() => letFriendsVote({ plan, option })} className="btn btn-quiet max-sm:w-full">Let friends vote</button>
+        </div>
+      )}
+    </Card>
   );
 }
