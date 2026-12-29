@@ -1,5 +1,4 @@
-// A photo from Wikimedia Commons, and where its files and its credit are. The photos themselves are listed in placePhotos.ts
-// (the places) and food.ts (the dishes): long lists, which stay out of a page that only needs some of them.
+// A photo from Wikimedia Commons, and where its files and its credit are. The photos of a place are listed in its file (see about.ts).
 
 export type PlacePhoto = {
   file: string;
@@ -13,6 +12,8 @@ export type PlacePhoto = {
 
 /** A photo, with the place in the plan it belongs to. */
 export type DayPhoto = PlacePhoto & { place: string };
+
+export const photosOf = (photos: Record<string, PlacePhoto[]>, stop: string): DayPhoto[] => (photos[stop] ?? []).map((photo) => ({ ...photo, place: stop }));
 
 export const photoUrl = (photo: PlacePhoto, size: "thumb" | "large") => `/places/${size === "thumb" ? "thumb/" : ""}${photo.file}.webp`;
 

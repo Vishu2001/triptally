@@ -1,0 +1,100 @@
+{
+  "tips": [
+    ["camera", "Take your shoes off well before the ghats, and don't photograph people bathing."],
+    ["utensils", "Pushkar is a vegetarian and alcohol-free town."],
+    ["calendar", "Going for the camel fair in November? Rooms cost far more, so book months ahead."]
+  ],
+  "photos": {
+    "Pushkar Lake & its ghats": [
+      { "file": "pushkar/pushkarlake-3", "alt": "White ghats around the lake", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Pushkar,_India,_Pushkar_Lake_and_Ghats.jpg" },
+      { "file": "pushkar/pushkarlake-9", "alt": "The lake at twilight", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Pushkar,_India,_Pushkar_Lake_and_Ghats,_Twilight.jpg" },
+      { "file": "pushkar/pushkarlake-2", "alt": "An old ghat by the water", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Pushkar,_India,_Pushkar_Lake,_Ghats.jpg" }
+    ],
+    "Brahma Temple": [
+      { "file": "pushkar/brahmatemple-13", "alt": "The red temple tower", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Pushkar_Brahma_Temple,_at_Pushkar_in_Rajasthan_07.jpg" },
+      { "file": "pushkar/brahmatemple-5", "alt": "The entrance dressed in flowers", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Pushkar_Brahma_Temple,_at_Pushkar_in_Rajasthan_03.jpg" },
+      { "file": "pushkar/brahmatemple-9", "alt": "Coloured cloth over the temple", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Pushkar_Brahma_Temple,_at_Pushkar_in_Rajasthan_05.jpg" }
+    ],
+    "Evening aarti at Varah Ghat": [
+      { "file": "pushkar/varahghat-13", "alt": "The ghats at night", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Ghats_in_the_Pushkar_lake,_Rajasthan_03.jpg" }
+    ],
+    "Savitri Temple by ropeway": [
+      { "file": "pushkar/savitri-0", "alt": "The temple hill", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191215_Świątynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg" },
+      { "file": "pushkar/savitri-10", "alt": "Pushkar from the top", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191215_Widok_na_Puszkar_ze_Świątyni_Savitri_1056_8695_DxO.jpg" },
+      { "file": "pushkar/savitri-6", "alt": "The hill at dusk", "by": "SINHA", "license": "CC BY-SA 3.0", "page": "Pushkar.in,_on_top,_Savitri_Temple_-_panoramio.jpg" }
+    ],
+    "Camel ride in the dunes": [
+      { "file": "pushkar/camelride-3", "alt": "Camels on the sands of Pushkar", "by": "Harvinder Chandigarh", "license": "CC BY 4.0", "page": "Pushkar_Camel_Fair-2026._04.jpg" }
+    ],
+    "Café evening by the lake": [
+      { "file": "pushkar/cafelake-0", "alt": "Evening lights by the lake", "by": "Felipe Skroski from Wellington, New Zealand", "license": "CC BY 2.0", "page": "Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg" },
+      { "file": "pushkar/cafelake-3", "alt": "The ghats in late sun", "by": "ampersandyslexia", "license": "CC BY-SA 2.0", "page": "Ghats_on_the_Pushkar_lake,_Rajasthan.jpg" }
+    ],
+    "Ajmer Sharif Dargah": [
+      { "file": "pushkar/ajmersharif-9", "alt": "The white gateway", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Ajmer_Sharif,_Dargah_of_Mainuddin_Chisti_in_Ajmer,_Rajasthan_32.jpg" },
+      { "file": "pushkar/ajmersharif-6", "alt": "The green gate", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Ajmer_Sharif,_Dargah_of_Mainuddin_Chisti_in_Ajmer,_Rajasthan_16.jpg" },
+      { "file": "pushkar/ajmersharif-7", "alt": "The way in", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Ajmer_Sharif,_Dargah_of_Mainuddin_Chisti_in_Ajmer,_Rajasthan_29.jpg" }
+    ],
+    "Ana Sagar Lake": [
+      { "file": "pushkar/anasagar-10", "alt": "The pavilion at sunset", "by": "Logawi", "license": "CC BY-SA 4.0", "page": "Ana_Sagar_pavilion_sunset_2016.jpg" },
+      { "file": "pushkar/anasagar-4", "alt": "A boat on the lake", "by": "Dharma Teja Karri", "license": "CC BY-SA 4.0", "page": "Ana_Sagar_Lake_Baradari,Ajmer.jpg" },
+      { "file": "pushkar/anasagar-2", "alt": "The marble pavilions", "by": "Karri Dharma Teja", "license": "CC BY-SA 4.0", "page": "Ana_Sagar_lake_Baradari.jpg" }
+    ],
+    "Adhai Din ka Jhonpra": [
+      { "file": "pushkar/adhaidin-3", "alt": "The great arched screen", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191216_Adhai_Din_Ka_Jhonpra,_Ajmer_1204_8875.jpg" },
+      { "file": "pushkar/adhaidin-5", "alt": "A carved ceiling", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191216_Adhai_Din_Ka_Jhonpra,_Ajmer_1211_8885.jpg" },
+      { "file": "pushkar/adhaidin-6", "alt": "The hall of pillars", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191216_Adhai_Din_Ka_Jhonpra,_Ajmer_1211_8890.jpg" }
+    ],
+    "Pushkar Camel Fair (Nov)": [
+      { "file": "pushkar/camelfair-1", "alt": "The fair at sunset", "by": "Pierre André Leclercq", "license": "CC BY 4.0", "page": "Pushkar.-_The_camel_market_october_2009.jpg" },
+      { "file": "pushkar/camelfair-12", "alt": "A camel dressed for the day", "by": "anurag agnihotri", "license": "CC BY 2.0", "page": "(3)_Pushkar_Fair,_A_camel_dressed_up_like_a_bride.jpg" }
+    ],
+    "Taragarh Fort, Ajmer": [
+      { "file": "pushkar/taragarh-0", "alt": "Ajmer from the fort hill", "by": "Shahrukhalam334", "license": "CC BY-SA 4.0", "page": "Ajmer_view.jpg" },
+      { "file": "pushkar/taragarh-3", "alt": "The fort wall above the city", "by": "Rahulkv8888", "license": "CC BY-SA 4.0", "page": "Taragarh_fort_view.jpg" },
+      { "file": "pushkar/taragarh-2", "alt": "The hills at Taragarh", "by": "Neeti0145", "license": "CC BY-SA 4.0", "page": "Beautiful_Hills_at_Taragarh,_Ajmer,_Rajasthan,_India.jpg" }
+    ],
+    "Hot-air balloon ride": [
+      { "file": "pushkar/balloon-0", "alt": "A balloon over the Pushkar plains", "by": "Meeta", "license": "Public domain", "page": "Hot_Air_Balloon_Ride_by_Sky_Waltz.jpg" }
+    ],
+    "Kishangarh marble lake": [
+      { "file": "pushkar/marblelake-0", "alt": "White marble slurry and a blue pool", "by": "Sunilkumawatsunil", "license": "CC BY-SA 4.0", "page": "This_Place(Dumping_Yard)_belong_to_the_Kishangarh,_Rajasthan._\"Moon_land_of_Rajasthan\".jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Malpua and rabri", "kind": "Veg", "about": "Fried milk pancakes in syrup, the town's best-known sweet.",
+      "photos": [
+        { "file": "food/malpua-2", "alt": "Malpua with rabri", "by": "Waroop", "license": "CC BY-SA 4.0", "page": "Dessert1.JPG" }
+      ],
+      "eateries": [
+        { "name": "Radhe Ji", "area": "opposite Varah Ghat" }
+      ]
+    },
+    {
+      "name": "Falafel laffa", "kind": "Veg", "about": "A big wrap of falafel, hummus and salad.",
+      "photos": [
+        { "file": "food/falafel-3", "alt": "Falafel with hummus", "by": "young shanahan", "license": "CC BY 2.0", "page": "Food_in_Israel.jpg" }
+      ],
+      "eateries": [
+        { "name": "Ganga Laffa & Falafel", "area": "near Narsingh Ghat" }
+      ]
+    },
+    {
+      "name": "Gulkand lassi", "kind": "Veg", "about": "Lassi with cream, rabri and Pushkar's own rose jam.",
+      "photos": [
+        { "file": "food/gulkandlassi-1", "alt": "Rose lassi", "by": "Sumit Surai", "license": "CC BY-SA 3.0", "page": "Food-Rose-Lassi.jpg" },
+        { "file": "food/gulkandlassi-4", "alt": "Rose lassi with dry fruit", "by": "Babita Biswas", "license": "CC BY-SA 4.0", "page": "Summer_Special_Rose_Lassi.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Dal baati churma", "kind": "Veg", "about": "Baked wheat balls in ghee, with dal and sweet churma.",
+      "photos": [
+        { "file": "food/dalbaati-10", "alt": "Dal baati churma thali", "by": "Niranjan.gohane", "license": "CC BY-SA 4.0", "page": "Dal_Bati_Choorma.jpg" },
+        { "file": "jaipur/food-dalbaati-0", "alt": "Dal with baatis", "by": "Mahi Tatavarty", "license": "CC BY-SA 4.0", "page": "\"Delectable_Dal_Baati_Churma\".jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

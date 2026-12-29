@@ -1,0 +1,102 @@
+{
+  "tips": [
+    ["ticket", "Book darshan on the temple trust's official website. Tickets for busy days go weeks ahead."],
+    ["shirt", "The temple has a dress code: traditional clothes for both men and women."],
+    ["phone", "Phones and cameras aren't allowed inside the temple. Use the free lockers."]
+  ],
+  "photos": {
+    "Sri Venkateswara Temple darshan": [
+      { "file": "tirupati/venkateswara-1", "alt": "The temple and its green hills", "by": "Nikhilb239", "license": "CC BY-SA 4.0", "page": "Tirumala_090615.jpg" },
+      { "file": "tirupati/venkateswara-7", "alt": "The temple lit at dusk", "by": "Dinesh Kumar (DK) from Bangalore, Karnataka, India", "license": "CC BY-SA 2.0", "page": "Tirumala_Venkateswara_Temple,_Tirupati_(24255769711).jpg" },
+      { "file": "tirupati/venkateswara-3", "alt": "The Maha Dwaram gopuram", "by": "eclicks_by_bunny", "license": "CC BY-SA 4.0", "page": "Maha_Dwaram_of_Venkateswara_temples,_Tirupati.jpg" }
+    ],
+    "Silathoranam rock arch": [
+      { "file": "tirupati/silathoranam-0", "alt": "The natural stone arch", "by": "Surya Kumar 93", "license": "CC0", "page": "Silathoranam_Tirupati.jpg" },
+      { "file": "tirupati/silathoranam-4", "alt": "The arch against the sky", "by": "Kiranvirat", "license": "CC BY-SA 4.0", "page": "Sahaja_Shila_Thoranam_@_Tirumala,_AP.jpg" },
+      { "file": "tirupati/silathoranam-5", "alt": "Flowers below the arch", "by": "Srisaicharan2004", "license": "CC BY-SA 4.0", "page": "TIRUPATI_SILATORANAM.jpg" }
+    ],
+    "Padmavathi Temple, Tiruchanur": [
+      { "file": "tirupati/padmavathi-1", "alt": "The pavilion in the temple tank", "by": "Malyadri", "license": "CC BY-SA 3.0", "page": "Tiruchanur_19.JPG" },
+      { "file": "tirupati/padmavathi-4", "alt": "The temple gopuram", "by": "Malyadri", "license": "CC BY-SA 3.0", "page": "Tiruchanur_09.JPG" },
+      { "file": "tirupati/padmavathi-2", "alt": "Lotus buds for sale", "by": "Bhaskaranaidu", "license": "CC BY-SA 3.0", "page": "Lotus_for_sele_in_front_of_padmavati_temple,_tirucanur.JPG" }
+    ],
+    "Kapila Theertham falls": [
+      { "file": "tirupati/kapila-1", "alt": "The falls in full flow", "by": "Agasthyathepirate", "license": "CC BY-SA 4.0", "page": "Kapila_Theertham_waterfalls_Tirupati_2015_1.jpg" },
+      { "file": "tirupati/kapila-5", "alt": "The sacred pool below the cliffs", "by": "Srilakshmi1991", "license": "CC BY 4.0", "page": "Kapila_theertham.jpg" },
+      { "file": "tirupati/kapila-13", "alt": "Red sandstone cliffs", "by": "Adityamadhav83", "license": "CC BY-SA 3.0", "page": "Sandstone_of_detrital_quartz_rocks_at_Kapilatheertham_Tirupati.JPG" }
+    ],
+    "Govindaraja Swamy Temple": [
+      { "file": "tirupati/govindaraja-6", "alt": "The great gopuram", "by": "eclicks_by_bunny", "license": "CC BY-SA 4.0", "page": "Sri_Govinda_Raja_Swamy_Temple_in_Tirupati.jpg" },
+      { "file": "tirupati/govindaraja-13", "alt": "Carvings on a pillar", "by": "Bhaskaranaidu", "license": "CC BY-SA 3.0", "page": "Aalayam_lo_bommalu_2.JPG" },
+      { "file": "tirupati/govindaraja-4", "alt": "The tower from the side", "by": "Adityamadhav83", "license": "CC BY-SA 3.0", "page": "Side_view_Govindaraja_swamy_Gopuram_Tirupati.JPG" }
+    ],
+    "Chandragiri Fort": [
+      { "file": "tirupati/chandragiri-7", "alt": "Raja Mahal", "by": "SnapMeUp", "license": "CC BY-SA 4.0", "page": "Chandragiri_Fort_-_Raja_Mahal_(2).jpg" },
+      { "file": "tirupati/chandragiri-1", "alt": "The palace and its lawns", "by": "Commonsklik", "license": "CC BY-SA 4.0", "page": "Chandragiri_fort_(lower_fort)_-_archeological_museum.jpg" },
+      { "file": "tirupati/chandragiri-2", "alt": "A pavilion among the trees", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "Chandragiri_fort_(May_2019)_1.jpg" }
+    ],
+    "Srikalahasti Temple": [
+      { "file": "tirupati/srikalahasti-0", "alt": "The temple and hill by the river", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Srikalahasti_temple_and_Hill.jpg" },
+      { "file": "tirupati/srikalahasti-2", "alt": "The ghat below the temple", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Srikalahasti_temple_and_Ghat.jpg" },
+      { "file": "tirupati/srikalahasti-5", "alt": "The town from above", "by": "Kalyan Kumar", "license": "CC BY-SA 2.0", "page": "Sri_Kala_Hasti.jpg" }
+    ],
+    "ISKCON Temple": [
+      { "file": "tirupati/iskcon-0", "alt": "ISKCON Tirupati", "by": "Raji.srinivas at English Wikipedia", "license": "Public domain", "page": "ISKCON_Tirupathi.jpg" },
+      { "file": "tirupati/iskcon-1", "alt": "The temple walls", "by": "Shiva das", "license": "CC BY-SA 4.0", "page": "ISKCON_Tirupati,_India.jpg" },
+      { "file": "tirupati/iskcon-9", "alt": "The temple at night", "by": "Deepak Bansi", "license": "CC BY-SA 3.0", "page": "ISKON_TEMPLE.AP,TIRUPATI_INDIA.JPG" }
+    ],
+    "Sri Venkateswara Zoo": [
+      { "file": "tirupati/zoo-1", "alt": "A spotted deer", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Spotted_deer_in_S.V._zoo,_Tirupathi_(May_2019).jpg" },
+      { "file": "tirupati/zoo-7", "alt": "A white peacock", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "White_Peacock_in_S.V._zoo,_Tirupathi_(May_2019)_3.jpg" },
+      { "file": "tirupati/zoo-5", "alt": "A pelican by the water", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Pelican_in_S.V._zoo,_Tirupathi_(May_2019).jpg" }
+    ],
+    "Talakona waterfall": [
+      { "file": "tirupati/talakona-4", "alt": "Talakona waterfall", "by": "K A UDAY", "license": "CC BY-SA 4.0", "page": "Talakona_Fall.jpg" },
+      { "file": "tirupati/talakona-5", "alt": "Manasa Teertham nearby", "by": "రవిచంద్ర", "license": "CC BY-SA 4.0", "page": "Manasa_Teertham_Waterfalls_Near_Talakona.jpg" },
+      { "file": "tirupati/talakona-0", "alt": "The falls in the forest", "by": "Eyeofshahval", "license": "CC BY-SA 4.0", "page": "Talakona_Waterfalls_near_Tirupati_India.jpg" }
+    ],
+    "Kanipakam Temple": [
+      { "file": "tirupati/kanipakam-4", "alt": "The gopuram at dusk", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "Galipgopuram_of_Kanipakam_temple_(May_2019)_15.jpg" },
+      { "file": "tirupati/kanipakam-0", "alt": "The temple and its tank", "by": "Vin09", "license": "CC BY-SA 4.0", "page": "Kanipakam_Temple.jpg" },
+      { "file": "tirupati/kanipakam-9", "alt": "The pavilion in the pond", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "Pond_infront_of_Kanipakam_temple_(May_2019)_1.jpg" }
+    ],
+    "Regional Science Centre": [
+      { "file": "tirupati/sciencecentre-0", "alt": "The Regional Science Centre", "by": "Moulalisaheb.g", "license": "CC BY-SA 4.0", "page": "Regional_science_centre_Tpty.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Tirupati laddu", "kind": "Veg", "about": "The temple's own prasadam, sold at its counters in Tirumala.",
+      "photos": [
+        { "file": "food/tirupatiladdu-1", "alt": "Tirupati laddus", "by": "Surya Prakash.S.A.", "license": "CC BY-SA 3.0", "page": "Thirupathi_Laddu.JPG" },
+        { "file": "food/tirupatiladdu-2", "alt": "Tirupati laddu up close", "by": "Thamizhpparithi Maari", "license": "CC BY-SA 4.0", "page": "A_Tirupathi_laddu.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Pulihora", "kind": "Veg", "about": "Andhra tamarind rice, also given as prasadam.",
+      "photos": [
+        { "file": "food/puliyodarai-2", "alt": "Tamarind rice", "by": "KALX999", "license": "CC BY-SA 3.0", "page": "Pulihara.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Andhra meals", "kind": "Veg", "about": "Rice with pappu, pickles, podi and ghee.",
+      "photos": [
+        { "file": "food/andhrameals-1", "alt": "A vegetarian Andhra meal", "by": "PriyaBooks", "license": "CC BY 2.0", "page": "Vegetarian_Andhra_Meal.jpg" },
+        { "file": "food/andhrameals-0", "alt": "Andhra meals", "by": "SnapMeUp", "license": "CC BY-SA 4.0", "page": "Andhra_meals_in_restaurant.jpg" }
+      ],
+      "eateries": [
+        { "name": "Bhimas Deluxe", "area": "G Car Street" }
+      ]
+    },
+    {
+      "name": "Pesarattu", "kind": "Veg", "about": "A thin green gram dosa with ginger chutney.",
+      "photos": [
+        { "file": "food/pesarattu-2", "alt": "Pesarattu with ginger chutney", "by": "ukanda", "license": "CC BY 2.0", "page": "Pesarattu_and_Ginger_chutney.jpg" },
+        { "file": "food/pesarattu-4", "alt": "Pesarattu with upma", "by": "MVishnuV", "license": "CC BY-SA 4.0", "page": "Pesarattu-Upma_with_Ginger_Chutney.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

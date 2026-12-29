@@ -65,7 +65,7 @@ export default function PlacePicker(props: Props) {
           : labelIcon ? (
             <span className="flex min-w-0 items-center gap-1.5">
               <Icon name={labelIcon} className="size-5 shrink-0 text-hero-accent" />
-              <span className="truncate">{label}</span>
+              <span className="line-clamp-2 leading-snug">{label}</span>
             </span>
           ) : label}
       </button>

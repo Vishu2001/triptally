@@ -1,0 +1,95 @@
+{
+  "tips": [
+    ["clock", "Reach Wagah border at least two hours before the ceremony. Seats fill up fast, especially on weekends."],
+    ["moon", "See the Golden Temple twice: in the calm early morning, and lit up at night."],
+    ["utensils", "Eat at the langar. It's free, and serves thousands of people every day."]
+  ],
+  "photos": {
+    "Golden Temple (go at night too)": [
+      { "file": "amritsar/golden-11", "alt": "The temple lit up at night", "by": "Sasha India", "license": "CC BY-SA 2.0", "page": "Golden_Temple_(Harmandir_Sahib)_at_night,_Amritsar,_Punjab,_India_(2018).jpg" },
+      { "file": "amritsar/golden-0", "alt": "The temple across the water after sunset", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Golden_Temple,_Amritsar_at_night_02.jpg" },
+      { "file": "amritsar/golden-1", "alt": "The temple by day", "by": "Rupeshsarkar", "license": "CC BY-SA 4.0", "page": "Golden_Temple_-_Amritsar_-_Punjab_-_0001.jpg" }
+    ],
+    "Langar at the community kitchen": [
+      { "file": "amritsar/langar-6", "alt": "Steel plates stacked for the langar", "by": "Kritzolina", "license": "CC BY-SA 4.0", "page": "Guru_Ram_Das_Langar_in_the_golden_temple_complex_in_Amritsar_08.jpg" },
+      { "file": "amritsar/langar-13", "alt": "Everyone eats together on the floor", "by": "Harvinder Chandigarh", "license": "CC BY 4.0", "page": "Langar_,_participatory_community_kitchen_,_Golden_Temple_,Amritsar_01.jpg" },
+      { "file": "amritsar/langar-3", "alt": "The big cooking pots", "by": "Kritzolina", "license": "CC BY-SA 4.0", "page": "Guru_Ram_Das_Langar_in_the_golden_temple_complex_in_Amritsar_02.jpg" }
+    ],
+    "Jallianwala Bagh": [
+      { "file": "amritsar/jallianwala-1", "alt": "The memorial in the garden", "by": "Bijay chaurasia", "license": "CC BY-SA 4.0", "page": "Panorama_of_Jallianwala_Bagh-IMG_6348.jpg" },
+      { "file": "amritsar/jallianwala-12", "alt": "Bullet marks on the wall", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Bullets_signs_of_firing_during_Jallianwala_Bagh_massacre.jpg" },
+      { "file": "amritsar/jallianwala-0", "alt": "The entrance", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Jallianwala_Bagh,_Amritsar_01.jpg" }
+    ],
+    "Partition Museum": [
+      { "file": "amritsar/partition-11", "alt": "The Town Hall, home of the museum", "by": "Dranujpa", "license": "CC BY-SA 4.0", "page": "Town_hall_Amritsar.jpg" },
+      { "file": "amritsar/partition-4", "alt": "The Town Hall at night", "by": "shankar s.", "license": "CC BY 2.0", "page": "Amritsar's_Town_Hall_now_houses_the_Partition_Museum.jpg" }
+    ],
+    "Kulcha & lassi trail": [
+      { "file": "amritsar/kulcha-4", "alt": "Kulcha with chole, Amritsar", "by": "Vipul7229", "license": "CC BY-SA 4.0", "page": "Amritsari_kulcha_with_cholle.jpg" },
+      { "file": "amritsar/kulcha-2", "alt": "A buttered Amritsari kulcha", "by": "Sumitmalhotra", "license": "CC BY-SA 4.0", "page": "Amritsari_Kulcha_at_Monu_Kulcha_Hut.JPG" }
+    ],
+    "Beating Retreat at Wagah border": [
+      { "file": "amritsar/wagah-12", "alt": "The Indian side before the ceremony", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Attari–Wagah_border,_ceremony_and_crowds_Indian_side_vrtmrgmpksk_(105).jpg" },
+      { "file": "amritsar/wagah-2", "alt": "The packed stands", "by": "Schüler1000", "license": "CC BY-SA 4.0", "page": "Indian_Wagah_Attari_border_arena_-Wagah_-Punjab_-20190605_172115.jpg" }
+    ],
+    "Gobindgarh Fort": [
+      { "file": "amritsar/gobindgarh-12", "alt": "Darbar Hall and a cannon", "by": "Gobindgarh", "license": "CC BY-SA 4.0", "page": "Darbar_Hall,_Gobindgarh_Fort.jpg" },
+      { "file": "amritsar/gobindgarh-9", "alt": "The Sher-e-Punjab show hall", "by": "Gobindgarh Fort", "license": "CC BY-SA 4.0", "page": "Sher-e-Punjab,Gobindgarh_Fort,_Amritsar.jpg" },
+      { "file": "amritsar/gobindgarh-2", "alt": "Inside the Toshakhana", "by": "Gobindgarh Fort", "license": "CC BY-SA 4.0", "page": "Toshakhana,_Gobindgarh_Fort,_Amritsar.jpg" }
+    ],
+    "Durgiana Temple": [
+      { "file": "amritsar/durgiana-4", "alt": "The temple in its lake", "by": "Guilhem Vellut", "license": "CC BY-SA 2.0", "page": "Durgiana_Temple,_Amritsar.jpg" },
+      { "file": "amritsar/durgiana-13", "alt": "The golden temple building", "by": "shankar s. from Dubai, united arab emirates", "license": "CC BY 2.0", "page": "The_Durgiana_temple_was_beautiful_in_it's_own_right_(24070854707).jpg" },
+      { "file": "amritsar/durgiana-5", "alt": "The bridge to the temple", "by": "Jaiprakashsingh at English Wikipedia", "license": "CC BY-SA 3.0", "page": "Bridge_to_the_Durgiana_Temple,_Amritsar.jpg" }
+    ],
+    "Maharaja Ranjit Singh Panorama": [
+      { "file": "amritsar/panorama-0", "alt": "The panorama building and its garden", "by": "Hardik Dayal", "license": "CC BY-SA 4.0", "page": "Maharaja_Ranjit_Singh_Memorial_Panorama_(Amritsar,_Punjab).jpg" }
+    ],
+    "Ram Tirath": [
+      { "file": "amritsar/ramtirath-10", "alt": "The temple and its reflection", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Bhagwan_Valmiki_Tirath_Sthal_04.jpg" },
+      { "file": "amritsar/ramtirath-3", "alt": "The way in to the temple", "by": "Shivam chhabra", "license": "CC BY-SA 4.0", "page": "Bagwan_Valmiki_Tirath.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Amritsari kulcha", "kind": "Veg", "about": "Crisp stuffed flatbread from the tandoor, with chole and a lump of butter.",
+      "photos": [
+        { "file": "amritsar/kulcha-2", "alt": "Amritsari kulcha with butter", "by": "Sumitmalhotra", "license": "CC BY-SA 4.0", "page": "Amritsari_Kulcha_at_Monu_Kulcha_Hut.JPG" },
+        { "file": "food/kulcha-3", "alt": "Kulcha with chole and chutney", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Amritsari_Kulcha,_Balwant_Singh_Dhaba,_Kolkata.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kulcha Land", "area": "Ranjit Avenue" },
+        { "name": "All India Famous Amritsari Kulcha", "area": "Maqbool Road" }
+      ]
+    },
+    {
+      "name": "Dal makhani and lachha paratha", "kind": "Veg", "about": "Black dal cooked slowly for hours, eaten with a layered paratha.",
+      "photos": [
+        { "file": "food/dalmakhani-1", "alt": "Dal makhani", "by": "TarnishedPath", "license": "CC BY-SA 4.0", "page": "Dal_makhani.jpg" },
+        { "file": "food/dalmakhani-0", "alt": "Dal makhani with rotis", "by": "Barry Pousman from New York, NY", "license": "CC BY 2.0", "page": "Dal_Makhani_along_with_Naan.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kesar Da Dhaba", "area": "Chowk Passian" }
+      ]
+    },
+    {
+      "name": "Amritsari fish", "kind": "Non-veg", "about": "River fish in an ajwain and gram flour batter, fried crisp.",
+      "photos": [
+        { "file": "food/amritsarifish-0", "alt": "Amritsari fish", "by": "Miansari66", "license": "CC0", "page": "Amritsari_Fried_Fish.JPG" }
+      ],
+      "eateries": [
+        { "name": "Makhan Fish and Chicken Corner", "area": "Majitha Road" }
+      ]
+    },
+    {
+      "name": "Peda lassi", "kind": "Veg", "about": "Thick sweet lassi with a lump of white butter or peda on top.",
+      "photos": [
+        { "file": "food/lassi-2", "alt": "Sweet lassi", "by": "Hartej.hundal", "license": "CC BY-SA 4.0", "page": "Lassi(sweet).JPG" },
+        { "file": "food/lassi-0", "alt": "A glass of lassi", "by": "Miansari66", "license": "Public domain", "page": "Punjabi_Lassi.JPG" }
+      ],
+      "eateries": [
+        { "name": "Ahuja Lassi", "area": "B.K. Dutt Gate" }
+      ]
+    }
+  ]
+}

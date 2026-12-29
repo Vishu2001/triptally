@@ -1,12 +1,14 @@
 import { tripRange } from "@/lib/dates";
 import { joined } from "@/lib/format";
-import type { PriceChange } from "@/lib/types";
+import type { Plan, PriceChange } from "@/lib/types";
+import Icon from "./Icon";
 import { DatesButton } from "./TravelDates";
 
-// The slip about dates: when it's best to go, and once dates are picked, what they did to each price, so the new
-// total is never a mystery.
-export default function DateBanner({ start, days, best, changes }: { start: string | null; days: number; /** The place's best months. */ best: string; changes: PriceChange[] }) {
-  const season = `Best time to go: ${joined(best)}`;
+// The slip about dates: when it's best to go and when it's closed, and once dates are picked, what they did to each price, so
+// the new total is never a mystery.
+export default function DateBanner({ destination, start, days, changes }: { destination: Plan["destination"]; start: string | null; days: number; changes: PriceChange[] }) {
+  const { name, bestMonths, notice, closed } = destination;
+  const season = `Best time to go: ${joined(bestMonths)}`;
   return (
     <section aria-labelledby="dates" className="paper slip @container">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -16,6 +18,12 @@ export default function DateBanner({ start, days, best, changes }: { start: stri
         </div>
         <DatesButton picked={start !== null} className="max-sm:w-full" />
       </div>
+      {notice && (
+        <p role={closed ? "alert" : undefined} className="mt-4 flex items-start gap-2.5 border-t border-line pt-3 leading-snug">
+          <Icon name="sign" className={`mt-px size-5 shrink-0 ${closed ? "text-coral" : "text-muted"}`} />
+          <span className="min-w-0">{closed && <strong className="font-semibold text-coral">{name} is closed on your dates. </strong>}{notice}</span>
+        </p>
+      )}
       {changes.length > 0 && (
         <ul aria-label="What your dates change" className="mt-3 grid gap-x-10 @lg:grid-cols-2">
           {changes.map((c) => (

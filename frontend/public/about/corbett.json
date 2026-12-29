@@ -1,0 +1,81 @@
+{
+  "tips": [
+    ["ticket", "Book safari permits on the official Corbett website weeks ahead. The popular zones sell out first."],
+    ["shirt", "Wear earthy colours on safari, and carry binoculars."],
+    ["calendar", "Dhikala is the best-known zone, so its permits sell out first."]
+  ],
+  "photos": {
+    "Morning jeep safari (Jhirna or Bijrani zone)": [
+      { "file": "corbett/safari-0", "alt": "A jeep on the forest track, Jhirna zone", "by": "Dushyant Kaushik", "license": "CC BY-SA 4.0", "page": "The_jungle_safari_in_Jhirna_Zone,_Jim_Corbett_National_Park.jpg" },
+      { "file": "corbett/safari-3", "alt": "Safari jeeps by the river bed", "by": "Dushyant Kaushik", "license": "CC BY-SA 4.0", "page": "The_Corbett_safari.jpg" },
+      { "file": "corbett/safari-1", "alt": "Tall sal trees along the safari track", "by": "Swati Saxena", "license": "CC BY-SA 4.0", "page": "Jim_Corbett_Park.jpg" }
+    ],
+    "Look for tigers, elephants & deer": [
+      { "file": "corbett/tiger-7", "alt": "A Bengal tiger on the track", "by": "Rito1987", "license": "CC BY-SA 4.0", "page": "Bengal_Tiger_at_Jim_Corbett_National_Park.jpg" },
+      { "file": "corbett/elephant-8", "alt": "An elephant family", "by": "Tussion", "license": "CC BY-SA 4.0", "page": "Elephant_family_at_jim_corbett_national_park.jpg" },
+      { "file": "corbett/deer-1", "alt": "A spotted deer fawn", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "A_spotted_deer_(fawn)_in_Jim_Corbett_national_park,_India.jpg" },
+      { "file": "corbett/tiger-10", "alt": "Elephants in the grassland, Dhikala", "by": "Timothy Gonsalves", "license": "CC BY-SA 4.0", "page": "Elephants_Grass_Sal_Dhikala_Corbett_Reserve_Dec2019_R16_02266.jpg" }
+    ],
+    "Kosi river walk": [
+      { "file": "corbett/kosi-2", "alt": "The Kosi at Ramnagar", "by": "Anamdas", "license": "CC BY-SA 3.0", "page": "Kosi_River,_Jim_Corbett_National_Park,_Ramnagar,_Uttarakhand.jpeg" },
+      { "file": "corbett/kosi-4", "alt": "The Kosi beside the forest", "by": "Himanshu.engin", "license": "CC BY-SA 4.0", "page": "Kosi_River_by_the_Sides_of_Jim_Corbett.jpg" }
+    ],
+    "Garjia Devi temple": [
+      { "file": "corbett/garjia-2", "alt": "The temple on its lone hill", "by": "Flemingmathew", "license": "CC BY-SA 4.0", "page": "Garjiya_Temple_sitting_atop_a_lone_hill._-_Ramnagar.jpg" },
+      { "file": "corbett/garjia-0", "alt": "Seen from across the Kosi", "by": "Anni in", "license": "CC BY-SA 3.0", "page": "Garjiya_Devi_Temple_Ramnagar.jpg" }
+    ],
+    "Corbett Falls": [
+      { "file": "corbett/falls-3", "alt": "The falls and their pool", "by": "Pranav Vyas", "license": "CC BY-SA 4.0", "page": "Corbett_Waterfall.jpg" },
+      { "file": "corbett/falls-7", "alt": "A closer look at the falls", "by": "Amankr3081", "license": "CC BY-SA 4.0", "page": "Corbett_Fall.jpg" }
+    ],
+    "Corbett Museum at Kaladhungi": [
+      { "file": "corbett/museum-0", "alt": "Jim Corbett's house, now the museum", "by": "Harshoo19741", "license": "CC BY-SA 4.0", "page": "Corbett_House_at_Kaladhungi.png" }
+    ],
+    "A second jeep safari, another zone": [
+      { "file": "corbett/safari-4", "alt": "Morning light in the forest", "by": "netlancer2006", "license": "CC BY 2.0", "page": "Corbett_View.jpg" },
+      { "file": "corbett/jhirna-3", "alt": "A forest track in Jhirna zone", "by": "HRUDANAND CHAUHAN", "license": "CC BY-SA 4.0", "page": "Serene_Jungle.jpg" }
+    ],
+    "Bird-watching walk by the Kosi": [
+      { "file": "corbett/birds-4", "alt": "A Kalij pheasant", "by": "Sanjeevburman76", "license": "CC BY-SA 4.0", "page": "Kalij_pheasant_(L._leucomelanos_hamiltoni).jpg" },
+      { "file": "corbett/birds-1", "alt": "Yellow-footed green pigeons", "by": "A. J. T. Johnsingh, WWF-India and NCF", "license": "CC BY-SA 3.0", "page": "Yellow-footed_green_pigeon,_Corbett_TR,_AJT_Johnsingh.JPG" }
+    ],
+    "Sitabani temple & forest": [
+      { "file": "corbett/sitabani-3", "alt": "The stream on the way", "by": "Aksh9905", "license": "CC BY-SA 4.0", "page": "Way_to_sitabani.jpg" }
+    ],
+    "Nainital day trip": [
+      { "file": "corbett/nainital-3", "alt": "Boats on Naini Lake", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Nainital_Lake_02.jpg" },
+      { "file": "corbett/nainital-11", "alt": "Naini Lake in the evening", "by": "Harshit.S.R", "license": "CC BY-SA 4.0", "page": "Nainital_Lake_in_the_evening.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Kumaoni thali", "kind": "Veg", "price": "about ₹450 a person", "about": "Hill dal, greens, rice and mandua (ragi) roti on one plate.",
+      "photos": [
+        { "file": "corbett/food-thali-0", "alt": "A Kumaoni thali with a stack of rotis", "by": "Billgoldberg50", "license": "CC BY-SA 4.0", "page": "Traditional_Kumaoni_Thaali.jpg" },
+        { "file": "corbett/food-thali-1", "alt": "Kumaoni thali with mandua roti", "by": "Joshital", "license": "CC BY-SA 4.0", "page": "Kumaoni_Thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "The Pahadi Organic", "area": "Ramnagar" },
+        { "name": "RASSYA The Kumauni Cuisine", "area": "Sitabani Road, Ramnagar" }
+      ]
+    },
+    {
+      "name": "Bal mithai", "kind": "Veg", "about": "Fudge of browned khoya rolled in white sugar balls, the sweet Kumaon is known for.",
+      "photos": [
+        { "file": "corbett/food-balmithai-0", "alt": "Bal mithai from Almora", "by": "vkumar", "license": "CC BY 3.0", "page": "Bal_mithai.jpg" },
+        { "file": "corbett/food-balmithai-1", "alt": "The fudge before and after its sugar balls", "by": "Ssaurabhsharmaa", "license": "CC BY-SA 4.0", "page": "WP_20150531_13_15_43_Pro.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kundan's Sweets", "area": "Subhash Market, Ramnagar" }
+      ]
+    },
+    {
+      "name": "Bhatt ki churkani", "kind": "Veg", "about": "Black soybeans slow-cooked into a dark, thick gravy. Ask for it wherever pahadi food is served.",
+      "eateries": []
+    },
+    {
+      "name": "Aloo ke gutke", "kind": "Veg", "about": "Boiled potatoes tossed with whole red chillies and hill spices. A common snack with tea.",
+      "eateries": []
+    }
+  ]
+}

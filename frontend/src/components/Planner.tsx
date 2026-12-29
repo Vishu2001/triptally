@@ -3,8 +3,10 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import { aboutOf } from "@/lib/about";
 import { track } from "@/lib/analytics";
 import { api, ApiError, type Start } from "@/lib/api";
+import { areaAt } from "@/lib/areas";
 import { FIRST_WISH, toUrl } from "@/lib/budgetTrips";
 import { isPlannable } from "@/lib/dates";
 import { inr, shortDate } from "@/lib/format";
@@ -14,7 +16,9 @@ import { smoothly } from "@/lib/motion";
 import { lastOwnTrip, saveTrip, syncTrips } from "@/lib/myTrips";
 import { perWho } from "@/lib/party";
 import { FIRST_DESTINATION } from "@/lib/places";
-import { nearestTown, townFromUrl, townToUrl, type Town } from "@/lib/towns";
+import { startToUrl } from "@/lib/start";
+import { DELHI } from "@/lib/starts";
+import { townFromUrl, type Town } from "@/lib/towns";
 import { planToUrl } from "@/lib/tripCosts";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
 import MobileNav from "./MobileNav";
@@ -98,11 +102,16 @@ function placeFromUrl(value: string): ExtraPlace | null {
   return { slot: Math.min(14, Number(m[1])), feePerPerson: Math.min(20000, Number(m[2])), name: m[3].trim() };
 }
 
-/** The share link holds the plan, with the area, city or town (never the exact GPS point) as the start. */
+/** Where the trip in the form starts, as others may see it: for a place found by GPS that's the town or city it's in. */
+const openStart = ({ zone, town }: TripForm): Start | null =>
+  zone !== HERE ? { zone, town } : !town ? null : town.start ? { zone: town.start } : { zone: TOWN, town };
+
+/** The share link holds the plan, with the city, town or part of Delhi (never the exact GPS point) as the start. */
 function writeUrl(form: TripForm, plan: Plan) {
-  const start: Record<string, string> =
-    form.town && (form.zone === TOWN || (form.zone === HERE && !plan.startZone)) ? townToUrl(form.town)
-    : plan.startCity ? { city: plan.startCity } : { zone: plan.startZone ?? "" };
+  const found = openStart(form);
+  // Delhi is wide: the side of it they're on says more about the way to the station.
+  const side = form.zone === HERE && (!found || found.zone === DELHI) ? plan.startZone : null;
+  const start = side ? { zone: side } : startToUrl(found ?? { zone: plan.startCity ? CITY_PREFIX + plan.startCity : "" });
   const q = planToUrl(form.destination, start, form);
   form.skip.forEach((s) => q.append("skip", s));
   form.extras.forEach((p) => q.append("add", placeToUrl(p)));
@@ -111,9 +120,6 @@ function writeUrl(form: TripForm, plan: Plan) {
 
 /** The page was opened from another site or an app: its link is someone else's. */
 const fromOutside = () => !document.referrer.startsWith(window.location.origin);
-
-/** Where the trip in the form starts, as others may see it: for a place found by GPS that's the nearest town. */
-const openStart = ({ zone, town }: TripForm): Start | null => (town ? { zone: TOWN, town } : zone === HERE ? null : { zone });
 
 /** The page with every place by budget, for the trip in the form. */
 const budgetPage = (form: TripForm) =>
@@ -125,7 +131,12 @@ const ends = (f: TripForm) => [f.zone, f.lat, f.lng, f.town?.lat, f.town?.lng].j
 type Result = { kind: "plan"; plan: Plan } | { kind: "suggestions"; list: Suggestion[] } | null;
 
 /** The API may know a new place before this version of the website has its photo: it waits till both do. */
-const withPhotos = (c: Catalog): Catalog => ({ ...c, destinations: c.destinations.filter((d) => d.key in PHOTOS) });
+function withPhotos(c: Catalog): Catalog {
+  const shown = c.destinations.map((d) => d.key in PHOTOS);
+  // The ways from each city follow the order of the destinations.
+  const cities = shown.every(Boolean) ? c.cities : c.cities.map((city) => ({ ...city, ways: [...(city.ways ?? "")].filter((_, i) => shown[i]).join("") }));
+  return { ...c, cities, destinations: c.destinations.filter((_, i) => shown[i]) };
+}
 
 // Owns the state: catalog (dropdown data), the form, location, the latest result, loading and errors.
 export default function Planner({ saved, look, bare, onDestinationChange, onOpenLink }: {
@@ -195,6 +206,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
       ? { kind: "plan", plan: (await Promise.all([api.plan(f), loadPlanResult()]))[0] }
       : { kind: "suggestions", list: (await api.suggest(f)).filter((s) => s.key in PHOTOS) };
     const started = Date.now();
+    if (f.destination) aboutOf(f.destination); // its photos and tips, by the time the plan is there
     try {
       const next = await ask();
       // The answer is usually instant: let the loading scene play once, so it can be read. Errors don't wait.
@@ -361,7 +373,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
   async function pickZone(zone: string, town?: Town) {
     const pick = ++latestPick.current;
     if (zone !== HERE) {
-      changeForm({ ...form, zone, town, lat: undefined, lng: undefined });
+      changeForm({ ...form, zone, town, area: undefined, lat: undefined, lng: undefined });
       setLocation({ state: "idle" });
       return;
     }
@@ -369,14 +381,14 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
     if (result || busy) asked.current = true;
     clearTrip();
     setError("");
-    setForm((f) => ({ ...f, zone: "", town: undefined, lat: undefined, lng: undefined }));
+    setForm((f) => ({ ...f, zone: "", town: undefined, area: undefined, lat: undefined, lng: undefined }));
     setLocation({ state: "locating" });
     try {
       const here = await locate();
-      const near = await nearestTown(here.lat, here.lng);
+      const spot = await areaAt(here.lat, here.lng, here.within);
       if (pick !== latestPick.current) return; // another place was picked while we were looking
-      setForm((f) => ({ ...f, zone: HERE, lat: here.lat, lng: here.lng, town: near }));
-      setLocation({ state: "found" });
+      setForm((f) => ({ ...f, zone: HERE, lat: here.lat, lng: here.lng, town: spot?.town, area: spot?.area }));
+      setLocation({ state: "found", within: here.within, around: spot?.around });
     } catch (e) {
       if (pick !== latestPick.current) return;
       setLocation({ state: "failed", message: e instanceof Error ? e.message : "Couldn't find you." });

@@ -1,0 +1,121 @@
+{
+  "tips": [
+    ["calendar", "Most places shut on Sunday, so plan that day around the drives and falls."],
+    ["rain", "Cherrapunji's falls are at their best just after the rains, around October."],
+    ["boat", "The Umngot at Dawki is clearest in winter, not in the monsoon."]
+  ],
+  "photos": {
+    "Ward’s Lake": [
+      { "file": "shillong/wards-0", "alt": "Ward's Lake", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Ward's_Lake,_Shillong.jpg" },
+      { "file": "shillong/wards-3", "alt": "Water lilies on the lake", "by": "Indrani911basu", "license": "CC BY-SA 4.0", "page": "Water_lilies_in_Wards_Lake,_Shillong_(India,_2013).jpg" },
+      { "file": "shillong/wards-2", "alt": "Geese on the bank", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Geese_in_Ward's_Lake.jpg" }
+    ],
+    "Don Bosco Museum": [
+      { "file": "shillong/donbosco-1", "alt": "Shillong from the museum", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Shillong_City_View.jpg" },
+      { "file": "shillong/donbosco-2", "alt": "The museum entrance", "by": "Chinnu24", "license": "CC BY-SA 4.0", "page": "Don_Bosco_Centre_for_Indigenous_Culture.jpg" }
+    ],
+    "Police Bazaar": [
+      { "file": "shillong/policebazaar-0", "alt": "Police Bazaar in the morning", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Police_Bazar_Road,_Shillong_in_Morning.jpg" },
+      { "file": "shillong/policebazaar-2", "alt": "An old bookshop", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Chapala_Book_Stall,_Police_Bazar,_Shillong.jpg" }
+    ],
+    "Nohkalikai Falls": [
+      { "file": "shillong/nohkalikai-9", "alt": "Nohkalikai Falls after rain", "by": "Kunal Dalui", "license": "CC BY-SA 3.0", "page": "Nohkalikai_Falls_Cherrapunji.JPG" },
+      { "file": "shillong/nohkalikai-0", "alt": "The blue-green pool below", "by": "Vikramjit Kakati", "license": "CC BY-SA 4.0", "page": "NohKaLikai_Falls_V2_Wiki.jpg" },
+      { "file": "shillong/nohkalikai-13", "alt": "The falls through the clouds", "by": "Trideep Dutta Photography", "license": "CC BY-SA 4.0", "page": "Nohkalikai_Falls_.jpg" }
+    ],
+    "Seven Sisters Falls": [
+      { "file": "shillong/sevensisters-1", "alt": "The falls above the mist", "by": "R4robin", "license": "CC BY-SA 4.0", "page": "Mountains_and_fog_(Nohsngithiang_Falls,_India)_2016.jpg" },
+      { "file": "shillong/sevensisters-4", "alt": "The falls side by side", "by": "Arindambasu2", "license": "CC BY-SA 4.0", "page": "Seven_Sister_Falls_View.jpg" },
+      { "file": "shillong/sevensisters-0", "alt": "The cliff in the rains", "by": "Indrani911basu", "license": "CC BY-SA 4.0", "page": "Cherrapunji_waterfalls_(India,_2013).jpg" }
+    ],
+    "Mawsmai Cave": [
+      { "file": "shillong/mawsmai-7", "alt": "A stalactite in the cave", "by": "Dhruva Punde", "license": "CC BY-SA 4.0", "page": "Stalactite-mawsmai-cave.jpg" },
+      { "file": "shillong/mawsmai-1", "alt": "Light falling into the cave", "by": "Wann Majaw", "license": "CC0", "page": "Mawsmai_cave.jpg" },
+      { "file": "shillong/mawsmai-11", "alt": "Patterns in the limestone", "by": "Dhruva Punde", "license": "CC BY-SA 4.0", "page": "Limestone-formation-mawsmai-caves.jpg" }
+    ],
+    "Boat ride on the Umngot at Dawki": [
+      { "file": "shillong/umngot-3", "alt": "Boats on the green Umngot", "by": "Jyotishkardey", "license": "CC BY-SA 4.0", "page": "The_Umngot_River_Boating_at_Dawki.jpg" },
+      { "file": "shillong/umngot-10", "alt": "A boat on the clear water", "by": "Sayan Nath sayannath", "license": "CC0", "page": "The_Clear_water_of_Dawki_(Unsplash).jpg" },
+      { "file": "shillong/umngot-6", "alt": "Rowing towards the bridge", "by": "Madhumita Das", "license": "CC BY-SA 4.0", "page": "Dawki_River,_Meghalaya.jpg" }
+    ],
+    "Mawlynnong village": [
+      { "file": "shillong/mawlynnong-1", "alt": "The village square", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Mawlynnong_Village,_Meghalaya.jpg" },
+      { "file": "shillong/mawlynnong-9", "alt": "A road through the trees", "by": "Nomratasaha", "license": "CC BY-SA 4.0", "page": "Mawlynnong,_Asia's_Cleanest_Village.jpg" },
+      { "file": "shillong/mawlynnong-5", "alt": "The village church", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Church_of_the_Epiphany,_Mawlynnong_(2).jpg" }
+    ],
+    "Riwai living root bridge": [
+      { "file": "shillong/riwai-11", "alt": "The living root bridge", "by": "AditiVerma2193", "license": "CC BY-SA 4.0", "page": "Living_Root_Bridge.jpg" },
+      { "file": "shillong/riwai-12", "alt": "Crossing the bridge", "by": "Debasissaha1959", "license": "CC BY-SA 4.0", "page": "RIWAI_natures_bridge_passage_view.jpg" },
+      { "file": "shillong/riwai-9", "alt": "The stream under the bridge", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Under_Single_Decker_Living_Root_Bridge.jpg" }
+    ],
+    "Umiam Lake": [
+      { "file": "shillong/umiam-0", "alt": "Umiam Lake", "by": "Prof. Vikramjit Kakati", "license": "CC BY-SA 4.0", "page": "Umiam_Lake,_Shillong,_Meghalaya.jpg" },
+      { "file": "shillong/umiam-8", "alt": "Sails at sunset", "by": "Gargi Gore", "license": "CC BY-SA 4.0", "page": "Umiam_Lake.jpg" },
+      { "file": "shillong/umiam-4", "alt": "The lake from the viewpoint", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Umiam_Lake_from_View_Point.jpg" }
+    ],
+    "Elephant Falls": [
+      { "file": "shillong/elephantfalls-3", "alt": "The wide lower fall", "by": "Arindambasu2", "license": "CC BY-SA 4.0", "page": "Elephant_Falls_at_Shillong.jpg" },
+      { "file": "shillong/elephantfalls-0", "alt": "Water over black rock", "by": "Sudip2104", "license": "CC BY-SA 4.0", "page": "Elephant_Falls_Shillong_long_exposure.jpg" },
+      { "file": "shillong/elephantfalls-5", "alt": "The falls in the forest", "by": "Simbu123", "license": "CC BY-SA 3.0", "page": "Elephant_Fall_of_Shillong.JPG" }
+    ],
+    "Laitlum Canyon": [
+      { "file": "shillong/laitlum-8", "alt": "Clouds in the canyon", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Laitlum,_Shillong_in_2026.jpg" },
+      { "file": "shillong/laitlum-0", "alt": "The canyon on a clear day", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Laitlum_Canyon_(4).jpg" },
+      { "file": "shillong/laitlum-3", "alt": "The staircase down", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Laitlum_Canyon_Staircase.jpg" }
+    ],
+    "Double-decker root bridge trek": [
+      { "file": "shillong/doubledecker-1", "alt": "The double-decker root bridge", "by": "Arshiya Urveeja Bose", "license": "CC BY 2.0", "page": "Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg" },
+      { "file": "shillong/doubledecker-6", "alt": "The bridge across the stream", "by": "Vinayak Hegde", "license": "CC BY 2.0", "page": "A_double_decker_living_bridge_in_Meghalaya,_December_2011.jpg" },
+      { "file": "shillong/doubledecker-9", "alt": "Walking on living roots", "by": "PJeganathan", "license": "CC BY-SA 4.0", "page": "Living_root_bridges_of_Nongriat_village_in_East_Khasi_Hills_district,_Meghalaya_JEG7409.jpg" }
+    ],
+    "Shillong Peak": [
+      { "file": "shillong/shillongpeak-0", "alt": "The town under big clouds", "by": "debanutosh", "license": "CC0", "page": "A_BIRDS_EYE_VIEW_OF_SHILLONG_FROM_SHILLONG_PEAK.jpg" },
+      { "file": "shillong/shillongpeak-1", "alt": "Shillong through the pines", "by": "Aadri", "license": "CC BY-SA 3.0", "page": "Shillong_from_Shillong_Peak.jpg" }
+    ],
+    "Krang Suri Falls": [
+      { "file": "shillong/krangsuri-2", "alt": "Krang Suri Falls", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Krang_Suri_Waterfall_(6).jpg" },
+      { "file": "shillong/krangsuri-5", "alt": "The still water above the falls", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Krang_Suri_Waterfall_(4).jpg" },
+      { "file": "shillong/krangsuri-10", "alt": "The falls in the evening", "by": "Abhimanyu Pathak", "license": "CC BY-SA 4.0", "page": "Krang_Suri_Falls.jpg" }
+    ],
+    "Arwah Cave": [
+      { "file": "shillong/arwah-9", "alt": "The valley below the cave", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Lower_part_of_Arwah_Cave,_Sohra,_Cherrapunji_in_2026.jpg" },
+      { "file": "shillong/arwah-5", "alt": "An orchid on the cave path", "by": "VasuVR", "license": "CC BY 4.0", "page": "SKG24-21-Orchid_Arwah_Cave_path-Coelogyne_nitida_3567.jpg" }
+    ],
+    "Mawphlang Sacred Forest": [
+      { "file": "shillong/mawphlang-5", "alt": "Old standing stones", "by": "Daniel Romanson", "license": "CC0", "page": "Monolith_in_Mawphlang_Sacred_Forest.jpg" },
+      { "file": "shillong/mawphlang-4", "alt": "The path through the forest", "by": "Daniel Romanson", "license": "CC0", "page": "Mawphlang_Sacred_Forest_India.jpg" },
+      { "file": "shillong/mawphlang-9", "alt": "Monoliths in the meadow", "by": "ChanduBandi", "license": "CC BY 4.0", "page": "Monoliths_at_mawphlang_sacred_forest.jpg" }
+    ],
+    "Cathedral of Mary Help of Christians": [
+      { "file": "shillong/cathedral-6", "alt": "The blue cathedral", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Mary_Help_of_Christians_Cathedral,_Shillong_–_Front_Side_(2).jpg" },
+      { "file": "shillong/cathedral-3", "alt": "The twin towers", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Mary_Help_of_Christians_Cathedral,_Shillong_(3).jpg" },
+      { "file": "shillong/cathedral-10", "alt": "The flower-covered grotto", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Mother_Mary_–_Mary_Help_of_Christians_Cathedral,_Shillong.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Jadoh", "kind": "Non-veg", "about": "Khasi red rice cooked with pork, in small stalls all over town.",
+      "photos": [
+        { "file": "food/jadoh-0", "alt": "Jadoh on a leaf", "by": "Wann Majaw", "license": "CC0", "page": "Jadoh_in_a_Leaf.jpg" },
+        { "file": "food/jadoh-2", "alt": "Jadoh with sides", "by": "Wann Majaw", "license": "CC0", "page": "Jadoh.jpg" }
+      ],
+      "eateries": [
+        { "name": "Trattoria", "area": "Police Bazar" }
+      ]
+    },
+    {
+      "name": "Dohneiiong", "kind": "Non-veg", "about": "Pork in a dark black sesame gravy.",
+      "eateries": [
+        { "name": "Trattoria", "area": "Police Bazar" }
+      ]
+    },
+    {
+      "name": "Tungrymbai", "kind": "Non-veg", "about": "Fermented soybean cooked with sesame and pork. Strong and savoury.",
+      "eateries": []
+    },
+    {
+      "name": "Pukhlein", "kind": "Veg", "about": "A fried cake of rice flour and jaggery.",
+      "eateries": []
+    }
+  ]
+}

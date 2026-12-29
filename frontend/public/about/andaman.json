@@ -1,0 +1,123 @@
+{
+  "tips": [
+    ["boat", "Book the ferries to Havelock and Neil ahead: they sell out from December to March."],
+    ["bed", "Keep the last night in Port Blair. Ferries get cancelled in bad weather."],
+    ["wave", "Taking coral or shells home is against the law. Leave them on the beach."]
+  ],
+  "photos": {
+    "Cellular Jail & the light show": [
+      { "file": "andaman/cellular-2", "alt": "The front of the jail", "by": "Jomesh", "license": "CC BY 3.0", "page": "Front_View_of_Cellular_Jail,_Port_Blair.JPG" },
+      { "file": "andaman/cellular-0", "alt": "The cell blocks and lawn", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Cellular_Jail,_Andaman,_Port_Blair,_India.jpg" },
+      { "file": "andaman/cellular-6", "alt": "The jail lit up at night", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Cellular_Jail,_Port_Blair,_India,_night_view,_March_2016.jpg" }
+    ],
+    "Corbyn’s Cove Beach": [
+      { "file": "andaman/corbyn-7", "alt": "The curve of the beach", "by": "Yercaud-elango", "license": "CC BY-SA 4.0", "page": "Corbyns_cove_beach-6-port_blair-andaman-India.jpg" },
+      { "file": "andaman/corbyn-2", "alt": "The sand at low tide", "by": "Yercaud-elango", "license": "CC BY-SA 4.0", "page": "Corbyns_cove_beach-3-port_blair-andaman-India.jpg" },
+      { "file": "andaman/corbyn-5", "alt": "The beach at dusk", "by": "Yercaud-elango", "license": "CC BY-SA 4.0", "page": "Corbyns_cove_beach-8-port_blair-andaman-India.jpg" }
+    ],
+    "Samudrika museum": [
+      { "file": "andaman/samud-4", "alt": "Shells in the museum", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Samudrika_Naval_Marine_Museum,_Andaman_vrvbaan042k24_(25).jpg" },
+      { "file": "andaman/samud-1", "alt": "Shells from Nancowry", "by": "Yercaud-elango", "license": "CC BY-SA 4.0", "page": "Nancowries_shell-1-samudrika_museum-andaman-India.jpg" }
+    ],
+    "Ferry to Havelock": [
+      { "file": "andaman/ferryh-0", "alt": "On the deck of an Andaman ferry", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Andaman_ferry,_Andaman_Islands.jpg" }
+    ],
+    "Radhanagar Beach at sunset": [
+      { "file": "andaman/radha-1", "alt": "The beach before sunset", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Havelock_Island,_Radhanagar_Beach_before_sunset,_Andaman_Islands.jpg" },
+      { "file": "andaman/radha-0", "alt": "Driftwood on the sand", "by": "La Vacanza Travel Private Limited", "license": "CC BY-SA 4.0", "page": "Radhanagar_Beach_in_the_Andaman_Islands.jpg" },
+      { "file": "andaman/radha-5", "alt": "The beach from the shade", "by": "Anirvan Shukla", "license": "CC BY-SA 3.0", "page": "Radhanagar_beach,_Havelock_islands,_Andaman_and_Nicobar.JPG" }
+    ],
+    "Beach walk": [
+      { "file": "andaman/vijay-1", "alt": "A fallen tree on the Havelock shore", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Havelock_Island,_Sandy_lagoon,_Andaman_Islands.jpg" },
+      { "file": "andaman/vijay-0", "alt": "A lone mangrove on the beach", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Havelock_Island,_Mangrove_tree_on_the_beach,_Andaman_Islands.jpg" }
+    ],
+    "Boat to Elephant Beach": [
+      { "file": "andaman/elephant-6", "alt": "The clear water at Elephant Beach", "by": "Subro89", "license": "CC BY-SA 4.0", "page": "Magnificent_Elephant_Beach,_Havelock_Island,_India.jpg" },
+      { "file": "andaman/elephant-2", "alt": "Boats at Elephant Beach", "by": "Shimjithsr", "license": "CC BY-SA 3.0", "page": "Elephant_beach,_Havelock_Island.jpg" }
+    ],
+    "Snorkelling over the coral": [
+      { "file": "andaman/elephant-5", "alt": "Coral at Elephant Beach", "by": "Jayashree Subramanian", "license": "CC BY-SA 4.0", "page": "Snorkeling_at_Elephant_beach,_Havelock_Island,Andaman.jpg" },
+      { "file": "andaman/coral-8", "alt": "Surgeonfish over the reef", "by": "Vardhanjp", "license": "CC BY-SA 4.0", "page": "Convict_surgeon_herbivore_fish.jpg" }
+    ],
+    "Kalapathar Beach": [
+      { "file": "andaman/kala-4", "alt": "Driftwood on the white sand", "by": "Mukherjeesaikat", "license": "CC BY-SA 4.0", "page": "Andaman_Havelok_Kalapathar_Beach.jpg" },
+      { "file": "andaman/kala-2", "alt": "The clear blue water", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Kalapathar_beach_Havelock_Island,_Great_Andaman_,_India.JPG" },
+      { "file": "andaman/kala-0", "alt": "Fishing boats off the beach", "by": "Manu Manjunath", "license": "CC BY 3.0", "page": "Kalapathar_Beach_(50667938).jpeg" }
+    ],
+    "Ferry to Neil": [
+      { "file": "andaman/ferryn-0", "alt": "The jetty at Neil Island", "by": "Biswajit Majumdar", "license": "CC BY-SA 3.0", "page": "Neil_Island_Jetty,Andaman_-_panoramio.jpg" },
+      { "file": "andaman/ferryn-2", "alt": "Bharatpur beach from the jetty", "by": "Ankur Panchbudhe", "license": "CC BY-SA 2.0", "page": "Neil_Island_-_Bharatpur_beach_as_seen_from_jetty.jpg" }
+    ],
+    "Natural Bridge": [
+      { "file": "andaman/bridge-7", "alt": "The natural rock bridge", "by": "Amalpratip", "license": "CC BY-SA 4.0", "page": "Natural_Coral_Bridge_in_Andaman.jpg" },
+      { "file": "andaman/bridge-4", "alt": "The bridge at sunset", "by": "Maitreyee12", "license": "CC BY-SA 4.0", "page": "Natural_Coral_Bridge,_NeilI_Island_,_Anadaman.jpg" },
+      { "file": "andaman/bridge-3", "alt": "The bridge from the shore", "by": "Biswajit Majumdar", "license": "CC BY-SA 3.0", "page": "Natural_bridge,Neil_island,Andaman_-_panoramio.jpg" }
+    ],
+    "Laxmanpur Beach": [
+      { "file": "andaman/laxman-0", "alt": "The beach in the rain", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Shaheed_Island,_Andamans,_Laxmanpur_Beach,_Rain.jpg" },
+      { "file": "andaman/laxman-2", "alt": "The empty beach", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Shaheed_Island,_Andamans,_Laxmanpur_Beach.jpg" }
+    ],
+    "Scuba dive for beginners": [
+      { "file": "andaman/scuba-0", "alt": "Diving over the coral at Havelock", "by": "Kishlay singh", "license": "CC BY-SA 4.0", "page": "Scuba_diving_in_havelock_island.jpg" },
+      { "file": "andaman/scuba-5", "alt": "A diver by the reef", "by": "AshwiniShinde", "license": "CC BY-SA 4.0", "page": "Ocean_Tribe_Scuba_Diving_Havelock.jpg" }
+    ],
+    "Ross Island (NSCB Dweep)": [
+      { "file": "andaman/ross-1", "alt": "Tree roots over the old ruins", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Ruins_of_British_colonial_building_overgrown_with_roots,_Netaji_Subhash_Chandra_Bose_Island_aka_Ross_Island,_Andaman_vrvbaan042k24_(97).jpg" },
+      { "file": "andaman/ross-5", "alt": "Ruins wrapped in roots", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Ruins_of_British_colonial_building_overgrown_with_roots,_Netaji_Subhash_Chandra_Bose_Island_aka_Ross_Island,_Andaman_vrvbaan042k24_(67).jpg" },
+      { "file": "andaman/ross-8", "alt": "An old wall under the roots", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Ruins_of_British_colonial_building_overgrown_with_roots,_Netaji_Subhash_Chandra_Bose_Island_aka_Ross_Island,_Andaman_vrvbaan042k24_(60).jpg" }
+    ],
+    "North Bay water sports": [
+      { "file": "andaman/north-1", "alt": "The North Bay lighthouse", "by": "Yercaud-elango", "license": "CC BY-SA 4.0", "page": "North_bay_island-1-andaman-India.jpg" },
+      { "file": "andaman/north-2", "alt": "The sea from the lighthouse", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "North_bay_island_Andaman_vrvbaan042k24_(55).jpg" }
+    ],
+    "Baratang limestone caves": [
+      { "file": "andaman/baratang-0", "alt": "Inside the limestone cave", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Limestone_Cave_Baratang_Andaman_vrvbaan042k24_(47).jpg" },
+      { "file": "andaman/baratang-2", "alt": "Folds of limestone", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Limestone_Cave_Baratang_Andaman_vrvbaan042k24_(51).jpg" }
+    ],
+    "Chidiya Tapu sunset": [
+      { "file": "andaman/chidiya-4", "alt": "Bare trees in the water", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Chidiya_Tapu_4180139.JPG" },
+      { "file": "andaman/chidiya-8", "alt": "A boat in the bay", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Chidiya_Tapu_4180146.JPG" },
+      { "file": "andaman/chidiya-5", "alt": "The shore at Chidiya Tapu", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Chidiya_Tapu_4180152.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Grilled fish and lobster", "kind": "Non-veg", "about": "Pick from the day's catch and choose how it's cooked.",
+      "photos": [
+        { "file": "food/grilledfish-b7", "alt": "Tandoori fish with salad", "by": "Mohmadsoyab Qureshi", "license": "CC BY-SA 4.0", "page": "Tandoori_Fish_-_Fisherman's_Family_Bar_&_Restaurant_,_Palolem_-_South_Goa_-_20180912_155327.jpg" },
+        { "file": "food/grilledfish-b12", "alt": "A whole tandoori fish", "by": "Jpatokal", "license": "CC BY-SA 4.0", "page": "TandooriFish.JPG" }
+      ],
+      "eateries": [
+        { "name": "New Lighthouse Restaurant", "area": "Marina Park, Port Blair" }
+      ]
+    },
+    {
+      "name": "Coconut prawn curry", "kind": "Non-veg", "about": "Prawns in a mild coconut gravy.",
+      "photos": [
+        { "file": "food/prawncurry-5", "alt": "Prawn malai curry", "by": "Prads2189", "license": "CC BY-SA 4.0", "page": "Prawn_Malai_Curry.jpg" },
+        { "file": "food/prawncurry-8", "alt": "Prawns in coconut masala", "by": "Batterypacks", "license": "CC BY-SA 4.0", "page": "Prawn_coconut_masala.jpg" }
+      ],
+      "eateries": [
+        { "name": "Full Moon Cafe", "area": "Beach No. 3, Havelock" }
+      ]
+    },
+    {
+      "name": "Dosa and idli", "kind": "Veg", "price": "₹150–350 a person", "about": "The old vegetarian standby in town.",
+      "photos": [
+        { "file": "food/dosa-0", "alt": "Masala dosa", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "Masala_dosa_01.jpg" },
+        { "file": "food/dosa-6", "alt": "Dosa with chutney and sambar", "by": "ideowl", "license": "CC BY 2.0", "page": "Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg" }
+      ],
+      "eateries": [
+        { "name": "Annapurna Cafeteria", "area": "Aberdeen Bazaar, Port Blair" }
+      ]
+    },
+    {
+      "name": "Tender coconut", "kind": "Veg", "about": "Cut open for you on every beach.",
+      "photos": [
+        { "file": "food/coconut-9", "alt": "Tender coconuts", "by": "Tshrinivasan", "license": "CC BY-SA 3.0", "page": "Tender_coconut_for_sale.jpeg" },
+        { "file": "food/coconut-13", "alt": "A heap of tender coconuts", "by": "Gatursingh", "license": "CC BY-SA 3.0", "page": "Tender_coconut_2.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

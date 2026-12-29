@@ -38,8 +38,9 @@ export default function PrivacyPage() {
       <Part title="Your location">
         <p>
           Only if you choose &ldquo;Use my current location&rdquo;. It&rsquo;s used to work out your way to the station or airport,
-          and never saved. A shared link or a saved trip only has your area or city.
+          and never saved. The name of your area is looked up on your own phone or computer, from a list for the 50 km around you.
         </p>
+        <p>A shared link, a saved trip or a poll only has your city or town, or the side of Delhi you&rsquo;re on.</p>
       </Part>
 
       <Part title="Signing in with Google">

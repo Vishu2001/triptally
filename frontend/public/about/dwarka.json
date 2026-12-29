@@ -1,0 +1,94 @@
+{
+  "tips": [
+    ["clock", "The Dwarkadhish Temple closes for a few hours in the afternoon. Go in the morning or evening."],
+    ["cab", "You can drive to Bet Dwarka over the Sudarshan Setu bridge now. No ferry queue."],
+    ["wave", "Shivrajpur beach is clean and calm, and only a short drive away."]
+  ],
+  "photos": {
+    "Dwarkadhish Temple": [
+      { "file": "dwarka/dwarkadhish-1", "alt": "The temple across the Gomti", "by": "Kridha20", "license": "CC BY-SA 4.0", "page": "Dwarkadhish_Temple_20.jpg" },
+      { "file": "dwarka/dwarkadhish-0", "alt": "The flag on the spire", "by": "MADHURANTHAKAN JAGADEESAN", "license": "CC BY-SA 4.0", "page": "N-GJ-126_Dwarkadhish_Temple,_Dwarka_Flag_Hoisting.jpg" },
+      { "file": "dwarka/dwarkadhish-2", "alt": "Carving up the tower", "by": "MADHURANTHAKAN JAGADEESAN", "license": "CC BY-SA 4.0", "page": "N-GJ-126_Dwarkadhish_Temple,_Dwarka_Temple_Tower_Closeup.jpg" }
+    ],
+    "Gomti Ghat & Sudama Setu": [
+      { "file": "dwarka/gomti-5", "alt": "The Gomti at Dwarka", "by": "Abhi1901", "license": "CC BY-SA 4.0", "page": "GOMTI_RIVER_AT_DWARKA.jpg" },
+      { "file": "dwarka/gomti-3", "alt": "Samudra Narayan temple by the sea", "by": "Soulful sunshine", "license": "CC BY-SA 4.0", "page": "Samudra_Narayan_Temple_in_Dwarka,_Gomti_Sangam_Ghat.jpg" },
+      { "file": "dwarka/gomti-0", "alt": "An egret at the river mouth", "by": "Soulful sunshine", "license": "CC BY-SA 4.0", "page": "Gomti_River_Estuary,_Gomti_Sangam_Ghat,_Dwarka,_Gujarat.jpg" }
+    ],
+    "Sudarshan Setu to Bet Dwarka": [
+      { "file": "dwarka/sudarshan-6", "alt": "Boats off Bet Dwarka", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Bet_Dwarka_during_Dwaraka_DWARASPDB_2015_(42).jpg" },
+      { "file": "dwarka/sudarshan-2", "alt": "The sun behind a bridge pillar", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "Guj21_Bet_Dwaraka_setting_sun_view_on_pillar_of_sea_bridge.jpg" },
+      { "file": "dwarka/sudarshan-11", "alt": "The jetty at Bet Dwarka", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Bet_Dwarka_during_Dwaraka_DWARASPDB_2015_(29).jpg" }
+    ],
+    "Nageshwar Jyotirlinga": [
+      { "file": "dwarka/nageshwar-11", "alt": "The great Shiva statue", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Nageshwar_shiva_temple_during_Dwaraka_DWARASPDB_2015_(6).jpg" },
+      { "file": "dwarka/nageshwar-9", "alt": "The temple front", "by": "Bkjit", "license": "CC BY-SA 4.0", "page": "Nageshwar_Front.JPG" },
+      { "file": "dwarka/nageshwar-2", "alt": "An egret in the pond", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "Guj21_Nageshwar_pond_Great_egret.jpg" }
+    ],
+    "Rukmini Temple": [
+      { "file": "dwarka/rukmini-7", "alt": "The temple at dusk", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Rukmini_Devi_Temple,_Dwarka_during_Dwaraka_DWARASPDB_2015_(2).jpg" },
+      { "file": "dwarka/rukmini-12", "alt": "A carved band on the wall", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Rukmini_Devi_Temple,_Dwarka_during_Dwaraka_DWARASPDB_2015_(59).jpg" },
+      { "file": "dwarka/rukmini-0", "alt": "The road to the temple", "by": "Akkida at English Wikipedia", "license": "CC BY 3.0", "page": "Rukmini_temple.JPG" }
+    ],
+    "Shivrajpur Beach": [
+      { "file": "dwarka/shivrajpur-1", "alt": "Shivrajpur Beach", "by": "Mi2023", "license": "CC0", "page": "Shivrajpur_Beach_Daytime.jpg" }
+    ],
+    "Dwarka lighthouse": [
+      { "file": "dwarka/lighthouse-0", "alt": "The lighthouse and the clear sea", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "Guj21_Dwarka_Lighthouse_and_clear_Arabian_sea.jpg" },
+      { "file": "dwarka/lighthouse-5", "alt": "The lighthouse on its rock", "by": "Sneha G Gupta", "license": "CC BY-SA 4.0", "page": "Lighthouse_Dwaraka.jpg" },
+      { "file": "dwarka/lighthouse-6", "alt": "Sunset beside the lighthouse", "by": "Sneha G Gupta", "license": "CC BY-SA 4.0", "page": "Light_house_at_seashore.jpg" }
+    ],
+    "Bhadkeshwar Mahadev at sunset": [
+      { "file": "dwarka/bhadkeshwar-2", "alt": "The path to the temple at dusk", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Bhadkeshwar_Mahadev_Temple_during_Dwaraka_DWARASPDB_2015_(2).jpg" },
+      { "file": "dwarka/bhadkeshwar-8", "alt": "The temple on its rock", "by": "AmitUdeshi", "license": "CC BY-SA 3.0", "page": "Outside_View_Of_Bhadkeshwar_Mahadev_Mandir_Of_Lord_Shiva_At_Dwarka2.JPG" },
+      { "file": "dwarka/bhadkeshwar-4", "alt": "The shrine at sunset", "by": "Basavaraj M", "license": "CC BY-SA 4.0", "page": "Bhadkeshwar_Mahadev_Temple,_Dwarka.jpg" }
+    ],
+    "Somnath Temple (a day trip)": [
+      { "file": "dwarka/somnath-9", "alt": "Somnath Temple", "by": "Ms Sarah Welch", "license": "CC0", "page": "\"Aerial_view_of_Somnath_temple_02,_Prabhas_Patan_Gujarat.jpg" },
+      { "file": "dwarka/somnath-2", "alt": "The temple by the sea", "by": "B. SurajPatro1997", "license": "CC BY-SA 4.0", "page": "Somanath_mandir_(cropped).jpg" },
+      { "file": "dwarka/somnath-7", "alt": "The temple lit at night", "by": "Ms Sarah Welch", "license": "CC0", "page": "\"Aerial_view_of_Somnath_temple_01,_Prabhas_Patan_Gujarat.jpg" }
+    ],
+    "Porbandar & Kirti Mandir": [
+      { "file": "dwarka/porbandar-2", "alt": "Kirti Mandir", "by": "Jaydip3212", "license": "CC BY-SA 3.0", "page": "\"kirti_mandir\".jpg" },
+      { "file": "dwarka/porbandar-13", "alt": "The courtyard", "by": "ASHIKUDDIN SARDER", "license": "CC BY-SA 4.0", "page": "Inside_view_of_Kiriti_Mandir.jpg" },
+      { "file": "dwarka/porbandar-9", "alt": "A spinning wheel in the museum", "by": "Monument Clicks", "license": "CC BY-SA 4.0", "page": "Kirti_Mandir_Museum.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Kathiyawadi thali", "kind": "Veg", "about": "Sev tameta, ringan no olo and bajra rotla, with buttermilk.",
+      "photos": [
+        { "file": "food/gujaratithali-3", "alt": "Gujarati thali", "by": "Amol Sinha", "license": "CC BY-SA 4.0", "page": "Gujarati_Thali_1.jpg" },
+        { "file": "food/gujaratithali-12", "alt": "Thali with rotis and sweets", "by": "SwatiGupta1986", "license": "CC BY-SA 4.0", "page": "Indian_Thali_(Gujrati).jpg" }
+      ],
+      "eateries": [
+        { "name": "Shrinath Dining Hall", "area": "Home Guard Chowk" },
+        { "name": "Chappan Bhog", "area": "Goverdhan Greens Resort" }
+      ]
+    },
+    {
+      "name": "Khaman dhokla", "kind": "Veg", "about": "Soft, steamed gram flour squares with mustard and chilli.",
+      "photos": [
+        { "file": "food/dhokla-9", "alt": "Dhokla with chutney", "by": "DreamyFlutura11", "license": "CC BY-SA 4.0", "page": "Dhokla_with_chutney.jpg" },
+        { "file": "food/dhokla-5", "alt": "Khaman dhokla", "by": "Aindrilachanda", "license": "CC BY-SA 4.0", "page": "Gujarati_Khaman_Dhokla.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Fafda jalebi", "kind": "Veg", "about": "Crisp gram flour strips with hot jalebi, a Gujarati breakfast.",
+      "photos": [
+        { "file": "food/fafda-0", "alt": "Fafda and jalebi", "by": "Sarika 1410", "license": "CC BY-SA 4.0", "page": "Jalebi_Fafda.jpg" },
+        { "file": "food/fafda-5", "alt": "Fafda with kadhi", "by": "Apoorva Rajvanshi", "license": "CC BY-SA 4.0", "page": "Gujarati_naashta(snacks).jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Peda", "kind": "Veg", "about": "Soft milk sweets, bought near the temple.",
+      "photos": [
+        { "file": "food/peda-1", "alt": "Pedas with a pressed pattern", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Peda_Sweet.jpg" },
+        { "file": "food/peda-12", "alt": "Mathura-style pedas", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Pera_-_Sweet_-_Banke_Bihari_Mandir_Area_-_Vrindavan_-_2013-02-22_4793.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

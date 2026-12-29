@@ -1,0 +1,85 @@
+{
+  "tips": [
+    ["boat", "River rafting shuts during the monsoon. Don't miss the evening Ganga aarti at Triveni Ghat."],
+    ["utensils", "Rishikesh is a vegetarian, alcohol-free town. The riverside cafés are the place to eat."],
+    ["reserve", "Book rafting with a government-licensed operator, and wear the life jacket they give you."]
+  ],
+  "photos": {
+    "Walk across Ram Jhula & Laxman Jhula": [
+      { "file": "rishikesh/laxman-8", "alt": "Laxman Jhula over the Ganga", "by": "McKay Savage", "license": "CC BY 2.0", "page": "Rishikesh,_Lakshman_Jhula.jpg" },
+      { "file": "rishikesh/laxman-6", "alt": "The bridge from the bank", "by": "Akhilpandey9796", "license": "CC BY-SA 3.0", "page": "Laxman_jhula.JPG" },
+      { "file": "rishikesh/ram-0", "alt": "Ram Jhula from above", "by": "Paradise Chronicle", "license": "CC BY-SA 4.0", "page": "Ram_Jhula_footbridge_-_Rishikesh.jpg" }
+    ],
+    "Beatles Ashram": [
+      { "file": "rishikesh/beatles-0", "alt": "Painted meditation domes", "by": "Chris Dyer Peru", "license": "CC BY-SA 4.0", "page": "I_am_the_Eggman,_Beatles_Ashram,_Rishikesh,_India.jpg" },
+      { "file": "rishikesh/beatles-6", "alt": "A stone meditation hut", "by": "SnehaShrivastava", "license": "CC BY-SA 4.0", "page": "A_cave_at_Beatles_Ashram_at_Rishikesh.jpg" },
+      { "file": "rishikesh/beatles-2", "alt": "An old ashram building", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Beatles_Ashram_01.jpg" }
+    ],
+    "Ganga Aarti at Parmarth Niketan / Triveni Ghat": [
+      { "file": "rishikesh/triveni-8", "alt": "Aarti at Triveni Ghat", "by": "ArmouredCyborg", "license": "CC BY-SA 4.0", "page": "Aarti_at_Triveni_Ghat_Rishikesh.jpg" },
+      { "file": "rishikesh/triveni-0", "alt": "Priests at the Triveni Ghat aarti", "by": "Bhuvi Uniyal", "license": "CC BY-SA 4.0", "page": "Ganga_Arti_At_Triveni_Ghat_In_Rishikesh.jpg" },
+      { "file": "rishikesh/parmarth-4", "alt": "The gate at Parmarth Niketan", "by": "आशीष_भटनागर", "license": "CC BY-SA 3.0", "page": "Ganga_Aarti,_Rishikesh_2.jpg" }
+    ],
+    "Rafting on the 16 km Shivpuri stretch": [
+      { "file": "rishikesh/rafting-5", "alt": "Rafting on the Ganga", "by": "Amna Maurya", "license": "CC BY-SA 4.0", "page": "Rafting_in_Rishikesh.jpg" },
+      { "file": "rishikesh/rafting-7", "alt": "A rafting camp on the bank", "by": "Vvnataraj", "license": "CC BY-SA 3.0", "page": "A_rafting_camp_on_the_banks_of_Ganga.JPG" }
+    ],
+    "Evening by the ghats": [
+      { "file": "rishikesh/ram-5", "alt": "Sunset near Ram Jhula", "by": "Goutam1962", "license": "CC BY-SA 4.0", "page": "Devotees_and_Tourist_Enjoying_the_Sunset_at_Rishikesh_Ram_jhula_05.jpg" },
+      { "file": "rishikesh/triveni-7", "alt": "Triveni Ghat on a cloudy evening", "by": "AverageGuyPU", "license": "CC BY-SA 4.0", "page": "Triveni_Ghat_Rishikesh_Side_View.jpg" },
+      { "file": "rishikesh/tapovan-1", "alt": "The ghat at Tapovan", "by": "Roliwrites", "license": "CC0", "page": "Tapovan_ghat,_covering_Tryambakeshwar_Temple.jpg" }
+    ],
+    "Sunrise at Kunjapuri temple": [
+      { "file": "rishikesh/kunja-0", "alt": "The sun beside the temple", "by": "Travel & Shit", "license": "CC BY-SA 2.0", "page": "Kunjapuri_Temple,_Rishikesh,_Uttarakhand,_India_(15110748073).jpg" }
+    ],
+    "Optional: Har Ki Pauri aarti in Haridwar": [
+      { "file": "rishikesh/harki-0", "alt": "Evening aarti at Har Ki Pauri", "by": "Ramesh Lalwani", "license": "CC BY 2.0", "page": "Aarti_at_Har_ki_Pauri_on_Explore.jpg" },
+      { "file": "rishikesh/harki-1", "alt": "Har Ki Pauri by day", "by": "आशीष_भटनागर", "license": "CC BY-SA 3.0", "page": "Har_ki_Pauri,_Haridwar_2.jpg" },
+      { "file": "rishikesh/harki-5", "alt": "Temples along the ghat", "by": "आशीष_भटनागर", "license": "CC BY-SA 3.0", "page": "Har_ki_Pauri,_Haridwar_3.jpg" }
+    ],
+    "Tera Manzil temple": [
+      { "file": "rishikesh/tera-0", "alt": "The many floors of Tera Manzil", "by": "VikramSingh Valera", "license": "CC BY-SA 4.0", "page": "13_Manzil_Temple_Rishikesh_2021.jpg" },
+      { "file": "rishikesh/laxman-4", "alt": "The temple from Laxman Jhula", "by": "आशीष_भटनागर", "license": "CC BY-SA 3.0", "page": "Ganga_ghats,_Laxman_jhula,_Rishikesh_2.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Chotiwala thali", "kind": "Veg", "price": "₹280–400", "about": "A big North Indian thali near Ram Jhula, open since 1958.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Chotiwala", "area": "Swarg Ashram, near Ram Jhula" }
+      ]
+    },
+    {
+      "name": "Aloo puri", "kind": "Veg", "about": "Puffed puris with spicy potato curry, a pilgrim's breakfast.",
+      "photos": [
+        { "file": "food/aloopuri-b0", "alt": "Puris with potato sabzi", "by": "Sridhar Rao", "license": "CC BY-SA 4.0", "page": "Poori_sabzi.jpg" },
+        { "file": "food/aloopuri-b7", "alt": "Puri bhaji with chutney", "by": "Ask27", "license": "CC BY-SA 4.0", "page": "Puri_Bhajji_in_Mumbai_Restaurant.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Chole bhature", "kind": "Veg", "about": "Spicy chickpeas with puffed, fried bread.",
+      "photos": [
+        { "file": "food/cholebhature-2", "alt": "Chole bhature", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_1.jpg" },
+        { "file": "food/cholebhature-4", "alt": "Chole bhature with onion and lemon", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_3.jpg" }
+      ],
+      "eateries": [
+        { "name": "Rajasthani Misthan Bhandar", "area": "Haridwar Road" }
+      ]
+    },
+    {
+      "name": "Café food by the Ganga", "kind": "Veg", "about": "Pancakes, bowls and shakes above the river.",
+      "photos": [
+        { "file": "food/pancakes-1", "alt": "Pancakes", "by": "Douglas Perkins", "license": "CC BY 4.0", "page": "Pancakes_in_Musashino.jpg" },
+        { "file": "food/pancakes-4", "alt": "Pancakes with berries", "by": "Benoît Prieur", "license": "CC0", "page": "Café_Bastille_(Miami)_-_pancakes.JPG" }
+      ],
+      "eateries": [
+        { "name": "Little Buddha Cafe", "area": "Laxman Jhula" }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { CITY_PREFIX, type Catalog } from "./types";
 type Start = { value: string; label: string; also: string[]; hidden?: boolean };
 
 /** Delhi's centre, which stands for the whole city in the list. */
-const DELHI = "central";
+export const DELHI = "central";
 /** Cities of their own, though the catalog counts them with Delhi. */
 const NEXT_TO_DELHI = ["noida", "gurgaon"];
 

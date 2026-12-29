@@ -1,0 +1,118 @@
+{
+  "tips": [
+    ["wave", "Beach Road closes to traffic in the evening. That's the time for a walk by the sea."],
+    ["ticket", "Going inside the Matrimandir needs a booking made in advance. The viewpoint doesn't."],
+    ["bike", "White Town is small and flat: a bicycle is the nicest way to see it."]
+  ],
+  "photos": {
+    "French Quarter walk": [
+      { "file": "pondicherry/frenchquarter-11", "alt": "A corner house in the French Quarter", "by": "Richard Mortel from Riyadh, Saudi Arabia", "license": "CC BY 2.0", "page": "French_Quarter,_Pondicherry_(16)_(37466068276).jpg" },
+      { "file": "pondicherry/frenchquarter-6", "alt": "A terracotta villa", "by": "Richard Mortel from Riyadh, Saudi Arabia", "license": "CC BY 2.0", "page": "French_Quarter,_Pondicherry_(5)_(36845125313).jpg" },
+      { "file": "pondicherry/frenchquarter-13", "alt": "White columns and palms", "by": "Richard Mortel from Riyadh, Saudi Arabia", "license": "CC BY 2.0", "page": "French_Quarter,_Pondicherry_(9)_(37482956992).jpg" }
+    ],
+    "Promenade Beach": [
+      { "file": "pondicherry/promenade-2", "alt": "Palms along the promenade", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Pondicherry_Beach_view.jpg" },
+      { "file": "pondicherry/promenade-7", "alt": "A thatched shade by the sea", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Pondicherry_Beach,_Hut,_India.jpg" },
+      { "file": "pondicherry/promenade-0", "alt": "Le Café on the promenade at dusk", "by": "Dey.sandip", "license": "CC BY 3.0", "page": "Beach_Promenade,_Pondicherry,_India.jpg" }
+    ],
+    "Sri Aurobindo Ashram": [
+      { "file": "pondicherry/ashram-10", "alt": "The ashram entrance", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Sri_Aurobindo_Ashram,_a_spiritual_ashram_of_Sri_Aurobindo_in_Pondicherry_17.jpg" },
+      { "file": "pondicherry/ashram-12", "alt": "The grey-blue ashram walls", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Sri_Aurobindo_Ashram,_a_spiritual_ashram_of_Sri_Aurobindo_in_Pondicherry_23.jpg" }
+    ],
+    "Auroville & the Matrimandir viewpoint": [
+      { "file": "pondicherry/auroville-5", "alt": "The Matrimandir", "by": "Mohan Babu V", "license": "CC BY-SA 4.0", "page": "Matrimandir-auroville-tamilnadu-india.jpg" },
+      { "file": "pondicherry/auroville-6", "alt": "The Matrimandir and its gardens from above", "by": "KalkiRaj", "license": "CC0", "page": "The_drone_view_of_Auroville.jpg" },
+      { "file": "pondicherry/auroville-9", "alt": "Its golden discs up close", "by": "Ananthmohanram18", "license": "CC BY-SA 4.0", "page": "Matrimandir_Auroville_Dome.jpg" }
+    ],
+    "Serenity Beach": [
+      { "file": "pondicherry/serenity-8", "alt": "The stone breakwater", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Serenity_Beach_at_Kottakuppam,_Tamil_Nadu_near_Pondicherry_14.jpg" },
+      { "file": "pondicherry/serenity-12", "alt": "The long sandy shore", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Serenity_Beach_at_Kottakuppam,_Tamil_Nadu_near_Pondicherry_33.jpg" },
+      { "file": "pondicherry/serenity-2", "alt": "Rocks in the surf", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Serenity_Beach_at_Kottakuppam,_Tamil_Nadu_near_Pondicherry_08.jpg" }
+    ],
+    "Café evening in White Town": [
+      { "file": "pondicherry/cafe-11", "alt": "Le Café on the seafront", "by": "Tapanmajumdar", "license": "CC BY-SA 3.0", "page": "Le_Cafe.JPG" },
+      { "file": "pondicherry/cafe-3", "alt": "Tables at Le Café", "by": "Arjun Chellappa", "license": "CC BY-SA 4.0", "page": "Le_Cafe,_Pondicherry.jpg" }
+    ],
+    "Boat to Paradise Beach": [
+      { "file": "pondicherry/paradise-2", "alt": "The backwater on the way", "by": "Darshika28", "license": "CC BY-SA 4.0", "page": "Image_pondicherry.jpg" },
+      { "file": "pondicherry/paradise-1", "alt": "Palms at Paradise Beach", "by": "Vtbijoy", "license": "CC BY-SA 3.0", "page": "Paradise_beach.jpg" },
+      { "file": "pondicherry/paradise-4", "alt": "The sun low over the water", "by": "Rupam Dey", "license": "CC BY-SA 4.0", "page": "Sunrise_of_Poducherry.jpg" }
+    ],
+    "Chunnambar boat house": [
+      { "file": "pondicherry/chunnambar-1", "alt": "The café at the boat house", "by": "Manish Sharma from Delhi, India", "license": "CC BY 2.0", "page": "Cafe_in_Chunnambar_Boat_House_(32811000832).jpg" },
+      { "file": "pondicherry/chunnambar-2", "alt": "Sunset at Chunnambar", "by": "Kaartic", "license": "CC BY-SA 3.0", "page": "Sunset_at_Chunnambar.jpg" }
+    ],
+    "Basilica of the Sacred Heart": [
+      { "file": "pondicherry/basilica-6", "alt": "The basilica's front", "by": "Yercaud-elango", "license": "CC BY 4.0", "page": "Sacred_Heart_Basilica-3-pondicherry-India.jpg" },
+      { "file": "pondicherry/basilica-10", "alt": "The nave", "by": "Yercaud-elango", "license": "CC BY 4.0", "page": "Sacred_Heart_Basilica-5-pondicherry-India.jpg" },
+      { "file": "pondicherry/basilica-1", "alt": "The twin towers", "by": "Yercaud-elango", "license": "CC BY 4.0", "page": "Sacred_Heart_Basilica-2-pondicherry-India.jpg" }
+    ],
+    "Arikamedu ruins": [
+      { "file": "pondicherry/arikamedu-0", "alt": "The old brick gateway", "by": "Jayaseerlourdhuraj", "license": "CC BY-SA 3.0", "page": "Arikamedu,_Early_Historic_Site_03.jpg" },
+      { "file": "pondicherry/arikamedu-10", "alt": "Brick walls among the palms", "by": "Muthukumaran pk", "license": "CC BY-SA 3.0", "page": "Arikamedu,_Puducherry,_India_(4).JPG" },
+      { "file": "pondicherry/arikamedu-3", "alt": "Arches of the ruined building", "by": "Muthukumaran pk", "license": "CC BY-SA 3.0", "page": "Arikamedu,_Puducherry,_India_(9).JPG" }
+    ],
+    "Pondicherry Museum": [
+      { "file": "pondicherry/museum-4", "alt": "The museum front", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Puducherry-Pondicherry_Museum-WUS02331.jpg" },
+      { "file": "pondicherry/museum-1", "alt": "Stone sculptures in the courtyard", "by": "Satdeep Gill", "license": "CC BY-SA 4.0", "page": "Statue_at_Pondicherry_Museum_10.jpg" },
+      { "file": "pondicherry/museum-2", "alt": "A statue of Chandikesvara", "by": "Satdeep Gill", "license": "CC BY-SA 4.0", "page": "Chandikesvara_statue_at_Pondicherry_Museum_11_(cropped).jpg" }
+    ],
+    "Pichavaram mangrove boat ride": [
+      { "file": "pondicherry/pichavaram-1", "alt": "A tunnel of mangroves", "by": "Satdeep Gill", "license": "CC BY-SA 4.0", "page": "Inside_Pichavaram_Mangrove_Forest.jpg" },
+      { "file": "pondicherry/pichavaram-0", "alt": "The open backwater", "by": "Satdeep Gill", "license": "CC BY-SA 4.0", "page": "Pichavaram_Mangrove_Forest.jpg" },
+      { "file": "pondicherry/pichavaram-13", "alt": "Mangroves on their stilt roots", "by": "Mcasankar", "license": "CC BY 4.0", "page": "Pichavaram_Mangrove_Forests.jpg" }
+    ],
+    "Mahabalipuram day trip": [
+      { "file": "pondicherry/mahabalipuram-5", "alt": "The Shore Temple", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Shore_Temple,_Mahabalipuram_1.jpg" },
+      { "file": "pondicherry/mahabalipuram-27", "alt": "The Five Rathas", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Mahabalipuram,_Pancha_Rathas_3,_India.jpg" },
+      { "file": "pondicherry/mahabalipuram-13", "alt": "The Shore Temple and its Nandi bulls", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Mahabalipuram-Shore_Temple-WUS01968.jpg" }
+    ],
+    "Goubert Market": [
+      { "file": "pondicherry/goubert-9", "alt": "Jasmine and rose garlands", "by": "Richard Mortel from Riyadh, Saudi Arabia", "license": "CC BY 2.0", "page": "Local_market,_Pondicherry_(24)_(37483816912).jpg" },
+      { "file": "pondicherry/goubert-2", "alt": "Marigolds by the heap", "by": "Richard Mortel from Riyadh, Saudi Arabia", "license": "CC BY 2.0", "page": "Local_market,_Pondicherry_(10)_(37483970482).jpg" },
+      { "file": "pondicherry/goubert-5", "alt": "Dried red chillies", "by": "Richard Mortel from Riyadh, Saudi Arabia", "license": "CC BY 2.0", "page": "Local_market,_Pondicherry_(31)_(23662742908).jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Crêpes", "kind": "Egg", "about": "Sweet or savoury, from the French Quarter's cafés.",
+      "photos": [
+        { "file": "food/crepe-b2", "alt": "A crêpe dusted with sugar", "by": "Antilived", "license": "CC BY-SA 4.0", "page": "Crêpe_Suzette_au_Citron.jpg" },
+        { "file": "food/crepe-b12", "alt": "A crêpe with powdered sugar", "by": "Missvain", "license": "CC BY 4.0", "page": "Bistro_Jeanty_-_Sarah_Stierch_-_May_2018_05.jpg" }
+      ],
+      "eateries": [
+        { "name": "Café des Arts", "area": "MG Road area" }
+      ]
+    },
+    {
+      "name": "Croissants and pastries", "kind": "Egg", "about": "French baking, at its best in the morning.",
+      "photos": [
+        { "file": "food/croissant-6", "alt": "Croissants from a bakery", "by": "Willis Lam", "license": "CC BY-SA 2.0", "page": "Arsicault_Bakery_croissants_(24690473276).jpg" },
+        { "file": "food/croissant-9", "alt": "A chocolate almond croissant", "by": "Andy Li", "license": "CC0", "page": "Chocolate_&_almond_croissant_-_The_Pantry_Bakery,_Worthing_2026-07-14.jpg" }
+      ],
+      "eateries": [
+        { "name": "Baker Street", "area": "Bussy Street" }
+      ]
+    },
+    {
+      "name": "Fish curry", "kind": "Non-veg", "about": "Tamarind and coconut curry with the day's catch.",
+      "photos": [
+        { "file": "food/fishcurry-0", "alt": "Tamil fish curry", "by": "Deviselvam", "license": "CC BY-SA 4.0", "page": "Tamil_Nadu_Fish_Curry.jpg" },
+        { "file": "food/fishcurry-6", "alt": "Fish curry on the stove", "by": "PJeganathan", "license": "CC BY-SA 4.0", "page": "Fish_curry_from_Tamil_Nadu_IMG_20190430_112956487.jpg" }
+      ],
+      "eateries": [
+        { "name": "Le Dupleix", "area": "Caserne Street, White Town" }
+      ]
+    },
+    {
+      "name": "Dosa and filter coffee", "kind": "Veg", "about": "The Tamil side of town, at breakfast.",
+      "photos": [
+        { "file": "food/dosa-0", "alt": "Masala dosa", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "Masala_dosa_01.jpg" },
+        { "file": "food/dosa-6", "alt": "Dosa with chutney and sambar", "by": "ideowl", "license": "CC BY 2.0", "page": "Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg" }
+      ],
+      "eateries": [
+        { "name": "Surguru", "area": "Mission Street" }
+      ]
+    }
+  ]
+}

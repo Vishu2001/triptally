@@ -1,0 +1,103 @@
+{
+  "tips": [
+    ["users", "Monsoon weekends bring huge crowds to Bhushi Dam. Go midweek."],
+    ["cab", "Leave Mumbai or Pune early on Saturdays: the expressway jams by mid-morning."],
+    ["rain", "Rocks by the falls and dams are slippery in the rain. Stay out of fast water."]
+  ],
+  "photos": {
+    "Tiger Point & Lion’s Point": [
+      { "file": "lonavala/tigerpoint-8", "alt": "The peak at Tiger Point", "by": "Gauravyawalkar.2012", "license": "CC BY-SA 3.0", "page": "Lonawala_Tiger_Point.jpg" },
+      { "file": "lonavala/tigerpoint-1", "alt": "The valley on a clear day", "by": "Sunishu5", "license": "CC0", "page": "Tiger_Point_Lonavala.jpg" },
+      { "file": "lonavala/tigerpoint-9", "alt": "Evening light on the cliffs", "by": "Dholekavita", "license": "CC BY-SA 4.0", "page": "Lonavala_spot.jpg" }
+    ],
+    "Bhushi Dam": [
+      { "file": "lonavala/bhushi-1", "alt": "The lake behind the dam", "by": "Vivek Shrivastava", "license": "CC BY-SA 3.0", "page": "Bhushi_Dam_-_Lonavala.jpg" },
+      { "file": "lonavala/bhushi-3", "alt": "Clouds on the green hills", "by": "Shaybajas", "license": "CC BY-SA 4.0", "page": "Bhushi_Dam_an_anotherview_,_Lonovala.jpg" },
+      { "file": "lonavala/bhushi-7", "alt": "The dam on a clear day", "by": "Sheetal patel17", "license": "CC BY-SA 4.0", "page": "Lonavala-_bhushi_dam.jpg" }
+    ],
+    "Chikki shopping": [
+      { "file": "lonavala/chikki-0", "alt": "Lonavala chikki", "by": "Yogesh Khandke", "license": "CC BY-SA 4.0", "page": "Lonavala_chikki.jpg" },
+      { "file": "lonavala/chikki-1", "alt": "A chikki shop in town", "by": "Traveler100", "license": "CC BY-SA 3.0", "page": "LonavlaChikkiShop.jpg" }
+    ],
+    "Karla Caves": [
+      { "file": "lonavala/karla-1", "alt": "The arched entrance of the great hall", "by": "Riffythomas", "license": "CC BY-SA 4.0", "page": "Entrance_of_Karla_Caves.jpg" },
+      { "file": "lonavala/karla-0", "alt": "The caves in the monsoon", "by": "Kalpeshzala59", "license": "CC BY-SA 3.0", "page": "KARLA'S_CAVES.JPG" },
+      { "file": "lonavala/karla-7", "alt": "A cell cut into the rock", "by": "Oleg Yunakov", "license": "CC0", "page": "Karla_Caves_-_2025_-_07.jpg" }
+    ],
+    "Bhaja Caves": [
+      { "file": "lonavala/bhaja-8", "alt": "The great arch of the main hall", "by": "Aparna Mandava", "license": "CC BY-SA 4.0", "page": "Bhaja_caves_pune.jpg" },
+      { "file": "lonavala/bhaja-4", "alt": "The ribbed roof and stupa", "by": "L Ram Vidhya Sagar", "license": "CC BY-SA 3.0", "page": "Bhaja_Caves_IMG_5466.JPG" },
+      { "file": "lonavala/bhaja-3", "alt": "The group of stupas", "by": "L Ram Vidhya Sagar", "license": "CC BY-SA 3.0", "page": "Bhaja_Caves_IMG_5481.JPG" }
+    ],
+    "Lohagad Fort climb": [
+      { "file": "lonavala/lohagad-13", "alt": "The main gate", "by": "Varun Patil", "license": "CC BY-SA 3.0", "page": "The_main_gate_to_the_Lohagad_fort.JPG" },
+      { "file": "lonavala/lohagad-1", "alt": "Vinchu Kata, the scorpion's tail", "by": "Ramji R", "license": "CC BY-SA 3.0", "page": "Lohagad_fort_N-MH-M8-6.JPG" },
+      { "file": "lonavala/lohagad-2", "alt": "The bastions", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Bastions_of_Lohagad_Fort_3.jpg" }
+    ],
+    "Rajmachi viewpoint": [
+      { "file": "lonavala/rajmachi-9", "alt": "The fort's green ridge", "by": "BHARATHGOTTEMUKKULA", "license": "CC BY-SA 4.0", "page": "Rajmachi_fort_side_view.jpg" },
+      { "file": "lonavala/rajmachi-4", "alt": "The valley from the top", "by": "BHARATHGOTTEMUKKULA", "license": "CC BY-SA 4.0", "page": "Rajmachi_top_view.jpg" },
+      { "file": "lonavala/rajmachi-5", "alt": "The old Shiva temple", "by": "Bajirao", "license": "CC BY-SA 3.0", "page": "Rajmachi_Shiv_Temple_by_Bajirao_Nawale.JPG" }
+    ],
+    "Pawna Lake": [
+      { "file": "lonavala/pawna-10", "alt": "The lake and Tung fort", "by": "Sachin Mohol", "license": "CC BY-SA 4.0", "page": "Pawna-lake.jpg" },
+      { "file": "lonavala/pawna-1", "alt": "The lake from Lohagad", "by": "Harsh243919", "license": "CC BY-SA 4.0", "page": "Lohgad_fort_lonavala.jpg" },
+      { "file": "lonavala/pawna-0", "alt": "A boat at dusk", "by": "Bunny327", "license": "CC BY-SA 4.0", "page": "Clicked_by_Bunny327_view_of_the_lake_with_a_⛵.jpg" }
+    ],
+    "Duke’s Nose viewpoint": [
+      { "file": "lonavala/dukesnose-1", "alt": "Duke's Nose in the rains", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Duke's_Nose_(51428494482).jpg" },
+      { "file": "lonavala/dukesnose-0", "alt": "Looking down from the point", "by": "Trusharm512", "license": "CC BY-SA 4.0", "page": "Duke_Nose_point(Lonavala).jpg" }
+    ],
+    "Pawna lakeside camping": [
+      { "file": "lonavala/pawnacamp-3", "alt": "A hot air balloon near Pawna", "by": "Pawnacamp", "license": "CC BY-SA 4.0", "page": "Pawna.jpg" }
+    ],
+    "Visapur Fort trek": [
+      { "file": "lonavala/visapur-8", "alt": "The mossy stone gateway", "by": "Bajirao", "license": "CC BY-SA 3.0", "page": "Visapur_Fort1_by_Bajirao_Nawale.jpg" },
+      { "file": "lonavala/visapur-0", "alt": "The ramparts", "by": "Varun Patil", "license": "CC BY-SA 3.0", "page": "Visapur_fort_Ramparts.JPG" },
+      { "file": "lonavala/visapur-12", "alt": "The fort under monsoon cloud", "by": "Sumedh.dorwat", "license": "CC BY-SA 4.0", "page": "Visapur_fort_in_monsoon.jpg" }
+    ],
+    "Tikona Fort trek": [
+      { "file": "lonavala/tikona-5", "alt": "The fort gate", "by": "Pakshya", "license": "CC BY-SA 3.0", "page": "Tikona_fort.jpg" },
+      { "file": "lonavala/tikona-6", "alt": "The path to the fort", "by": "Rahul Rajbhar (Diamo…", "license": "CC BY 3.0", "page": "Tikona_fort_-_panoramio_(5).jpg" },
+      { "file": "lonavala/tikona-11", "alt": "The view from the top", "by": "Rahul Rajbhar (Diamo…", "license": "CC BY 3.0", "page": "Tikona_fort_-_panoramio_(11).jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Chikki", "kind": "Veg", "about": "Nuts set in jaggery, and the thing to carry home.",
+      "photos": [
+        { "file": "lonavala/chikki-0", "alt": "Lonavala chikki", "by": "Yogesh Khandke", "license": "CC BY-SA 4.0", "page": "Lonavala_chikki.jpg" },
+        { "file": "food/chikki-3", "alt": "Peanut chikki", "by": "Zeel Patel", "license": "CC BY-SA 4.0", "page": "Peanut_Chikki.JPG" }
+      ],
+      "eateries": [
+        { "name": "Maganlal & Sons", "area": "Lonavala" }
+      ]
+    },
+    {
+      "name": "Chocolate fudge", "kind": "Veg", "about": "Soft walnut and chocolate fudge, sold by weight.",
+      "photos": [
+        { "file": "food/fudge-1", "alt": "Walnut fudge", "by": "Will Powell", "license": "CC BY-SA 2.0", "page": "Nuttyfudge.jpg" }
+      ],
+      "eateries": [
+        { "name": "Cooper's Fudge and Chikkis", "area": "Ryewood" }
+      ]
+    },
+    {
+      "name": "Vada pav", "kind": "Veg", "about": "A hot potato vada in a bun, with garlic chutney.",
+      "photos": [
+        { "file": "food/vadapav-5", "alt": "Vada pav with a fried chilli", "by": "Rutvi Mistry", "license": "CC BY-SA 4.0", "page": "Vada_Pav-Indian_street_food.JPG" },
+        { "file": "food/vadapav-3", "alt": "Vada pav with dry chutney", "by": "Yakshitha", "license": "CC BY-SA 4.0", "page": "Vada_Paav.jpg" }
+      ],
+      "eateries": [
+        { "name": "Golden Vada Pav", "area": "Old Mumbai-Pune Highway" }
+      ]
+    },
+    {
+      "name": "Corn bhajiya", "kind": "Veg", "about": "Sweet corn fritters, made for a rainy viewpoint.",
+      "photos": [
+        { "file": "food/cornbhajiya-0", "alt": "Corn pakoras", "by": "Arzina Hossain", "license": "CC BY-SA 4.0", "page": "Corn_Pakora.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

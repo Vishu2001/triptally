@@ -1,0 +1,122 @@
+{
+  "tips": [
+    ["ticket", "Buy the composite ticket. One pass covers Amber Fort, Hawa Mahal and more, and costs less than separate entries."],
+    ["clock", "Reach Amber Fort when it opens, before the heat and the tour buses."],
+    ["cash", "Bargain in Johari and Bapu Bazaar: first prices are often high."]
+  ],
+  "photos": {
+    "Amer Fort in the morning": [
+      { "file": "jaipur/amer-11", "alt": "The fort above Maota Lake", "by": "Bibinca", "license": "CC BY-SA 4.0", "page": "Amer_Fort_-_Jaipur_-_Rajasthan.jpg" },
+      { "file": "jaipur/amer-6", "alt": "Ganesh Pol, the painted gate", "by": "Chainwit", "license": "CC BY 4.0", "page": "Amer_Fort_-_Ganesh_Pol_(2022)_-_img_01.jpg" },
+      { "file": "jaipur/amer-7", "alt": "The garden and Mirror Palace", "by": "Diego Delso", "license": "CC BY-SA 3.0", "page": "Amber_Fort-Jaipur-India0010.JPG" }
+    ],
+    "Photo stop at Jal Mahal": [
+      { "file": "jaipur/jal-5", "alt": "The palace in Man Sagar Lake", "by": "Nhideath", "license": "CC0", "page": "Jal_Mahal,_Jaipur,_2024.jpg" },
+      { "file": "jaipur/jal-1", "alt": "A closer look at the palace", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Jal_Mahal_Palace_in_Jaipur,_20191218_1427_9226.jpg" },
+      { "file": "jaipur/jal-4", "alt": "A foggy morning on the lake", "by": "Dey.sandip", "license": "CC BY-SA 4.0", "page": "Water_Palace,_Jaipur.jpg" }
+    ],
+    "Sunset at Nahargarh Fort": [
+      { "file": "jaipur/nahargarh-6", "alt": "The palace inside the fort", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Nahargarh_Fort,_Jaipur,_20191218_1520_9303.jpg" },
+      { "file": "jaipur/nahargarh-1", "alt": "Along the fort walls", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Nahargarh_Fort,_Jaipur,_20191218_1529_9314.jpg" },
+      { "file": "jaipur/nahargarh-12", "alt": "The fort's stepwell", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Stepwell_of_Nahargarh_Fort,_Jaipur,_20191218_1525_9309.jpg" }
+    ],
+    "City Palace & Jantar Mantar": [
+      { "file": "jaipur/city-5", "alt": "Riddhi Siddhi Pol, City Palace", "by": "Chainwit", "license": "CC BY-SA 4.0", "page": "Riddhi-Siddhi_Pol,_City_Palace_Jaipur.jpg" },
+      { "file": "jaipur/city-1", "alt": "The Peacock Gate, City Palace", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Peacock_sculptures,_Pitam_Niwas_Chowk,_City_Palace,_Jaipur,_20191218_1001_9063.jpg" },
+      { "file": "jaipur/jantar-2", "alt": "Sundials at Jantar Mantar", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Rashivilaya_Yantra,_Jantar_Mantar,_Jaipur,_20191218_0923_9016.jpg" },
+      { "file": "jaipur/jantar-8", "alt": "A round sundial at Jantar Mantar", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Nadivalaya_Yantra,_Jantar_Mantar,_Jaipur,_20191218_0925_9021.jpg" }
+    ],
+    "Hawa Mahal": [
+      { "file": "jaipur/hawa-0", "alt": "The front, from the street", "by": "Chainwit", "license": "CC BY-SA 4.0", "page": "East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg" },
+      { "file": "jaipur/hawa-6", "alt": "The windows up close", "by": "कृष्ण कान्त शर्मा", "license": "CC BY-SA 4.0", "page": "Hawa_Mahal_4.jpg" }
+    ],
+    "Albert Hall Museum": [
+      { "file": "jaipur/albert-12", "alt": "The museum and its garden", "by": "Ajit Kumar Majhi", "license": "CC BY-SA 4.0", "page": "Albert_Hall_(Jaipur_Museum).jpg" },
+      { "file": "jaipur/albert-4", "alt": "The courtyard", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Courtyard_of_Albert_Hall_Museum,_Jaipur.jpg" },
+      { "file": "jaipur/albert-13", "alt": "Lit up at night", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260304_154520857.LONG_EXPOSURE-01.COVER_Albert_Hall_Museum_Ram_Niwas_Garden,_Ashok_Nagar,_Jaipur,_Rajasthan_302004_at_Night_01.jpg" }
+    ],
+    "Patrika Gate photos": [
+      { "file": "jaipur/patrika-3", "alt": "The gate in the sun", "by": "Bibhas87", "license": "CC BY-SA 4.0", "page": "Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg" },
+      { "file": "jaipur/patrika-0", "alt": "The gate from the circle", "by": "Chainwit", "license": "CC BY-SA 4.0", "page": "Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg" }
+    ],
+    "Jaigarh Fort": [
+      { "file": "jaipur/jaigarh-8", "alt": "The garden and north wall", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Jaigarh_Fort,_Amer,_Jaipur,_20191218_1613_9402.jpg" },
+      { "file": "jaipur/jaigarh-3", "alt": "The walls along the ridge", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Jaigarh_Fort,_Jaipur,_20191218_1627_9453.jpg" }
+    ],
+    "Galta Ji (Monkey Temple)": [
+      { "file": "jaipur/galta-14", "alt": "The temple and its pool", "by": "Sharvarism", "license": "CC BY-SA 4.0", "page": "Zanana_Kund_Aur_Galta_Ji_Ka_Mandir.jpg" },
+      { "file": "jaipur/galta-8", "alt": "The main pool", "by": "Roshanrajverma", "license": "CC BY-SA 4.0", "page": "Galtaji_the_monkey_temple.jpg" },
+      { "file": "jaipur/galta-11", "alt": "A monkey by the pool", "by": "Davide Mauro", "license": "CC BY-SA 4.0", "page": "Monkeys_at_Galtaji_01.jpg" }
+    ],
+    "Panna Meena ka Kund": [
+      { "file": "jaipur/panna-9", "alt": "The stepwell", "by": "Chainwit", "license": "CC BY 4.0", "page": "Amer_Jaipur_-_Panna_Meena_ka_Kund_(2022)_-_img_21.jpg" },
+      { "file": "jaipur/panna-4", "alt": "Its crossing stairs", "by": "Chainwit", "license": "CC BY 4.0", "page": "Amer_Jaipur_-_Panna_Meena_ka_Kund_(2022)_-_img_11.jpg" }
+    ],
+    "Birla Mandir": [
+      { "file": "jaipur/birla-2", "alt": "The white marble temple", "by": "Jean-Marc Astesana", "license": "CC BY-SA 2.0", "page": "Jaipur_-_Birla_Temple_(7122464805).jpg" },
+      { "file": "jaipur/birla-4", "alt": "Lit up in the evening", "by": "Noon Plastic", "license": "CC BY 4.0", "page": "Birla_Mandir,_Jaipur;_January_2024_01.jpg" }
+    ],
+    "A film at Raj Mandir cinema": [
+      { "file": "jaipur/raj-2", "alt": "The cinema's front", "by": "Antoine Taveneaux", "license": "CC BY-SA 3.0", "page": "Raj_Mandir_Cinema,_Jaipur_01.jpg" },
+      { "file": "jaipur/raj-6", "alt": "The screen and its curtain", "by": "Jan Bockaert", "license": "CC BY-SA 2.0", "page": "India_DSC01465_(16102398513).jpg" }
+    ],
+    "Sisodia Rani garden": [
+      { "file": "jaipur/sisodia-5", "alt": "The garden and its pavilion", "by": "কুমুদ ঘোষ", "license": "CC BY 4.0", "page": "Sisodia_Rani_Bagh,_Jaipur,_Rajasthan_(DSCN4758).jpg" },
+      { "file": "jaipur/sisodia-1", "alt": "The garden below the hills", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Sisodia_Rani_Palace_and_Garden_04.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Dal baati churma", "kind": "Veg", "price": "₹100–600", "about": "Baked wheat balls in ghee, with dal and sweet crumbled churma. Cheap at a bhojnalaya, more as a full thali.",
+      "photos": [
+        { "file": "jaipur/food-dalbaati-0", "alt": "Baati with dal, churma and chutney", "by": "Mahi Tatavarty", "license": "CC BY-SA 4.0", "page": "\"Delectable_Dal_Baati_Churma\".jpg" },
+        { "file": "jaipur/food-dalbaati-1", "alt": "Two baatis with dal and a ball of churma", "by": "Reema Jalihal", "license": "CC BY-SA 4.0", "page": "Dal_baati_churma.jpg" }
+      ],
+      "eateries": [
+        { "name": "Laxmi Misthan Bhandar (LMB)", "area": "Johari Bazaar" },
+        { "name": "Santosh Bhojnalaya", "area": "Station Road" }
+      ]
+    },
+    {
+      "name": "Laal maas", "kind": "Non-veg", "price": "about ₹600 a person", "about": "Mutton in a fiery red chilli gravy, eaten with bajra or wheat roti.",
+      "photos": [
+        { "file": "jaipur/food-laalmaas-0", "alt": "Laal maas in its red chilli gravy", "by": "AugustineKajur", "license": "CC BY-SA 4.0", "page": "Lal_Mans-NCR.jpg" },
+        { "file": "jaipur/food-laalmaas-1", "alt": "Laal maas cooking over a wood fire", "by": "Aakash Singh Chauhan", "license": "CC BY-SA 4.0", "page": "Lal_Maas.jpg" }
+      ],
+      "eateries": [
+        { "name": "Handi Restaurant", "area": "MI Road" }
+      ]
+    },
+    {
+      "name": "Pyaaz kachori", "kind": "Veg", "price": "₹35–50 each", "about": "A crisp, flaky kachori with a spicy onion filling. Best hot, at breakfast.",
+      "photos": [
+        { "file": "jaipur/food-kachori-0", "alt": "Pyaaz kachori with tamarind chutney", "by": "Sushant.raj0", "license": "CC BY-SA 4.0", "page": "Pyaaz_Kachori.jpg" },
+        { "file": "jaipur/food-kachori-1", "alt": "Onion kachori filled with saunth chutney", "by": "Shreya13jain", "license": "CC BY-SA 4.0", "page": "Onion_kachori.jpg" }
+      ],
+      "eateries": [
+        { "name": "Rawat Misthan Bhandar", "area": "Station Road" }
+      ]
+    },
+    {
+      "name": "Ghevar", "kind": "Veg", "price": "about ₹430 for 500 g", "about": "A honeycomb disc of fried batter in sugar syrup, often topped with rabri. Easy to carry home.",
+      "photos": [
+        { "file": "jaipur/food-ghevar-0", "alt": "Ghevar topped with nuts", "by": "Patelaahil", "license": "CC BY-SA 4.0", "page": "Home_Ghewar_sweet.jpg" },
+        { "file": "jaipur/food-ghevar-1", "alt": "Ghevar with a malai topping", "by": "Pradeep717", "license": "CC BY-SA 4.0", "page": "Ghevar_with_Malai_Topping.jpg" },
+        { "file": "jaipur/food-ghevar-2", "alt": "The honeycomb inside a ghevar", "by": "Su30solomon", "license": "CC BY-SA 4.0", "page": "Ghevar_-_Rajasthan's_melting_Magic.JPG" }
+      ],
+      "eateries": [
+        { "name": "Laxmi Misthan Bhandar (LMB)", "area": "Johari Bazaar" },
+        { "name": "Rawat Misthan Bhandar", "area": "Station Road" }
+      ]
+    },
+    {
+      "name": "Kulhad lassi", "kind": "Veg", "price": "₹35–70", "about": "Thick lassi in a clay cup. Go before 4 pm: the original shop closes once it sells out.",
+      "photos": [
+        { "file": "jaipur/food-lassi-0", "alt": "Lassi in a clay cup, Jaipur", "by": "Bryan Allison", "license": "CC BY-SA 2.0", "page": "Lassi_Wallah_(278860659).jpg" }
+      ],
+      "eateries": [
+        { "name": "Lassiwala Kishan Lal Govind Narain Agarwal", "area": "Shop 312, MI Road" }
+      ]
+    }
+  ]
+}

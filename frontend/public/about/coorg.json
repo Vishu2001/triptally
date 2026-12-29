@@ -1,0 +1,110 @@
+{
+  "tips": [
+    ["train", "Coorg has no railway station. Mysuru is the handiest one, and the last stretch is by road."],
+    ["bed", "Stay on a coffee estate rather than in Madikeri town. The mornings are worth it."],
+    ["wave", "The falls are at their fullest just after the monsoon. Bring shoes that grip."]
+  ],
+  "photos": {
+    "Raja’s Seat at sunset": [
+      { "file": "coorg/rajaseat-0", "alt": "The arch at Raja's Seat", "by": "Devaiahpa", "license": "CC BY-SA 3.0", "page": "Raja's_Seat,_Madikeri.jpg" },
+      { "file": "coorg/rajaseat-8", "alt": "The valley below", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Raja's_Seat_(Madikeri)_(4).jpg" },
+      { "file": "coorg/rajaseat-9", "alt": "The garden and the old pavilion", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Raja's_Seat_(Madikeri)_(1).jpg" }
+    ],
+    "Madikeri Fort": [
+      { "file": "coorg/fort-1", "alt": "Stone elephants in the fort", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Madikeri_Fort_(21).jpg" },
+      { "file": "coorg/fort-10", "alt": "The road up to the gate", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Madikeri_Fort_(27).jpg" },
+      { "file": "coorg/fort-2", "alt": "Madikeri town from the fort", "by": "AlvaKedak", "license": "CC BY 4.0", "page": "View_of_Madikeri_from_Madikeri_Fort_-_01.jpg" }
+    ],
+    "Omkareshwara Temple": [
+      { "file": "coorg/omkareshwara-6", "alt": "Omkareshwara Temple and its tank", "by": "Craftofolio.media", "license": "CC BY-SA 4.0", "page": "Omkareshwara_Temple,_Madikeri,_Kodagu_(Coorg),_Karnataka.jpg" },
+      { "file": "coorg/omkareshwara-2", "alt": "The shrine in the water", "by": "Avinash Bhat", "license": "CC BY-SA 2.0", "page": "Sri_Omkareshwara_Temple,_Madikeri_(303183161).jpg" },
+      { "file": "coorg/omkareshwara-9", "alt": "The stepped temple tank", "by": "Craftofolio.media", "license": "CC BY-SA 4.0", "page": "Omkareshwara_Temple,_Madikeri,_Kodagu_(Coorg),_Karnataka,_India.jpg" }
+    ],
+    "Abbey Falls": [
+      { "file": "coorg/abbey-12", "alt": "Abbey Falls", "by": "Ashwinstein", "license": "CC BY-SA 4.0", "page": "Abbey_Falls_in_Madikeri_,_Coorg.jpg" },
+      { "file": "coorg/abbey-5", "alt": "The falls after rain", "by": "Shaangce", "license": "CC BY-SA 4.0", "page": "Abbey_falls_4.jpg" },
+      { "file": "coorg/abbey-6", "alt": "The footbridge by the falls", "by": "Shaangce", "license": "CC BY-SA 4.0", "page": "Abbey_falls_2.jpg" }
+    ],
+    "Coffee estate walk": [
+      { "file": "coorg/coffee-0", "alt": "Ripening coffee berries", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Ripe_Seeds_Coffee_Robusta_Coorg_Karnataka_India_Feb24_D72_25688.jpg" },
+      { "file": "coorg/coffee-4", "alt": "Picked berries drying", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Beans_Drying_Coffee_Robusta_Balamuri_Coorg_Feb24_A7C_09491.jpg" },
+      { "file": "coorg/coffee-8", "alt": "Green pepper on the vine", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Pepper_Corns_Green_Coorg_Feb24_A7C_09369.jpg" }
+    ],
+    "Mandalpatti jeep ride": [
+      { "file": "coorg/mandalpatti-1", "alt": "Green slopes at Mandalpatti", "by": "Lahar Jadav", "license": "CC0", "page": "Mandalpatti_Peak,_coorg.jpg" },
+      { "file": "coorg/mandalpatti-8", "alt": "Cloud filling the valley", "by": "Vistarphotos", "license": "CC BY-SA 4.0", "page": "PA230347_cloud_lake_spills_over_ps.jpg" },
+      { "file": "coorg/mandalpatti-11", "alt": "A lone tree at sunrise", "by": "Vistarphotos", "license": "CC BY-SA 4.0", "page": "PA230369_The_lone_tree_ps.jpg" }
+    ],
+    "Namdroling Monastery (Golden Temple)": [
+      { "file": "coorg/namdroling-8", "alt": "The temple's painted tower", "by": "Fameleaf", "license": "CC BY-SA 3.0", "page": "Namdroling_Monastery_dome.jpg" },
+      { "file": "coorg/namdroling-12", "alt": "The three golden statues", "by": "Myuoh kaka roi", "license": "CC BY 4.0", "page": "Namdroling_Monastery_Golden_Temple_3.jpg" },
+      { "file": "coorg/namdroling-3", "alt": "The monastery garden", "by": "Iamvivekkj", "license": "CC BY-SA 4.0", "page": "Namdroling_Monastery_Golden_Temple_in_2025_-_Side_view.jpg" }
+    ],
+    "Dubare Elephant Camp": [
+      { "file": "coorg/dubare-13", "alt": "Two tuskers at Dubare", "by": "BHARATHESHA ALASANDEMAJALU", "license": "CC BY-SA 4.0", "page": "Tuskers_at_Dubare_Elephant_Camp_Kodagu.jpg" },
+      { "file": "coorg/dubare-0", "alt": "The Kaveri by the camp", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Dubare_elephant_camp_(8).jpg" },
+      { "file": "coorg/dubare-11", "alt": "A tusker at the camp", "by": "BHARATHESHA ALASANDEMAJALU", "license": "CC BY-SA 4.0", "page": "Tusker_at_Dubare_Elephant_Camp_Kodagu.jpg" }
+    ],
+    "Nisargadhama island": [
+      { "file": "coorg/nisargadhama-1", "alt": "The hanging bridge to the island", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Views_from_Cauvery_Nisargadhama_(12).jpg" },
+      { "file": "coorg/nisargadhama-4", "alt": "The Kaveri around the island", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Views_from_Cauvery_Nisargadhama_(1).jpg" }
+    ],
+    "Talacauvery & Bhagamandala": [
+      { "file": "coorg/talacauvery-9", "alt": "The temple tank at Talacauvery", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Talakaveri_Temple,_Talacauvery_and_surroundings_(34).jpg" },
+      { "file": "coorg/talacauvery-11", "alt": "The shrine in the monsoon", "by": "Visurao4all", "license": "CC BY-SA 4.0", "page": "Talakaveri_Temple_during_Mansoon.jpg" },
+      { "file": "coorg/talacauvery-12", "alt": "Sunset from the hills nearby", "by": "Ullasa Kodandaramaiah", "license": "CC BY-SA 3.0", "page": "Talakaveri_Wls_(107938255).jpeg" }
+    ],
+    "Iruppu Falls": [
+      { "file": "coorg/iruppu-4", "alt": "Iruppu Falls through the trees", "by": "Samson Joseph", "license": "CC BY-SA 4.0", "page": "Iruppu_Falls,_Karnataka.jpg" },
+      { "file": "coorg/iruppu-7", "alt": "The main drop", "by": "Chaitanyagymnast2009", "license": "CC BY-SA 4.0", "page": "Irupu-falls.jpg" },
+      { "file": "coorg/iruppu-9", "alt": "The lower falls", "by": "Balaji 40055", "license": "CC BY-SA 4.0", "page": "Iruppu_Water_Falls.jpg" }
+    ],
+    "Tadiandamol trek": [
+      { "file": "coorg/tadiandamol-0", "alt": "The view from the peak", "by": "Navi guy", "license": "CC BY-SA 4.0", "page": "Tadiandamol_Trek_25Aug_Pic_0_View_From_Top.jpg" },
+      { "file": "coorg/tadiandamol-4", "alt": "Boulders on the ridge", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Tadiandamol,_Tadiyantamol_landscape_during_GRV2019_(138).jpg" },
+      { "file": "coorg/tadiandamol-10", "alt": "Cloud near the start of the trek", "by": "Navi guy", "license": "CC BY-SA 4.0", "page": "Tadiandamol_Trek_Starting_point_near_checkpost.jpg" }
+    ],
+    "Nagarahole safari": [
+      { "file": "coorg/nagarahole-12", "alt": "Young bull elephants at Nagarahole", "by": "A. J. T. Johnsingh, WWF-India and NCF", "license": "CC BY-SA 4.0", "page": "Young_bulls_with_dagger_like_tusks_in_Nagarahole_TR_AJTJ_P1080581.jpg" },
+      { "file": "coorg/nagarahole-0", "alt": "Spotted deer on a misty morning", "by": "Yathin S Krishnappa", "license": "CC BY-SA 3.0", "page": "Axis_axis_(Nagarhole,_2010).jpg" },
+      { "file": "coorg/nagarahole-13", "alt": "A tusker at the forest edge", "by": "A. J. T. Johnsingh, WWF-India and NCF", "license": "CC BY-SA 4.0", "page": "Tusker_with_Randia_dumetorum_Nagarahole_TR_16_Feb_2012_AJTJohnsingh_DSCN4696.jpg" }
+    ],
+    "River rafting at Barapole (monsoon)": [
+      { "file": "coorg/rafting-0", "alt": "Rapids on the Barapole, near Kutta", "by": "Philip Larson from McLean, VA, US", "license": "CC BY-SA 2.0", "page": "Whitewater_rafting_in_Coorg,_India.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Pandi curry", "kind": "Non-veg", "about": "Coorg's dark pork curry, soured with kachampuli vinegar.",
+      "eateries": [
+        { "name": "Coorg Cuisine", "area": "opposite the post office, Madikeri" },
+        { "name": "Raintree", "area": "Pension Lane, Madikeri" }
+      ]
+    },
+    {
+      "name": "Kadambuttu", "kind": "Veg", "about": "Steamed rice balls, the usual partner to any Coorg curry.",
+      "photos": [
+        { "file": "food/kadambuttu-0", "alt": "Kadambuttu, the round rice balls", "by": "Abhishek Chintamani", "license": "CC BY-SA 4.0", "page": "Kadubu_of_Coorg.jpg" }
+      ],
+      "eateries": [
+        { "name": "Coorg Cuisine", "area": "opposite the post office, Madikeri" },
+        { "name": "Taste of Coorg", "area": "near the police station, Madikeri" }
+      ]
+    },
+    {
+      "name": "Akki rotti", "kind": "Veg", "about": "Soft rice flatbread, eaten with curry or chutney.",
+      "photos": [
+        { "file": "food/akkirotti-0", "alt": "Akki rotti", "by": "Lakshmi Vijayadas", "license": "CC BY-SA 4.0", "page": "ಅಕ್ಕಿ_ರೊಟ್ಟಿ_.jpg" },
+        { "file": "food/akkirotti-1", "alt": "Akki rotti with chutney", "by": "Anand Narayan", "license": "CC BY-SA 4.0", "page": "Akki_Rotti.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Coorg coffee", "kind": "Veg", "about": "Filter coffee from the estates you'll drive past.",
+      "photos": [
+        { "file": "food/filtercoffee-0", "alt": "Filter coffee, frothy from the pour", "by": "Charles Haynes", "license": "CC BY-SA 2.0", "page": "Foaming_filter_coffee.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

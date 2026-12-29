@@ -13,6 +13,8 @@ export const MODES: { value: Mode; icon: IconName; label: string }[] = [
 const NAME: Record<Mode, string> = { train: "train", bus: "bus", flight: "flight", cab: "road trip" };
 const NONE: Record<Mode, string> = { train: "There's no train to", bus: "There's no bus to", flight: "There are no flights to", cab: "There's no road trip to" };
 const ALL = Object.keys(NAME) as Mode[];
+/** From a city to the destination at this place in the catalog's list: see Catalog. */
+const waysOf = (city: Catalog["cities"][number], at: number) => ALL.filter((_, i) => (parseInt(city.ways?.[at] ?? "f", 16) >> i) & 1);
 
 /** How many days this way of travelling needs, when the trip is too short for it. */
 export const daysNeeded = (o: TravelOption) => Number(o.reason?.match(/needs at least (\d+) days/)?.[1]) || null;
@@ -42,12 +44,12 @@ export function compareLine({ cheapest, fastest, options }: Plan) {
  * knows which ones need more days.
  */
 export function blockedModes(catalog: Catalog, form: TripForm, plan: Plan | null): Partial<Record<Mode, string>> {
-  const dest = catalog.destinations.find((d) => d.key === form.destination);
+  const at = catalog.destinations.findIndex((d) => d.key === form.destination), dest = catalog.destinations[at];
   const blocked: Partial<Record<Mode, string>> = {};
   if (!dest) return blocked;
   const city = catalog.cities.find((c) => CITY_PREFIX + c.key === form.zone);
   // No start yet, a town or a GPS point: the ways there aren't known before there's a plan.
-  const modes = city ? city.modes?.[dest.key] ?? ALL : form.zone && form.zone !== HERE && form.zone !== TOWN ? dest.modes : ALL;
+  const modes = city ? waysOf(city, at) : form.zone && form.zone !== HERE && form.zone !== TOWN ? dest.modes : ALL;
   for (const m of ALL) {
     if (!modes.includes(m)) {
       blocked[m] = modes.length === 0 ? `You're already in ${dest.name}.`

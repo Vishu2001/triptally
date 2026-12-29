@@ -1,13 +1,14 @@
 import { plain } from "./search";
 
 /** A town or city of India to start from that has no page in the catalog: its trips use the nearest city's stations. */
-export type Town = { name: string; state: string; lat: number; lng: number; also: string[] };
+export type Town = {
+  name: string; state: string; lat: number; lng: number; also: string[];
+  /** Found by location, and it's one of the main cities after all: what the list of cities calls it. */
+  start?: string;
+};
 
 /** A row of public/towns.json: name, state, lat, lng, then other names. From © OpenStreetMap contributors. */
 type Row = [string, string, number, number, ...string[]];
-
-/** Not every point on the map is near a town we know. */
-const NEARBY_KM = 40;
 
 let list: Promise<Town[]> | undefined;
 
@@ -18,18 +19,6 @@ export function loadTowns(): Promise<Town[]> {
     .then((rows) => rows.map(([name, state, lat, lng, ...also]) => ({ name, state, lat, lng, also })));
   list.catch(() => { list = undefined; }); // the next time asks again
   return list;
-}
-
-/** The town a point on the map is in, or the closest one. Worked out in the browser: the point isn't sent anywhere for it. */
-export async function nearestTown(lat: number, lng: number): Promise<Town | undefined> {
-  const towns = await loadTowns().catch(() => []);
-  const perLng = Math.cos((lat * Math.PI) / 180);
-  let best: Town | undefined, least = NEARBY_KM / 111;
-  for (const t of towns) {
-    const away = Math.hypot(t.lat - lat, (t.lng - lng) * perLng);
-    if (away < least) { least = away; best = t; }
-  }
-  return best;
 }
 
 /** A town in a share link: "Taliparamba" and "12.037,75.36", the middle of the town. */

@@ -7,10 +7,10 @@ export type ModeChoice = Mode | "any";
 
 export type Catalog = {
   zones: { key: string; label: string }[];
-  /** Every other city, with the ways to get to each destination from there (a destination that isn't in it: every way works). */
-  cities: { key: string; label: string; modes: Record<string, Mode[]> }[];
+  /** Every other city. ways: how to get to each destination from there, one hex digit for each, in their order: train 1, bus 2, flight 4, cab 8. */
+  cities: { key: string; label: string; ways: string }[];
   tiers: { key: string; label: string; hint: string }[];
-  destinations: { key: string; name: string; emoji: string; idealDays: number; minDays: number; recommendedDays: number; /** From Delhi. */ modes: Mode[] }[];
+  destinations: { key: string; name: string; state: string; emoji: string; idealDays: number; minDays: number; recommendedDays: number; /** From Delhi. */ modes: Mode[] }[];
   vibes: string[];
   /** ISO date ("2026-12-14") the prices were last checked against real ones. */
   pricesCheckedOn: string;
@@ -66,7 +66,13 @@ export type PriceChange = { what: string; percent: number; reason: string };
 export type Group = { people: number; children: number; toddlers: number; infants: number };
 
 export type Plan = Group & {
-  destination: { key: string; name: string; state: string; emoji: string; bestMonths: string; idealDays: number; morePlaces: PlaceIdea[] };
+  destination: {
+    key: string; name: string; state: string; emoji: string; bestMonths: string; idealDays: number; morePlaces: PlaceIdea[];
+    /** Something to know before booking, such as when it's closed. */
+    notice: string | null;
+    /** It's closed on the dates of this trip. */
+    closed: boolean;
+  };
   from: string;
   /** Delhi zone for share links (the nearest one when planned from GPS: exact coordinates are never shared). */
   startZone: string | null;
@@ -177,6 +183,8 @@ export type TripCost = {
   bestMonths: string;
   /** 1 is January. */
   goodMonths: number[];
+  /** Something to know before booking, such as when it's closed. */
+  notice: string | null;
   pricesCheckedOn: string;
   flightFaresCheckedOn: string | null;
 };
@@ -260,8 +268,10 @@ export type PlanEdits = { skip: string[]; extras: ExtraPlace[] };
 export type TripForm = Group & {
   /** A Delhi zone key, "city:<key>" for another city, TOWN, HERE to start from lat/lng, or "" until one is picked. */
   zone: string;
-  /** With TOWN, the one picked; with HERE, the nearest one (its name is nicer than a point on a map). */
+  /** With TOWN, the one picked; with HERE, the town or city they're in (its name is nicer than a point on a map). */
   town?: Town;
+  /** With HERE, the area they're in, as this page shows it to them: "Whitefield". It isn't sent or shared. */
+  area?: string;
   lat?: number;
   lng?: number;
   destination: string;

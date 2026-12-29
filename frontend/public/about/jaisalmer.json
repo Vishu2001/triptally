@@ -1,0 +1,108 @@
+{
+  "tips": [
+    ["homestay", "Book a desert camp near Sam with the camel safari included. It's cheaper than paying for each separately."],
+    ["pin", "People still live inside Jaisalmer Fort. Explore it on foot, early in the day."],
+    ["sun", "Summers are extreme. The desert is best from October to March."]
+  ],
+  "photos": {
+    "Jaisalmer Fort (a living fort)": [
+      { "file": "jaisalmer/fort-0", "alt": "The fort's sandstone bastions", "by": "Clément Bardot", "license": "CC BY-SA 4.0", "page": "Jaisalmer_Fort,_India.jpg" },
+      { "file": "jaisalmer/fort-1", "alt": "The fort above the town", "by": "Gérard Janot", "license": "CC BY-SA 3.0", "page": "Jaisalmer_forteresse.jpg" },
+      { "file": "jaisalmer/fort-7", "alt": "The desert from the ramparts", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Jaisalmer,_India,_Jaisalmer_Fort_2.jpg" }
+    ],
+    "Patwon ki Haveli": [
+      { "file": "jaisalmer/patwon-11", "alt": "The carved front of Patwon ki Haveli", "by": "Sreesarkar", "license": "CC BY-SA 4.0", "page": "Patwon_ki_Haveli_Jaisalmer.jpg" },
+      { "file": "jaisalmer/patwon-10", "alt": "Balconies over the lane", "by": "Antoine Taveneaux", "license": "CC BY-SA 3.0", "page": "Patwon_ki_haveli_21.jpg" },
+      { "file": "jaisalmer/patwon-2", "alt": "The sky from the courtyard", "by": "In SaneR 15", "license": "CC BY-SA 4.0", "page": "The_sky_view_from_the_courtyard_of_Patwon_ki_Haveli.jpg" }
+    ],
+    "Gadisar Lake at sunset": [
+      { "file": "jaisalmer/gadisar-5", "alt": "Sunset from a boat", "by": "Terry Presley from Lubbock, United States", "license": "CC BY 2.0", "page": "Gadsisar_Lake_Sunset.jpg" },
+      { "file": "jaisalmer/gadisar-0", "alt": "Chhatris on the lake", "by": "WikiPanti", "license": "CC BY-SA 4.0", "page": "Gadisar_Lake,_Jaisalamer.jpg" },
+      { "file": "jaisalmer/gadisar-6", "alt": "Temples and boats by the ghat", "by": "Clément Bardot", "license": "CC BY-SA 4.0", "page": "Gadisar_Lake,_Jaisalmer.jpg" }
+    ],
+    "Camel safari into the dunes": [
+      { "file": "jaisalmer/camel-3", "alt": "A camel on the Sam dunes", "by": "Vijay.dhankahr28", "license": "CC BY-SA 4.0", "page": "Jaisalmer_Sam_Sand_Dunes.jpg" },
+      { "file": "jaisalmer/camel-2", "alt": "Riding along a dune at dusk", "by": "lensnmatter", "license": "CC BY 2.0", "page": "Camel_rider,_SAM_jaisalmer_(39486989222).jpg" },
+      { "file": "jaisalmer/camel-8", "alt": "Saddled camels, ready to go", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Sam_sand_dunes_at_Jaisalmer_in_Rajasthan_14.jpg" }
+    ],
+    "Folk music & dinner at a desert camp": [
+      { "file": "jaisalmer/folk-1", "alt": "A folk musician's hands on the strings", "by": "Aranya Bhadu", "license": "CC BY-SA 4.0", "page": "Folk_Music_player_at_Jaisalmer.jpg" }
+    ],
+    "Night under the stars": [
+      { "file": "jaisalmer/night-8", "alt": "Dusk over the dunes", "by": "Arian Zwegers", "license": "CC BY 2.0", "page": "Around_Jaisalmer,_camel_safari,_sand_dunes_(6272067418).jpg" }
+    ],
+    "Kuldhara abandoned village": [
+      { "file": "jaisalmer/kuldhara-6", "alt": "The empty square at Kuldhara", "by": "कृष्ण कान्त शर्मा", "license": "CC BY-SA 4.0", "page": "Kuldhara_7.jpg" },
+      { "file": "jaisalmer/kuldhara-5", "alt": "Roofless houses", "by": "Archan dave", "license": "CC BY-SA 3.0", "page": "Kuldhara.JPG" },
+      { "file": "jaisalmer/kuldhara-1", "alt": "Restored houses in the village", "by": "कृष्ण कान्त शर्मा", "license": "CC BY-SA 4.0", "page": "Kuldhara_6.jpg" }
+    ],
+    "Bada Bagh cenotaphs": [
+      { "file": "jaisalmer/badabagh-0", "alt": "The domes of Bada Bagh", "by": "Antoine Taveneaux", "license": "CC BY-SA 3.0", "page": "Bada_Bagh_03.jpg" },
+      { "file": "jaisalmer/badabagh-8", "alt": "Cenotaphs in the evening sun", "by": "Honzasoukup", "license": "Public domain", "page": "Jaisalmer-6.jpg" },
+      { "file": "jaisalmer/badabagh-7", "alt": "Steps up to the cenotaphs", "by": "Kanad Sanyal", "license": "CC BY-SA 4.0", "page": "Chhatris_at_Bada_Bagh,_Jaisalmer.jpg" }
+    ],
+    "Market for mirror-work & leather": [
+      { "file": "jaisalmer/market-11", "alt": "Painted pots and lamps in a shop", "by": "Rakzika", "license": "CC BY-SA 4.0", "page": "Jaisalmer_market_10.jpg" },
+      { "file": "jaisalmer/market-3", "alt": "Hats and bags on sale near Gadisar Lake", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Souvenir_shop_near_Gadisar_Lake_(43847421740).jpg" }
+    ],
+    "Jeep safari on the Sam dunes": [
+      { "file": "jaisalmer/sam-1", "alt": "Wind ripples on the Sam dunes", "by": "Roshanrajverma", "license": "CC BY-SA 4.0", "page": "Sam_dunes_(Jaisalmer).jpg" },
+      { "file": "jaisalmer/sam-0", "alt": "The dunes at sunset", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Sunset_Sand_Dunes_Jaisalmer_Dec14_DSC_6540.jpg" }
+    ],
+    "Salim Singh ki Haveli": [
+      { "file": "jaisalmer/salimsingh-2", "alt": "The haveli's peacock-shaped brackets", "by": "Antoine Taveneaux", "license": "CC BY-SA 3.0", "page": "Salim_Singh_ki_Haveli_01.jpg" },
+      { "file": "jaisalmer/salimsingh-0", "alt": "The arched top floor", "by": "Antoine Taveneaux", "license": "CC BY-SA 3.0", "page": "Salim_Singh_ki_Haveli_06.jpg" },
+      { "file": "jaisalmer/salimsingh-10", "alt": "The side of the haveli", "by": "Sreesarkar", "license": "CC BY-SA 4.0", "page": "Salam_Singh_ki_Haveli_side_view.jpg" }
+    ],
+    "Nathmal ki Haveli": [
+      { "file": "jaisalmer/nathmal-10", "alt": "The carved upper floors", "by": "Sreesarkar", "license": "CC BY-SA 4.0", "page": "Nathmal_ki_Haveli_upper_floors.jpg" },
+      { "file": "jaisalmer/nathmal-7", "alt": "The inner courtyard", "by": "Daniel VILLAFRUELA", "license": "CC BY-SA 3.0", "page": "Jaisalmer-Nathmal_ki_Haveli-03-20131010.jpg" },
+      { "file": "jaisalmer/nathmal-11", "alt": "A jharokha on the front", "by": "Daniel VILLAFRUELA", "license": "CC BY-SA 3.0", "page": "Jaisalmer-Nathmal_ki_Haveli-05-20131010.jpg" }
+    ],
+    "Amar Sagar lake & Jain temple": [
+      { "file": "jaisalmer/amarsagar-12", "alt": "The Jain temple at Amar Sagar", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Amar_Sagar_Jain_Temple_at,_Lodurva,_Jaisalmer_09.jpg" },
+      { "file": "jaisalmer/amarsagar-2", "alt": "The temple from the garden", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Amar_Sagar_Jain_Temple_at,_Lodurva,_Jaisalmer_01.jpg" },
+      { "file": "jaisalmer/amarsagar-0", "alt": "The temple's spire", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Amar_Sagar_Jain_Temple_at,_Lodurva,_Jaisalmer_07.jpg" }
+    ],
+    "Longewala war memorial": [
+      { "file": "jaisalmer/longewala-6", "alt": "The war memorial", "by": "Lakshmikanta Manna", "license": "CC0", "page": "Longewala_War_Memorial.jpg" },
+      { "file": "jaisalmer/longewala-11", "alt": "A captured tank", "by": "Lakshmikanta Manna", "license": "CC0", "page": "Pakistan_Tank_T-59.jpg" },
+      { "file": "jaisalmer/longewala-2", "alt": "A truck left from the 1971 battle", "by": "Sartaj2020", "license": "CC BY-SA 4.0", "page": "Pakistani_destroyed_truck.jpg" }
+    ],
+    "Tanot Mata temple": [
+      { "file": "jaisalmer/tanot-10", "alt": "The temple gate", "by": "Jupiterthescholar", "license": "CC BY-SA 4.0", "page": "Tanot_temple.jpg" },
+      { "file": "jaisalmer/tanot-0", "alt": "The shrine inside", "by": "Manjupal", "license": "CC BY-SA 4.0", "page": "Tanot_Mata,_Jaisalmer,_Rajasthan.jpg" },
+      { "file": "jaisalmer/tanot-1", "alt": "The victory pillar", "by": "TheSanjayDangar", "license": "CC BY-SA 4.0", "page": "Tanot_Victory_Pillar.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Ker sangri", "kind": "Veg", "about": "Desert berries and beans cooked with dried chillies. Good with bajra roti.",
+      "eateries": [
+        { "name": "The Trio", "area": "Gandhi Chowk" }
+      ]
+    },
+    {
+      "name": "Ghotua laddoo", "kind": "Veg", "about": "Jaisalmer's own laddoo, made with gram flour, ghee and milk.",
+      "eateries": [
+        { "name": "Dhanraj Ranmal Bhatia", "area": "Geeta Ashram Road" }
+      ]
+    },
+    {
+      "name": "Laal maas", "kind": "Non-veg", "about": "Mutton in a fiery red chilli gravy.",
+      "photos": [
+        { "file": "jaipur/food-laalmaas-0", "alt": "Laal maas in its red chilli gravy", "by": "AugustineKajur", "license": "CC BY-SA 4.0", "page": "Lal_Mans-NCR.jpg" },
+        { "file": "jaipur/food-laalmaas-1", "alt": "Laal maas cooking over a wood fire", "by": "Aakash Singh Chauhan", "license": "CC BY-SA 4.0", "page": "Lal_Maas.jpg" }
+      ],
+      "eateries": [
+        { "name": "The Trio", "area": "Gandhi Chowk" }
+      ]
+    },
+    {
+      "name": "Makhaniya lassi", "kind": "Veg", "about": "Thick, saffron-tinted lassi with cream on top.",
+      "eateries": [
+        { "name": "Kanchan Shree", "area": "Gadisar Road" }
+      ]
+    }
+  ]
+}

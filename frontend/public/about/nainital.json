@@ -1,0 +1,98 @@
+{
+  "tips": [
+    ["clock", "Take the ropeway to Snow View early in the morning, before the queues and the clouds roll in."],
+    ["bed", "Stay near Mallital to walk to the lake, the Mall Road and the ropeway."],
+    ["calendar", "Summer weekends fill up fast. Book your hotel well ahead."]
+  ],
+  "photos": {
+    "Boating on Naini Lake": [
+      { "file": "nainital/boating-7", "alt": "Sailing boats on Naini Lake", "by": "Chetan bisht", "license": "CC BY-SA 3.0", "page": "Beautiful_Nanital_-_The_City_Of_Lakes.jpg" },
+      { "file": "nainital/boating-8", "alt": "Rowing boats by the shore", "by": "Karan Dhawan India", "license": "CC BY-SA 4.0", "page": "NainiLake.jpg" },
+      { "file": "nainital/boating-13", "alt": "Boats out at sunset", "by": "Chauhans87", "license": "CC BY-SA 4.0", "page": "Boating_and_sunset.jpg" }
+    ],
+    "Naina Devi temple": [
+      { "file": "nainital/nainadevi-1", "alt": "The temple by the lake at dusk", "by": "Photographer Praveen Singh Bisht", "license": "CC BY-SA 4.0", "page": "Maa_Naina_Devi_Temple,_Nainital,_Uttarakhand,_India.jpg" },
+      { "file": "nainital/nainadevi-3", "alt": "The temple's red roofs", "by": "Ekabhishek", "license": "CC BY-SA 3.0", "page": "Naina_Devi_Temple,_Nainital.jpg" },
+      { "file": "nainital/nainadevi-4", "alt": "The temple lit up at night", "by": "Harshit SR", "license": "CC BY-SA 4.0", "page": "Naina_devi_temple_at_Nainital.jpg" }
+    ],
+    "Mall Road in the evening": [
+      { "file": "nainital/mallroad-4", "alt": "The lake at night from Mall Road", "by": "Akhil jayachandran", "license": "CC BY-SA 4.0", "page": "Nainital_night_view.jpg" },
+      { "file": "nainital/mallroad-7", "alt": "The town's lights on a summer evening", "by": "Harshit SR", "license": "CC BY-SA 4.0", "page": "Nainital_on_a_warm_summer_evening.jpg" },
+      { "file": "nainital/mallroad-2", "alt": "Upper Mall Road", "by": "Abhimanyu7793", "license": "CC BY-SA 4.0", "page": "Upper_Mall_Road,_Nainital.jpg" }
+    ],
+    "Ropeway to Snow View Point": [
+      { "file": "nainital/snowview-4", "alt": "Naini Lake from Snow View Point", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "View_of_Nainital_lake_from_Snow_View_Point.jpg" },
+      { "file": "nainital/snowview-11", "alt": "Himalayan peaks from Snow View", "by": "Ashray1999", "license": "CC BY-SA 4.0", "page": "Snow_view_point.jpg" }
+    ],
+    "Trek or pony to Tiffin Top": [
+      { "file": "nainital/tiffintop-0", "alt": "The town from Tiffin Top", "by": "Tanbatra", "license": "CC BY-SA 4.0", "page": "Tiffin-top_Nainital.jpg" }
+    ],
+    "Bhimtal, Sattal & Naukuchiatal": [
+      { "file": "nainital/bhimtal-0", "alt": "Bhimtal lake", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "Panoramic_view_of_Bhimtal_lake_from_Aquarium_Island_Cafe_by_The_Lake_Hill.jpg" },
+      { "file": "nainital/bhimtal-19", "alt": "Boats at Naukuchiatal", "by": "SHUVADIP", "license": "CC BY-SA 4.0", "page": "Naukuchiatal,Uttarakhand.jpg" },
+      { "file": "nainital/bhimtal-31", "alt": "Sattal in autumn", "by": "raj", "license": "CC BY-SA 4.0", "page": "Sattal_lake.jpg" }
+    ],
+    "Kayaking at Sattal": [
+      { "file": "nainital/sattal-0", "alt": "Kayaks on the shore at Sattal", "by": "Wikinivii", "license": "CC BY-SA 4.0", "page": "Sattal_lake_with_kayak_boats.jpg" },
+      { "file": "nainital/sattal-12", "alt": "Kayaks waiting at Sattal", "by": "Vipinvasudeva", "license": "CC BY-SA 4.0", "page": "SatTal.jpg" }
+    ],
+    "Butterfly museum near Bhimtal": [
+      { "file": "nainital/butterfly-0", "alt": "A butterfly at the research centre", "by": "Mitul and Vijul Singh", "license": "CC BY 4.0", "page": "Junonia_iphita_iphita_-_Mitul_and_Vijul_Singh_-_187024162.jpeg" }
+    ],
+    "Naina Peak trek": [
+      { "file": "nainital/nainapeak-0", "alt": "The lake and town from Naina Peak", "by": "Enjoymusic nainital", "license": "Public domain", "page": "Naina_peak_Nainital.JPG" }
+    ],
+    "Hanuman Garhi at sunset": [
+      { "file": "nainital/hanumangarhi-0", "alt": "Sunset over the hills from Hanuman Garhi", "by": "Harshit SR", "license": "CC BY-SA 4.0", "page": "Hills_to_the_southwest_of_Nainital.jpg" }
+    ],
+    "Kainchi Dham": [
+      { "file": "nainital/kainchi-0", "alt": "Kainchi Dham in the morning", "by": "25 Cents FC", "license": "CC BY-SA 3.0", "page": "Early_morning_Glimpse_of_Kainchi_Dham_Nainital_2023.jpg" },
+      { "file": "nainital/kainchi-1", "alt": "The red temple towers", "by": "Nickk Bisht", "license": "CC BY-SA 4.0", "page": "Kainchi_Dhaam_Neem_Karoli_Temple.jpg" },
+      { "file": "nainital/kainchi-2", "alt": "The temple from across the valley", "by": "Lalit.bhandari86", "license": "CC BY-SA 4.0", "page": "Kaichi_dham.jpg" }
+    ],
+    "High Altitude Zoo": [
+      { "file": "nainital/zoo-5", "alt": "A red panda", "by": "Arpita Abrol", "license": "CC BY-SA 4.0", "page": "Red_Panda_in_Nainital_Zoo_India.jpg" },
+      { "file": "nainital/zoo-11", "alt": "A Siberian tiger", "by": "Mandayamr", "license": "CC BY-SA 3.0", "page": "Siberian_Tiger_-_Nainital_Zoo.JPG" },
+      { "file": "nainital/zoo-7", "alt": "The lake from the zoo", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "View_of_Nainital_from_GB_Pant_High_Altitude_Zoo_02.jpg" }
+    ],
+    "Mukteshwar day trip": [
+      { "file": "nainital/mukteshwar-3", "alt": "Sunset at Mukteshwar", "by": "ArmouredCyborg", "license": "CC BY-SA 4.0", "page": "Mukteshwar_Sunset_01.jpg" },
+      { "file": "nainital/mukteshwar-1", "alt": "The cliffs at Mukteshwar", "by": "Vipinvasudeva", "license": "CC BY-SA 4.0", "page": "Mukteshwar_Uttarakhand_India.jpg" }
+    ],
+    "Lands End viewpoint": [
+      { "file": "nainital/landsend-7", "alt": "Khurpatal seen from Lands End", "by": "Enjoymusic nainital at English Wikipedia", "license": "Public domain", "page": "Khurpal_Tal_from_Landsend,_Nainital.jpg" },
+      { "file": "nainital/landsend-0", "alt": "Khurpatal lake", "by": "आशीष भटनागर", "license": "CC BY-SA 3.0", "page": "Khurpatal,_Nainital.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Kumaoni thali", "kind": "Veg", "about": "Hill dal, greens, rice and mandua roti on one plate.",
+      "photos": [
+        { "file": "corbett/food-thali-1", "alt": "Kumaoni thali", "by": "Joshital", "license": "CC BY-SA 4.0", "page": "Kumaoni_Thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Anupam Restaurant", "area": "Bara Bazaar, Mallital" }
+      ]
+    },
+    {
+      "name": "Bal mithai", "kind": "Veg", "about": "Fudge of browned khoya rolled in white sugar balls.",
+      "photos": [
+        { "file": "corbett/food-balmithai-1", "alt": "Bal mithai", "by": "Ssaurabhsharmaa", "license": "CC BY-SA 4.0", "page": "WP_20150531_13_15_43_Pro.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Aloo ke gutke", "kind": "Veg", "about": "Potatoes tossed with red chillies and hill spices.",
+      "eateries": []
+    },
+    {
+      "name": "Pastries", "kind": "Egg", "about": "From an old bakery near the Mall.",
+      "photos": [
+        { "file": "food/pastry-10", "alt": "Fruit pastries on display", "by": "Chris Rycroft", "license": "CC BY 2.0", "page": "Pastries_on_display.jpg" }
+      ],
+      "eateries": [
+        { "name": "The Sakley's", "area": "Mallital" }
+      ]
+    }
+  ]
+}

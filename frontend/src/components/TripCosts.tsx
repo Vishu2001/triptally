@@ -216,6 +216,7 @@ function WhenToGo({ cost }: { cost: TripCost }) {
       <h2 id="when" className="text-3xl lg:text-4xl">When to go</h2>
       <ol aria-hidden="true" className="months">{MONTHS.map((month, i) => <li key={month} data-good={cost.goodMonths.includes(i + 1)}>{month}</li>)}</ol>
       <p className="mt-4 leading-snug"><span className="font-medium">Best in {joined(cost.bestMonths)}.</span> <span className="text-muted">In the other months hotels cost about 20% less.</span></p>
+      {cost.notice && <p className="mt-3 flex items-start gap-2 leading-snug"><Icon name="sign" className="mt-px size-5 shrink-0 text-amber" /><span className="min-w-0">{cost.notice}</span></p>}
       <p className="mt-3 leading-snug"><Link href="/long-weekends-2027" prefetch={false} className="font-medium text-hero-accent underline underline-offset-3">See the long weekends of 2027</Link></p>
     </section>
   );

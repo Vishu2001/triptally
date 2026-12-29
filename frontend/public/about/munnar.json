@@ -1,0 +1,109 @@
+{
+  "tips": [
+    ["calendar", "Eravikulam National Park usually closes around February–March for the Nilgiri tahr calving season. Check before you go."],
+    ["utensils", "The Tata Tea Museum shows how tea is made, from leaf to cup."],
+    ["clock", "Mornings are misty. Start early for the views from Top Station."]
+  ],
+  "photos": {
+    "Tea Museum (KDHP)": [
+      { "file": "munnar/teamuseum-1", "alt": "Machines in the model tea factory", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Munnar_Tea_Museum_-_Model_Tea_Factory_-_4.jpg" },
+      { "file": "munnar/teamuseum-3", "alt": "An old tea machine", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Munnar_Tea_Museum_-_Model_Tea_Factory_-_1.jpg" },
+      { "file": "munnar/teamuseum-4", "alt": "The museum building", "by": "Jean-Pierre Dalbéra", "license": "CC BY 2.0", "page": "Le_musée_du_thé_(Munnar,_Inde)_(13694719014).jpg" }
+    ],
+    "Walk through the tea estates": [
+      { "file": "munnar/tea-0", "alt": "Rows of tea bushes", "by": "Nikolas Becker", "license": "CC BY-SA 3.0", "page": "Tea_Estate_Munnar.jpg" },
+      { "file": "munnar/top-3", "alt": "Tea gardens on the Top Station road", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Munnar_-_Top_Station_Highway-WUS07293.jpg" }
+    ],
+    "Mattupetty Dam & Echo Point": [
+      { "file": "munnar/mattupetty-0", "alt": "The lake behind the dam", "by": "കാക്കര", "license": "CC BY-SA 3.0", "page": "Mattupetty_Dam_-_മാട്ടുപ്പെട്ടി_അണക്കെട്ട്_-6.jpg" },
+      { "file": "munnar/mattupetty-4", "alt": "Mattupetty Dam", "by": "Rameshng", "license": "CC BY-SA 3.0", "page": "Mattupetty_Dam_Area_6144.jpg" },
+      { "file": "munnar/echo-5", "alt": "The water at Echo Point", "by": "Ruben Joseph", "license": "CC BY-SA 3.0", "page": "Echo_Point_in_Munnar.jpg" }
+    ],
+    "Eravikulam National Park (Nilgiri tahr)": [
+      { "file": "munnar/tahr-4", "alt": "A Nilgiri tahr", "by": "Vd89", "license": "CC BY-SA 4.0", "page": "Nilgiri_Tahr_Eravikulam_1.jpg" },
+      { "file": "munnar/tahr-8", "alt": "A tahr on the green slopes", "by": "Asheen Anoop", "license": "CC BY-SA 4.0", "page": "Nilgiri_Tahr_Eravikulam_National_Park.jpg" },
+      { "file": "munnar/eravikulam-0", "alt": "Tea and hills by the park", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Eravikulam_National_Park-WUS07189.jpg" }
+    ],
+    "Top Station viewpoint": [
+      { "file": "munnar/top-6", "alt": "Hills from the viewpoint", "by": "THANKACHAN NELLIKKUNNEL", "license": "CC BY-SA 4.0", "page": "TOP_STATION-MUNNAR.jpg" },
+      { "file": "munnar/top-8", "alt": "Clouds over the valley", "by": "Solom09", "license": "CC BY-SA 3.0", "page": "Top_Station,_Munnar_2010.jpg" },
+      { "file": "munnar/top-5", "alt": "A path along the ridge", "by": "BinoBose", "license": "CC BY-SA 4.0", "page": "Munnar_Top_Station.jpg" }
+    ],
+    "Kundala Lake": [
+      { "file": "munnar/kundala-0", "alt": "The lake on a clear day", "by": "Ashwin Kumar", "license": "CC BY-SA 2.0", "page": "Kundala_Lake_(23989612990).jpg" },
+      { "file": "munnar/kundala-1", "alt": "The lake at sunset", "by": "Cegramprasad", "license": "CC BY-SA 4.0", "page": "Kundala_Lake_-_Ramprasad_T.jpg" },
+      { "file": "munnar/kundala-5", "alt": "The lake through the trees", "by": "Mousumipriya", "license": "CC BY-SA 4.0", "page": "Lakeview_in_God's_Own_Country2.jpg" }
+    ],
+    "Attukad waterfalls": [
+      { "file": "munnar/attukad-1", "alt": "The falls in full flow", "by": "Hari K Patibanda", "license": "CC BY 2.0", "page": "Attukadu_Waterfalls_(28145870673).jpg" },
+      { "file": "munnar/attukad-0", "alt": "The falls across the valley", "by": "Amal94nath", "license": "CC BY-SA 4.0", "page": "Attukad_Waterfalls1.jpg" }
+    ],
+    "Spice plantation tour": [
+      { "file": "munnar/spice-4", "alt": "White blossom at a spice garden", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Green_Park_Spices_plantation-WUS07389.jpg" },
+      { "file": "munnar/spice-2", "alt": "A red chilli on the plant", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Green_Park_Spices_plantation-WUS07410.jpg" },
+      { "file": "munnar/spice-8", "alt": "Fruit on the vine", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Green_Park_Spices_plantation-WUS07390.jpg" }
+    ],
+    "Kathakali or Kalaripayattu show": [
+      { "file": "munnar/kathakali-4", "alt": "Kathakali dancers in costume", "by": "JP Vets", "license": "CC BY-SA 4.0", "page": "Kathakali_dance_02.jpg" },
+      { "file": "munnar/kathakali-5", "alt": "A scene from a Kathakali play", "by": "JP Vets", "license": "CC BY-SA 4.0", "page": "Kathakali_dance_01.jpg" },
+      { "file": "munnar/kalari-8", "alt": "Kalaripayattu fighters in Munnar", "by": "Rajib.hyderabad", "license": "CC BY-SA 4.0", "page": "Kalaripayattu_DSC_1046.jpg" }
+    ],
+    "Lakkam waterfalls": [
+      { "file": "munnar/lakkam-4", "alt": "The rocky stream", "by": "SijiR", "license": "CC BY-SA 4.0", "page": "Lakkam_Waterfalls_IMG20260627113059.jpg" },
+      { "file": "munnar/lakkam-0", "alt": "Boulders at Lakkam", "by": "Ranjithsiji", "license": "CC BY 4.0", "page": "Lakkam_Waterfalls_IMG_20260627_112743225.jpg" }
+    ],
+    "Rose gardens": [
+      { "file": "munnar/rose-0", "alt": "Flower beds in the garden", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Flower_garden_Munnar_02.jpg" },
+      { "file": "munnar/rose-7", "alt": "Hanging baskets in bloom", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "Flora_at_Munnar_Rose_Gardens_11.jpg" },
+      { "file": "munnar/rose-3", "alt": "A rose in the garden", "by": "Soumendra Kumar Sahoo", "license": "CC BY-SA 4.0", "page": "A_flower_in_the_Rose_garden_in_Munnar_02.jpg" }
+    ],
+    "Anayirangal Dam boating": [
+      { "file": "munnar/anayirangal-1", "alt": "The lake below the tea hills", "by": "Arun K.S", "license": "CC0", "page": "Anayirankal_Dam_Reservoir.jpg" },
+      { "file": "munnar/anayirangal-2", "alt": "The lake under the clouds", "by": "Eldho T Jai", "license": "CC BY-SA 4.0", "page": "Anayirangal.jpg" }
+    ],
+    "Kolukkumalai sunrise jeep trip": [
+      { "file": "munnar/kolukku-0", "alt": "Sunrise beside the rocky peak", "by": "Musheer1999", "license": "CC BY-SA 4.0", "page": "Sunrise_over_the_peak_at_Kolukkumalai,_Kerala.jpg" },
+      { "file": "munnar/kolukku-4", "alt": "The sun coming up", "by": "Yahya", "license": "CC BY-SA 4.0", "page": "Kolukkumalai_sunrise_view_point_55.jpg" },
+      { "file": "munnar/kolukku-1", "alt": "The sky just before sunrise", "by": "Jan J George", "license": "CC BY-SA 4.0", "page": "The_Stary_Sunrise_View_from_Kolukkumalai,_Munnar.jpg" }
+    ],
+    "Marayoor sandalwood forest & dolmens": [
+      { "file": "munnar/marayoor-4", "alt": "An ancient dolmen on the rock", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Dolmen,_Marayoor_ksrtmun2k24_(65).jpg" },
+      { "file": "munnar/marayoor-1", "alt": "A dolmen and its visitors", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Dolmen,_Marayoor_ksrtmun2k24_(58).jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Kerala sadya", "kind": "Veg", "about": "Rice with two dozen small dishes, on a banana leaf.",
+      "photos": [
+        { "file": "food/bananaleaf-10", "alt": "A meal on banana leaf", "by": "Dr. Chinchu C.", "license": "CC BY 4.0", "page": "Simple_Kerala_sadya.jpg" },
+        { "file": "food/bananaleaf-12", "alt": "Rice and curries on banana leaf", "by": "Sreerajsadanand", "license": "CC BY-SA 4.0", "page": "Sadya_-_An_art.jpeg" }
+      ],
+      "eateries": [
+        { "name": "Saravana Bhavan", "area": "Munnar town" }
+      ]
+    },
+    {
+      "name": "Parotta and beef fry", "kind": "Non-veg", "about": "Flaky parotta with dry-roasted, peppery beef.",
+      "photos": [
+        { "file": "food/beeffry-0", "alt": "Porotta and beef", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Porotta_and_beef.jpg" }
+      ],
+      "eateries": [
+        { "name": "Rapsy Restaurant", "area": "Main Bazaar" }
+      ]
+    },
+    {
+      "name": "Munnar tea", "kind": "Veg", "about": "From the slopes you can see. Cardamom and masala too.",
+      "photos": [
+        { "file": "food/nilgiritea-4", "alt": "Tea in a steel tumbler", "by": "Rajeeb Dutta", "license": "CC BY-SA 4.0", "page": "South_India_tea-MB48.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Homemade chocolate", "kind": "Veg", "about": "Sold by weight around the town bazaar.",
+      "photos": [
+        { "file": "food/chocolate-b8", "alt": "Handmade white and dark chocolate", "by": "Mahfuz1837", "license": "CC BY-SA 4.0", "page": "White_&_dark_chocolates.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

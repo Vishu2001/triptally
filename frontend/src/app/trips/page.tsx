@@ -7,7 +7,7 @@ import { Scene } from "@/components/DestinationPhoto";
 import Logo from "@/components/Logo";
 import { PHOTOS } from "@/components/photos";
 import { SharePageButton } from "@/components/ShareButton";
-import { KINDS, PLACES } from "@/lib/places";
+import { KINDS, PLACES, REGIONS } from "@/lib/places";
 import { previewOf, savedTripCost } from "@/lib/savedTrips";
 import { cheapest } from "@/lib/tripCosts";
 
@@ -32,8 +32,11 @@ async function savedTrips(): Promise<Trip[]> {
   });
 }
 
-const CARDS: Record<string, PlaceCard> = Object.fromEntries(Object.keys(PLACES).map((place) =>
-  [place, { focus: PHOTOS[place].focus, kinds: KINDS.filter(({ places }) => places.includes(place)).map(({ name }) => name) }]));
+const regionOf = (state?: string) => REGIONS.find(({ states }) => state && states.includes(state))?.name ?? "";
+
+const cards = async (): Promise<Record<string, PlaceCard>> => Object.fromEntries(await Promise.all(Object.keys(PLACES).map(async (place) => [place, {
+  focus: PHOTOS[place].focus, kinds: KINDS.filter(({ places }) => places.includes(place)).map(({ name }) => name), region: regionOf((await savedTripCost(place))?.state),
+}])));
 
 export default async function TripsPage() {
   const first = await savedTrips();
@@ -52,7 +55,7 @@ export default async function TripsPage() {
           <h1 className="trip-headline"><span>Trips from</span> <span>your city</span></h1>
           <p className="trip-line">{COUNT} places, and what each one costs.</p>
         </div>
-        <AllTrips first={first} places={CARDS} kinds={KINDS.map(({ name }) => name)} />
+        <AllTrips first={first} places={await cards()} kinds={KINDS.map(({ name }) => name)} regions={REGIONS.map(({ name }) => name)} />
         {/* The API couldn't be reached while the site was built: the places at least, without prices. */}
         {first.length === 0 && (
           <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-lg">

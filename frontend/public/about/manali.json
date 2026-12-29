@@ -1,0 +1,107 @@
+{
+  "tips": [
+    ["ticket", "Rohtang Pass needs a permit booked online in advance, and it's closed on Tuesdays."],
+    ["utensils", "Old Manali's cafés are a short walk from Mall Road, and much quieter."],
+    ["cab", "Leave early for Solang and Atal Tunnel: the road jams by late morning in peak season."]
+  ],
+  "photos": {
+    "Hadimba Devi temple & Van Vihar": [
+      { "file": "manali/hadimba-4", "alt": "The temple among the deodars", "by": "Shriniwas Deshmukh", "license": "CC BY-SA 3.0", "page": "Hadimba_Temple,_Manali.JPG" },
+      { "file": "manali/hadimba-1", "alt": "The temple in the morning", "by": "Chennai Passangai", "license": "CC BY-SA 4.0", "page": "Hadimba_Devi_Temple_-Manali_-Himachal_Pradhesh_-GOPR1352.jpg" }
+    ],
+    "Old Manali cafés": [
+      { "file": "manali/oldmanali-2", "alt": "The bridge to Old Manali", "by": "Michael Goodine", "license": "CC BY 4.0", "page": "Michael_Goodine,_Bridge_in_Old_Manali_DSC01270.jpg" },
+      { "file": "manali/oldmanali-5", "alt": "The river by Old Manali at dusk", "by": "Nrr1729", "license": "CC BY-SA 4.0", "page": "Old_manali.jpg" }
+    ],
+    "Mall Road in the evening": [
+      { "file": "manali/mall-2", "alt": "Mall Road after rain", "by": "Ivishalbhutani", "license": "CC BY-SA 4.0", "page": "Mall_Road,_Manali.jpg" },
+      { "file": "manali/mall-4", "alt": "Mall Road below the hills", "by": "Ashish Gupta", "license": "CC BY 2.0", "page": "Manali_Mall_road_(17363588372).jpg" }
+    ],
+    "Paragliding or ropeway at Solang": [
+      { "file": "manali/paraglide-7", "alt": "A paraglider landing at Solang", "by": "Madhumita Das", "license": "CC BY-SA 4.0", "page": "Paragliders_at_Solang_Valley,_Manali.jpg" },
+      { "file": "manali/paraglide-1", "alt": "Gliding low over Solang", "by": "Anil1956", "license": "Public domain", "page": "Paragliding_in_Solang_valley.jpg" },
+      { "file": "manali/paraglide-2", "alt": "High above the valley", "by": "Jayasree Sengupta", "license": "CC BY-SA 4.0", "page": "Paragliding_Solang_Valley_2014.jpg" }
+    ],
+    "Anjani Mahadev": [
+      { "file": "manali/anjani-0", "alt": "The gate on the Solang road", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Signage_-_Anjani_Mahadev_Mandir_-_Solang_Valley_Road_-_Kullu_2014-05-10_2565.JPG" },
+      { "file": "manali/anjani-1", "alt": "The valley near the temple", "by": "Trippysoul", "license": "CC BY-SA 4.0", "page": "Anjani_Mahadev_Kugti_Wildlife_Sanctuary,_Manali,_Kullu,_175131,_Himachal_Pradesh,_India_IMG_0263.jpg" }
+    ],
+    "Snow activities (in season)": [
+      { "file": "manali/solang-0", "alt": "Solang under snow", "by": "Bleezebub", "license": "CC BY-SA 4.0", "page": "Solang_valley_under_snow,_2015.jpg" },
+      { "file": "manali/solang-3", "alt": "Solang in February", "by": "Vikas Choudhary", "license": "CC BY-SA 4.0", "page": "Solang_Valley,_Manali.jpg" },
+      { "file": "manali/paraglide-4", "alt": "The snow slopes at Solang", "by": "Astajyoti1", "license": "CC BY-SA 4.0", "page": "Paragliding_at_Solang_Pass.jpg" }
+    ],
+    "Drive through Atal Tunnel": [
+      { "file": "manali/atal-0", "alt": "The road at the tunnel", "by": "Jagseer S Sidhu", "license": "CC BY-SA 4.0", "page": "Atal_Tunnel_01_(cropped).jpg" },
+      { "file": "manali/atal-2", "alt": "The tunnel's entrance", "by": "Jagseer S Sidhu", "license": "CC BY-SA 4.0", "page": "Atal_Tunnel_02.jpg" }
+    ],
+    "Sissu waterfall & Chandra river": [
+      { "file": "manali/sissu-0", "alt": "Ghepan peak, seen from Sissu", "by": "Avantikac98", "license": "CC BY-SA 4.0", "page": "Ghepan_Goh_Peak_visible_from_Plm_dhara_waterfall,_Sissu_(Lahaul).jpg" },
+      { "file": "manali/sissu-1", "alt": "Pea fields at Sissu", "by": "Bleezebub", "license": "CC BY-SA 4.0", "page": "Farming_in_lahaul.jpg" }
+    ],
+    "Naggar Castle": [
+      { "file": "manali/naggar-3", "alt": "The castle's stone and timber front", "by": "Schwiki", "license": "CC BY-SA 4.0", "page": "Naggar_Castle_Kullu_WLM22-4062.jpg" },
+      { "file": "manali/naggar-1", "alt": "The courtyard balconies", "by": "Pratishkhedekar", "license": "CC BY-SA 4.0", "page": "Naggar_Castle_-_2.jpg" },
+      { "file": "manali/naggar-5", "alt": "The valley from the castle", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Naggar_Castle_and_around_vrtmrgmpksk_(98).jpg" }
+    ],
+    "Nicholas Roerich art gallery": [
+      { "file": "manali/roerich-0", "alt": "The gallery in the trees", "by": "Debashritaiitmandi", "license": "CC BY-SA 4.0", "page": "Roerich_Art_Gallery_Naggar_DSC01335.jpg" },
+      { "file": "manali/roerich-1", "alt": "The Roerich family's old car", "by": "Ashish Gupta", "license": "CC BY 2.0", "page": "Roerich_memorial_(16857750394).jpg" }
+    ],
+    "Kullu shawl outlets": [
+      { "file": "manali/manu-5", "alt": "Threads on a loom in Old Manali", "by": "Igor Ovsyannykov", "license": "CC0", "page": "Unfinished_Business_(Unsplash).jpg" },
+      { "file": "manali/manu-6", "alt": "A weaver at work in Old Manali", "by": "Igor Ovsyannykov", "license": "CC0", "page": "Factory_Worker_Making_Clothes_(Unsplash).jpg" }
+    ],
+    "Jogini waterfall walk": [
+      { "file": "manali/jogini-3", "alt": "The waterfall from the trail", "by": "Jon Evans", "license": "CC BY 4.0", "page": "Jon_Evans,_Jogini_Waterfall_near_Manali.jpg" },
+      { "file": "manali/jogini-7", "alt": "Water over the boulders", "by": "Aditya verma", "license": "CC BY-SA 4.0", "page": "Jogini_falls.jpg" }
+    ],
+    "Vashisht hot springs & temple": [
+      { "file": "manali/vashisht-0", "alt": "The carved wooden temple", "by": "Sharvipul", "license": "CC BY-SA 4.0", "page": "Vashisht_temple_near_manali.jpg" },
+      { "file": "manali/vashisht-1", "alt": "The temple in the snow", "by": "Guptaele", "license": "CC BY-SA 4.0", "page": "Kullu_manali_(101).JPG" }
+    ],
+    "Manu temple": [
+      { "file": "manali/manu-0", "alt": "The temple's wooden tower", "by": "Birte Fritsch", "license": "CC BY 4.0", "page": "Birte_Fritsch,_Manu_Temple_in_Old_Manali_(45).jpg" }
+    ],
+    "River rafting near Kullu": [
+      { "file": "manali/rafting-1", "alt": "The Beas at the rafting point", "by": "Dr.himshree", "license": "CC BY-SA 4.0", "page": "MANALIDIARIES1.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Trout", "kind": "Non-veg", "about": "Himalayan river trout, grilled, baked or pan-fried.",
+      "photos": [
+        { "file": "food/trout-b0", "alt": "Trout with potatoes and vegetables", "by": "Gerda Arendt", "license": "CC BY-SA 4.0", "page": "Trout_dish,_Rauenthal.jpg" },
+        { "file": "food/trout-b5", "alt": "Baked trout with rice", "by": "Sentimentalna", "license": "CC BY-SA 4.0", "page": "Печена_пастрмка_со_ориз.jpg" }
+      ],
+      "eateries": [
+        { "name": "Johnson's Cafe", "area": "Circuit House Road" }
+      ]
+    },
+    {
+      "name": "Siddu", "kind": "Veg", "about": "Steamed wheat bread with a walnut or poppy filling, and ghee.",
+      "photos": [
+        { "file": "food/siddu-1", "alt": "Siddu with its filling", "by": "Waishali chauhan", "license": "CC BY-SA 4.0", "page": "Siddu_Ghee.JPG" },
+        { "file": "food/siddu-2", "alt": "Siddu in the steamer", "by": "Rajani Gairshail", "license": "CC BY-SA 4.0", "page": "Siddu_–_Traditional_Steamed_Bread_from_Himachal_Pradesh.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Himachali dham", "kind": "Veg", "price": "₹150–300", "about": "The hill festive meal: rice, madra, dal and khatta.",
+      "photos": [
+        { "file": "food/dham-2", "alt": "Dham with rice and dal", "by": "Niyati Sharma 1505", "license": "CC BY-SA 4.0", "page": "Kangri_Dham_with_chana_dal_,_maani_and_white_rice.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Wood-fired pizza", "kind": "Veg", "about": "Thin crust from a riverside café.",
+      "photos": [
+        { "file": "food/pizza-4", "alt": "A margherita", "by": "Gkm563", "license": "CC0", "page": "Wood-fired_Margherita_pizza_served_on_wooden_board.jpg" },
+        { "file": "food/pizza-5", "alt": "Pizza in a wood oven", "by": "oakwoodfirepizza.com", "license": "CC BY-SA 4.0", "page": "Wood_Oven_Pizza.jpg" }
+      ],
+      "eateries": [
+        { "name": "Cafe 1947", "area": "Bahang, Leh–Manali Highway" }
+      ]
+    }
+  ]
+}

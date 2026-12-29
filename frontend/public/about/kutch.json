@@ -1,0 +1,116 @@
+{
+  "tips": [
+    ["calendar", "The white desert is under water in the monsoon. It's dry and white from about November to February."],
+    ["ticket", "You need a permit for the White Rann. Get it online or at the check post."],
+    ["moon", "A full-moon night is the one to plan for, and stays fill up early."]
+  ],
+  "photos": {
+    "White desert at sunset": [
+      { "file": "kutch/whitedesert-2", "alt": "The salt desert after sunset", "by": "Mekshaa", "license": "CC BY-SA 4.0", "page": "Rann_utsav_01.jpg" },
+      { "file": "kutch/whitedesert-1", "alt": "The sun over the white desert", "by": "Bhargavinf", "license": "CC BY-SA 3.0", "page": "Sunset-_ranotsav.JPG" },
+      { "file": "kutch/whitedesert-4", "alt": "A desert fox at sunset", "by": "Sumeet Moghe", "license": "CC BY-SA 4.0", "page": "Desert_Fox_at_Sunset.jpg" }
+    ],
+    "Rann Utsav tent city (Nov–Feb)": [
+      { "file": "kutch/tentcity-1", "alt": "A tent at the festival", "by": "Rannrider", "license": "CC BY-SA 4.0", "page": "Tent_Example.jpg" },
+      { "file": "kutch/tentcity-0", "alt": "The tent city grounds", "by": "Rannrider", "license": "CC BY-SA 4.0", "page": "Tent_View.jpg" }
+    ],
+    "Camel-cart ride": [
+      { "file": "kutch/camelcart-0", "alt": "A camel cart in the Rann", "by": "Vinod Panicker", "license": "CC BY-SA 2.5", "page": "Camel_cart_in_Rann_of_Kutch.jpg" }
+    ],
+    "Kala Dungar, the highest point of Kutch": [
+      { "file": "kutch/kaladungar-0", "alt": "The Rann from Kala Dungar", "by": "Sudha Kulkarni", "license": "CC BY-SA 4.0", "page": "Rann_of_Kutch_from_Kala_Dungar.jpg" },
+      { "file": "kutch/kaladungar-5", "alt": "The sunset point", "by": "Raman Patel", "license": "CC BY 3.0", "page": "Sunset_Point,_Kala_Dungar,_Kachchh_-_panoramio.jpg" },
+      { "file": "kutch/kaladungar-6", "alt": "The white desert from the hill", "by": "Superfast1111", "license": "CC BY-SA 3.0", "page": "Rann_of_Kutch_-_White_Desert.jpg" }
+    ],
+    "Gandhi nu Gam village": [
+      { "file": "kutch/gandhinugam-0", "alt": "Kutch mud and mirror work", "by": "b sarangi", "license": "CC0", "page": "2018-07-18_kutch_mud_work.jpg" }
+    ],
+    "Nirona rogan art": [
+      { "file": "kutch/rogan-0", "alt": "A rogan Tree of Life", "by": "Wiki-uk", "license": "CC BY-SA 3.0", "page": "Rogan-art-Tree-of-Life-Abdul-Gafur-Khatri-29-12-2013.jpg" },
+      { "file": "kutch/rogan-2", "alt": "Painting rogan by hand", "by": "Rick Bradley", "license": "CC BY 2.0", "page": "Rogan_painting.jpg" }
+    ],
+    "Aina Mahal & Prag Mahal": [
+      { "file": "kutch/pragmahal-0", "alt": "Prag Mahal", "by": "Nizil Shah", "license": "CC BY-SA 1.0", "page": "Prag_Mahal_Bhuj.jpg" },
+      { "file": "kutch/pragmahal-5", "alt": "The clock tower", "by": "Raman Patel", "license": "CC BY 3.0", "page": "Prag_Mahal_Tower,_Bhuj,_Kachchh_-_panoramio.jpg" },
+      { "file": "kutch/pragmahal-1", "alt": "Stone carving at Prag Mahal", "by": "Zeel Satyendra Modi", "license": "CC BY-SA 4.0", "page": "Stone_Carving_at_Prag_Mahal,_Bhuj,_Gujarat,_India.jpg" }
+    ],
+    "Smritivan earthquake memorial": [
+      { "file": "kutch/smritivan-0", "alt": "The memorial garden on the hill", "by": "Nizil Shah", "license": "CC BY-SA 4.0", "page": "Smritivan_2001_Gujarat_earthquake_memorial_garden_in_Bhuj,_Gujarat,_India.jpg" }
+    ],
+    "Dholavira, the Harappan city": [
+      { "file": "kutch/dholavira-3", "alt": "The great stepped tank", "by": "Bhuppigraphy", "license": "CC BY-SA 4.0", "page": "Dholavira_archaeological_site.jpg" },
+      { "file": "kutch/dholavira-5", "alt": "An ancient reservoir", "by": "Bhajish Bharathan", "license": "CC BY-SA 4.0", "page": "Water_reservoir_at_Dholavira_site.jpg" },
+      { "file": "kutch/dholavira-9", "alt": "A street of the old city", "by": "SpeakingArch", "license": "CC BY-SA 4.0", "page": "Streets_of_Dholavira.jpg" }
+    ],
+    "Mandvi Beach & Vijay Vilas Palace": [
+      { "file": "kutch/mandvi-0", "alt": "Vijay Vilas Palace", "by": "RajputLokesh", "license": "CC BY-SA 4.0", "page": "Magnificent_Vijay_Vilas_Palace-Mandvi,_Gujarat.jpg" },
+      { "file": "kutch/mandvi-4", "alt": "The palace domes", "by": "Deepank Ranka", "license": "CC BY-SA 4.0", "page": "Vijay_Vilas_Palace_Mandvi_03.jpg" },
+      { "file": "kutch/mandvi-8", "alt": "The palace in the sun", "by": "RahulZ", "license": "CC BY-SA 4.0", "page": "Vijay_Vilas_Palace.jpg" }
+    ],
+    "Lakhpat Fort": [
+      { "file": "kutch/lakhpat-0", "alt": "The fort gate", "by": "Aalokmjoshi", "license": "CC BY-SA 3.0", "page": "Gateway_from_a_distance.jpg" },
+      { "file": "kutch/lakhpat-10", "alt": "Steps up the wall", "by": "Aalokmjoshi", "license": "CC BY-SA 3.0", "page": "Stairs_leading_up_to_the_fort_wall.jpg" },
+      { "file": "kutch/lakhpat-12", "alt": "The fort across the flats", "by": "Prakash1972 2000", "license": "CC BY-SA 3.0", "page": "Kot_Lakhpat_in_Kutch_03.JPG" }
+    ],
+    "Narayan Sarovar & Koteshwar": [
+      { "file": "kutch/narayan-0", "alt": "Koteshwar temple by the sea", "by": "Ameya ad", "license": "CC BY-SA 4.0", "page": "Koteshwar_Mahadev_Temple,_Kutch,_Gujarat_1.jpg" },
+      { "file": "kutch/narayan-11", "alt": "The temples at Narayan Sarovar", "by": "आर्यावर्त", "license": "CC BY-SA 4.0", "page": "Narayan_sarovar3.jpg" },
+      { "file": "kutch/narayan-12", "alt": "An old wooden door", "by": "आर्यावर्त", "license": "CC BY-SA 4.0", "page": "Narayan_sarovar1.jpg" }
+    ],
+    "Full-moon night at the White Rann": [
+      { "file": "kutch/fullmoon-0", "alt": "Salt to the horizon", "by": "Bhavana.sbn", "license": "CC BY-SA 4.0", "page": "Mesmerizing_Rann.jpg" }
+    ],
+    "Kutch Museum": [
+      { "file": "kutch/kutchmuseum-1", "alt": "The museum in Bhuj", "by": "Nizil Shah", "license": "CC BY-SA 3.0", "page": "Kutch_Museum_Bhuj_Kutch_Gujarat_India.jpg" },
+      { "file": "kutch/kutchmuseum-2", "alt": "The Haidari cannon", "by": "Nizil Shah", "license": "CC BY-SA 3.0", "page": "Cannon_Haidari_at_Kutch_Museum,_Bhuj,_Kutch,_Gujarat.jpg" }
+    ],
+    "Bhujodi weavers": [
+      { "file": "kutch/bhujodi-1", "alt": "A craft shop in Bhujodi village", "by": "KartikMistry", "license": "CC BY-SA 4.0", "page": "Bhujodi_Handicraft_items.jpg" }
+    ],
+    "Fossil park": [
+      { "file": "kutch/fossilpark-0", "alt": "The fossilised tree near Dholavira", "by": "Nagarjun Kandukuru from Bangalore, India", "license": "CC BY 2.0", "page": "Millennia-old_fossilised_tree,_Fossil_Park_near_Dholavira,_Great_Rann_of_Kutch_(16062540603).jpg" },
+      { "file": "kutch/fossilpark-2", "alt": "The fossil tree up close", "by": "Ranjith Kumar Inbasekaran", "license": "CC BY-SA 4.0", "page": "Fossil_tree_at_dholavira,_gujarat.jpg" }
+    ],
+    "Ship-building yard, Mandvi": [
+      { "file": "kutch/shipyard-0", "alt": "A wooden ship being built at Mandvi", "by": "Venkasub", "license": "CC BY-SA 3.0", "page": "Ship_Building_Yard_at_Mandvi,_Gujrat,_India.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Dabeli", "kind": "Veg", "about": "Spiced potato in a bun with peanuts and pomegranate. Born in Mandvi.",
+      "photos": [
+        { "file": "food/dabeli-0", "alt": "Dabeli", "by": "Jatan1992", "license": "CC BY-SA 4.0", "page": "Kachchi_Dabeli.jpg" },
+        { "file": "food/dabeli-8", "alt": "Dabeli with its filling", "by": "Shah Naisargi", "license": "CC BY-SA 4.0", "page": "Dabeli_HomeMade_Mumbai.jpg" }
+      ],
+      "eateries": [
+        { "name": "Mohan Dabeli", "area": "below Usha Residency, Bhuj" },
+        { "name": "Om Dabeli", "area": "opposite the post office, Mandvi" }
+      ]
+    },
+    {
+      "name": "Kutchi thali", "kind": "Veg", "about": "Bajra rotla, khichdi, kadhi and white butter.",
+      "photos": [
+        { "file": "food/gujaratithali-3", "alt": "Gujarati thali", "by": "Amol Sinha", "license": "CC BY-SA 4.0", "page": "Gujarati_Thali_1.jpg" },
+        { "file": "food/gujaratithali-12", "alt": "Thali with rotis and sweets", "by": "SwatiGupta1986", "license": "CC BY-SA 4.0", "page": "Indian_Thali_(Gujrati).jpg" }
+      ],
+      "eateries": [
+        { "name": "Toral Dining Hall", "area": "Centre Point, Bhuj" }
+      ]
+    },
+    {
+      "name": "Kutchi pakwan", "kind": "Veg", "about": "A crisp fried flatbread snack that keeps for days.",
+      "photos": [
+        { "file": "food/pakwan-0", "alt": "Pakwan", "by": "Urvi Yagnik", "license": "CC BY-SA 4.0", "page": "Dal_Pakwan_-_Sindhi_Food_-_6.jpg" }
+      ],
+      "eateries": [
+        { "name": "Khavda Mesuk Ghar", "area": "Anam Ring Road, Bhuj" }
+      ]
+    },
+    {
+      "name": "Gulab pak", "kind": "Veg", "about": "A soft sweet of khoya and rose petals.",
+      "eateries": [
+        { "name": "Khavda Mesuk Ghar", "area": "Anam Ring Road, Bhuj" }
+      ]
+    }
+  ]
+}

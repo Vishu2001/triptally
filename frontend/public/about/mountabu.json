@@ -1,0 +1,85 @@
+{
+  "tips": [
+    ["clock", "The Dilwara temples open to visitors only from around noon. Phones and cameras stay outside."],
+    ["cold", "Evenings turn cold in winter, sometimes close to freezing."],
+    ["sun", "Reach Sunset Point early. The walk up takes time and everyone goes at once."]
+  ],
+  "photos": {
+    "Dilwara Jain Temples": [
+      { "file": "mountabu/dilwara-2", "alt": "The white marble temples", "by": "Pratyk321", "license": "CC BY-SA 4.0", "page": "Dilwara_Prashvantha_Temple_(2).jpg" },
+      { "file": "mountabu/dilwara-12", "alt": "A carved marble ceiling", "by": "Brihaspati", "license": "CC BY-SA 4.0", "page": "Rectangular_ceiling_of_a_Dev_Kulika_at_the_Luna_Vasahi_Temple,_Dilwara.jpg" },
+      { "file": "mountabu/dilwara-0", "alt": "A restored ceiling panel", "by": "Brihaspati", "license": "CC BY-SA 4.0", "page": "Partially_restored_ceiling_of_a_Dev_Kulika_at_the_Luna_Vasahi_Temple,_Dilwara,_Mt_Abu.jpg" }
+    ],
+    "Nakki Lake boating": [
+      { "file": "mountabu/nakki-5", "alt": "Nakki Lake by day", "by": "CorrectKnowledge", "license": "CC BY-SA 3.0", "page": "Nakki_Lake_during_daytime.JPG" },
+      { "file": "mountabu/nakki-2", "alt": "Boats on the lake at sunset", "by": "Harshil s mehta", "license": "CC BY-SA 4.0", "page": "Mount_Abu's_Nakki_Lake_during_Sunset.jpg" },
+      { "file": "mountabu/nakki-9", "alt": "The lake from above", "by": "Colobanche73", "license": "CC BY-SA 4.0", "page": "NAKKI_LAKE,_MOUNT_ABU,_RAJASTHAN.jpg" }
+    ],
+    "Sunset Point": [
+      { "file": "mountabu/sunsetpoint-7", "alt": "The sun going down", "by": "Utsav pal", "license": "CC BY-SA 4.0", "page": "Mt._abu_(8).jpg" },
+      { "file": "mountabu/sunsetpoint-11", "alt": "Evening light on the hills", "by": "Bisal Biswas", "license": "CC BY-SA 4.0", "page": "Top_hill_view.jpg" },
+      { "file": "mountabu/sunsetpoint-8", "alt": "The sky after sunset", "by": "Karan Dhawan India", "license": "CC BY-SA 4.0", "page": "Mt._Abu.jpg" }
+    ],
+    "Guru Shikhar, the highest peak of the Aravallis": [
+      { "file": "mountabu/gurushikhar-1", "alt": "The road to the top", "by": "ShubhamPaul&amp;9", "license": "CC BY-SA 4.0", "page": "Guru_Shikhar_2015.jpg" },
+      { "file": "mountabu/gurushikhar-0", "alt": "Layers of hills from the peak", "by": "WikiSantaClaus", "license": "CC BY 4.0", "page": "View_of_Oriya_as_seen_from_Guru_Shikhar.jpg" },
+      { "file": "mountabu/gurushikhar-6", "alt": "The valley below", "by": "Mschhipa", "license": "CC BY-SA 4.0", "page": "Guru_Shikhar_Mount_Abu.jpg" }
+    ],
+    "Achalgarh Fort": [
+      { "file": "mountabu/achalgarh-5", "alt": "An old temple doorway in the fort", "by": "RASHMIKANT PUROHIT", "license": "CC BY-SA 4.0", "page": "Mahadev_temple_inside_Achalgadh_Fort,_Mount_Abu.png" },
+      { "file": "mountabu/achalgarh-0", "alt": "The pond at Achalgarh", "by": "ShubhamPaul&amp;9", "license": "CC BY-SA 4.0", "page": "Achalgarh_2015.jpg" },
+      { "file": "mountabu/achalgarh-4", "alt": "The old brick walls", "by": "WikiEditorAsb", "license": "CC BY-SA 4.0", "page": "History_From_The_Bricks.jpg" }
+    ],
+    "Honeymoon Point": [
+      { "file": "mountabu/honeymoon-4", "alt": "The view from Honeymoon Point", "by": "Tejaspatel1", "license": "CC BY-SA 4.0", "page": "Hanimoon_point_-_mount_abu.jpg" }
+    ],
+    "Toad Rock walk": [
+      { "file": "mountabu/toadrock-1", "alt": "Toad Rock", "by": "Kondephy", "license": "CC BY-SA 3.0", "page": "Toad_rock_(Mount_Abu).jpg" },
+      { "file": "mountabu/toadrock-10", "alt": "The rock in the mist", "by": "SUDHIR UPADHYAY JI", "license": "CC BY-SA 4.0", "page": "TOD_ROCK_ABU.jpg" },
+      { "file": "mountabu/toadrock-3", "alt": "Its outline at dusk", "by": "Praveen4116", "license": "CC BY-SA 4.0", "page": "Toad_Rock_Mount_Abu.jpg" }
+    ],
+    "Mount Abu wildlife sanctuary": [
+      { "file": "mountabu/sanctuary-1", "alt": "Langurs at sunrise", "by": "Sampa Guha Majumdar", "license": "CC BY-SA 4.0", "page": "Breakfast,Mount_Abu_Wildlife_Sanctuary,_India.jpg" },
+      { "file": "mountabu/sanctuary-3", "alt": "The hills of the sanctuary", "by": "Dhaval 00", "license": "CC BY-SA 4.0", "page": "Mount_abu_scenery.jpg" },
+      { "file": "mountabu/sanctuary-8", "alt": "Trees mirrored in the water", "by": "Pankajmaheria", "license": "CC BY-SA 4.0", "page": "Reflection_of_trees_at_Abu.jpg" }
+    ],
+    "Arbuda Devi Temple": [
+      { "file": "mountabu/arbuda-0", "alt": "A langur by the Hanuman shrine near the temple", "by": "chromatic_aberration", "license": "CC BY-SA 2.0", "page": "Hanuman_Statue,_near_Arbuda_Devi_Temple,_Mount_Abu,_Rajasthan.jpg" }
+    ],
+    "Universal Peace Hall": [
+      { "file": "mountabu/peacehall-4", "alt": "The path to the hall", "by": "Bkburhanali", "license": "CC0", "page": "Brahma_Kumaris_Om_Shanti_Bhawan_at_Mount_Abu.jpg" },
+      { "file": "mountabu/peacehall-2", "alt": "The steps of the Universal Peace Hall", "by": "Bkburhanali", "license": "CC0", "page": "Brahma_Kumaris_Om_Shanti_Bhawan_(Universal_Peace_Hall)_at_Mount_Abu.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Rajasthani thali", "kind": "Veg", "about": "Dal baati, gatte and more on one plate.",
+      "photos": [
+        { "file": "food/rajasthanithali-6", "alt": "Rajasthani thali", "by": "Bhuppigraphy", "license": "CC BY-SA 4.0", "page": "Rajasthani_thali_-_Mahabhog_Thali,_Pune_-_Maharashtra_-_001.jpg" },
+        { "file": "food/rajasthanithali-2", "alt": "A thali with many small bowls", "by": "Dharmadhyaksha", "license": "CC BY-SA 4.0", "page": "Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg" }
+      ],
+      "eateries": [
+        { "name": "Jodhpur Bhojnalaya", "area": "opposite Bank of Baroda" },
+        { "name": "The Grand Arbuda", "area": "Arbuda Circle" }
+      ]
+    },
+    {
+      "name": "Gujarati thali", "kind": "Veg", "about": "Sweet and mild, with refills.",
+      "photos": [
+        { "file": "food/gujaratithali-3", "alt": "Gujarati thali", "by": "Amol Sinha", "license": "CC BY-SA 4.0", "page": "Gujarati_Thali_1.jpg" },
+        { "file": "food/gujaratithali-12", "alt": "Thali with rotis and sweets", "by": "SwatiGupta1986", "license": "CC BY-SA 4.0", "page": "Indian_Thali_(Gujrati).jpg" }
+      ],
+      "eateries": [
+        { "name": "Kanak Dining Hall", "area": "Machgaon" }
+      ]
+    },
+    {
+      "name": "Rabri", "kind": "Veg", "about": "Milk boiled down thick and sweet.",
+      "photos": [
+        { "file": "food/rabri-3", "alt": "Rabri", "by": "Shukanto Das", "license": "CC BY-SA 4.0", "page": "Benarasi_Rabdi.jpg" },
+        { "file": "food/rabri-4", "alt": "Rabri in a clay cup", "by": "Pullak Parag Khetan", "license": "CC BY-SA 4.0", "page": "Kesar_Rabdi.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

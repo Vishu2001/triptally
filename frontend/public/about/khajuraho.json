@@ -1,0 +1,106 @@
+{
+  "tips": [
+    ["sun", "Start with the western temples at sunrise, when the stone turns gold."],
+    ["users", "Hire a licensed guide for an hour. The carvings make far more sense."],
+    ["calendar", "Panna Tiger Reserve is close by. Its core area closes in the monsoon."]
+  ],
+  "photos": {
+    "Kandariya Mahadeva Temple": [
+      { "file": "khajuraho/kandariya-0", "alt": "Kandariya Mahadeva Temple", "by": "Ms Sarah Welch", "license": "CC BY-SA 4.0", "page": "A_view_from_the_southside_of_Kandariya_temple_01.jpg" },
+      { "file": "khajuraho/kandariya-1", "alt": "The temple at sunset", "by": "Taru23", "license": "CC BY-SA 4.0", "page": "The_Kandariya_Mahadeva_Temple,_Khajuraho,_Madhya_Pradesh.jpg" },
+      { "file": "khajuraho/kandariya-13", "alt": "Carvings climbing the tower", "by": "WarmaFiesta", "license": "CC BY-SA 4.0", "page": "Kandariya_Mahadeva_Temple_at_Khajuraho,_Madhya_Pradesh,_India_0001_04.jpg" }
+    ],
+    "Lakshmana Temple": [
+      { "file": "khajuraho/lakshmana-1", "alt": "The temple across the lawns", "by": "Chetansoni", "license": "CC BY-SA 4.0", "page": "Lakshmana_Temple_in_Khajuraho.jpg" },
+      { "file": "khajuraho/lakshmana-13", "alt": "A doorway at the temple", "by": "Roopam Sadh", "license": "CC BY-SA 4.0", "page": "Lakshmana_temple_khajuraho_5.jpg" },
+      { "file": "khajuraho/lakshmana-12", "alt": "Carved walls", "by": "Roopam Sadh", "license": "CC BY-SA 4.0", "page": "Lakshmana_temple_khajuraho_13.jpg" }
+    ],
+    "Parsvanatha Temple": [
+      { "file": "khajuraho/parsvanatha-0", "alt": "Parsvanatha Temple", "by": "Marcin Białek", "license": "CC BY-SA 4.0", "page": "Khajuraho_Parshvanath_temple_2010.jpg" },
+      { "file": "khajuraho/parsvanatha-2", "alt": "The carved entrance", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Parshvanatha_temple,_Khajuraho_03.jpg" },
+      { "file": "khajuraho/parsvanatha-9", "alt": "Rows of carvings", "by": "Jean-Pierre Dalbéra from Paris, France", "license": "CC BY 2.0", "page": "Le_temple_de_Parshvanath_(Khajuraho)_(8638393390).jpg" }
+    ],
+    "Dulhadeo Temple": [
+      { "file": "khajuraho/dulhadeo-0", "alt": "Dulhadeo Temple", "by": "Marcin Białek", "license": "CC BY-SA 4.0", "page": "Khajuraho_Dulhadeo_2010.jpg" },
+      { "file": "khajuraho/dulhadeo-7", "alt": "The temple at sunset", "by": "Damian Pankowiec", "license": "CC BY-SA 4.0", "page": "Duladeo_Shiva_Temple_-_Khajuraho_-_Madhya_Pradesh_-_001.jpg" },
+      { "file": "khajuraho/dulhadeo-2", "alt": "Figures on the outer wall", "by": "Anupammazumdar", "license": "CC BY-SA 4.0", "page": "Duladeo-Temple_Khajuraho.jpg" }
+    ],
+    "Raneh Falls canyon": [
+      { "file": "khajuraho/raneh-0", "alt": "The falls in the red canyon", "by": "Syedzohaibullah", "license": "CC BY-SA 3.0", "page": "Raneh_Falls.jpg" },
+      { "file": "khajuraho/raneh-2", "alt": "The canyon in full flow", "by": "Ms Sarah Welch", "license": "CC0", "page": "Raneh_falls,_Madhya_Pradesh_32.jpg" },
+      { "file": "khajuraho/raneh-5", "alt": "Water pouring into the gorge", "by": "Ms Sarah Welch", "license": "CC0", "page": "Raneh_falls,_Madhya_Pradesh_55.jpg" }
+    ],
+    "Ken Gharial Sanctuary": [
+      { "file": "khajuraho/kengharial-0", "alt": "The Ken river gorge", "by": "juggadery", "license": "CC BY-SA 2.0", "page": "Raneh_Falls_Ken_river_(2108033869).jpg" }
+    ],
+    "Pandav Falls": [
+      { "file": "khajuraho/pandav-0", "alt": "Pandav Falls", "by": "Sushil Panthri", "license": "CC BY-SA 4.0", "page": "Pandav_Falls.jpg" },
+      { "file": "khajuraho/pandav-2", "alt": "The pool from inside the cave", "by": "Anubha khare", "license": "CC BY-SA 4.0", "page": "Pandav_caves_,_MP.jpg" },
+      { "file": "khajuraho/pandav-3", "alt": "The caves by the pool", "by": "Joygopal008", "license": "CC BY-SA 4.0", "page": "Pandava_Caves_(1_of_1).jpg" }
+    ],
+    "Panna Tiger Reserve safari": [
+      { "file": "khajuraho/panna-7", "alt": "The reserve gate", "by": "Shivamd2d", "license": "CC BY-SA 4.0", "page": "Panna_national_park.jpg" },
+      { "file": "khajuraho/panna-2", "alt": "The river through the forest", "by": "tjabeljan", "license": "CC BY 2.0", "page": "Panna_Tiger_Reserve_04.jpg" },
+      { "file": "khajuraho/panna-9", "alt": "A young langur", "by": "Stephenekka", "license": "CC BY-SA 4.0", "page": "A_gray_langur_at_Panna_National_Park_(2016).jpg" }
+    ],
+    "Ajaigarh Fort": [
+      { "file": "khajuraho/ajaigarh-2", "alt": "A ruined temple in the fort", "by": "Kuber Patel, Rosehub", "license": "CC BY-SA 4.0", "page": "0B_Ajaigarh_4_sides_temple.jpg" },
+      { "file": "khajuraho/ajaigarh-7", "alt": "Carved temple pillars", "by": "Aminesh.aryan", "license": "CC BY-SA 4.0", "page": "Ajaygarh_Fort_temples.jpg" },
+      { "file": "khajuraho/ajaigarh-0", "alt": "The old water tank", "by": "Itsmalay~commonswiki", "license": "CC BY-SA 4.0", "page": "Ajaigarh_Fort_Water_Tank.jpg" }
+    ],
+    "Tribal & folk museum (Adivart)": [
+      { "file": "khajuraho/adivart-0", "alt": "The museum", "by": "juggadery", "license": "CC BY-SA 2.0", "page": "Khajuraho_03_-_Adivart,_Tribal_and_Folk_Art_Museum_(41101469231).jpg" },
+      { "file": "khajuraho/adivart-1", "alt": "Clay animals on the lawn", "by": "juggadery", "license": "CC BY-SA 2.0", "page": "Khajuraho_04_-_Adivart,_Tribal_and_Folk_Art_Museum_(41058082032).jpg" },
+      { "file": "khajuraho/adivart-4", "alt": "A Tree of Life", "by": "juggadery", "license": "CC BY-SA 2.0", "page": "Khajuraho_07_-_Tree_of_Life_(39164938810).jpg" }
+    ],
+    "Beni Sagar lake": [
+      { "file": "khajuraho/benisagar-0", "alt": "The lake at dusk", "by": "Vindravan Patel", "license": "CC BY-SA 4.0", "page": "Beni_Sagar_Dam_Khajuraho_Madhya_Pradesh.jpg" }
+    ],
+    "Kalinjar Fort": [
+      { "file": "khajuraho/kalinjar-5", "alt": "The battlements above the plain", "by": "Ms Sarah Welch", "license": "CC0", "page": "0121921_Kalinjar_Fort_with_the_view_of_Vidhyachal_valleys,_Uttar_Pradesh_023.jpg" },
+      { "file": "khajuraho/kalinjar-10", "alt": "Ram Janaki temple", "by": "Ms Sarah Welch", "license": "CC0", "page": "0121921_Ram_Janaki_temple,_Kalinjar_Fort,_Uttar_Pradesh_006.jpg" },
+      { "file": "khajuraho/kalinjar-13", "alt": "Koti Tirth tank", "by": "Ms Sarah Welch", "license": "CC0", "page": "Koti_Tirth_with_monuments_around,_Kalinjar_Fort,_Uttar_Pradesh_003.jpg" }
+    ],
+    "Evening folk dance show": [
+      { "file": "khajuraho/folkdance-3", "alt": "The yearly Khajuraho Dance Festival", "by": "Imakanksha", "license": "CC BY-SA 4.0", "page": "Khajuraho_Dance_Festival_2026_(27403).jpg" }
+    ],
+    "Archaeological Museum": [
+      { "file": "khajuraho/museum-0", "alt": "A stone Uma and Maheshwar", "by": "SpeakingArch", "license": "CC BY-SA 4.0", "page": "Uma_Maheshwar,_circa_9th-11th_century_CE,_Khajuraho,_ASI_Museum_Khajuraho,_Madhya_Pradesh.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Dal bafla", "kind": "Veg", "about": "Wheat balls boiled, baked and dipped in ghee, with dal.",
+      "photos": [
+        { "file": "food/dalbafla-1", "alt": "Dal bafla", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Daal_Bafla.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Bundelkhandi thali", "kind": "Veg", "about": "Local dal, greens and parathas.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Lala Ji Ki Rasoi", "area": "Matangeshwar Temple Road" }
+      ]
+    },
+    {
+      "name": "Chironji barfi", "kind": "Veg", "about": "A sweet made from chironji, a nut from the forests nearby.",
+      "eateries": [
+        { "name": "Badri Seth Marwari Bhoj", "area": "Sevagram" }
+      ]
+    },
+    {
+      "name": "Coffee with a temple view", "kind": "Veg", "about": "On a terrace facing the western temples, open since 1978.",
+      "photos": [
+        { "file": "food/coffee-2", "alt": "A cup of coffee", "by": "Deep30993", "license": "CC BY-SA 4.0", "page": "Coffee_Lover.jpg" },
+        { "file": "food/coffee-b12", "alt": "Cappuccino", "by": "Shruti.shah", "license": "CC BY-SA 4.0", "page": "Cappuccino_coffee_in_ceramic_cup_02.jpg" }
+      ],
+      "eateries": [
+        { "name": "Raja Cafe", "area": "opposite the Western Group" }
+      ]
+    }
+  ]
+}

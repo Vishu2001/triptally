@@ -1,0 +1,86 @@
+{
+  "tips": [
+    ["shirt", "Carry dry clothes: the temple's 22 wells are part of the visit, and you come out soaked."],
+    ["clock", "Go to Dhanushkodi early. Visitors have to leave before the evening."],
+    ["wave", "Swim only where locals do. The sea around Dhanushkodi has strong currents."]
+  ],
+  "photos": {
+    "Temple corridors & the 22 wells": [
+      { "file": "rameswaram/corridors-3", "alt": "The great temple corridor", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Ramanathaswamy_Temple_corridor_01.jpg" },
+      { "file": "rameswaram/corridors-1", "alt": "The painted corridor ceiling", "by": "Vensatry", "license": "CC BY-SA 3.0", "page": "Ramanathaswamy_temple_corridor.JPG" },
+      { "file": "rameswaram/corridors-12", "alt": "Light falling between the pillars", "by": "Vishnukiran L.S", "license": "CC BY-SA 3.0", "page": "Temple_corridor_at_Rameswaram.jpg" }
+    ],
+    "Gandhamadhana Parvatham": [
+      { "file": "rameswaram/gandhamadhana-100", "alt": "The Ramar Patham temple", "by": "Kondephy", "license": "CC BY-SA 4.0", "page": "Ramar_Patham_Temple_Panorama.jpg" },
+      { "file": "rameswaram/gandhamadhana-5", "alt": "The island seen from the hill", "by": "Shajinss", "license": "CC BY-SA 4.0", "page": "Arulmuguramapata_temple_view1.jpg" }
+    ],
+    "Dhanushkodi ghost town": [
+      { "file": "rameswaram/dhanushkodi-3", "alt": "The ruined church on the sand", "by": "Suresh Babunair", "license": "CC BY 3.0", "page": "Ruins_of_an_old_church._Dhanushkodi._tamilnadu_-_panoramio.jpg" },
+      { "file": "rameswaram/dhanushkodi-4", "alt": "The church front", "by": "Saif Arash", "license": "CC BY-SA 4.0", "page": "Ruins_of_Dhanushkodi_Church,_Tamil_Nadu,_India.jpg" },
+      { "file": "rameswaram/dhanushkodi-5", "alt": "Broken walls of the church", "by": "Gunasegar M", "license": "CC BY-SA 4.0", "page": "Ruines_of_Church_in_Dhanushkodi.jpg" }
+    ],
+    "Arichal Munai, where the road ends": [
+      { "file": "rameswaram/arichal-4", "alt": "The road to Arichal Munai", "by": "Shivashanky", "license": "CC BY-SA 4.0", "page": "Road_to_Arichal_Munai.jpg" },
+      { "file": "rameswaram/arichal-108", "alt": "The sand spit at the end", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Dhanushkodi_03.jpg" },
+      { "file": "rameswaram/arichal-102", "alt": "Where the road meets the sea", "by": "JVN5871", "license": "CC BY-SA 4.0", "page": "Dhanushkodi_beach_1.jpg" }
+    ],
+    "Kothandaramaswamy Temple": [
+      { "file": "rameswaram/kothandarama-0", "alt": "The causeway to the temple", "by": "Drajay1976", "license": "CC BY-SA 4.0", "page": "Kothandaramar_Temple,_Rameswaram.jpg" }
+    ],
+    "Pamban Bridge view": [
+      { "file": "rameswaram/pamban-2", "alt": "A train on the old Pamban Bridge", "by": "Shaswat Nimesh", "license": "CC BY-SA 4.0", "page": "Pamban_Bridge_Train_Passing.jpg" },
+      { "file": "rameswaram/pamban-9", "alt": "Sunset over the bridge", "by": "Suryaprakash.REIT19", "license": "CC BY-SA 4.0", "page": "A_Magnificient_Evening_Sunset_With_Pamban_Railway_Bridge_and_Boat_Mail_Express_Passes_Through_this_Pamban_Railway_Bridge_!-.jpg" },
+      { "file": "rameswaram/pamban-1", "alt": "The bridge across the strait", "by": "Shubham Gupta", "license": "CC BY-SA 3.0", "page": "Pamban_bridge_near_rameshwaram.JPG" }
+    ],
+    "Dr APJ Abdul Kalam Memorial": [
+      { "file": "rameswaram/kalammemorial-0", "alt": "The memorial from the road", "by": "Selvakumar mallar", "license": "CC0", "page": "APJ_Abdul_Kalam_Memorial_Rameswaram.jpg" },
+      { "file": "rameswaram/kalammemorial-4", "alt": "The entrance steps", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Kalam_Memorial_3.jpg" }
+    ],
+    "Kalam House museum": [
+      { "file": "rameswaram/kalamhouse-1", "alt": "The House of Kalam", "by": "Kaushik Kumar", "license": "CC BY-SA 3.0", "page": "House_of_Kalam.JPG" }
+    ],
+    "Panchmukhi Hanuman Temple": [
+      { "file": "rameswaram/panchmukhi-100", "alt": "The temple gate", "by": "Maskaravivek", "license": "CC BY-SA 3.0", "page": "Panchamukhi_Hanuman_Temple_Rameshwaram.jpg" }
+    ],
+    "Villoondi Theertham": [
+      { "file": "rameswaram/villoondi-0", "alt": "The walkway to the freshwater well", "by": "Balanagaraj", "license": "CC BY-SA 4.0", "page": "Villondi_Theerttham.JPG" }
+    ],
+    "Ariyaman Beach": [
+      { "file": "rameswaram/ariyaman-0", "alt": "Ariyaman Beach", "by": "Guruleninn", "license": "CC BY-SA 4.0", "page": "Ariyaman_beach.jpg" },
+      { "file": "rameswaram/ariyaman-2", "alt": "Coral washed up on the sand", "by": "Guruleninn", "license": "CC BY-SA 4.0", "page": "Shell_kushi_beach_ariyaman.jpg" }
+    ],
+    "Lakshmana Theertham": [
+      { "file": "rameswaram/lakshmana-0", "alt": "The sacred tank", "by": "Shajinss", "license": "CC BY-SA 3.0", "page": "Lakshmana_Theertham.jpg" }
+    ],
+    "Agni Theertham beach": [
+      { "file": "rameswaram/agni-0", "alt": "Dawn at Agni Theertham", "by": "PrishitaBose", "license": "CC0", "page": "Morning_sky_from_Agni_Theertham,_Rameshwaram.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Banana leaf meals", "kind": "Veg", "about": "Rice, sambar, rasam and vegetables. Mostly served at lunch.",
+      "photos": [
+        { "file": "food/bananaleaf-10", "alt": "A meal on banana leaf", "by": "Dr. Chinchu C.", "license": "CC BY 4.0", "page": "Simple_Kerala_sadya.jpg" },
+        { "file": "food/bananaleaf-12", "alt": "Rice and curries on banana leaf", "by": "Sreerajsadanand", "license": "CC BY-SA 4.0", "page": "Sadya_-_An_art.jpeg" }
+      ],
+      "eateries": [
+        { "name": "Ahaan", "area": "Daiwik Hotel, near the bus stand" }
+      ]
+    },
+    {
+      "name": "Fish curry", "kind": "Non-veg", "about": "Fresh catch with tamarind, coconut and curry leaves.",
+      "photos": [
+        { "file": "food/fishcurry-0", "alt": "Tamil fish curry", "by": "Deviselvam", "license": "CC BY-SA 4.0", "page": "Tamil_Nadu_Fish_Curry.jpg" },
+        { "file": "food/fishcurry-6", "alt": "Fish curry on the stove", "by": "PJeganathan", "license": "CC BY-SA 4.0", "page": "Fish_curry_from_Tamil_Nadu_IMG_20190430_112956487.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Puliyodarai", "kind": "Veg", "about": "Tangy tamarind rice with peanuts, a temple favourite.",
+      "photos": [
+        { "file": "food/puliyodarai-2", "alt": "Tamarind rice", "by": "KALX999", "license": "CC BY-SA 3.0", "page": "Pulihara.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

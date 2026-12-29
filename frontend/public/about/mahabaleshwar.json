@@ -1,0 +1,103 @@
+{
+  "tips": [
+    ["calendar", "Strawberry season is roughly December to March. The farms around Panchgani are the place for them."],
+    ["rain", "It rains very hard from June to September, and many viewpoints shut."],
+    ["cab", "The viewpoints are spread out, so keep a cab for the day."]
+  ],
+  "photos": {
+    "Arthur’s Seat": [
+      { "file": "mahabaleshwar/arthurs-11", "alt": "The ridges at Arthur's Seat", "by": "The.sgr", "license": "CC BY-SA 4.0", "page": "ArthurSeatPoint.jpg" },
+      { "file": "mahabaleshwar/arthurs-4", "alt": "The cliffs of the valley", "by": "Vikas Rana from Bangalore", "license": "CC BY 2.0", "page": "Arthur's_Seat,_Mahabaleshwar_(4662703926).jpg" },
+      { "file": "mahabaleshwar/arthurs-0", "alt": "Mist over the hills", "by": "Rishabh Tatiraju", "license": "CC BY-SA 3.0", "page": "Arthur's_Seat_Mahabaleshwar.JPG" }
+    ],
+    "Elephant’s Head Point": [
+      { "file": "mahabaleshwar/elephant-1", "alt": "The rock shaped like an elephant's head", "by": "Mounika wiki", "license": "CC BY-SA 4.0", "page": "Elephant_point,mahabaleshwar.jpg" },
+      { "file": "mahabaleshwar/elephant-5", "alt": "Clouds below in the rains", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Viewed_from_Needle_Point_(4954058921).jpg" },
+      { "file": "mahabaleshwar/elephant-9", "alt": "The needle hole, green after rain", "by": "Reju.kaipreth", "license": "CC BY-SA 3.0", "page": "Needle_hole_point.JPG" }
+    ],
+    "Wilson Point at sunrise": [
+      { "file": "mahabaleshwar/wilson-0", "alt": "Sunrise at Wilson Point", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Willison_Point_Sunrise_2.jpg" },
+      { "file": "mahabaleshwar/wilson-4", "alt": "First light over the hills", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Willison_Point_Sunrise_1.jpg" },
+      { "file": "mahabaleshwar/wilson-3", "alt": "The old bastion", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Willison_Point_Bastion.jpg" }
+    ],
+    "Venna Lake boating": [
+      { "file": "mahabaleshwar/venna-0", "alt": "Rowing boats at Venna Lake", "by": "Ganesh G (Ganeshrg)", "license": "CC BY-SA 4.0", "page": "Boats_On_Venna_Lake.jpg" },
+      { "file": "mahabaleshwar/venna-4", "alt": "Sunset over the lake", "by": "Rdglobetrekker", "license": "CC BY-SA 3.0", "page": "Venna_Lake,_Mahabaleshwar.jpg" },
+      { "file": "mahabaleshwar/venna-3", "alt": "Boats out on the water", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Venna_Lake_2.jpg" }
+    ],
+    "Old Mahabaleshwar temples": [
+      { "file": "mahabaleshwar/oldtemples-1", "alt": "Krishnabai temple", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Krishnabai_Temple_Mahabaleshwar_and_around-_vrvbsatara102k23iph_(6).jpg" },
+      { "file": "mahabaleshwar/oldtemples-4", "alt": "The stone cow spout and tank", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Krishnabai_Temple_Mahabaleshwar_and_around-_vrvbsatara102k23iph_(38).jpg" },
+      { "file": "mahabaleshwar/oldtemples-7", "alt": "The carved courtyard", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Krishnabai_Temple_Mahabaleshwar_and_around-_vrvbsatara102k23iph_(32).jpg" }
+    ],
+    "Mapro Garden strawberries": [
+      { "file": "mahabaleshwar/mapro-3", "alt": "The giant strawberry", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Mapro_Garden_10.jpg" },
+      { "file": "mahabaleshwar/mapro-9", "alt": "The garden entrance", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Mapro_Garden_2.jpg" },
+      { "file": "mahabaleshwar/mapro-7", "alt": "Strawberry syrup in the shop", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Mapro_Garden_8.jpg" }
+    ],
+    "Pratapgad Fort": [
+      { "file": "mahabaleshwar/pratapgad-13", "alt": "The fort in the monsoon", "by": "Shivajidesai29", "license": "CC BY-SA 4.0", "page": "Pratapgad-Satara-Maharashtra-O0A0951.jpg" },
+      { "file": "mahabaleshwar/pratapgad-2", "alt": "The fort on its ridge", "by": "Neeraj Rane", "license": "CC BY-SA 4.0", "page": "Pratapgad_The_Fort_of_Valour.jpg" },
+      { "file": "mahabaleshwar/pratapgad-9", "alt": "A gateway in the walls", "by": "सुबोध कुलकर्णी", "license": "CC BY-SA 4.0", "page": "Views_of_Pratapgad_fort_in_Satara_district,_Maharashtra_05.jpg" }
+    ],
+    "Table Land, Panchgani": [
+      { "file": "mahabaleshwar/tableland-7", "alt": "Horses wait on the plateau", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Table_Land_1.jpg" },
+      { "file": "mahabaleshwar/tableland-9", "alt": "Sunset from the edge", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Table_Land_6.jpg" },
+      { "file": "mahabaleshwar/tableland-1", "alt": "The toy train", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Toy_train_(joy_ride),_Table_Land,_Panchgani.jpg" }
+    ],
+    "Lingmala Falls": [
+      { "file": "mahabaleshwar/lingmala-0", "alt": "The falls and the green valley", "by": "Karthik Easvur", "license": "CC BY-SA 4.0", "page": "Lingmala_waterfall_1.jpg" },
+      { "file": "mahabaleshwar/lingmala-1", "alt": "The lower falls", "by": "Udaym 1985", "license": "CC BY-SA 4.0", "page": "Lingamala_Waterfall.jpg" }
+    ],
+    "Tapola boat ride": [
+      { "file": "mahabaleshwar/tapola-0", "alt": "The lake beside the Tapola road", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "..._along_Mahabaleshwar_Tapola_Road_(21971250812).jpg" }
+    ],
+    "Kaas Plateau flowers (Sep)": [
+      { "file": "mahabaleshwar/kaas-2", "alt": "A carpet of purple blooms", "by": "Sheetal Kulkarni", "license": "CC BY-SA 4.0", "page": "Kaas_plateau_flowers_1.jpg" },
+      { "file": "mahabaleshwar/kaas-5", "alt": "Flowers by a pool", "by": "Sheetal Kulkarni", "license": "CC BY-SA 4.0", "page": "Kaas_plateau_flowers_sahyadri_mountains.jpg" },
+      { "file": "mahabaleshwar/kaas-9", "alt": "Balsam in yellow and purple", "by": "Pratishkhedekar", "license": "CC BY-SA 4.0", "page": "Law's_balsam,_Kaas_plateau_08.jpg" }
+    ],
+    "Mumbai Point sunset": [
+      { "file": "mahabaleshwar/mumbaipoint-1", "alt": "The forest path at the point", "by": "Yashimona", "license": "CC BY-SA 4.0", "page": "Mumbai_point_forest.jpg" }
+    ],
+    "Horse ride at Table Land": [
+      { "file": "mahabaleshwar/horseride-0", "alt": "A horse cart on the plateau", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Horse_cart_ride_rate_chart,_Table_Land,_Panchgani.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Strawberries and cream", "kind": "Veg", "about": "Best from December to April, when the fields are in fruit.",
+      "photos": [
+        { "file": "food/strawberrycream-3", "alt": "Strawberries and cream", "by": "ShahrukhDange", "license": "CC BY-SA 3.0", "page": "Cream_Corner_Mahabaleshwar_(2).jpg" },
+        { "file": "food/strawberrycream-5", "alt": "Strawberry with cream", "by": "Ksunil87", "license": "CC BY-SA 4.0", "page": "Strawberry_with_Cream.jpg" }
+      ],
+      "eateries": [
+        { "name": "Mapro Garden", "area": "Gureghar" },
+        { "name": "Bagicha Corner", "area": "near Venna Lake" }
+      ]
+    },
+    {
+      "name": "Corn pattice", "kind": "Veg", "about": "Crisp patties of sweet corn, hot with chutney.",
+      "eateries": [
+        { "name": "Bagicha Corner", "area": "near Venna Lake" }
+      ]
+    },
+    {
+      "name": "Mulberries and jams", "kind": "Veg", "about": "Mulberry, gooseberry and strawberry, fresh or in a jar.",
+      "photos": [
+        { "file": "food/mulberry-5", "alt": "A tub of mulberries", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Strawberry_Stall_3.jpg" }
+      ],
+      "eateries": [
+        { "name": "Mapro Garden", "area": "Gureghar" }
+      ]
+    },
+    {
+      "name": "Misal pav", "kind": "Veg", "about": "Spicy sprouts topped with farsan, with soft pav.",
+      "photos": [
+        { "file": "food/misal-6", "alt": "Misal pav", "by": "Dheerajk88", "license": "CC BY-SA 4.0", "page": "Misal_Pav_from_Maharashtra.JPG" },
+        { "file": "food/misal-11", "alt": "Misal with soft pav", "by": "Karanchheda13495", "license": "CC BY-SA 4.0", "page": "MISAL_PAV.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

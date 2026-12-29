@@ -15,6 +15,10 @@
 /photos/*
   Cache-Control: public, max-age=86400
 
+# Names of areas, for "Use my current location": browsers keep them for a day.
+/areas/*
+  Cache-Control: public, max-age=86400
+
 # The admin page stays out of search engines.
 /admin*
   X-Robots-Tag: noindex

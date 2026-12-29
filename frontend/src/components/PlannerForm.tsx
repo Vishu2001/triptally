@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { ROUGH } from "@/lib/areas";
 import { tripSpan } from "@/lib/dates";
 import { inr, TIER_STAYS } from "@/lib/format";
 import { MODES } from "@/lib/modes";
@@ -21,8 +22,13 @@ import Icon, { type IconName } from "./Icon";
 export type LocationStatus =
   | { state: "idle" }
   | { state: "locating" }
-  | { state: "found" }
+  /** within: how far off it can be, in metres. around: the bigger part of the city around the area found. */
+  | { state: "found"; within: number; around?: string }
   | { state: "failed"; message: string };
+
+/** "25 m", "300 m", "5 km": never more exact than it is. */
+const far = (metres: number) =>
+  metres >= 950 ? `${Math.ceil(metres / 1000)} km` : `${metres > 100 ? Math.ceil(metres / 100) * 100 : Math.max(5, Math.ceil(metres / 5) * 5)} m`;
 
 const STAY_ICONS: Record<string, IconName> = { Backpacker: "homestay", Comfort: "hotel", Premium: "pool", Luxury: "palace" };
 
@@ -88,8 +94,8 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
       {/* The route: where from, where to, joined by a line like on a map. */}
       <div className="route">
         <Place label="From">
-          <StartPicker catalog={catalog} value={origin} town={form.town} locating={location.state === "locating"} list={startList} onList={onStartList} onPick={onPickZone} />
-          <LocationLine status={location} near={form.zone === HERE ? form.town?.name : undefined} />
+          <StartPicker catalog={catalog} value={origin} town={form.town} area={form.area} locating={location.state === "locating"} list={startList} onList={onStartList} onPick={onPickZone} />
+          <LocationLine status={location} town={form.town?.name} area={form.area} />
         </Place>
         <Place label="To">
           <DestinationPicker catalog={catalog} value={form.destination} onMissing={setAsking}
@@ -169,15 +175,18 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
   );
 }
 
-function LocationLine({ status, near }: { status: LocationStatus; near?: string }) {
+/** Below "From": where the area found is, and how exact that is. */
+function LocationLine({ status, town, area }: { status: LocationStatus; town?: string; area?: string }) {
   if (status.state === "idle") return null;
+  const rough = status.state === "found" && status.within >= ROUGH;
   const text =
     status.state === "locating" ? "Finding your location…"
-    : status.state === "found" ? (near ? "Live location found" : "Live location found, no town close by")
-    : status.message;
+    : status.state === "failed" ? status.message
+    : rough ? `Only a rough location, up to ${far(status.within)} off. Not right? Search for your town.`
+    : `${(area && [status.around, town].filter(Boolean).join(", ")) || "Found you"}, to within ${far(status.within)}`;
   return (
-    <span role="status" className={`flex items-center gap-1 pb-2 pl-2 text-xs font-medium ${status.state === "failed" ? "text-coral" : status.state === "found" ? "text-leaf" : "text-hero-accent"}`}>
-      {status.state === "found" && <Icon name="check" className="size-3.5 shrink-0" />}
+    <span role="status" className={`flex items-start gap-1 pb-2 pl-2 text-xs font-medium ${status.state === "failed" ? "text-coral" : status.state === "locating" ? "text-hero-accent" : rough ? "text-muted" : "text-leaf"}`}>
+      {status.state === "found" && !rough && <Icon name="check" className="mt-px size-3.5 shrink-0" />}
       {text}
     </span>
   );

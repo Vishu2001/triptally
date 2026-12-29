@@ -1,0 +1,118 @@
+{
+  "tips": [
+    ["sun", "For the Kanchenjunga sunrise at Tiger Hill, leave by 4 am. Book the shared jeep the night before."],
+    ["train", "Take the toy train joyride to Ghum for the views over Batasia Loop."],
+    ["clock", "Visit a tea estate in the morning, when the leaves are being picked."]
+  ],
+  "photos": {
+    "Kanchenjunga sunrise at Tiger Hill": [
+      { "file": "darjeeling/tiger-5", "alt": "Kanchenjunga just before sunrise", "by": "Ayanava Roy", "license": "CC BY-SA 4.0", "page": "DSCN9179-01.jpg" },
+      { "file": "darjeeling/tiger-4", "alt": "Morning sky from Tiger Hill", "by": "K94t", "license": "CC BY-SA 4.0", "page": "The_majestic_kanchenjunga.jpg" },
+      { "file": "darjeeling/tiger-2", "alt": "The hills below Tiger Hill", "by": "Owasim raja ahmed", "license": "CC BY-SA 4.0", "page": "View_from_Tiger_Hill.jpg" }
+    ],
+    "Batasia Loop": [
+      { "file": "darjeeling/batasia-1", "alt": "The Gorkha war memorial", "by": "Dr Vikramjit Kakati", "license": "CC BY-SA 4.0", "page": "Batasia_Loop_Gorkha_War_Memorial.jpg" },
+      { "file": "darjeeling/batasia-2", "alt": "The track through the garden", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Batasia_Loop_near_Darjeeling_11.jpg" },
+      { "file": "darjeeling/batasia-3", "alt": "The curve of the loop", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Batasia_Loop_near_Darjeeling_14.jpg" }
+    ],
+    "Ghoom Monastery": [
+      { "file": "darjeeling/ghoom-0", "alt": "The old monastery at Ghoom", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Yiga_Choeling_Monastery,_Ghum_02.jpg" },
+      { "file": "darjeeling/ghoom-8", "alt": "The monastery's front", "by": "Alexkom000", "license": "CC BY 4.0", "page": "2024-03-14_Yiga_Choeling_Monastery,_Ghum,_Darjeeling_1.jpg" },
+      { "file": "darjeeling/ghoom-3", "alt": "A statue at the monastery", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Yiga_Choeling_Monastery,_Ghum_05.jpg" }
+    ],
+    "Darjeeling Himalayan Railway joy ride": [
+      { "file": "darjeeling/train-1", "alt": "The toy train letting off steam", "by": "Syed Sajidul Islam", "license": "CC BY-SA 4.0", "page": "Darjeeling_Himalayan_Railway,toy_train_(2).jpg" },
+      { "file": "darjeeling/train-4", "alt": "Two engines side by side", "by": "Syed Sajidul Islam", "license": "CC BY-SA 4.0", "page": "Darjeeling_Himalayan_Railway,toy_train_(4).jpg" },
+      { "file": "darjeeling/train-0", "alt": "The train at Darjeeling station", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Darjeeling_railway_station_03.jpg" }
+    ],
+    "Chowrasta & the Mall": [
+      { "file": "darjeeling/chow-3", "alt": "The old bookshop at Chowrasta", "by": "Alexkom000", "license": "CC BY 4.0", "page": "2024-03-05_Bookstore_at_Chowrasta,_Darjeeling_2.jpg" },
+      { "file": "darjeeling/chow-2", "alt": "The square at Chowrasta", "by": "Alexkom000", "license": "CC BY 4.0", "page": "2024-03-05_Chowrasta,_Darjeeling_1.jpg" },
+      { "file": "darjeeling/chow-0", "alt": "Ponies at Chowrasta", "by": "Alexkom000", "license": "CC BY 4.0", "page": "2024-03-05_Chowrasta,_Darjeeling_3.jpg" }
+    ],
+    "Glenary's bakery": [
+      { "file": "darjeeling/glenary-1", "alt": "The bakery from the street", "by": "shankar s", "license": "CC BY 2.0", "page": "Glenary's_Darjeeling_(7168487905).jpg" },
+      { "file": "darjeeling/glenary-4", "alt": "The bakery counter", "by": "shankar s", "license": "CC BY 2.0", "page": "Glenary's_Darjeeling_(7353693292).jpg" },
+      { "file": "darjeeling/glenary-2", "alt": "The view from Glenary's", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "View_of_Darjeeling_Hills_from_Glenary's_2.jpg" }
+    ],
+    "Happy Valley tea estate": [
+      { "file": "darjeeling/happy-0", "alt": "The estate in the mist", "by": "Mr. Debapriya Hore", "license": "CC BY-SA 4.0", "page": "Happy_Valley_Tea_Estate,_Darjeeling,_India.jpg" },
+      { "file": "darjeeling/happy-1", "alt": "Freshly picked tea leaves", "by": "Arne Hückelheim", "license": "CC BY-SA 3.0", "page": "TeaLeaves.JPG" }
+    ],
+    "Peace Pagoda": [
+      { "file": "darjeeling/peace-0", "alt": "The white pagoda", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Japanese_Peace_Pagoda,_Darjeeling,_West_Bengal_03.jpg" },
+      { "file": "darjeeling/peace-4", "alt": "The pagoda and its steps", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Japanese_Peace_Pagoda,_Darjeeling,_West_Bengal_13.jpg" },
+      { "file": "darjeeling/peace-2", "alt": "The pagoda in the mist", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Japanese_Peace_Pagoda,_Darjeeling,_Full_view.jpg" }
+    ],
+    "Padmaja Naidu zoo (red pandas)": [
+      { "file": "darjeeling/zoo-0", "alt": "A red panda asleep on a branch", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Red_Panda,_Padmaja_Naidu_Himalayan_Zoological_Park,_Darjeeling.jpg" },
+      { "file": "darjeeling/zoo-4", "alt": "A red panda on the logs", "by": "Mr. Debapriya Hore", "license": "CC BY-SA 4.0", "page": "Red_Panda_at_Padmaja_Naidu_Himalayan_Zoological_Park,_Darjeeling,_West_Bengal,_India.jpg" },
+      { "file": "darjeeling/zoo-1", "alt": "A red panda up a tree", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "The_Red_Pandas_in_Padmaja_Naidu_Himalayan_Zoological_Park_(Darjeeling_Zoo)_29.jpg" }
+    ],
+    "Rock Garden & Ganga Maya park": [
+      { "file": "darjeeling/rock-2", "alt": "The lotus pond at Rock Garden", "by": "Syed Sajidul Islam", "license": "CC BY-SA 4.0", "page": "Barbatia_Rock_Garden,_Darjeeling.jpg" },
+      { "file": "darjeeling/ganga-5", "alt": "The waterfall at Rock Garden", "by": "ANKAN", "license": "CC BY-SA 4.0", "page": "Waterfall_in_Rock_Garden,_Darjeeling_(2).jpg" },
+      { "file": "darjeeling/ganga-0", "alt": "Ganga Maya park", "by": "Shahnoor Habib Munmun", "license": "CC BY 3.0", "page": "Gangamaya_Park_Darjeeling_West_Bengal_India.JPG" }
+    ],
+    "Darjeeling ropeway": [
+      { "file": "darjeeling/ropeway-2", "alt": "A cabin over the tea gardens", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Ropeway,_Darjeeling,_Photo-2.jpg" },
+      { "file": "darjeeling/ropeway-0", "alt": "The ropeway above the valley", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Ropeway,_Darjeeling.jpg" },
+      { "file": "darjeeling/ropeway-3", "alt": "The cable cars at the station", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Cable_Cars_of_Darjeeling_Ropeway.jpg" }
+    ],
+    "Observatory Hill & Mahakal temple": [
+      { "file": "darjeeling/mahakal-2", "alt": "Prayer wheels at the temple", "by": "Amitabha Gupta", "license": "CC BY-SA 4.0", "page": "Exteriors_of_Mahakal_Temple_at_Darjeeling_City_In_West_Bengal_06.jpg" },
+      { "file": "darjeeling/mahakal-7", "alt": "Prayer flags on the path", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Mahakaal_Temple_-_Observatory_Hill_-_Darjeeling_12.jpg" },
+      { "file": "darjeeling/mahakal-4", "alt": "A prayer wheel up close", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Mahakaal_Temple_-_Observatory_Hill_-_Darjeeling_32.jpg" }
+    ],
+    "Tibetan Refugee Self-Help Centre": [
+      { "file": "darjeeling/refugee-0", "alt": "The centre's main building", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Tibetan_Refugee_Self_Help_Centre_-_Darjeeling_(8).jpg" },
+      { "file": "darjeeling/refugee-5", "alt": "The centre's courtyard", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Tibetan_Refugee_Self_Help_Centre_-_Darjeeling_(9).jpg" }
+    ],
+    "Mirik day trip": [
+      { "file": "darjeeling/mirik-1", "alt": "The town across the lake", "by": "Shubh.ch1994", "license": "CC BY-SA 4.0", "page": "Mirik_lake_panorama.jpg" },
+      { "file": "darjeeling/mirik-2", "alt": "Pines by the lake", "by": "Vikramdeep Sidhu", "license": "CC BY 2.0", "page": "Mirik_Lake_(12103287405).jpg" },
+      { "file": "darjeeling/mirik-8", "alt": "The bridge over the lake", "by": "Sujay25", "license": "CC BY-SA 4.0", "page": "Bridge_over_Sumendu_Lake,_Mirik.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Darjeeling tea", "kind": "Veg", "about": "First flush in spring, second flush in summer.",
+      "photos": [
+        { "file": "food/darjeelingtea-5", "alt": "First flush Darjeeling tea", "by": "David J. Fred", "license": "CC BY-SA 2.5", "page": "Darjeeling-tea-first-flush-in-cup.jpg" },
+        { "file": "food/darjeelingtea-3", "alt": "Tea above the Darjeeling gardens", "by": "Viraj87", "license": "CC BY-SA 4.0", "page": "A_cup_of_tea_on_Darjeeling_tea_fields.jpg" }
+      ],
+      "eateries": [
+        { "name": "Nathmulls", "area": "Laden La Road" }
+      ]
+    },
+    {
+      "name": "English breakfast", "kind": "Non-veg", "about": "Sausages, eggs and toast on a terrace facing the hills.",
+      "photos": [
+        { "file": "food/englishbreakfast-10", "alt": "A full English breakfast", "by": "Andy Li", "license": "CC0", "page": "English_Breakfast_-_The_Happy_Teapot_2026-04-07.jpg" }
+      ],
+      "eateries": [
+        { "name": "Keventer's", "area": "Nehru Road" }
+      ]
+    },
+    {
+      "name": "Momos and thukpa", "kind": "Non-veg", "about": "Tibetan home cooking in a small room. Veg ones too.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" },
+        { "file": "food/momos-b12", "alt": "Momos from Kurseong", "by": "IdeaofSoul", "license": "CC BY-SA 4.0", "page": "Steamed_Chicken_Momos_-_Kurseong.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kunga Restaurant", "area": "Gandhi Road" }
+      ]
+    },
+    {
+      "name": "Cakes and pastries", "kind": "Egg", "about": "From a bakery more than a century old.",
+      "photos": [
+        { "file": "food/pastry-10", "alt": "Fruit pastries on display", "by": "Chris Rycroft", "license": "CC BY 2.0", "page": "Pastries_on_display.jpg" }
+      ],
+      "eateries": [
+        { "name": "Glenary's", "area": "Nehru Road" }
+      ]
+    }
+  ]
+}

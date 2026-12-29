@@ -1,0 +1,133 @@
+{
+  "tips": [
+    ["ticket", "Book the Gulmarg gondola online before you go. Tickets sell out in season."],
+    ["phone", "Prepaid SIMs from other states don't work in Kashmir. Postpaid ones do."],
+    ["boat", "Agree on the price and the time before you step into a shikara."]
+  ],
+  "photos": {
+    "Shikara ride on Dal Lake": [
+      { "file": "srinagar/shikara-0", "alt": "A shikara among the lotus leaves", "by": "Fulvio Spada", "license": "CC BY-SA 2.0", "page": "Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg" },
+      { "file": "srinagar/shikara-7", "alt": "A shikara on the open lake", "by": "Jyoti Chiring", "license": "CC0", "page": "A_traditional_Kashmiri_shikara._Dal_Lake_in_Srinagar,_Jammu_and_Kashmir,_India.jpg" },
+      { "file": "srinagar/shikara-3", "alt": "Dal Lake below snowy hills", "by": "Suhail Skindar Sofi", "license": "CC BY-SA 4.0", "page": "Dal_Lake_Hazratbal_Srinagar.jpg" }
+    ],
+    "Nishat & Shalimar gardens": [
+      { "file": "srinagar/nishat-2", "alt": "The terraces of Nishat Bagh", "by": "McKay Savage", "license": "CC BY 2.0", "page": "India_-_Srinagar_-_023_-_Nishat_Bagh_Mughal_Gardens.jpg" },
+      { "file": "srinagar/nishat-4", "alt": "Fountains at Nishat Bagh", "by": "Mike Prince", "license": "CC BY 2.0", "page": "Nishat_Bagh_(14362717638).jpg" },
+      { "file": "srinagar/nishat-0", "alt": "Nishat Bagh from above", "by": "Nishkamrazdan", "license": "CC BY-SA 4.0", "page": "Nishat_Bagh.JPG" }
+    ],
+    "Shankaracharya Temple": [
+      { "file": "srinagar/shankar-1", "alt": "Srinagar, seen from the temple hill", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Shankaracharya_Temple,_Srinagar_and_views_around_-_vrvvkbjk2k23iph_(67).jpg" },
+      { "file": "srinagar/shankar-7", "alt": "The city and the hills beyond", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Shankaracharya_Temple,_Srinagar_and_views_around_-_vrvvkbjk2k23iph_(58).jpg" }
+    ],
+    "Gulmarg Gondola, phase 1": [
+      { "file": "srinagar/gondola-1", "alt": "A cabin above the meadows", "by": "Vinayaraj", "license": "CC BY-SA 3.0", "page": "Gulmarg_-_Srinagar_views_106.JPG" },
+      { "file": "srinagar/gondola-0", "alt": "Snowy huts below the cable car", "by": "Skywayman9", "license": "CC BY-SA 3.0", "page": "Gulmarg_Gondola,_Cable_Car.JPG" },
+      { "file": "srinagar/gondola-5", "alt": "The cable line through the pines", "by": "Maheshkumarrathi", "license": "CC BY-SA 4.0", "page": "Gulmarg_Gondola_Seen108.jpg" }
+    ],
+    "Apharwat views": [
+      { "file": "srinagar/apharwat-1", "alt": "The snowy slopes of Apharwat", "by": "Malikjavid", "license": "CC BY-SA 4.0", "page": "Apharwat_Peak_Gulmarg.jpg" },
+      { "file": "srinagar/apharwat-2", "alt": "Snow near Kongdori", "by": "Malikjavid", "license": "CC BY-SA 4.0", "page": "Apharwat_Peak_Gulmarg_Kashmir.jpg" },
+      { "file": "srinagar/apharwat-5", "alt": "Apharwat in the green season", "by": "Shabir Dar", "license": "CC BY-SA 4.0", "page": "Apharwat_Right_Wing.jpg" }
+    ],
+    "Meadow walk": [
+      { "file": "srinagar/gulmarg-4", "alt": "The temple on the Gulmarg meadow", "by": "Tej2306", "license": "CC BY-SA 4.0", "page": "Devi_Temple,_Gulmarg,_Jammu_and_Kashmir.jpg" },
+      { "file": "srinagar/gulmarg-3", "alt": "The meadow under big clouds", "by": "Tipofan", "license": "CC BY-SA 4.0", "page": "Meadows_of_Gulmarg.jpg" }
+    ],
+    "Betaab Valley": [
+      { "file": "srinagar/betaab-1", "alt": "The river through the valley", "by": "Sauood07", "license": "CC BY-SA 4.0", "page": "Betaab_Valley_Pahalgam_Anantnag.jpg" },
+      { "file": "srinagar/betaab-0", "alt": "Lawns below the pines", "by": "Nandanupadhyay", "license": "CC BY-SA 3.0", "page": "Betaab_Valley.jpg" },
+      { "file": "srinagar/betaab-3", "alt": "The valley's hills in snow", "by": "Hums4r", "license": "CC BY-SA 4.0", "page": "Betaab_Valley_Pahalgam.jpg" }
+    ],
+    "Aru Valley": [
+      { "file": "srinagar/aru-2", "alt": "Snowy peaks above Aru", "by": "Irfanaru", "license": "CC BY-SA 3.0", "page": "View_of_Aru_Village_enclosed_by_snow_clad_mountains_from_top_of_Birzamal.jpg" },
+      { "file": "srinagar/aru-4", "alt": "Aru village", "by": "Nandanupadhyay", "license": "CC BY-SA 3.0", "page": "Aru_Valley,_Jammu_%26_Kashmir.jpg" },
+      { "file": "srinagar/aru-7", "alt": "Aru in winter", "by": "Irfanaru", "license": "CC0", "page": "Aru_Valley_Kashmir.jpg" }
+    ],
+    "Lidder riverside": [
+      { "file": "srinagar/lidder-4", "alt": "The Lidder at Pahalgam", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Lidder_at_Pahalgam.jpg" },
+      { "file": "srinagar/lidder-6", "alt": "The river in full flow", "by": "Akshey25", "license": "CC BY 3.0", "page": "Lidder_river_in_pahalgam.jpg" },
+      { "file": "srinagar/lidder-0", "alt": "The Pahalgam valley", "by": "KennyOMG", "license": "CC BY-SA 3.0", "page": "Pahalgam_Valley.jpg" }
+    ],
+    "Jamia Masjid & old city": [
+      { "file": "srinagar/jamia-0", "alt": "The mosque from its garden", "by": "Mike Prince", "license": "CC BY 2.0", "page": "Jama_Masjid,_Srinagar_(14363005587).jpg" },
+      { "file": "srinagar/jamia-5", "alt": "The hall of wooden pillars", "by": "Indrajit Das", "license": "CC BY-SA 3.0", "page": "Jamia_Masjid_Srinagar_02.jpg" },
+      { "file": "srinagar/jamia-4", "alt": "The great arch", "by": "Indrajit Das", "license": "CC BY-SA 3.0", "page": "Jamia_Masjid_Srinagar_06.jpg" }
+    ],
+    "Khanqah-e-Moula": [
+      { "file": "srinagar/khanqah-1", "alt": "The shrine by the Jhelum", "by": "Indrajit Das", "license": "CC BY-SA 3.0", "page": "Khanqah-e-Moula_02.jpg" },
+      { "file": "srinagar/khanqah-5", "alt": "The shrine's carved wooden front", "by": "Indrajit Das", "license": "CC BY-SA 3.0", "page": "Khanqah-e-Moula_Inside_View_03.jpg" }
+    ],
+    "Evening by the Jhelum": [
+      { "file": "srinagar/jhelum-7", "alt": "The Jhelum in evening light", "by": "Dr. Basharat Alam Shah", "license": "CC BY 3.0", "page": "River_Jhelum.JPG" },
+      { "file": "srinagar/jhelum-0", "alt": "City lights on the river", "by": "Niranjan Ramamurthy", "license": "CC BY-SA 4.0", "page": "Jhelum_River_at_night,_Srinagar.jpg" }
+    ],
+    "Sonamarg day trip": [
+      { "file": "srinagar/sonamarg-1", "alt": "Horses on the meadow", "by": "Mike Prince", "license": "CC BY 2.0", "page": "Sonamarg_\"Meadow_of_Gold\"_(14592437483).jpg" },
+      { "file": "srinagar/sonamarg-5", "alt": "A stream below the snow", "by": "Mohammad Iliyas khanday", "license": "CC BY-SA 4.0", "page": "Sonmarg_-_Paradise.jpg" },
+      { "file": "srinagar/sonamarg-3", "alt": "Sonamarg in October", "by": "Tony Gladvin George", "license": "CC BY 2.0", "page": "Sonamarg,_Kashmir,_October_2007.jpg" }
+    ],
+    "Doodhpathri meadows": [
+      { "file": "srinagar/doodh-0", "alt": "A bench facing the meadow", "by": "Ankur P", "license": "CC BY-SA 2.0", "page": "A_bench_with_scenic_view_Doodhpathri_southwest_Jammu_Kashmir_India.jpg" },
+      { "file": "srinagar/doodh-2", "alt": "Meadows below the snow line", "by": "Ankur P", "license": "CC BY-SA 2.0", "page": "Doodhpathri_southwest_Jammu_Kashmir_India_(8).jpg" },
+      { "file": "srinagar/doodh-5", "alt": "The forests of Doodhpathri", "by": "R-yn", "license": "CC BY-SA 4.0", "page": "Forests_of_Doodhpathri,Jammu_%26_Kashmir.jpg" }
+    ],
+    "Tulip Garden (Mar–Apr)": [
+      { "file": "srinagar/tulip-8", "alt": "Rows of red and yellow tulips", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Indira_Gandhi_Memorial_Tulip_Garden,_Srinagar.jpg" },
+      { "file": "srinagar/tulip-1", "alt": "The long tulip beds", "by": "Harvinder Chandigarh", "license": "CC BY 4.0", "page": "Tulip_Garden_,Srinagar_,India.jpg" },
+      { "file": "srinagar/tulip-5", "alt": "Tulips below the hills", "by": "Aman Sachan", "license": "CC BY-SA 4.0", "page": "Tulip_Garden,_Srinagar,_J%26K.jpg" }
+    ],
+    "One night on a houseboat (share)": [
+      { "file": "srinagar/houseboat-7", "alt": "A houseboat on Dal Lake", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "House_Boats_on_Dal_Lake,_Srinagar_6.jpg" },
+      { "file": "srinagar/houseboat-2", "alt": "Houseboats at twilight", "by": "Nilesh Keshri", "license": "CC BY-SA 4.0", "page": "Houseboat_at_Dal_Lake,_Srinagar.jpg" }
+    ],
+    "Pari Mahal": [
+      { "file": "srinagar/pari-8", "alt": "The stone palace", "by": "Tamjeed Ahmed", "license": "CC BY-SA 4.0", "page": "Pari_Mahal_in_Srinagar,_J%26K.jpg" },
+      { "file": "srinagar/pari-4", "alt": "The front, across the garden", "by": "Tamjeed Ahmed", "license": "CC BY-SA 4.0", "page": "Pari_Mahal,_Srinagar,_Jammu_and_Kashmir.jpg" },
+      { "file": "srinagar/pari-6", "alt": "The garden and its arch", "by": "Deepank Ranka", "license": "CC BY-SA 4.0", "page": "Pari_Mahal_Srinagar_J%26K_02.jpg" }
+    ],
+    "Dachigam National Park": [
+      { "file": "srinagar/dachigam-4", "alt": "Lower Dachigam, home of the hangul deer", "by": "A. J. T. Johnsingh, WWF-India and NCF", "license": "CC BY-SA 4.0", "page": "A_view_of_Lower_Dachigam_where_most_of_the_hangul_get_confined_in_winter,_AJT_Johnsingh.jpg" },
+      { "file": "srinagar/dachigam-1", "alt": "A stream in the park", "by": "Jyoti Chaurasia", "license": "CC BY-SA 4.0", "page": "Dachigam_National_Park-_Jammu_%26_Kashmir.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Wazwan", "kind": "Non-veg", "about": "The Kashmiri feast of mutton dishes, with rista and tabak maaz.",
+      "photos": [
+        { "file": "food/wazwan-3", "alt": "A wazwan platter", "by": "wazwanksa.com", "license": "CC BY-SA 4.0", "page": "Wazwan_trami_full.jpg" },
+        { "file": "food/wazwan-0", "alt": "Gushtaba with rice and curries", "by": "Aakash Goyal", "license": "CC BY-SA 4.0", "page": "Kashmiri_Warzwan_01.jpg" }
+      ],
+      "eateries": [
+        { "name": "Ahdoos", "area": "Residency Road" },
+        { "name": "Mughal Darbar", "area": "Residency Road" }
+      ]
+    },
+    {
+      "name": "Rogan josh", "kind": "Non-veg", "about": "Mutton in a red, fragrant gravy.",
+      "photos": [
+        { "file": "food/roganjosh-3", "alt": "Rogan josh", "by": "Miansari66", "license": "CC0", "page": "Rogan_Josh.JPG" },
+        { "file": "food/roganjosh-11", "alt": "Mutton rogan josh", "by": "Kajori.p", "license": "CC BY-SA 4.0", "page": "Mutton_Rogan_Josh_curry.jpg" }
+      ],
+      "eateries": [
+        { "name": "Ahdoos", "area": "Residency Road" }
+      ]
+    },
+    {
+      "name": "Gushtaba", "kind": "Non-veg", "about": "A soft pounded-mutton ball in yoghurt gravy, served last.",
+      "photos": [
+        { "file": "food/gushtaba-0", "alt": "Gushtaba", "by": "Miansari66", "license": "CC0", "page": "Gushtaba..JPG" }
+      ],
+      "eateries": [
+        { "name": "Mughal Darbar", "area": "Residency Road" }
+      ]
+    },
+    {
+      "name": "Noon chai and bread", "kind": "Veg", "about": "Pink salted tea with fresh bread from the kandur.",
+      "photos": [
+        { "file": "food/noonchai-2", "alt": "Kashmiri pink tea", "by": "Miansari66", "license": "CC0", "page": "Kashmiri_Chai.JPG" },
+        { "file": "food/noonchai-0", "alt": "Noon chai in glasses", "by": "Naryiitmandi", "license": "CC BY-SA 4.0", "page": "Noon_Chai.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

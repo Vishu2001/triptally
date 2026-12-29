@@ -1,0 +1,120 @@
+{
+  "tips": [
+    ["camera", "Catch sunset at Ambrai Ghat for the classic view of the City Palace across Lake Pichola."],
+    ["boat", "Take an evening boat ride on Lake Pichola for views of the City Palace."],
+    ["clock", "Bagore Ki Haveli has an evening folk dance show. Arrive early for good seats."]
+  ],
+  "photos": {
+    "City Palace museum": [
+      { "file": "udaipur/city-0", "alt": "Balconies of the palace", "by": "Hirumon", "license": "CC BY 3.0", "page": "City_Palace_Udaipur_Rajasthan_India.JPG" },
+      { "file": "udaipur/city-1", "alt": "The palace along Lake Pichola", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191207_City_Palace,_Udaipur_1701_7325.jpg" },
+      { "file": "udaipur/city-3", "alt": "The palace from the water", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191207_City_Palace,_Udaipur,_1422_7187.jpg" }
+    ],
+    "Boat ride on Lake Pichola": [
+      { "file": "udaipur/pichola-4", "alt": "A boat below the City Palace", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Lake_Pichola,_Udaipur,_20191207_1353_7136.jpg" },
+      { "file": "udaipur/pichola-2", "alt": "The old houses on the shore", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191207_Lake_Pichola,_Udaipur,_1531_7276.jpg" },
+      { "file": "udaipur/pichola-1", "alt": "A tour boat on the lake", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191207_Łódź_turystyczna_na_Jeziorze_Pichola_1406_7139.jpg" }
+    ],
+    "Sunset at Ambrai Ghat": [
+      { "file": "udaipur/ambrai-3", "alt": "The City Palace across the water", "by": "Meenal2107", "license": "CC BY-SA 3.0", "page": "City_of_lakes.jpeg" },
+      { "file": "udaipur/ambrai-0", "alt": "Moonlight over the palace", "by": "Imsourabh1996", "license": "CC BY-SA 4.0", "page": "Ambrai_Ghat_Night_Life.jpg" }
+    ],
+    "Jagdish Temple & old-city lanes": [
+      { "file": "udaipur/jagdish-4", "alt": "The temple's carved tower", "by": "Jmadhu", "license": "CC BY-SA 4.0", "page": "JagdishTemple-Udaipur-Rajasthan_JM34.jpg" },
+      { "file": "udaipur/jagdish-7", "alt": "Stone elephants on the wall", "by": "Daniel VILLAFRUELA", "license": "CC BY-SA 3.0", "page": "Udaipur-Jagdish_Temple-16-Faced_elephants-20131013.jpg" },
+      { "file": "udaipur/jagdish-1", "alt": "Carved figures on the wall", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191207_Jagdish_Temple,_Udaipur,_0608_7004.jpg" }
+    ],
+    "Saheliyon ki Bari": [
+      { "file": "udaipur/saheli-6", "alt": "The fountain pool", "by": "Hellohappy", "license": "CC BY-SA 4.0", "page": "Saheliyon_ki_bari_(25173).jpg" },
+      { "file": "udaipur/saheli-0", "alt": "A marble pavilion in the pool", "by": "Kshitiz Sikka", "license": "CC BY-SA 4.0", "page": "Saheliyon-ki-Bari_(Udaipur).jpg" },
+      { "file": "udaipur/saheli-7", "alt": "The lotus pool and stone elephant", "by": "Hellohappy", "license": "CC BY-SA 4.0", "page": "Saheliyon_ki_bari_(96963).jpg" }
+    ],
+    "Bagore ki Haveli dance show": [
+      { "file": "udaipur/bagore-1", "alt": "The haveli's courtyard", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191207_Bagore_Ki_Haveli,_Udaipur,_0647_7056.jpg" },
+      { "file": "udaipur/bagore-4", "alt": "The front of the haveli", "by": "Pallav.journo", "license": "CC BY-SA 4.0", "page": "Udaipur_Bagore_ki_Haveli_Front_View.jpg" },
+      { "file": "udaipur/bagore-7", "alt": "An old painted wall", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Fresco,_Bagore_Ki_Haveli,_Udaipur,_20191207_0651_7067.jpg" }
+    ],
+    "Fateh Sagar lake promenade": [
+      { "file": "udaipur/fateh-2", "alt": "The lake and the hills", "by": "Hellohappy", "license": "CC BY-SA 4.0", "page": "Fateh_Sagar_Lake_(38623).jpg" },
+      { "file": "udaipur/fateh-8", "alt": "A pavilion on the lake", "by": "LIPIKA1704", "license": "CC BY 3.0", "page": "Fateh_Sagar_Lake,_Udaipur,_Rajasthan.jpg" },
+      { "file": "udaipur/fateh-5", "alt": "Evening sun on the water", "by": "Im pyadav", "license": "CC BY-SA 4.0", "page": "Fateh_Sagar_Lake_Udaipur.jpg" }
+    ],
+    "Sajjangarh (Monsoon Palace) at sunset": [
+      { "file": "udaipur/sajjan-6", "alt": "The palace at dusk", "by": "UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Sajjangarh_Monsoon_Palace_at_dusk,_Udaipur,_Rajasthan,_India.jpg" },
+      { "file": "udaipur/sajjan-7", "alt": "The palace on its green hill", "by": "Roshan Kumar (Photomylife)", "license": "CC BY-SA 4.0", "page": "Monsoon_Palace_(cropped).jpg" },
+      { "file": "udaipur/sajjan-8", "alt": "The palace up close", "by": "Abhay Sharma754", "license": "CC BY-SA 4.0", "page": "Sajjangarh_palace.jpg" }
+    ],
+    "Rooftop dinner by the lake": [
+      { "file": "udaipur/rooftop-5", "alt": "The City Palace lit up", "by": "Ssteaj", "license": "CC BY-SA 4.0", "page": "City_Palace,_Udaipur,_Rajasthan_india.jpg" },
+      { "file": "udaipur/rooftop-7", "alt": "Palace lights on the lake", "by": "Arnav khorana", "license": "CC BY-SA 3.0", "page": "CityPalaceUdaipur.jpg" },
+      { "file": "udaipur/rooftop-0", "alt": "The palace at night", "by": "Ashwin Geet Dsa", "license": "CC BY-SA 4.0", "page": "Udaipur_City_Palace_at_Night.jpg" }
+    ],
+    "Shilpgram crafts village": [
+      { "file": "udaipur/shilp-0", "alt": "A traditional hut in the village", "by": "KHC Khushtar Heritage", "license": "CC BY 4.0", "page": "Shilpgram,_Udaipur_05.jpg" },
+      { "file": "udaipur/shilp-5", "alt": "Mandana art on a red wall", "by": "Chinmayisk", "license": "CC BY-SA 4.0", "page": "Mandana_art_work_at_shilpgram.JPG" },
+      { "file": "udaipur/shilp-6", "alt": "A painted Mandana circle", "by": "Chinmayisk", "license": "CC BY-SA 4.0", "page": "Mandana_art_work_at_shilpgram_,_udaipur.JPG" }
+    ],
+    "Vintage car museum": [
+      { "file": "udaipur/vintage-1", "alt": "A Rolls-Royce 20hp", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Rolls_Royce_20hp,_Vintage_Collection_of_Classic_Cars_Museum,_Udaipur,_20191208_0959_7512.jpg" },
+      { "file": "udaipur/vintage-0", "alt": "An MG TC", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "MG_TC,_Vintage_Collection_of_Classic_Cars_Museum,_Udaipur,_20191208_0953_7496.jpg" },
+      { "file": "udaipur/vintage-5", "alt": "A Cadillac", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Cadillac_39-61,_Vintage_Collection_of_Classic_Cars_Museum,_Udaipur,_20191208_1000_7516.jpg" }
+    ],
+    "Karni Mata ropeway": [
+      { "file": "udaipur/karni-0", "alt": "A ropeway cabin", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Karni_Mata_Ropeway_Udaipur_(1).jpg" },
+      { "file": "udaipur/karni-1", "alt": "Cabins passing on the line", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Karni_Mata_Ropeway_Udaipur_(2).jpg" }
+    ],
+    "Eklingji & Nagda temples": [
+      { "file": "udaipur/ekling-0", "alt": "The Eklingji temples from above", "by": "Karora23", "license": "CC BY-SA 4.0", "page": "EklingJi_Temple.jpg" },
+      { "file": "udaipur/ekling-2", "alt": "The Sas Bahu temples at Nagda", "by": "Dennis G. Jarvis", "license": "CC BY-SA 2.0", "page": "India-7386_-_Sas_Bahu_Temple_-_Flickr_-_archer10_(Dennis).jpg" },
+      { "file": "udaipur/ekling-6", "alt": "A carved temple at Nagda", "by": "Dennis G. Jarvis", "license": "CC BY-SA 2.0", "page": "India-7381_-_Flickr_-_archer10_(Dennis).jpg" }
+    ],
+    "Kumbhalgarh Fort day trip": [
+      { "file": "udaipur/kumbhal-1", "alt": "The fort's main gate", "by": "Kunche lakshmikumar", "license": "CC BY-SA 4.0", "page": "Kumbhalgarh-fort-udaipur-DSC0166-2.jpg" },
+      { "file": "udaipur/kumbhal-4", "alt": "The palace above the walls", "by": "Harsh.barala", "license": "CC BY-SA 3.0", "page": "Kumbhalgarh_fort_overview.jpg" },
+      { "file": "udaipur/kumbhal-7", "alt": "The fort on its hill", "by": "Pps pps", "license": "CC BY-SA 4.0", "page": "Kumbhalgarh_Fort_View.jpg" }
+    ],
+    "Puppet show at Lok Kala Mandal": [
+      { "file": "udaipur/puppet-1", "alt": "The Lok Kala Mandal building", "by": "TNSE NEETHI VPM", "license": "CC BY-SA 4.0", "page": "பாரதிய_லோக்_கலா_மண்டல்_bharathiya_lok_kala_mandal_udaipur_rajasthan.jpg" },
+      { "file": "udaipur/puppet-3", "alt": "An old folk instrument in the museum", "by": "Deepank Ranka", "license": "CC BY 3.0", "page": "Jantar_Instrument.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Dal baati churma", "kind": "Veg", "price": "about ₹350 a person", "about": "Baked wheat balls in ghee, with dal and sweet churma, as a thali with refills.",
+      "photos": [
+        { "file": "food/dalbaati-10", "alt": "Dal baati churma thali", "by": "Niranjan.gohane", "license": "CC BY-SA 4.0", "page": "Dal_Bati_Choorma.jpg" },
+        { "file": "jaipur/food-dalbaati-0", "alt": "Dal with baatis", "by": "Mahi Tatavarty", "license": "CC BY-SA 4.0", "page": "\"Delectable_Dal_Baati_Churma\".jpg" }
+      ],
+      "eateries": [
+        { "name": "Krishna Dal Bati Restro", "area": "Gulab Bagh Road" }
+      ]
+    },
+    {
+      "name": "Rajasthani thali", "kind": "Veg", "about": "Gatte, kadhi, rotis and more, refilled until you stop.",
+      "photos": [
+        { "file": "food/rajasthanithali-6", "alt": "Rajasthani thali", "by": "Bhuppigraphy", "license": "CC BY-SA 4.0", "page": "Rajasthani_thali_-_Mahabhog_Thali,_Pune_-_Maharashtra_-_001.jpg" },
+        { "file": "food/rajasthanithali-2", "alt": "A thali with many small bowls", "by": "Dharmadhyaksha", "license": "CC BY-SA 4.0", "page": "Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg" }
+      ],
+      "eateries": [
+        { "name": "Natraj Dining Hall", "area": "City Station Road" }
+      ]
+    },
+    {
+      "name": "Kachori", "kind": "Veg", "about": "Crisp, flaky and filled with spicy onion or dal.",
+      "photos": [
+        { "file": "food/kachori-2", "alt": "Pyaaz kachori", "by": "PabIoChocobar", "license": "CC0", "page": "Jodhpuri_Kanda(Pyaaz)_Kachori.jpg" },
+        { "file": "jaipur/food-kachori-0", "alt": "Kachori with chutney", "by": "Sushant.raj0", "license": "CC BY-SA 4.0", "page": "Pyaaz_Kachori.jpg" }
+      ],
+      "eateries": [
+        { "name": "Jagdish Misthan Bhandar (JMB)", "area": "Surajpole" }
+      ]
+    },
+    {
+      "name": "Mirchi vada", "kind": "Veg", "about": "Big green chillies stuffed with potato and fried.",
+      "photos": [
+        { "file": "food/mirchivada-4", "alt": "Mirchi vada", "by": "Pyaaz Kachori", "license": "CC0", "page": "Mirchi_Bada_from_Jodhpur_1.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

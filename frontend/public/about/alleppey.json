@@ -1,0 +1,106 @@
+{
+  "tips": [
+    ["boat", "A shikara or the public ferry shows you the same canals as a houseboat, for much less."],
+    ["clock", "Houseboats usually leave around noon and stop for the night before sunset."],
+    ["calendar", "Seeing the Nehru Trophy Boat Race? Book your stay long before August."]
+  ],
+  "photos": {
+    "Shikara ride through the canals": [
+      { "file": "alleppey/shikara-0", "alt": "A shikara on the backwaters", "by": "Avinash Singh", "license": "CC BY 2.0", "page": "Shikara_Boats_in_Alleppey_Backwaters_(29361050210).jpg" },
+      { "file": "alleppey/shikara-3", "alt": "Boats on the canal near the beach", "by": "Vimaljoseph93", "license": "CC BY-SA 4.0", "page": "Alappuzha_-_Boating_centre.jpg" }
+    ],
+    "Punnamada & Vembanad Lake": [
+      { "file": "alleppey/punnamada-9", "alt": "A lit-up boat on Punnamada Lake at dusk", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Boat_in_Punnamada_Lake_07.jpg" },
+      { "file": "alleppey/punnamada-12", "alt": "Pink evening sky over Punnamada Lake", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Boats_in_Punnamada_Lake_02.jpg" },
+      { "file": "alleppey/punnamada-0", "alt": "A houseboat on Vembanad Lake", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Kerala_backwaters,_Vembanad_Lake,_India.jpg" }
+    ],
+    "Village walk by the paddy fields": [
+      { "file": "alleppey/paddy-5", "alt": "The path between the canal and the fields, Kuttanad", "by": "Sourav Niyogi", "license": "CC BY-SA 3.0", "page": "Kerala_Kuttanad2.jpg" },
+      { "file": "alleppey/paddy-2", "alt": "Paddy fields in Kuttanad", "by": "Anil R.V", "license": "CC BY-SA 3.0", "page": "Kuttanad_pady_fields_II_-_panoramio.jpg" }
+    ],
+    "Alappuzha Beach & old pier": [
+      { "file": "alleppey/beach-10", "alt": "The old sea bridge from the sand", "by": "User:Sivavkm", "license": "CC BY-SA 3.0", "page": "Alappuzha_loves_Wikimedia_IMG_7983.JPG" },
+      { "file": "alleppey/beach-13", "alt": "What's left of the pier after sunset", "by": "Dey.sandip", "license": "CC BY-SA 4.0", "page": "Ruined_Bridge,_Alleppy_Beach.jpg" },
+      { "file": "alleppey/beach-2", "alt": "Alappuzha Beach and the pier", "by": "Vis M", "license": "CC0", "page": "Alappuzha_Beach_pier_2024.jpg" }
+    ],
+    "Lighthouse climb": [
+      { "file": "alleppey/lighthouse-11", "alt": "The red and white lighthouse", "by": "Avinash Singh", "license": "CC BY 2.0", "page": "Alleppey_Alappuzha_Lighthouse_(29029437323).jpg" },
+      { "file": "alleppey/lighthouse-12", "alt": "The lighthouse behind old warehouses", "by": "Virtualshyam", "license": "CC BY-SA 3.0", "page": "Light_House_of_alleppey.jpg" },
+      { "file": "alleppey/lighthouse-7", "alt": "The view to the sea from the top", "by": "Deepak", "license": "Public domain", "page": "Alappuzha_light_house_west_view.jpg" }
+    ],
+    "Marari Beach": [
+      { "file": "alleppey/marari-1", "alt": "Sunset at Marari Beach", "by": "Krissubh", "license": "CC BY-SA 4.0", "page": "Marari_Beach_Alapuzha_by_KS.jpg" },
+      { "file": "alleppey/marari-12", "alt": "A log on the sand at Marari", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "A_log_at_Marari_Beach_02.jpg" },
+      { "file": "alleppey/marari-7", "alt": "The wide beach and its palms", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Marari_Beach_05.jpg" }
+    ],
+    "Local ferry to Nedumudy": [
+      { "file": "alleppey/ferry-3", "alt": "A boat on the water near Nedumudy", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Kerala_Backwaters_near_Nedumudy_-_3.jpg" },
+      { "file": "alleppey/ferry-4", "alt": "A small jetty near Nedumudy", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Kerala_Backwaters_near_Nedumudy_-_2.jpg" },
+      { "file": "alleppey/ferry-9", "alt": "Public boats at the Alappuzha jetty", "by": "Varghesepunnamada", "license": "CC BY-SA 4.0", "page": "SWTD_boat_service_in_Alpy_boat_jetty.jpg" }
+    ],
+    "Lunch at a toddy-shop restaurant": [
+      { "file": "alleppey/toddy-0", "alt": "Toddy-shop food: spicy curry and tapioca", "by": "Akhilan", "license": "CC BY-SA 4.0", "page": "Toddy_Shop_food.jpg" },
+      { "file": "alleppey/toddy-12", "alt": "Fish curry with appam and tapioca", "by": "BinoyCN", "license": "CC BY-SA 4.0", "page": "Appam,_Kappa_&_Vatta_Thala_Mulakitta_Curry.JPG" }
+    ],
+    "Coir village visit": [
+      { "file": "alleppey/coir-9", "alt": "A wheel for spinning coir rope", "by": "fraboof", "license": "CC BY-SA 2.0", "page": "Coir_making_in_Kerala_(2167759793).jpg" },
+      { "file": "alleppey/coir-1", "alt": "A coir spinning machine", "by": "Ghssanchalumood", "license": "CC BY-SA 4.0", "page": "Coir_making_spinning_machine.jpg" },
+      { "file": "alleppey/coir-11", "alt": "A coir boat in the Coir Museum, Alappuzha", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Coir_Artworks_inside_International_Coir_Museum_Alappuzha_01_27.jpg" }
+    ],
+    "Houseboat for one night (share)": [
+      { "file": "alleppey/houseboat-5", "alt": "Houseboats in the morning, Alappuzha", "by": "Devender Goyal", "license": "CC BY-SA 4.0", "page": "House_Boat_in_morning,_Alappuzha,_Kerala.jpg" },
+      { "file": "alleppey/houseboat-2", "alt": "A houseboat near Nedumudy", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Nedumudy_-_Houseboat.jpg" }
+    ],
+    "Kumarakom Bird Sanctuary": [
+      { "file": "alleppey/kumarakom-3", "alt": "The path through the sanctuary", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Kumarakom_Bird_Sanctuary_2024.jpg" },
+      { "file": "alleppey/kumarakom-7", "alt": "The water at the edge of the sanctuary", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Kumarakom_Bird_Sanctuary.jpg" },
+      { "file": "alleppey/kumarakom-9", "alt": "A painted stork on its nest", "by": "Varghese K. James", "license": "CC BY-SA 4.0", "page": "Painted_Stork_-_Kumarakom_Bird_Sanctuary_-_IMG_3748.jpg" }
+    ],
+    "Ambalappuzha Temple payasam": [
+      { "file": "alleppey/ambalappuzha-0", "alt": "The thatched hall at the temple", "by": "Vijayanrajapuram", "license": "CC BY-SA 4.0", "page": "Ambalappuzha_Sree_Krishna_Temple_Kunchan_nambiar_Mizhave.jpg" },
+      { "file": "alleppey/ambalappuzha-2", "alt": "The temple pond", "by": "Vijayanrajapuram", "license": "CC BY-SA 4.0", "page": "Ambalappuzha_Sree_Krishna_Temple_Pond.jpg" }
+    ],
+    "Krishnapuram Palace": [
+      { "file": "alleppey/krishnapuram-1", "alt": "The palace and its pond", "by": "Vijay Shankar", "license": "Public domain", "page": "Krishnapuram_palace_rear_view.jpg" },
+      { "file": "alleppey/krishnapuram-0", "alt": "The path to the palace", "by": "Onmyway22 at English Wikipedia", "license": "CC BY-SA 4.0", "page": "Krishnapuram_Palace_in_2021.jpeg" },
+      { "file": "alleppey/krishnapuram-3", "alt": "Inside the Durbar Hall", "by": "Bobinson", "license": "CC BY-SA 4.0", "page": "Krishnapuram_Palace_Durbar_Hall.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Karimeen pollichathu", "kind": "Non-veg", "about": "Pearl spot fish from the backwaters, grilled in a banana leaf.",
+      "photos": [
+        { "file": "food/pollichathu-0", "alt": "Fish pollichathu in its leaf", "by": "Anupama1002", "license": "CC BY-SA 4.0", "page": "Karimeen_Pollichathu.jpg" },
+        { "file": "food/pollichathu-1", "alt": "Karimeen pollichathu", "by": "Jiss Tom palelil", "license": "CC BY-SA 4.0", "page": "Karimeen_Ilayill_Pollichathu.JPG" }
+      ],
+      "eateries": [
+        { "name": "Cassia", "area": "Kommady" }
+      ]
+    },
+    {
+      "name": "Kerala biryani", "kind": "Non-veg", "about": "Short-grain rice with chicken, mutton or prawns.",
+      "photos": [
+        { "file": "food/malabarbiryani-2", "alt": "Malabar chicken biryani", "by": "Nita Abbey", "license": "CC BY-SA 4.0", "page": "Malabar_Chicken_Biryani_Kerala_Style.jpg" },
+        { "file": "food/malabarbiryani-4", "alt": "Kozhikode biryani", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Kozhikode_Biryani.jpg" }
+      ],
+      "eateries": [
+        { "name": "Halais", "area": "near South Police Station" },
+        { "name": "Thaff", "area": "YMCA" }
+      ]
+    },
+    {
+      "name": "Duck roast", "kind": "Non-veg", "about": "Kuttanad duck in a dark pepper masala.",
+      "photos": [
+        { "file": "food/duckroast-b3", "alt": "Kerala duck curry", "by": "OdetomyLife", "license": "CC BY-SA 4.0", "page": "Kerala_Tharavu_Curry.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Appam and stew", "kind": "Veg", "about": "Lacy rice pancakes with a mild coconut stew.",
+      "photos": [
+        { "file": "food/appam-1", "alt": "Appam and stew", "by": "Triv.rao", "license": "CC BY-SA 4.0", "page": "Aapam-Stew.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

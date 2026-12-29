@@ -1,0 +1,99 @@
+{
+  "tips": [
+    ["bed", "Stay on the North Cliff to walk to the cafés and the beach."],
+    ["wave", "The sea is rough from June to September. Swim only where lifeguards are on duty."],
+    ["moon", "The cliff edge has no railing in places. Carry a light at night."]
+  ],
+  "photos": {
+    "North Cliff walk": [
+      { "file": "varkala/northcliff-7", "alt": "The red cliff and the beach", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Varkala_cliff_07.jpg" },
+      { "file": "varkala/northcliff-0", "alt": "The cliff lit up at dusk", "by": "Krissubh", "license": "CC BY-SA 4.0", "page": "Varkala_Cliff_by_KS.jpg" },
+      { "file": "varkala/northcliff-8", "alt": "Palms above the sea", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Varkala_cliff_01.jpg" }
+    ],
+    "Papanasam Beach": [
+      { "file": "varkala/papanasam-0", "alt": "Papanasam Beach", "by": "Shantham11", "license": "CC BY-SA 4.0", "page": "Papanasam_beach,_Varkala.jpg" },
+      { "file": "varkala/papanasam-3", "alt": "Clear water at Varkala", "by": "Shajinss", "license": "CC BY-SA 3.0", "page": "Varkala_Beach_view.jpg" }
+    ],
+    "Sunset from a cliff café": [
+      { "file": "varkala/sunset-0", "alt": "Cliff cafés at sunset", "by": "Krissubh", "license": "CC BY-SA 4.0", "page": "Varkala_Cliff_Sunset_by_KS.jpg" },
+      { "file": "varkala/sunset-12", "alt": "A pink evening sky", "by": "Tony Paul", "license": "CC BY-SA 3.0", "page": "Evening_on_varkala_beach.JPG" },
+      { "file": "varkala/sunset-1", "alt": "The sun behind the cliff", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Sunset_at_Varkala_Beach.jpg" }
+    ],
+    "Janardhanaswamy Temple": [
+      { "file": "varkala/janardhana-0", "alt": "The temple courtyard", "by": "Alexey Komarov", "license": "CC BY 3.0", "page": "Janardanaswamy_Temple_-_panoramio.jpg" },
+      { "file": "varkala/janardhana-5", "alt": "The temple pond", "by": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "Jagannathaswamy_temple_lake.jpg" },
+      { "file": "varkala/janardhana-11", "alt": "A painted shrine tower", "by": "Tuzanna", "license": "CC BY-SA 4.0", "page": "Janardanaswamitemple-Shikhara-Small-shrine.jpg" }
+    ],
+    "Kappil lake & beach": [
+      { "file": "varkala/kappil-11", "alt": "Where the lake meets the beach", "by": "Ikroos", "license": "Public domain", "page": "Kappil_Beach.JPG" },
+      { "file": "varkala/kappil-7", "alt": "Palms by the beach", "by": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "Kappil_Beach_Road_2.jpg" },
+      { "file": "varkala/kappil-13", "alt": "The quiet end of the beach", "by": "Navaneeth Krishnan S", "license": "CC BY-SA 3.0", "page": "Kappil_beach_02.jpeg" }
+    ],
+    "Jatayu Earth’s Center": [
+      { "file": "varkala/jatayu-3", "alt": "The giant Jatayu sculpture", "by": "athulnair", "license": "CC BY-SA 4.0", "page": "Jatayu_Earth_Centre.jpg" },
+      { "file": "varkala/jatayu-2", "alt": "The bird's head up close", "by": "BinoBose", "license": "CC BY-SA 4.0", "page": "Jatayu_(1)_01.jpg" },
+      { "file": "varkala/jatayu-0", "alt": "The view from the hill", "by": "NonNerd", "license": "CC0", "page": "Helipad_in_Jatayu_Park.jpg" }
+    ],
+    "Anjengo Fort & lighthouse": [
+      { "file": "varkala/anjengo-5", "alt": "Anjengo Fort from above", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Anchuthengu_Fort_2024_07.jpg" },
+      { "file": "varkala/anjengo-2", "alt": "The old fort wall", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Anchuthengu_Fort_2024_01.jpg" },
+      { "file": "varkala/anjengo-12", "alt": "The lighthouse beyond the fort", "by": "Ashwath85", "license": "CC BY-SA 4.0", "page": "Anchuthengu_-Anjenjo_Fort_Varkala_6.jpg" }
+    ],
+    "Ponnumthuruthu island": [
+      { "file": "varkala/ponnumthuruthu-0", "alt": "The backwater at Ponnumthuruthu", "by": "Shajinss", "license": "CC BY-SA 4.0", "page": "Vakkom_ponnumthuruthu.jpg" }
+    ],
+    "Sivagiri Mutt": [
+      { "file": "varkala/sivagiri-0", "alt": "Sivagiri Mutt", "by": "Shajinss", "license": "CC BY-SA 4.0", "page": "Sivagiri,_Kerala.jpg" },
+      { "file": "varkala/sivagiri-2", "alt": "The tiered dome", "by": "Kalesh at ml.wikipedia", "license": "Public domain", "page": "Sivagiri.jpg" }
+    ],
+    "Kovalam Beach day trip": [
+      { "file": "varkala/kovalam-0", "alt": "Kovalam Beach", "by": "Georgeumartin", "license": "CC BY-SA 4.0", "page": "Kovalam_beach_trivandrum_kerala.jpg" },
+      { "file": "varkala/kovalam-2", "alt": "The lighthouse at sunset", "by": "mehul.antani", "license": "CC BY 2.0", "page": "01KovalamBeach&Kerala.jpg" },
+      { "file": "varkala/kovalam-9", "alt": "Fishing boats on the sand", "by": "Biju Karakkonam", "license": "CC BY-SA 4.0", "page": "Kovalam_Beach_01.jpg" }
+    ],
+    "Padmanabhaswamy Temple, Trivandrum": [
+      { "file": "varkala/padmanabha-0", "alt": "Padmanabhaswamy Temple", "by": "SpeakingArch", "license": "CC BY-SA 4.0", "page": "Padmanabhaswamy_Temple,_Thiruvananthapuram,_Kerala.jpg" },
+      { "file": "varkala/padmanabha-2", "alt": "The temple tank", "by": "Prasanthajantha", "license": "CC BY-SA 4.0", "page": "Thiruvananthapuram_Padmanabhaswamy_temple.jpg" },
+      { "file": "varkala/padmanabha-6", "alt": "The tower at night", "by": "JVN5871", "license": "CC BY-SA 4.0", "page": "Sree_Padmanabhaswamy_Temple_night.jpg" }
+    ],
+    "Boat ride at Kappil": [
+      { "file": "varkala/kappilboat-4", "alt": "The bridge over Kappil lake", "by": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "WI_IMG_20180304_114010.jpg" },
+      { "file": "varkala/kappilboat-2", "alt": "The lake near Kappil", "by": "Navaneeth Krishnan S", "license": "CC BY-SA 3.0", "page": "Kilimukkam_lake_near_Kappil.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Fish in banana leaf", "kind": "Non-veg", "about": "The day's catch in spices, grilled in its leaf.",
+      "photos": [
+        { "file": "food/pollichathu-0", "alt": "Fish pollichathu in its leaf", "by": "Anupama1002", "license": "CC BY-SA 4.0", "page": "Karimeen_Pollichathu.jpg" },
+        { "file": "food/pollichathu-1", "alt": "Karimeen pollichathu", "by": "Jiss Tom palelil", "license": "CC BY-SA 4.0", "page": "Karimeen_Ilayill_Pollichathu.JPG" }
+      ],
+      "eateries": [
+        { "name": "Trattorias", "area": "North Cliff" }
+      ]
+    },
+    {
+      "name": "Kerala fish curry", "kind": "Non-veg", "about": "Red, sour and coconutty, with rice.",
+      "photos": [
+        { "file": "food/keralafishcurry-10", "alt": "Kerala fish curry", "by": "Nairdeepa", "license": "CC BY-SA 4.0", "page": "Kerala_Style_Fish_Curry.JPG" },
+        { "file": "food/keralafishcurry-5", "alt": "Red fish curry with curry leaves", "by": "Seena.ge", "license": "CC BY-SA 4.0", "page": "Kerala_fish_curry.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Appam and stew", "kind": "Veg", "about": "Lacy rice pancakes with a mild coconut stew.",
+      "photos": [
+        { "file": "food/appam-1", "alt": "Appam and stew", "by": "Triv.rao", "license": "CC BY-SA 4.0", "page": "Aapam-Stew.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Puttu and kadala", "kind": "Veg", "about": "Steamed rice and coconut with black chickpea curry.",
+      "photos": [
+        { "file": "food/puttu-0", "alt": "Puttu and kadala curry", "by": "Jackson John 10", "license": "CC BY-SA 4.0", "page": "Puttu_with_kadala_curry.jpg" },
+        { "file": "food/puttu-2", "alt": "Puttu, kadala and papad", "by": "Belrien12", "license": "CC BY-SA 4.0", "page": "Puttu_and_kadala_with_pappadam_and_coffee.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

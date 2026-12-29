@@ -15,23 +15,26 @@ import { lineOf } from "./PriceSign";
 /** One place in the list, with the cheapest way there from a city. */
 export type Trip = { destination: string; name: string; nights: number; city: string; way: WayThere };
 /** What the list needs to know about a place: which part of its photo to show, and what kinds of trip it's for. */
-export type PlaceCard = { focus: string; kinds: string[] };
+export type PlaceCard = { focus: string; kinds: string[]; region: string };
 
 const NAMES = Object.fromEntries(TRIP_CITIES);
 
+type Wanted = { city: string | null; kind: string | null; region: string | null };
+
 /** The page's address holds what's picked, so a shared link opens the same list. */
-const address = (city: string | null, kind: string | null) => {
-  const q = new URLSearchParams({ ...(city && { city: city === "central" ? "delhi" : city }), ...(kind && { kind: kind.toLowerCase() }) }).toString();
+const address = ({ city, kind, region }: Wanted) => {
+  const q = new URLSearchParams({ ...(city && { city: city === "central" ? "delhi" : city }), ...(kind && { kind: kind.toLowerCase() }), ...(region && { in: region.toLowerCase() }) }).toString();
   return "/trips" + (q && `?${q}`);
 };
 
 // Every place and what a trip there costs, cheapest first. Until a city is picked, each has its price from a big city near it.
-export default function AllTrips({ first, places, kinds }: { first: Trip[]; places: Record<string, PlaceCard>; kinds: string[] }) {
+export default function AllTrips({ first, places, kinds, regions }: { first: Trip[]; places: Record<string, PlaceCard>; kinds: string[]; regions: string[] }) {
   const [near, setNear] = useState(first);
   /** The trips from the city that's picked. null: none is. */
   const [picked, setPicked] = useState<{ city: string; trips: Trip[] } | null>(null);
   const [city, setCity] = useState<string | null>(null);
   const [kind, setKind] = useState<string | null>(null);
+  const [region, setRegion] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const latest = useRef(0);
 
@@ -50,15 +53,16 @@ export default function AllTrips({ first, places, kinds }: { first: Trip[]; plac
     api.cityCosts(next).then(put, () => { if (!copy && ask === latest.current) setFailed(true); });
   }, []);
 
-  // A shared link says from where, and which kind.
+  // A shared link says from where, which kind and which part of India.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search), key = q.get("city") === "delhi" ? "central" : q.get("city");
     const soon = setTimeout(() => {
       setKind(kinds.find((k) => k.toLowerCase() === q.get("kind")) ?? null);
+      setRegion(regions.find((r) => r.toLowerCase() === q.get("in")) ?? null);
       if (key && key in NAMES) from(key);
     });
     return () => clearTimeout(soon);
-  }, [from, kinds]);
+  }, [from, kinds, regions]);
 
   // Before a city is picked, only the fares of the places people fly to can have changed.
   useEffect(() => {
@@ -70,18 +74,21 @@ export default function AllTrips({ first, places, kinds }: { first: Trip[]; plac
     }
   }, [first]);
 
-  const show = (nextCity: string | null, nextKind: string | null) => {
-    window.history.replaceState(null, "", address(nextCity, nextKind));
-    setKind(nextKind);
-    if (nextCity !== city) from(nextCity);
+  const wanted = { city, kind, region };
+  const show = (next: Wanted) => {
+    window.history.replaceState(null, "", address(next));
+    setKind(next.kind);
+    setRegion(next.region);
+    if (next.city !== city) from(next.city);
   };
   const busy = city !== null && picked?.city !== city;
-  const trips = (city && picked ? picked.trips : near).filter((t) => places[t.destination] && (!kind || places[t.destination].kinds.includes(kind)))
+  const trips = (city && picked ? picked.trips : near).filter((t) => places[t.destination] && (!kind || places[t.destination].kinds.includes(kind)) && (!region || places[t.destination].region === region))
     .sort((a, b) => a.way.perPerson - b.way.perPerson);
   return (
     <>
-      <Chips label="From" picked={city} all={TRIP_CITIES} href={(key) => address(key, kind)} onPick={(key) => show(key, kind)} />
-      <Chips label="For" picked={kind} all={kinds.map((k) => [k, k])} href={(key) => address(city, key)} onPick={(key) => show(city, key)} />
+      <Chips label="From" picked={city} all={TRIP_CITIES} href={(key) => address({ ...wanted, city: key })} onPick={(key) => show({ ...wanted, city: key })} />
+      <Chips label="For" picked={kind} all={kinds.map((k) => [k, k])} href={(key) => address({ ...wanted, kind: key })} onPick={(key) => show({ ...wanted, kind: key })} />
+      <Chips label="In" picked={region} all={regions.map((r) => [r, r])} href={(key) => address({ ...wanted, region: key })} onPick={(key) => show({ ...wanted, region: key })} />
       <p className="mt-3 text-muted max-lg:text-sm">
         {city ? "Cheapest first. " : "Pick your city to see what each place costs from there. "}
         Prices are for each of {WEEKEND_PEOPLE} friends: travel, <span className="whitespace-nowrap">3-star</span> hotel, food and sightseeing.

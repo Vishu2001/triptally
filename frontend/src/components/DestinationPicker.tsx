@@ -11,6 +11,9 @@ import PlacePicker, { type PlaceRow } from "./PlacePicker";
 const ANY = "any", MISSING = "missing";
 const ANY_ROW: PlaceRow = { value: ANY, label: "Not sure, help me choose", icon: "sign", top: true };
 
+/** Beside its name in the list, unless that says it all: Delhi. */
+const stateOf = ({ name, state }: Catalog["destinations"][number]) => (state === name ? undefined : state);
+
 // Where the trip goes: "" means "not sure, suggest for me".
 export default function DestinationPicker({ catalog, value, onPick, onMissing }: {
   catalog: Catalog; value: string; onPick: (destination: string) => void; onMissing: (name: string) => void;
@@ -20,10 +23,10 @@ export default function DestinationPicker({ catalog, value, onPick, onMissing }:
 
   function rows(typed: string): { rows: PlaceRow[]; message?: string } {
     const all = [...catalog.destinations].sort((a, b) => a.name.localeCompare(b.name));
-    if (!typed) return { rows: [ANY_ROW, ...all.map((d) => ({ value: d.key, label: d.name, photo: d.key })), { value: MISSING, label: "My place isn’t listed…", icon: "search" }] };
+    if (!typed) return { rows: [ANY_ROW, ...all.map((d) => ({ value: d.key, label: d.name, note: stateOf(d), photo: d.key })), { value: MISSING, label: "My place isn’t listed…", icon: "search" }] };
     const found = all.flatMap((d) => {
-      const m = match({ name: d.name, also: DESTINATION_ALSO[d.key] ?? [] }, typed);
-      return m ? [{ rank: m.rank, value: d.key, label: d.name, photo: d.key, note: m.also }] : [];
+      const m = match({ name: d.name, also: [...(DESTINATION_ALSO[d.key] ?? []), d.state ?? ""] }, typed);
+      return m ? [{ rank: m.rank, value: d.key, label: d.name, photo: d.key, note: m.also || stateOf(d) }] : [];
     });
     const spelled = found.filter((f) => f.rank < 3);
     if (found.length) return { rows: (spelled.length ? spelled : found).sort((a, b) => a.rank - b.rank).map(({ value, label, photo, note }) => ({ value, label, photo, note })) };

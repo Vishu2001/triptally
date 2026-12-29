@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { PLACES, type Tip } from "@/lib/places";
+import { useAbout } from "@/lib/useAbout";
+import type { Tip } from "@/lib/places";
 import type { Plan } from "@/lib/types";
 import Icon from "./Icon";
 import TipsNote, { TipList, TipsTitle } from "./TipsNote";
@@ -11,8 +12,8 @@ type Props = { destination: Plan["destination"] };
 
 /** Laptops: a note taped under the planner. */
 export function PlannerTips({ destination }: Props) {
-  const tips = PLACES[destination.key]?.tips;
-  return tips ? <TipsNote place={destination.name} tips={tips} className="hidden lg:block" /> : null;
+  const { tips } = useAbout(destination.key);
+  return tips.length > 0 ? <TipsNote place={destination.name} tips={tips} className="hidden lg:block" /> : null;
 }
 
 // How many of a place's tips have popped up this visit: they don't come twice.
@@ -80,8 +81,8 @@ function usePopUps(key: string, tips: Tip[], quiet: boolean) {
 
 /** Phones: the tips pop up one by one under a button in the top bar, which opens them all. quiet: something else needs the top of the screen. */
 export function TipsButton({ destination, quiet }: Props & { quiet: boolean }) {
-  const tips = PLACES[destination.key]?.tips;
-  return tips ? <PhoneTips destination={destination} tips={tips} quiet={quiet} /> : null;
+  const { tips } = useAbout(destination.key);
+  return tips.length > 0 ? <PhoneTips destination={destination} tips={tips} quiet={quiet} /> : null;
 }
 
 function PhoneTips({ destination, tips, quiet }: Props & { tips: Tip[]; quiet: boolean }) {

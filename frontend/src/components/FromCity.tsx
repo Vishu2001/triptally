@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 import { api, type Start } from "@/lib/api";
+import { areaAt } from "@/lib/areas";
 import { locate } from "@/lib/location";
 import { slideToPicked } from "@/lib/slideToPicked";
 import { cityStart } from "@/lib/start";
-import { nearestTown, type Town } from "@/lib/towns";
+import type { Town } from "@/lib/towns";
 import { HERE, TOWN, type Catalog } from "@/lib/types";
 import StartPicker, { type StartList } from "./StartPicker";
 
@@ -40,8 +41,8 @@ export default function FromCity({ cities, start, name, href, ownPages = false, 
     setLocating(true);
     try {
       const here = await locate();
-      const near = await nearestTown(here.lat, here.lng);
-      if (near) onPick({ zone: TOWN, town: near });
+      const found = (await areaAt(here.lat, here.lng, here.within))?.town;
+      if (found) onPick(found.start ? { zone: found.start } : { zone: TOWN, town: found });
       else setMessage("We couldn’t find a town near you. Pick one from the list.");
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Couldn’t find you. Pick a city or town.");

@@ -1,0 +1,130 @@
+{
+  "tips": [
+    ["ticket", "Tsomgo Lake and Nathula need permits, arranged a day ahead through a local agent. Carry photos and ID."],
+    ["calendar", "Nathula Pass is closed on Mondays and Tuesdays."],
+    ["rain", "Roads can close in the monsoon. Keep a spare day before your flight home."]
+  ],
+  "photos": {
+    "Rumtek Monastery": [
+      { "file": "gangtok/rumtek-0", "alt": "Rumtek Monastery", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Rumtek_Monastery_04.jpg" },
+      { "file": "gangtok/rumtek-4", "alt": "The painted doors", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Rumtek_Monastery_07.jpg" },
+      { "file": "gangtok/rumtek-8", "alt": "Painted walls at the entrance", "by": "RPSkokie", "license": "CC BY-SA 4.0", "page": "Rumtek_Monastery_1.jpg" }
+    ],
+    "Ganesh Tok & Tashi View Point": [
+      { "file": "gangtok/ganeshtok-8", "alt": "Gangtok from above", "by": "Kailas98", "license": "CC BY-SA 3.0", "page": "Sikkim_Gangtok.jpg" },
+      { "file": "gangtok/ganeshtok-2", "alt": "The shrine at Ganesh Tok", "by": "Anjan Kumar Kundu", "license": "CC BY 4.0", "page": "Ganesh_Tok_in_Gangtok_district,_East_Sikkim_01.jpg" },
+      { "file": "gangtok/ganeshtok-13", "alt": "Clouds from Tashi View Point", "by": "Robin S Kishore", "license": "CC BY-SA 4.0", "page": "Tashi_view_point,_Gangtok.jpg" }
+    ],
+    "Enchey Monastery": [
+      { "file": "gangtok/enchey-3", "alt": "Enchey Monastery", "by": "Wingedtree", "license": "CC BY-SA 4.0", "page": "Enchey_Monastery_-_Gangtok_-_Sikkim_-_India.jpg" },
+      { "file": "gangtok/enchey-7", "alt": "Inside the prayer hall", "by": "Sufe", "license": "CC BY-SA 4.0", "page": "Enchey_Monastery_Inside.jpg" },
+      { "file": "gangtok/enchey-12", "alt": "The white stupa", "by": "Sufe", "license": "CC BY-SA 4.0", "page": "Enchey_Monastery_Entrance_2.jpg" }
+    ],
+    "Tsomgo (Changu) Lake": [
+      { "file": "gangtok/tsomgo-1", "alt": "Tsomgo Lake in the sun", "by": "Indrajit Das", "license": "CC BY 3.0", "page": "Tsongmo_Lake_or_Changu_Lake_-_East_Sikkim.jpg" },
+      { "file": "gangtok/tsomgo-0", "alt": "Snow on the hills around the lake", "by": "Kuldeepburjbhalaike", "license": "CC BY-SA 4.0", "page": "Changu_(Tsomgo)_Lake.jpg" },
+      { "file": "gangtok/tsomgo-11", "alt": "The lake from the road above", "by": "Laluttam", "license": "CC BY-SA 4.0", "page": "Tsomgo_Lake_(Changu_Lake)_in_Gangtok_district.jpg" }
+    ],
+    "Baba Mandir": [
+      { "file": "gangtok/babamandir-3", "alt": "The valley at Baba Mandir", "by": "P Phukan", "license": "Public domain", "page": "Baba_Harbhajan_Singhji_ka_Mandir.jpg" },
+      { "file": "gangtok/babamandir-10", "alt": "Prayer flags over a stream nearby", "by": "Sankar Narayan Banerjee", "license": "CC BY-SA 4.0", "page": "Gangtok-57.jpg" },
+      { "file": "gangtok/babamandir-12", "alt": "The falls and Shiva statue nearby", "by": "Sankar Narayan Banerjee", "license": "CC BY-SA 4.0", "page": "Gangtok-30.jpg" }
+    ],
+    "Yak ride by the lake": [
+      { "file": "gangtok/yak-4", "alt": "A decorated yak by the lake", "by": "Sivakumar", "license": "CC BY-SA 3.0", "page": "YakInChanguLake.JPG" },
+      { "file": "gangtok/yak-6", "alt": "A yak on the snowy path", "by": "Vinodaao", "license": "CC BY-SA 4.0", "page": "Indian_Yak_at_Sikkim.jpg" },
+      { "file": "gangtok/yak-7", "alt": "A yak waiting for riders", "by": "Shiv's fotografia", "license": "CC BY-SA 4.0", "page": "Fancy_a_yak_ride_to_the_breathtaking_Sikkimese_scenery_of_\"NATURE\".jpg" }
+    ],
+    "MG Marg": [
+      { "file": "gangtok/mgmarg-12", "alt": "MG Marg", "by": "Pinakpani", "license": "CC BY 4.0", "page": "M.G._Marg_popularly_known_as_Gangtok_mall_in_Sikkim_30.jpg" },
+      { "file": "gangtok/mgmarg-3", "alt": "Shops along the walking street", "by": "Pinakpani", "license": "CC BY 4.0", "page": "M.G._Marg_popularly_known_as_Gangtok_mall_in_Sikkim_42.jpg" }
+    ],
+    "Gangtok ropeway": [
+      { "file": "gangtok/ropeway-9", "alt": "A cable car above the town", "by": "Aparajita Dasgupta", "license": "CC BY-SA 4.0", "page": "Early_morning_shot_of_Gangtok_Ropeway.jpg" },
+      { "file": "gangtok/ropeway-2", "alt": "The ropeway over the rooftops", "by": "kalyan3", "license": "CC BY-SA 2.0", "page": "Gangtok_ropeway.jpg" },
+      { "file": "gangtok/ropeway-0", "alt": "Gangtok from the ropeway", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "View_of_Gangtok_city_from_Ropeway.jpg" }
+    ],
+    "Char Dham, Namchi": [
+      { "file": "gangtok/chardham-1", "alt": "The temples at Char Dham", "by": "Prof Ranga Sai", "license": "CC BY-SA 4.0", "page": "Chardham_Temple_Namchi_Sikkim.jpg" },
+      { "file": "gangtok/chardham-3", "alt": "The great Shiva statue", "by": "Prof Ranga Sai", "license": "CC BY-SA 4.0", "page": "Shiva_Statue_Chardham_Temple_Sikkim.jpg" },
+      { "file": "gangtok/chardham-2", "alt": "Carved panels", "by": "Prof Ranga Sai", "license": "CC BY-SA 4.0", "page": "Images_in_Bass_relief_Chardham_temple_Sikkim.jpg" }
+    ],
+    "Samdruptse statue": [
+      { "file": "gangtok/samdruptse-5", "alt": "The Guru Padmasambhava statue", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Guru_Padmasambhava_statue_in_Samdruptse_Hill,_Namchi,_district_of_South_Sikkim_16.jpg" },
+      { "file": "gangtok/samdruptse-8", "alt": "The statue among prayer flags", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Guru_Padmasambhava_statue_in_Samdruptse_Hill,_Namchi,_district_of_South_Sikkim_18.jpg" },
+      { "file": "gangtok/samdruptse-2", "alt": "Prayer flags along the road", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Samdruptse_monastery_(51964130480).jpg" }
+    ],
+    "Temi Tea Garden": [
+      { "file": "gangtok/temi-7", "alt": "Temi Tea Garden", "by": "Vikramjit Kakati", "license": "CC BY-SA 3.0", "page": "Temi_tea_garden.jpg" },
+      { "file": "gangtok/temi-1", "alt": "Rows of tea on the slope", "by": "Soumya Kundu", "license": "CC BY 2.0", "page": "Temi_Tea_Garden_Ravangla.jpg" },
+      { "file": "gangtok/temi-0", "alt": "The path through the tea", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "Cherry_Resort_inside_Temi_Tea_Garden,_Namchi,_Sikkim.jpg" }
+    ],
+    "Nathula Pass (permit, Indians only)": [
+      { "file": "gangtok/nathula-5", "alt": "The road at Nathula in October", "by": "Vijayanand7", "license": "CC BY-SA 4.0", "page": "Nathula_Pass_in_October.jpg" },
+      { "file": "gangtok/nathula-3", "alt": "Fresh snow on the pass", "by": "sarvajanik", "license": "CC BY-SA 4.0", "page": "Nathula_Pass_-_31_October_2025_-_55413559308.jpg" }
+    ],
+    "Lachung & Yumthang (2 days)": [
+      { "file": "gangtok/yumthang-0", "alt": "Yumthang valley", "by": "Joginder Pathak", "license": "CC BY-SA 2.0", "page": "Yumthang_valley,_Lachung_Sikkim_India_2012.jpg" },
+      { "file": "gangtok/yumthang-8", "alt": "The river at Yumthang", "by": "soumyajit pramanick", "license": "CC BY-SA 2.0", "page": "A_view_of_Yumthang_valley,_Sikkim_India,.jpg" },
+      { "file": "gangtok/yumthang-1", "alt": "A bridge in the valley", "by": "Mananjpatel1996", "license": "CC BY-SA 4.0", "page": "Bridge_over_the_river_in_Yumthang_Valley,_North_Sikkim,_India.jpg" }
+    ],
+    "Banjhakri Falls": [
+      { "file": "gangtok/banjhakri-4", "alt": "Banjhakri Falls", "by": "Indrajit Das", "license": "CC BY-SA 3.0", "page": "Ban_Jhakri_Falls_-_Gangtok.jpg" },
+      { "file": "gangtok/banjhakri-10", "alt": "The main fall", "by": "Appra Singh", "license": "CC BY-SA 4.0", "page": "Banjhakri_Fall.jpg" },
+      { "file": "gangtok/banjhakri-2", "alt": "A cave shrine in the park", "by": "Kuldeepburjbhalaike", "license": "CC BY-SA 4.0", "page": "A_structure_near_the_Banjhakri_Falls,_Gangtok_-_2.jpg" }
+    ],
+    "Namgyal Institute of Tibetology": [
+      { "file": "gangtok/tibetology-5", "alt": "Namgyal Institute of Tibetology", "by": "Anjan Kumar Kundu", "license": "CC BY 4.0", "page": "Namgyal_Institute_of_Tibetology_in_Gangtok,_East_Sikkim_04.jpg" },
+      { "file": "gangtok/tibetology-13", "alt": "A golden statue in the museum", "by": "Drmarathe", "license": "CC BY-SA 3.0", "page": "Devi_statue_in_Gangtok_Museum.JPG" }
+    ],
+    "Ravangla Buddha Park": [
+      { "file": "gangtok/ravangla-1", "alt": "The Buddha of Ravangla", "by": "Joydeep", "license": "CC BY-SA 4.0", "page": "Buddha_statue_at_Buddha_Park_of_Ravangla,_Sikkim,_India_(1).jpg" },
+      { "file": "gangtok/ravangla-8", "alt": "The park and the snow peaks", "by": "Daniel Romanson", "license": "CC0", "page": "Peaceful_Ravangla_Buddha_Park.jpg" },
+      { "file": "gangtok/ravangla-7", "alt": "The statue and its gardens", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "Large_Buddha_statue_inside_Buddha_Park_of_Ravangla.jpg" }
+    ],
+    "Paragliding": [
+      { "file": "gangtok/paragliding-0", "alt": "A paraglider over Gangtok", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "An_para_glider_making_a_descent_near_Khel_Gaon_Resithang,_Sikkim.jpg" }
+    ],
+    "Flower Exhibition Centre": [
+      { "file": "gangtok/flowershow-0", "alt": "Alstroemerias at the flower show", "by": "Ajay kumar", "license": "CC BY-SA 4.0", "page": "Gangtok_flower_exhibition,_Sikkim.jpg" },
+      { "file": "gangtok/flowershow-3", "alt": "White lilies at the flower show", "by": "123invincible", "license": "CC BY-SA 4.0", "page": "White_lilies_in_Gangtok,_Sikkim.jpg" },
+      { "file": "gangtok/flowershow-4", "alt": "A rare orchid at the flower show", "by": "Joymazumder1986", "license": "CC BY-SA 4.0", "page": "Rare_Specie_of_flower.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Momos", "kind": "Non-veg", "about": "Steamed dumplings with a hot tomato-chilli dip. Veg ones too.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" },
+        { "file": "food/momos-b12", "alt": "Momos from Kurseong", "by": "IdeaofSoul", "license": "CC BY-SA 4.0", "page": "Steamed_Chicken_Momos_-_Kurseong.jpg" }
+      ],
+      "eateries": [
+        { "name": "Taste of Tibet", "area": "MG Marg" }
+      ]
+    },
+    {
+      "name": "Sikkimese thali", "kind": "Non-veg", "price": "₹250–350", "about": "Rice with dal, greens, gundruk and a curry. Veg plates too.",
+      "photos": [
+        { "file": "food/sikkimthali-2", "alt": "A home meal in Lachung", "by": "Prasadsovani", "license": "CC BY-SA 4.0", "page": "Food_in_Lachung,_North_Sikkim.JPG" },
+        { "file": "food/sikkimthali-b2", "alt": "A dal bhat thali", "by": "Subhashish Panigrahi", "license": "CC BY-SA 4.0", "page": "Nepali_dal-bhat-tarkari.jpg" }
+      ],
+      "eateries": [
+        { "name": "Nimtho", "area": "MG Marg" }
+      ]
+    },
+    {
+      "name": "Phagshapa", "kind": "Non-veg", "about": "Pork cooked slowly with dried chillies and radish.",
+      "eateries": [
+        { "name": "Nimtho", "area": "MG Marg" }
+      ]
+    },
+    {
+      "name": "Gundruk soup", "kind": "Veg", "about": "A sour, warming soup of fermented greens.",
+      "photos": [
+        { "file": "food/gundruk-0", "alt": "Gundruk soup", "by": "Ser Amantio di Nicolao", "license": "CC BY-SA 4.0", "page": "Gundruk_soup_at_Nepal_House_in_Baltimore.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

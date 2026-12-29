@@ -1,0 +1,107 @@
+{
+  "tips": [
+    ["bike", "Hire a bicycle or scooter: the ruins are spread over many kilometres."],
+    ["clock", "See the Vittala Temple when it opens, before the heat and the groups."],
+    ["sun", "Carry water and a hat. There's very little shade between the temples."]
+  ],
+  "photos": {
+    "Virupaksha Temple": [
+      { "file": "hampi/virupaksha-4", "alt": "The great gopuram of Virupaksha Temple", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Complex_of_Virupaksha_Temple,_Hampi_(01).jpg" },
+      { "file": "hampi/virupaksha-10", "alt": "The inner court", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Virupaksha_-_Inner_Court.jpg" },
+      { "file": "hampi/virupaksha-11", "alt": "Shrines by the temple tank", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Virupaksha_-_Shrines_at_Tank_-_2.jpg" }
+    ],
+    "Hemakuta Hill at sunset": [
+      { "file": "hampi/hemakuta-0", "alt": "A stone pavilion on Hemakuta Hill", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Hemakuta_Hill,_Virupaksha_Temple.jpg" },
+      { "file": "hampi/hemakuta-4", "alt": "A shrine beside a frangipani tree", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Hemakuta_Hill_-_Shrine_-_1.jpg" },
+      { "file": "hampi/hemakuta-13", "alt": "Virupaksha Temple from the hill", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Virupaksha_-_Hemakuta_Hill_-_5.jpg" }
+    ],
+    "Vittala Temple & Stone Chariot": [
+      { "file": "hampi/vittala-10", "alt": "The Stone Chariot", "by": "Suraj S Rao", "license": "CC BY-SA 4.0", "page": "Stone_Chariot_Vittala_Temple.jpg" },
+      { "file": "hampi/vittala-2", "alt": "The chariot's carved wheels", "by": "Rupeshsarkar", "license": "CC BY-SA 4.0", "page": "Vittala_Temple_-_Garuda_Stone_Chariot_-_Rupesh_Sarkar_-_24.jpg" },
+      { "file": "hampi/vittala-1", "alt": "Pillared halls around the courtyard", "by": "RanjithaRKRao", "license": "CC BY-SA 4.0", "page": "The_Grand_Stone_chariot_in_the_midst_of_Mantapas_at_Vittala_Temple,_Hampi.jpg" }
+    ],
+    "Lotus Mahal & Elephant Stables": [
+      { "file": "hampi/lotus-12", "alt": "The Lotus Mahal", "by": "Maheshwaran S", "license": "CC BY-SA 4.0", "page": "Lotus_Mahal_Pavilion_MS.jpg" },
+      { "file": "hampi/lotus-21", "alt": "The Elephant Stables", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Elephant_Stables.jpg" },
+      { "file": "hampi/lotus-6", "alt": "Arches inside the Lotus Mahal", "by": "Agarwalarti", "license": "CC BY 4.0", "page": "Lotus_Mahal,_Hampi,_India.jpg" }
+    ],
+    "Hazara Rama Temple": [
+      { "file": "hampi/hazararama-8", "alt": "Ramayana panels on the wall", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Hazara_Rama_Temple-_Ramayana_Panels_-_2.jpg" },
+      { "file": "hampi/hazararama-10", "alt": "The temple gate", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Hazara_Rama_Temple_-_Gate.jpg" },
+      { "file": "hampi/hazararama-6", "alt": "The inner hall", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Hazara_Rama_Temple_-_Mandapa_-_1.jpg" }
+    ],
+    "Queen’s Bath": [
+      { "file": "hampi/queensbath-3", "alt": "The empty bath and its balconies", "by": "Rupeshsarkar", "license": "CC BY-SA 4.0", "page": "Queen's_Bath_in_Hampi_-_Rupesh_Sarkar_-1.jpg" },
+      { "file": "hampi/queensbath-0", "alt": "The plain outer walls", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Hampi_-_Queen's_Bath_-_Front_Side.jpg" },
+      { "file": "hampi/queensbath-7", "alt": "The building from the lawn", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Hampi_Queen's_Bath_-_hamvrvb102k22_(42).jpg" }
+    ],
+    "Coracle ride on the Tungabhadra": [
+      { "file": "hampi/coracle-0", "alt": "Coracles by the river", "by": "Dey.sandip", "license": "CC BY-SA 3.0", "page": "Two_Coracles_and_Tungabhadra_River.jpg" },
+      { "file": "hampi/coracle-1", "alt": "A coracle at the landing", "by": "Dey.sandip", "license": "CC BY-SA 3.0", "page": "Tungabhadra_River_and_Coracle_Boats.JPG" },
+      { "file": "hampi/coracle-7", "alt": "A coracle on the Tungabhadra", "by": "Atchutanna", "license": "CC BY-SA 4.0", "page": "Hampi,India_20.jpg" }
+    ],
+    "Anjanadri Hill": [
+      { "file": "hampi/anjanadri-10", "alt": "Anjanadri Hill", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Anjanadri_Hill_in_Hampi_(04).jpg" },
+      { "file": "hampi/anjanadri-3", "alt": "The river from the top", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "HBPA_N_462_Tungabhadra_river_from_Anjanadri_Hill.jpg" },
+      { "file": "hampi/anjanadri-2", "alt": "A macaque on the rocks", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "HBPA_N_471_Macaca_radiata_Anjanadri_Hill.jpg" }
+    ],
+    "Sanapur lake": [
+      { "file": "hampi/sanapur-0", "alt": "Boulders at Sanapur lake", "by": "Christopher Soghoian", "license": "CC BY-SA 2.0", "page": "Sanapur_lake,_Hampi.jpg" },
+      { "file": "hampi/sanapur-2", "alt": "The reservoir", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "HBPA_S_03131307_Sanapur_lake_reservoir_2.jpg" },
+      { "file": "hampi/sanapur-5", "alt": "Coracles on the shore", "by": "Sajeev0101", "license": "CC BY-SA 4.0", "page": "Theppa.jpg" }
+    ],
+    "Matanga Hill sunrise": [
+      { "file": "hampi/matanga-1", "alt": "The temple on top", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Hampi,_India,_Temple_on_top_of_Matanga_Hill.jpg" },
+      { "file": "hampi/matanga-0", "alt": "Golden light on the boulders", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Hampi,_India,_Rocky_landscape_of_Hampi,_Granite_rocks_of_Matanga_Hill.jpg" },
+      { "file": "hampi/matanga-7", "alt": "Hampi Bazaar from the hill", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Hampi,_India,_View_of_Hampi_Bazaar_from_Matanga_Hill.jpg" }
+    ],
+    "Tungabhadra Dam": [
+      { "file": "hampi/dam-12", "alt": "The Tungabhadra Dam", "by": "Nvamsi76", "license": "CC BY-SA 3.0", "page": "Tungabhadra_dam_(2).jpg" },
+      { "file": "hampi/dam-13", "alt": "The dam and its tower", "by": "Nvamsi76", "license": "CC BY-SA 3.0", "page": "Tungabhadra_dam_(3).jpg" },
+      { "file": "hampi/dam-0", "alt": "The reservoir", "by": "Sanyam Bahga", "license": "CC BY-SA 3.0", "page": "Tungabhadra_Dam.jpg" }
+    ],
+    "Daroji Bear Sanctuary": [
+      { "file": "hampi/daroji-4", "alt": "A sloth bear at Daroji", "by": "Rudraksha Chodankar", "license": "CC BY-SA 4.0", "page": "Sloth_Bear-3302.jpg" },
+      { "file": "hampi/daroji-9", "alt": "A bear carrying her cub", "by": "Basavaraj M", "license": "CC BY-SA 4.0", "page": "Sloth_bear_carrying_cub.jpg" },
+      { "file": "hampi/daroji-10", "alt": "A painted spurfowl", "by": "Nagesh.kamath", "license": "CC BY 3.0", "page": "Painted_Spurfowl_(NageshKamath).jpg" }
+    ],
+    "Badami cave temples day trip": [
+      { "file": "hampi/badami-2", "alt": "The cave front below the cliff", "by": "Rajeshodayanchal", "license": "CC BY-SA 3.0", "page": "A-cave-temple-at-badami.JPG" },
+      { "file": "hampi/badami-0", "alt": "Pillars inside Cave 3", "by": "Dey.sandip", "license": "CC BY 3.0", "page": "Cave_Temple_3,_Badami.JPG" },
+      { "file": "hampi/badami-11", "alt": "A lotus carved on the ceiling", "by": "Haneeshkm", "license": "CC0", "page": "Badami_caves_Cave_One_(10).jpg" }
+    ],
+    "Achyutaraya Temple": [
+      { "file": "hampi/achyutaraya-2", "alt": "The inner court", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Achyutaraya_Temple_-_Inner_Court.jpg" },
+      { "file": "hampi/achyutaraya-10", "alt": "The entrance gopuram", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Achyutaraya_Temple_-_Entrance_Gopuram_-_2.jpg" },
+      { "file": "hampi/achyutaraya-1", "alt": "Carved columns", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Achyutaraya_Temple_-_Shrine_Columns.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "South Indian thali", "kind": "Veg", "about": "Rice, sambar, vegetables and curd.",
+      "photos": [
+        { "file": "food/southindianthali-1", "alt": "South Indian thali", "by": "Swathivishwakarma", "license": "CC BY-SA 4.0", "page": "South_Indian_Veg_Thali.jpg" },
+        { "file": "food/southindianthali-12", "alt": "A thali on banana leaf", "by": "Gill jassu", "license": "CC BY-SA 4.0", "page": "South_Indian_vegetarian_thali_served_on_a_banana_leaf._Hyderabad.jpg" }
+      ],
+      "eateries": [
+        { "name": "Mango Tree", "area": "near the old bus stand" }
+      ]
+    },
+    {
+      "name": "Idli and vada", "kind": "Veg", "about": "The everyday breakfast, with coconut chutney and sambar.",
+      "photos": [
+        { "file": "food/idlivada-0", "alt": "Idli and vada", "by": "Saind147", "license": "CC BY-SA 4.0", "page": "South_Indian_Breakast_Idli_Vada_Sambar_Chutney.JPG" },
+        { "file": "food/idlivada-9", "alt": "Idli, vada and sambar", "by": "Hrish Thota from Bangalore, India", "license": "CC BY 2.0", "page": "Awesome_idly-vada-sambhar_at_New_Modern_Hotel_(4497249974).jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Jolada rotti", "kind": "Veg", "about": "North Karnataka's jowar flatbread, with stuffed brinjal and peanut chutney.",
+      "photos": [
+        { "file": "food/joladarotti-8", "alt": "A thali with jolada rotti", "by": "Reema Jalihal", "license": "CC BY-SA 4.0", "page": "North_Karnataka_thali_with_jolada_rotti.jpg" },
+        { "file": "food/joladarotti-11", "alt": "Jolada rotti with curries", "by": "Reema Jalihal", "license": "CC BY-SA 4.0", "page": "Jolad_Rotti_Meal.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

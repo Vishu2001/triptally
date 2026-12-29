@@ -1,0 +1,114 @@
+{
+  "tips": [
+    ["mountain", "Edakkal Caves are closed on Mondays, and it's a steep climb up. Go early."],
+    ["bed", "Distances are long and the roads are slow. Pick a stay near what you most want to see."],
+    ["cab", "The ghat road up from Kozhikode jams on weekends. Start before breakfast."]
+  ],
+  "photos": {
+    "Edakkal Caves": [
+      { "file": "wayanad/edakkal-10", "alt": "Carvings on the cave wall", "by": "Vengolis", "license": "CC BY-SA 4.0", "page": "Edakkal_Caves_0429.jpg" },
+      { "file": "wayanad/edakkal-11", "alt": "The great cleft in the rock", "by": "Arav", "license": "CC BY-SA 3.0", "page": "Edakkal_caves.JPG" },
+      { "file": "wayanad/edakkal-12", "alt": "Looking out from inside", "by": "Asif K Karim", "license": "CC BY-SA 3.0", "page": "Cave_at_Edakkal(Inside).JPG" }
+    ],
+    "Pookode Lake boating": [
+      { "file": "wayanad/pookode-4", "alt": "Pookode Lake and its boats", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Wayanad_-_Pookode_Lake_-_3.jpg" },
+      { "file": "wayanad/pookode-0", "alt": "Blue water lilies", "by": "Irvin calicut", "license": "CC BY-SA 3.0", "page": "Blue_water_lillys_from_pookote_lake_wayanad.JPG" },
+      { "file": "wayanad/pookode-2", "alt": "Forested hills around the lake", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Wayanad_-_Pookode_Lake_-_2.jpg" }
+    ],
+    "Banasura Sagar Dam": [
+      { "file": "wayanad/banasura-0", "alt": "The reservoir and its stone edge", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Banasura_sagar_dam_26.jpg" },
+      { "file": "wayanad/banasura-6", "alt": "Hills seen from the dam", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "View_from_Banasura_Sagar_Dam_(49110374682).jpg" },
+      { "file": "wayanad/banasura-11", "alt": "The covered walk on the dam", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Banasura_Sagar_Dam_(49109673813).jpg" }
+    ],
+    "Soochipara Falls": [
+      { "file": "wayanad/soochipara-5", "alt": "Soochipara Falls", "by": "M.arunprasad", "license": "CC BY 2.5", "page": "Soochipara_Waterfalls.jpg" },
+      { "file": "wayanad/soochipara-13", "alt": "The falls and their pool", "by": "Pandi2win", "license": "CC BY-SA 4.0", "page": "Soochipara_Falls.jpg" },
+      { "file": "wayanad/soochipara-8", "alt": "The stream through the forest", "by": "Jaseem Hamza", "license": "CC BY 3.0", "page": "Soochipara_Waterfalls,_Wayanad_-_panoramio_(1).jpg" }
+    ],
+    "Tea estate walk": [
+      { "file": "wayanad/tea-6", "alt": "A lane through the tea at Vythiri", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Tea_plantation_in_Vythiri_8.jpg" },
+      { "file": "wayanad/tea-0", "alt": "Tea slopes below the hills", "by": "Sneha G Gupta", "license": "CC BY-SA 4.0", "page": "Tea_plantation_at_Wayanad.jpg" },
+      { "file": "wayanad/tea-12", "alt": "Evening over the tea", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Tea_plantation_in_Vythiri_13.jpg" }
+    ],
+    "Muthanga safari": [
+      { "file": "wayanad/muthanga-4", "alt": "A track through the tall trees", "by": "Abhinavsharmamr", "license": "CC BY-SA 4.0", "page": "Muthanga_wildlife_sanctuary_wayanad.jpg" },
+      { "file": "wayanad/muthanga-0", "alt": "A watchtower in the mist", "by": "Jaseem Hamza", "license": "CC BY 3.0", "page": "Misty_Wayanad_Wildlife_Sanctuary,_Muthanga_Range_-_panoramio_(3).jpg" },
+      { "file": "wayanad/muthanga-8", "alt": "Morning light in the forest", "by": "Jaseem Hamza", "license": "CC BY 3.0", "page": "Wildlife's_@_Wayanad_Wildlife_Sanctuary,_Muthanga_Range_-_panoramio.jpg" }
+    ],
+    "Kuruva Island river walk": [
+      { "file": "wayanad/kuruva-10", "alt": "Trees leaning over the river", "by": "Vinayaraj", "license": "CC BY-SA 3.0", "page": "Kuruva_Island_-_views_from_Kuruva_Island23.jpg" },
+      { "file": "wayanad/kuruva-1", "alt": "The riverbank", "by": "Challiyan", "license": "CC0", "page": "Kuruva_islands_wayanad.jpg" },
+      { "file": "wayanad/kuruva-8", "alt": "A path through the bamboo", "by": "Vinayaraj", "license": "CC BY-SA 3.0", "page": "Kuruva_Island_-_views_from_Kuruva_Island6.jpg" }
+    ],
+    "Wayanad Heritage Museum": [
+      { "file": "wayanad/heritagemuseum-1", "alt": "A carved hero stone", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Artifacts_of_Wayanad_Heritage_Museum,_Ambalavayal_(51).jpg" },
+      { "file": "wayanad/heritagemuseum-8", "alt": "Old clay pots", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Artifacts_of_Wayanad_Heritage_Museum,_Ambalavayal_(96).jpg" },
+      { "file": "wayanad/heritagemuseum-10", "alt": "Woven baskets", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Artifacts_of_Wayanad_Heritage_Museum,_Ambalavayal_(11).jpg" }
+    ],
+    "Chembra Peak trek (needs a permit)": [
+      { "file": "wayanad/chembra-1", "alt": "The heart-shaped lake", "by": "Ravi Dwivedi", "license": "CC BY-SA 4.0", "page": "Chembra_Peak_Heart_Lake.jpg" },
+      { "file": "wayanad/chembra-2", "alt": "Chembra Peak", "by": "Aneesh Jose", "license": "CC BY-SA 3.0", "page": "Chembra.jpg" },
+      { "file": "wayanad/chembra-11", "alt": "Grassy slopes below the peak", "by": "Dipu TR", "license": "CC BY 3.0", "page": "Chembra_peak_-_panoramio_(3).jpg" }
+    ],
+    "En Ooru tribal village": [
+      { "file": "wayanad/enooru-5", "alt": "Thatched huts at En Ooru", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Huts_in_En_Ooru,_Pookode,_Wayanad_3.jpg" },
+      { "file": "wayanad/enooru-7", "alt": "The village on its hillside", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "A_view_from_En_Ooru,_Pookode,_Wayanad_3.jpg" },
+      { "file": "wayanad/enooru-6", "alt": "The view from En Ooru", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "A_view_from_En_Ooru,_Pookode,_Wayanad_7.jpg" }
+    ],
+    "Thirunelli Temple": [
+      { "file": "wayanad/thirunelli-7", "alt": "The old stone aqueduct", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Thirunelli_Temple_and_around_(26).jpg" },
+      { "file": "wayanad/thirunelli-10", "alt": "The temple below misty hills", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Thirunelli_Temple_and_around_(38).jpg" },
+      { "file": "wayanad/thirunelli-4", "alt": "Clouds on the Brahmagiri slopes", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Thirunelli_Temple_and_around_(15).jpg" }
+    ],
+    "Karapuzha adventure park": [
+      { "file": "wayanad/karapuzha-0", "alt": "The Karapuzha reservoir", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Karapuzha_Dam_Reservoir.jpg" },
+      { "file": "wayanad/karapuzha-4", "alt": "The dam's canal", "by": "Jaseem Hamza", "license": "CC BY 3.0", "page": "Karapuzha_Dam,_Wayanad_-_panoramio.jpg" },
+      { "file": "wayanad/karapuzha-2", "alt": "Mist over the water", "by": "Soumendra Kumar Sahoo", "license": "CC BY-SA 4.0", "page": "Karapuzha_dam,_Wayanad.jpg" }
+    ],
+    "Phantom Rock": [
+      { "file": "wayanad/phantomrock-4", "alt": "Phantom Rock", "by": "Original uploaded by: നിരക്ഷരൻ .", "license": "Public domain", "page": "Phantom_Rock_-_Wayanad.jpg" },
+      { "file": "wayanad/phantomrock-6", "alt": "The rock's skull shape", "by": "Irshadpp", "license": "CC BY-SA 3.0", "page": "Wayanad_Man_rock.JPG" },
+      { "file": "wayanad/phantomrock-1", "alt": "The rocks from above", "by": "Kaippally", "license": "CC BY-SA 4.0", "page": "Phantom_Rock_Aerial_shot.jpg" }
+    ],
+    "Meenmutty Falls": [
+      { "file": "wayanad/meenmutty-0", "alt": "Meenmutty Falls", "by": "Anantharamvanchiprakash", "license": "Public domain", "page": "Meenmutty_Falls_Wayanad.JPG" },
+      { "file": "wayanad/meenmutty-2", "alt": "The falls up close", "by": "Anil R.V", "license": "CC BY-SA 3.0", "page": "Meenmutty_Waterfalls_III_-_panoramio.jpg" },
+      { "file": "wayanad/meenmutty-5", "alt": "The falls through the forest", "by": "Anil R.V", "license": "CC BY-SA 3.0", "page": "Meenmutty_Waterfalls_I_-_panoramio.jpg" }
+    ],
+    "Lakkidi viewpoint": [
+      { "file": "wayanad/lakkidi-5", "alt": "The view down the ghat from Lakkidi", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Lakkidi_view_point_-_vinnila2k24_(1).jpg" },
+      { "file": "wayanad/lakkidi-9", "alt": "Mist at the viewpoint", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "..._Lakkidi_View_Point_(49105775757).jpg" },
+      { "file": "wayanad/lakkidi-11", "alt": "The hills from the viewpoint", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Lakkidi_view_point_-_vinnila2k24_(13).jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Malabar biryani", "kind": "Non-veg", "about": "Short-grain kaima rice with chicken or mutton and fried onions.",
+      "photos": [
+        { "file": "food/malabarbiryani-2", "alt": "Malabar chicken biryani", "by": "Nita Abbey", "license": "CC BY-SA 4.0", "page": "Malabar_Chicken_Biryani_Kerala_Style.jpg" },
+        { "file": "food/malabarbiryani-4", "alt": "Kozhikode biryani", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Kozhikode_Biryani.jpg" }
+      ],
+      "eateries": [
+        { "name": "Jubilee Restaurant", "area": "Sulthan Bathery" }
+      ]
+    },
+    {
+      "name": "Mulayari payasam", "kind": "Veg", "about": "A sweet kheer of bamboo rice, special to Wayanad.",
+      "eateries": []
+    },
+    {
+      "name": "Appam and stew", "kind": "Veg", "about": "Lacy rice pancakes with a mild coconut stew.",
+      "photos": [
+        { "file": "food/appam-1", "alt": "Appam and stew", "by": "Triv.rao", "license": "CC BY-SA 4.0", "page": "Aapam-Stew.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Kappa and fish curry", "kind": "Non-veg", "about": "Boiled tapioca with a red, sour fish curry.",
+      "photos": [
+        { "file": "food/kappa-8", "alt": "Kappa with fish", "by": "Rahul Raveendran", "license": "CC BY-SA 4.0", "page": "Kappayum_meenum.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

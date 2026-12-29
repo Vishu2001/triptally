@@ -1,0 +1,92 @@
+{
+  "tips": [
+    ["clock", "The Taj Mahal is closed on Fridays. Go at sunrise to beat the crowds and the heat."],
+    ["users", "Use the east gate of the Taj Mahal: its queue is usually shorter than the west gate's."],
+    ["camera", "See the Taj from Mehtab Bagh across the river at sunset, away from the crowds."]
+  ],
+  "photos": {
+    "Taj Mahal at sunrise": [
+      { "file": "agra/tajsunrise-0", "alt": "The Taj Mahal as the sun comes up", "by": "MarcBW", "license": "CC BY-SA 3.0", "page": "Taj_Mahal_Tomb_at_sunrise.JPG" },
+      { "file": "agra/tajsunrise-2", "alt": "Sunrise through the morning fog", "by": "Sachin Ghai", "license": "CC BY-SA 4.0", "page": "Sunrise_at_Taj_Mahal,_Agra.jpg" },
+      { "file": "agra/tajsunrise-13", "alt": "The sun rising beside the Taj", "by": "Gerard McGovern", "license": "CC BY 2.0", "page": "Taj_Mahal_at_sunrise.jpg" }
+    ],
+    "Agra Fort": [
+      { "file": "agra/fort-11", "alt": "Jahangiri Mahal inside the fort", "by": "Diego Delso", "license": "CC BY-SA 3.0", "page": "Jahangiri_Mahal-Red_Fort-Agra-India5356.JPG" },
+      { "file": "agra/fort-2", "alt": "The moat and red sandstone walls", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191204_Moat_and_walls_of_Agra_Fort_0925_6582.jpg" },
+      { "file": "agra/fort-3", "alt": "Diwan-i-Am, the hall of public audience", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "20191204_Diwan-i-Am,_Agra_Fort_0934_6589_DxO.jpg" }
+    ],
+    "Sunset view of the Taj from Mehtab Bagh": [
+      { "file": "agra/mehtab-0", "alt": "The Taj mirrored in the Yamuna", "by": "Antrix3", "license": "CC BY-SA 4.0", "page": "Aks_The_Reflection_Taj_Mahal.jpg" },
+      { "file": "agra/mehtab-1", "alt": "The Taj from the garden path", "by": "LittleDwangs", "license": "CC BY-SA 4.0", "page": "View_of_Taj_Mahal_from_Mehtab_Bagh_gardens.jpg" },
+      { "file": "agra/mehtab-9", "alt": "The Taj framed by trees", "by": "Shagil Kannur", "license": "CC BY-SA 3.0", "page": "Taj_Mahal_From_Mehtab_Bagh_(10).jpg" }
+    ],
+    "Fatehpur Sikri (40 km away)": [
+      { "file": "agra/fatehpur-0", "alt": "Buland Darwaza, the great gate", "by": "Marcin Białek", "license": "CC BY-SA 3.0", "page": "Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg" },
+      { "file": "agra/fatehpur-13", "alt": "The five-storey Panch Mahal", "by": "Bruno Girin", "license": "CC BY-SA 2.0", "page": "Fatehpur_Sikri_Panch_Mahal.jpg" },
+      { "file": "agra/fatehpur-10", "alt": "The back of the gate through an arch", "by": "Rupeshsarkar", "license": "CC BY-SA 4.0", "page": "Buland_Darwaza_-_Fatehpur_Sikri_-_Uttar_Pradesh_-_001.jpg" }
+    ],
+    "Itimad-ud-Daulah (\"Baby Taj\")": [
+      { "file": "agra/babytaj-1", "alt": "The white marble tomb", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Itimad-ud-Daulah’s_Tomb.jpg" },
+      { "file": "agra/babytaj-4", "alt": "The tomb at sunset", "by": "Philip Nalangan", "license": "CC BY 4.0", "page": "Itimad-ud-Daulah_Agra_06.jpg" },
+      { "file": "agra/babytaj-0", "alt": "Painted walls inside", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Cenotaphs_and_the_interior_of_the_tomb_of_Itimad-ud-Daulah.jpg" }
+    ],
+    "Petha & marble shopping at Sadar Bazaar": [
+      { "file": "agra/petha-0", "alt": "Petha from Agra", "by": "Rsrikanth05", "license": "CC BY-SA 4.0", "page": "Petha-from-Agra.JPG" },
+      { "file": "agra/petha-1", "alt": "Kesar petha", "by": "PJ.wikilovesfood", "license": "CC BY-SA 4.0", "page": "Petha_kesari.JPG" }
+    ],
+    "Akbar's Tomb, Sikandra": [
+      { "file": "agra/akbar-4", "alt": "The gateway with its four minarets", "by": "Darshanavenugopal", "license": "CC BY-SA 4.0", "page": "Akbar's_Tomb_in_Sikandra_15.jpg" },
+      { "file": "agra/akbar-13", "alt": "The front of the tomb", "by": "Darshanavenugopal", "license": "CC BY-SA 4.0", "page": "Akbar's_Tomb_in_Sikandra_12.jpg" },
+      { "file": "agra/akbar-5", "alt": "The long path to the gate", "by": "Darshanavenugopal", "license": "CC BY-SA 4.0", "page": "Akbar's_Tomb_in_Sikandra_11.jpg" }
+    ],
+    "Chini ka Rauza": [
+      { "file": "agra/chini-3", "alt": "The tomb in evening light", "by": "g.kaustav", "license": "CC BY-SA 3.0", "page": "Chini-Ka-Rauza_-_Shukrullah's_Tomb.JPG" },
+      { "file": "agra/chini-9", "alt": "What's left of its glazed tiles", "by": "Braja Sorensen", "license": "CC BY-SA 4.0", "page": "Chini-Ka-Rauza,_Agra_-_External_Art_2-1.jpg" }
+    ],
+    "Ram Bagh garden": [
+      { "file": "agra/rambagh-0", "alt": "The garden's water channels and pool", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Inside_Aram_Bagh_2.jpg" },
+      { "file": "agra/rambagh-6", "alt": "A chhatri by the garden", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Chhatri_at_Aram_Bagh_1.jpg" },
+      { "file": "agra/rambagh-8", "alt": "The Yamuna from the garden", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Yamuna_River_from_Aram_Bagh.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Petha", "kind": "Veg", "about": "A clear, juicy sweet of ash gourd, plain, kesar or angoori.",
+      "photos": [
+        { "file": "food/petha-0", "alt": "Agra petha", "by": "Rsrikanth05", "license": "CC BY-SA 4.0", "page": "Petha-from-Agra.JPG" },
+        { "file": "food/petha-1", "alt": "Kesar petha", "by": "PJ.wikilovesfood", "license": "CC BY-SA 4.0", "page": "Petha_kesari.JPG" }
+      ],
+      "eateries": [
+        { "name": "Panchhi Petha", "area": "Sadar Bazar" }
+      ]
+    },
+    {
+      "name": "Bedai and jalebi", "kind": "Veg", "about": "Dal-stuffed puris with spicy potato, and jalebi after. Breakfast only.",
+      "photos": [
+        { "file": "food/bedai-0", "alt": "Bedai and sabzi", "by": "Ravi Talwar", "license": "CC BY-SA 4.0", "page": "Bedai_and_Sabzi.JPG" }
+      ],
+      "eateries": [
+        { "name": "Deviram", "area": "Pratap Pura" }
+      ]
+    },
+    {
+      "name": "Dalmoth", "kind": "Veg", "about": "A spicy mix of lentils and nuts, boxed to take home.",
+      "photos": [
+        { "file": "food/dalmoth-1", "alt": "Dalmoth", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Dalmoth_2.jpg" }
+      ],
+      "eateries": [
+        { "name": "Panchhi Petha", "area": "Sadar Bazar" }
+      ]
+    },
+    {
+      "name": "Stuffed parathas", "kind": "Veg", "about": "Fried in ghee and served with curries and pickle.",
+      "photos": [
+        { "file": "food/paratha-13", "alt": "Aloo paratha with curd", "by": "AjayDas", "license": "CC BY-SA 4.0", "page": "Aloo_paratha_served_with_curd_(dahi)_and_pickle_(achar)_on_a_black_plate_in_Sohra,_Meghalaya,_India.jpg" },
+        { "file": "food/paratha-0", "alt": "A stuffed paratha", "by": "Ravi Dwivedi", "license": "CC BY-SA 4.0", "page": "Paratha_stuffed_with_Moong_Dal_in_North_India.jpg" }
+      ],
+      "eateries": [
+        { "name": "Ram Babu Paratha Bhandar", "area": "Belanganj" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "tips": [
+    ["boat", "Take a sunrise boat ride along the ghats. Shared boats cost far less than hiring a whole one."],
+    ["clock", "Reach Dashashwamedh Ghat an hour before the evening aarti for a good spot."],
+    ["pin", "The old city lanes are a maze. Follow landmarks, not just your map."]
+  ],
+  "photos": {
+    "Sunrise boat ride on the Ganga": [
+      { "file": "varanasi/boat-0", "alt": "Boats waiting at sunrise", "by": "Schwiki", "license": "CC BY-SA 4.0", "page": "Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg" },
+      { "file": "varanasi/boat-4", "alt": "A boat below the rising sun", "by": "Jay.Jarosz", "license": "CC BY-SA 4.0", "page": "Varanasi_Sunrise.jpg" },
+      { "file": "varanasi/boat-1", "alt": "A rowing boat at dawn", "by": "hyougushi", "license": "CC BY-SA 2.0", "page": "Sunrise_boat_ride_on_the_Ganges,_Varanasi.jpg" }
+    ],
+    "Walk from Assi to Dashashwamedh Ghat": [
+      { "file": "varanasi/ghats-0", "alt": "Munshi Ghat from the river", "by": "Marcin Białek", "license": "CC BY-SA 3.0", "page": "Varanasi_Munshi_Ghat3.jpg" },
+      { "file": "varanasi/ghats-2", "alt": "Prabhu Ghat from the river", "by": "Marcin Białek", "license": "CC BY-SA 3.0", "page": "Varanasi_2010_ghats3.jpg" },
+      { "file": "varanasi/dasa-3", "alt": "Boats at Dashashwamedh Ghat", "by": "Prashant Kharote", "license": "CC BY 4.0", "page": "Dashashwamedh_Ghat_in_Varanasi,_Uttar_Pradesh.jpg" }
+    ],
+    "Evening Ganga aarti": [
+      { "file": "varanasi/aarti-0", "alt": "The aarti in full swing", "by": "Vimalinarc", "license": "CC BY-SA 4.0", "page": "Ganga_Aarti_at_Varanasi_in_the_evening.jpg" },
+      { "file": "varanasi/aarti-6", "alt": "Evening aarti at Assi Ghat", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Evening_Ganga_Aarti_Assi_Ghat,_Varanasi_5.jpg" }
+    ],
+    "Kashi Vishwanath temple": [
+      { "file": "varanasi/vishwanath-3", "alt": "The temple's big gate", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Shri_Kashi_Vishwanath_Temple_6.jpg" }
+    ],
+    "Food walk: kachori, lassi, banarasi paan": [
+      { "file": "varanasi/lassi-0", "alt": "Lassi in a clay cup", "by": "Patrick Barry", "license": "CC BY-SA 2.0", "page": "Lassi_in_Varanasi.jpg" },
+      { "file": "varanasi/lassi-2", "alt": "A fruit lassi at Blue Lassi", "by": "Adam Jones", "license": "CC BY-SA 2.0", "page": "World's_Best_Lassi_-_Blue_Lassi_-_Old_City_-_Varanasi_-_Uttar_Pradesh_-_India_(12498958194).jpg" }
+    ],
+    "Dhamek Stupa": [
+      { "file": "varanasi/dhamek-0", "alt": "The great brick stupa", "by": "Preeti Prajapati", "license": "CC BY-SA 4.0", "page": "14._Dhamek_Stupa,_Sarnath.jpg" },
+      { "file": "varanasi/dhamek-5", "alt": "Monastery ruins around the stupa", "by": "R. M. Calamar", "license": "CC BY 2.0", "page": "Monastery_around_Dhamek_stupa,_Sarnath.jpg" },
+      { "file": "varanasi/dhamek-4", "alt": "The stupa up close", "by": "Ritzzz1234", "license": "CC BY-SA 4.0", "page": "Dhamek_Stupa_Sarnath1234.jpg" }
+    ],
+    "Sarnath Museum": [
+      { "file": "varanasi/sarnathm-0", "alt": "The museum and its garden", "by": "सत्यम् मिश्र", "license": "CC BY-SA 4.0", "page": "Sarnath_Museum_Front.jpg" },
+      { "file": "varanasi/sarnathm-5", "alt": "The museum entrance", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Sarnath_Museum_1.jpg" }
+    ],
+    "Ramnagar Fort on the way back": [
+      { "file": "varanasi/ramnagar-0", "alt": "The fort from the river", "by": "Paramanu Sarkar", "license": "CC BY-SA 4.0", "page": "Ramnagar_Fort,_Ramnagar,_Varanasi,_Uttar_Pradesh_05.jpg" },
+      { "file": "varanasi/ramnagar-2", "alt": "The main gate", "by": "Sujay25", "license": "CC BY-SA 4.0", "page": "Main_Entrance_of_Ramnagar_Fort,_Varanasi.jpg" },
+      { "file": "varanasi/ramnagar-6", "alt": "Inside the fort", "by": "Sidhiwasi", "license": "CC BY-SA 4.0", "page": "Entrance_area_of_Ramnagar_Fort.jpg" }
+    ],
+    "BHU & New Vishwanath temple": [
+      { "file": "varanasi/bhu-0", "alt": "New Vishwanath temple", "by": "Hiroki Ogawa", "license": "CC BY 3.0", "page": "Vishwanath_Temple_Banaras_Hindu_University_Varanasi_India_-_panoramio.jpg" },
+      { "file": "varanasi/bhu-3", "alt": "The temple inside the campus", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "New_Vishwanath_Temple_inside_Banaras_Hindu_University,_Varanasi_-_IRCTC_2017_(44).jpg" },
+      { "file": "varanasi/bhug-0", "alt": "The university's main gate", "by": "Kuber Patel, Rosehub", "license": "CC BY-SA 4.0", "page": "BHU_Main_Gate,_Banaras_Hindu_University.jpg" }
+    ],
+    "Sankat Mochan temple": [
+      { "file": "varanasi/sankat-2", "alt": "The temple from outside", "by": "Abhi9211", "license": "Public domain", "page": "Sankat_mochan_temple_lmp_2.jpg" },
+      { "file": "varanasi/sankat-0", "alt": "The temple's entrance", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Sankat_Mochan_temple_entrance,_Varanasi_-_IRCTC_2017.jpg" }
+    ],
+    "Durga Kund temple": [
+      { "file": "varanasi/durga-2", "alt": "The red temple and its tank", "by": "Juan Antonio Segal", "license": "CC BY 2.0", "page": "Varanasi,_India_-_Durga_temple,_Bhelupur_(23430472781)_(cropped).jpg" },
+      { "file": "varanasi/durga-8", "alt": "The temple in the evening", "by": "Nikhil399792", "license": "CC BY-SA 4.0", "page": "Durga_Kund_Temple.jpg" },
+      { "file": "varanasi/durga-5", "alt": "The temple's red towers", "by": "Ji-Elle", "license": "CC BY-SA 4.0", "page": "Durga_Mandir_à_Bhelupur_(Bénarès)_(3).jpg" }
+    ],
+    "Subah-e-Banaras at Assi Ghat": [
+      { "file": "varanasi/assi-7", "alt": "Morning aarti at Assi Ghat", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Morning_Aarti_at_Assi_Ghat,_Varanasi_5.jpg" },
+      { "file": "varanasi/assi-8", "alt": "Priests at the morning aarti", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Morning_Aarti_at_Assi_Ghat,_Varanasi_3.jpg" },
+      { "file": "varanasi/assi-6", "alt": "The aarti before sunrise", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Morning_Aarti_at_Assi_Ghat,_Varanasi_12.jpg" }
+    ],
+    "Tulsi Manas temple": [
+      { "file": "varanasi/tulsi-0", "alt": "The white temple at night", "by": "Nikhil399792", "license": "CC BY-SA 4.0", "page": "Manas_Mandir.jpg" },
+      { "file": "varanasi/tulsi-1", "alt": "Inside the temple", "by": "juggadery", "license": "CC BY-SA 2.0", "page": "Varanasi_07_-_Tulsi_Manas_mandir_(24424161768).jpg" }
+    ],
+    "Chunar Fort day trip": [
+      { "file": "varanasi/chunar-0", "alt": "The Sonwa Mandap", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Chunar_Fort_2.jpg" },
+      { "file": "varanasi/chunar-7", "alt": "Arches inside the fort", "by": "Paramanu Sarkar", "license": "CC BY-SA 4.0", "page": "Chunar_Fort,_Mirzapur,_Uttar_Pradesh_03.jpg" },
+      { "file": "varanasi/chunar-2", "alt": "The Ganga from the fort", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Chunar_Fort_3.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Tamatar chaat", "kind": "Veg", "about": "Mashed spiced tomato with ghee and crunchy sev. Only in Banaras.",
+      "photos": [
+        { "file": "food/tamatarchaat-0", "alt": "Tamatar chaat", "by": "Pandey jayesh", "license": "CC BY-SA 4.0", "page": "Tamater_Chaat_(Tomato_Chaat).jpg" }
+      ],
+      "eateries": [
+        { "name": "Kashi Chat Bhandar", "area": "Godowlia" }
+      ]
+    },
+    {
+      "name": "Kachori and jalebi", "kind": "Veg", "about": "The city's breakfast, from before sunrise.",
+      "photos": [
+        { "file": "food/kachorisabzi-2", "alt": "Kachori with sabzi", "by": "Shobhit Dwivedi", "license": "CC BY-SA 4.0", "page": "Aloo_ki_sabji_with_Kachori.JPG" },
+        { "file": "food/kachorisabzi-1", "alt": "Kachoris and sabzi", "by": "Srutiagarwal123", "license": "CC BY-SA 4.0", "page": "Kachori_Sabzi.JPG" }
+      ],
+      "eateries": [
+        { "name": "Ram Bhandar", "area": "Thatheri Bazar" }
+      ]
+    },
+    {
+      "name": "Lassi in a clay cup", "kind": "Veg", "about": "Thick, with fruit and malai on top.",
+      "photos": [
+        { "file": "food/blueslassi-0", "alt": "Lassi in Varanasi", "by": "Patrick Barry from san francisco, ca, usa", "license": "CC BY-SA 2.0", "page": "Lassi_in_Varanasi.jpg" },
+        { "file": "food/blueslassi-2", "alt": "Lassi from Blue Lassi", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "World's_Best_Lassi_-_Blue_Lassi_-_Old_City_-_Varanasi_-_Uttar_Pradesh_-_India_(12498958194).jpg" }
+      ],
+      "eateries": [
+        { "name": "Blue Lassi", "area": "Kachaudi Gali" }
+      ]
+    },
+    {
+      "name": "Malaiyo", "kind": "Veg", "about": "Saffron milk foam set by the dew. Winter mornings only.",
+      "photos": [
+        { "file": "food/malaiyo-0", "alt": "Malaiyo in clay cups", "by": "Sadhikapandey", "license": "CC BY-SA 4.0", "page": "Malaiyo_sweet.jpg" }
+      ],
+      "eateries": [
+        { "name": "Shreeji Sweets & Milk", "area": "Chaukhamba" }
+      ]
+    },
+    {
+      "name": "Banarasi paan", "kind": "Veg", "about": "Folded with gulkand and supari, after any meal.",
+      "photos": [
+        { "file": "food/paan-0", "alt": "Banarasi paan", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Banarasi_Ice_Paan_-_Kolkata_2016-02-02_0449.JPG" }
+      ],
+      "eateries": [
+        { "name": "Keshav Tambul Bhandar", "area": "Lanka" }
+      ]
+    }
+  ]
+}

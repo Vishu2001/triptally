@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type SyntheticEvent } from "react";
 
-import { HOOKS, KINDS } from "@/lib/places";
+import { FAVOURITES, KINDS, PLACES } from "@/lib/places";
 import type { Catalog } from "@/lib/types";
 import Icon from "./Icon";
 import { PHOTOS } from "./photos";
 
-/** Enough to choose from without scrolling past dozens of photos; the rest are one tap away. */
+/** Enough to choose from without scrolling past dozens of photos. More come a few at a time. */
 const FIRST = 8;
+const MORE = 12;
 
 /** On a phone the row of chips slides sideways: the one in use comes fully into view. */
 const showAll = (event: SyntheticEvent<HTMLElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -20,10 +21,10 @@ export default function StartHere({ destinations, onPick }: {
   destinations: Catalog["destinations"]; onPick: (destination: string) => void;
 }) {
   const [kind, setKind] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
-  const wanted = KINDS.find((k) => k.name === kind)?.places;
-  const places = wanted ? wanted.flatMap((key) => destinations.find((d) => d.key === key) ?? []) : destinations;
-  const shown = all ? places : places.slice(0, FIRST);
+  const [count, setCount] = useState(FIRST);
+  const wanted = KINDS.find((k) => k.name === kind)?.places ?? FAVOURITES;
+  const places = [...wanted.flatMap((key) => destinations.find((d) => d.key === key) ?? []), ...(kind ? [] : destinations.filter((d) => !wanted.includes(d.key)))];
+  const shown = places.slice(0, count), left = places.length - shown.length;
 
   return (
     // min-w-0: inside the page's grid, a wide child would otherwise widen the whole page.
@@ -39,7 +40,7 @@ export default function StartHere({ destinations, onPick }: {
       </div>
       <div role="group" aria-label="Kind of trip" className="chips mt-2">
         {[null, ...KINDS.map((k) => k.name)].map((name) => (
-          <button key={name ?? "all"} type="button" aria-pressed={kind === name} onFocus={showAll} onClick={(e) => { showAll(e); setKind(name); setAll(false); }} className="chip">
+          <button key={name ?? "all"} type="button" aria-pressed={kind === name} onFocus={showAll} onClick={(e) => { showAll(e); setKind(name); setCount(FIRST); }} className="chip">
             {name ?? "All"}
           </button>
         ))}
@@ -51,12 +52,15 @@ export default function StartHere({ destinations, onPick }: {
               <Image src={`/scenes/${d.key}.jpg`} alt="" fill sizes="(min-width: 1280px) 230px, (min-width: 640px) 33vw, 50vw" style={{ objectPosition: PHOTOS[d.key].focus }} />
             </span>
             <span className="text-lg leading-tight font-semibold">{d.name}</span>
-            <span className="mt-1 text-sm leading-tight text-muted">{HOOKS[d.key] ?? `Best in ${d.recommendedDays ?? d.idealDays} days`}</span>
+            <span className="mt-1 text-sm leading-tight text-muted">{PLACES[d.key]?.hook}</span>
           </button>
         ))}
       </div>
-      {shown.length < places.length && (
-        <button type="button" onClick={() => setAll(true)} className="btn btn-quiet mx-auto mt-6 flex">Show all {places.length} places</button>
+      {left > 0 && (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <button type="button" onClick={() => setCount(left <= MORE + 3 ? places.length : count + MORE)} className="btn btn-quiet">Show {left <= MORE + 3 ? left : MORE} more</button>
+          <Link href={kind ? `/trips?kind=${kind.toLowerCase()}` : "/trips"} prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-3">All {places.length} with prices</Link>
+        </div>
       )}
     </section>
   );

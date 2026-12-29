@@ -1,0 +1,115 @@
+{
+  "tips": [
+    ["train", "The Nilgiri toy train is a UNESCO heritage line and sells out weeks ahead. Book it as soon as your dates are fixed."],
+    ["cab", "Coming by car or cab? Check if you need the free e-pass for the Nilgiris before you leave."],
+    ["cold", "Nights are cold all year, even in May. Pack something warm."]
+  ],
+  "photos": {
+    "Government Botanical Garden": [
+      { "file": "ooty/botanical-2", "alt": "The terraced gardens", "by": "Adam Jones Adam63", "license": "CC BY-SA 3.0", "page": "Botanical_Gardens_-_Ootacamund_(Ooty)_-_India_03.JPG" },
+      { "file": "ooty/botanical-7", "alt": "A Toda hut above the garden", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Toda_Hut_Botanical_Garden_Ooty_Aug26_A7CR_12469.jpg" },
+      { "file": "ooty/botanical-1", "alt": "The sunken garden", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Sunken_Garden_Botanical_Garden_Ooty_Aug26_A7CR_12465.jpg" }
+    ],
+    "Ooty Lake boating": [
+      { "file": "ooty/lake-4", "alt": "The boathouse from the water", "by": "Amalshaji27", "license": "CC BY 3.0", "page": "Ooty_Lake_Boating.jpg" },
+      { "file": "ooty/lake-8", "alt": "Boats out on Ooty Lake", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Boating,_Ooty_Lake_02.jpg" },
+      { "file": "ooty/lake-0", "alt": "The lake on a clear day", "by": "Hellowikidoc", "license": "CC BY-SA 4.0", "page": "Ooty_lake(1).jpg" }
+    ],
+    "Rose Garden": [
+      { "file": "ooty/rose-3", "alt": "A path through the roses", "by": "KARTY JazZ", "license": "CC BY-SA 4.0", "page": "Rose_Garden_View_in_Ooty,_Tamil_Nadu.JPG" },
+      { "file": "ooty/rose-1", "alt": "The garden's terraces", "by": "Mayuri88", "license": "CC BY-SA 4.0", "page": "Ooty_Rose_Garden_View_.....jpg" },
+      { "file": "ooty/rose-11", "alt": "Hedges and the town behind", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Rose_Garden,_Ooty_5.jpg" }
+    ],
+    "Nilgiri Mountain Railway ride": [
+      { "file": "ooty/toytrain-5", "alt": "The train climbing at Kateri Road", "by": "AHEMSLTD", "license": "CC BY 2.5", "page": "NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg" },
+      { "file": "ooty/toytrain-11", "alt": "Coonoor station", "by": "Mike Prince from Bangalore, India", "license": "CC BY 2.0", "page": "Nilgiri_Mountain_Railway_(49443282053).jpg" },
+      { "file": "ooty/toytrain-9", "alt": "The train on the hillside", "by": "Prakhar", "license": "CC BY 2.0", "page": "The_Nilgiri_Mountain_Railway.jpg" }
+    ],
+    "Sim's Park": [
+      { "file": "ooty/simspark-0", "alt": "A footbridge in Sim's Park", "by": "PJeganathan", "license": "CC BY-SA 4.0", "page": "Sim's_Park,_Coonoor_JEG9187.jpg" },
+      { "file": "ooty/simspark-4", "alt": "Flower beds", "by": "Gauri Wur Sem", "license": "CC BY-SA 3.0", "page": "Bunte_Blumen_bei_Sim's_Park_(Coonoor).JPG" },
+      { "file": "ooty/simspark-13", "alt": "A clipped tree on the lawn", "by": "Gauri Wur Sem", "license": "CC BY-SA 3.0", "page": "Baumentwurf_bei_Sim's_Park,_Coonoor.JPG" }
+    ],
+    "Dolphin's Nose viewpoint": [
+      { "file": "ooty/dolphinsnose-8", "alt": "The valley from Dolphin's Nose", "by": "Thangaraj Kumaravel", "license": "CC BY 2.0", "page": "Valley_view_from_Dolphin's_nose.jpg" },
+      { "file": "ooty/dolphinsnose-10", "alt": "Catherine Falls across the valley", "by": "Sandip Bhattacharya at the Wayback Machine", "license": "CC BY 2.0", "page": "Catherine_Falls_view_from_Dolphin's_Nose.jpg" },
+      { "file": "ooty/dolphinsnose-1", "alt": "A monkey at the viewpoint", "by": "Kumaravel", "license": "CC BY 2.0", "page": "Monkey_in_Dolphin's_Nose.jpg" }
+    ],
+    "Doddabetta Peak": [
+      { "file": "ooty/doddabetta-7", "alt": "Ooty from Doddabetta", "by": "Mike Prince from Bangalore, India", "license": "CC BY 2.0", "page": "Ooty_from_Doddabetta_(49443275968).jpg" },
+      { "file": "ooty/doddabetta-8", "alt": "The view from the peak", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Views_from_Doddabetta_2.jpg" },
+      { "file": "ooty/doddabetta-6", "alt": "Hydrangeas at the top", "by": "Swaminathan", "license": "CC BY 2.0", "page": "Hydrangeas_at_Doddabetta_peak.jpg" }
+    ],
+    "Tea factory & museum": [
+      { "file": "ooty/teafactory-2", "alt": "The tea factory", "by": "AMALAN619", "license": "CC BY-SA 3.0", "page": "Ooty-tea-factory.jpg" },
+      { "file": "ooty/teafactory-12", "alt": "Fresh leaves being processed", "by": "Barkave Balusamy", "license": "CC BY-SA 4.0", "page": "Tea_Estate_2.jpg" },
+      { "file": "ooty/teafactory-7", "alt": "A tea estate near Ooty", "by": "KARTY JazZ", "license": "CC BY-SA 4.0", "page": "Tea_Estate_in_Ooty,_Tamil_Nadu.JPG" }
+    ],
+    "Pykara lake & falls": [
+      { "file": "ooty/pykara-1", "alt": "Pykara Falls", "by": "Ashwin Kumar from Bangalore, India", "license": "CC BY-SA 2.0", "page": "Pykara_Falls_(16473434961).jpg" },
+      { "file": "ooty/pykara-2", "alt": "Still water above the falls", "by": "Shanmugamp7", "license": "CC BY-SA 4.0", "page": "Pykara_falls,_Ooty_-_2.jpg" },
+      { "file": "ooty/pykara-10", "alt": "The falls in full flow", "by": "Yogiroxxx", "license": "CC BY-SA 4.0", "page": "PYKARA_FALLS_(nilgiris).jpg" }
+    ],
+    "Avalanche Lake eco-tour": [
+      { "file": "ooty/avalanche-0", "alt": "Avalanche Lake in the mist", "by": "stonethestone", "license": "CC BY 2.0", "page": "Avalanche_lake_ooty_1.jpg" },
+      { "file": "ooty/avalanche-4", "alt": "The dam at Avalanche", "by": "Darshanr1212", "license": "CC BY-SA 4.0", "page": "Avalanche_dam_-_Nilgiris,_ooty.jpg" },
+      { "file": "ooty/avalanche-6", "alt": "Evening light on the lake", "by": "Rohan G Nair", "license": "CC BY-SA 4.0", "page": "Avalanche_Lake_Ooty.jpg" }
+    ],
+    "Emerald Lake": [
+      { "file": "ooty/emerald-1", "alt": "Emerald Lake", "by": "AmirthaJawaharlal", "license": "CC BY-SA 4.0", "page": "Ooty_Emerald_Lake_02.jpg" },
+      { "file": "ooty/emerald-5", "alt": "Emerald and Avalanche lakes together", "by": "speedkrish", "license": "CC BY 3.0", "page": "Panoramic_View_of_Emerald_and_Avalache_-_panoramio.jpg" },
+      { "file": "ooty/emerald-2", "alt": "The lake's winding shore", "by": "AmirthaJawaharlal", "license": "CC BY-SA 4.0", "page": "Ooty_Emerald_Lake_01.jpg" }
+    ],
+    "Lamb’s Rock viewpoint": [
+      { "file": "ooty/lambsrock-2", "alt": "Cloud over the valley from Lamb's Rock", "by": "kumaravel", "license": "CC BY 4.0", "page": "View_from_Lamb's_rock,_Coonoor,_Ooty.jpg" },
+      { "file": "ooty/lambsrock-1", "alt": "The rocky edge", "by": "Mrunmaikulkarni", "license": "CC BY-SA 4.0", "page": "Rocky_Edges,_Lamb's_Rock,_Coonoor.jpg" },
+      { "file": "ooty/lambsrock-0", "alt": "Forest below the viewpoint", "by": "Mrunmaikulkarni", "license": "CC BY-SA 4.0", "page": "Lamb's_Rock,_Coonoor.jpg" }
+    ],
+    "Mudumalai safari": [
+      { "file": "ooty/mudumalai-9", "alt": "A wild elephant in Mudumalai", "by": "moorthygounder", "license": "CC BY 2.0", "page": "Mudumalai_forest_elephant.jpg" },
+      { "file": "ooty/mudumalai-0", "alt": "An elephant with her calf", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg" },
+      { "file": "ooty/mudumalai-2", "alt": "A watering hole at Theppakadu", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Watering_Hole_Theppakadu_Mudumalai_Mar21_A7C_00516.jpg" }
+    ],
+    "Kotagiri & Kodanad viewpoint": [
+      { "file": "ooty/kotagiri-0", "alt": "Tea slopes at Kodanad", "by": "Hari Prasad Sridhar", "license": "CC BY-SA 4.0", "page": "Kodanad,_Nilgiris.jpg" },
+      { "file": "ooty/kotagiri-1", "alt": "Kotagiri town", "by": "Sudarshia", "license": "CC BY-SA 4.0", "page": "Kotagiri_Town.jpg" }
+    ],
+    "St Stephen’s Church": [
+      { "file": "ooty/ststephens-6", "alt": "St Stephen's Church", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Front_Right_Stephens_Church_Ooty_Jun22_A7C_02028.jpg" },
+      { "file": "ooty/ststephens-7", "alt": "The side of the church", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Rear_Left_Stephens_Church_Ooty_Jun22_A7C_02012.jpg" },
+      { "file": "ooty/ststephens-1", "alt": "Stained glass inside", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Stained_Glass,_St_Stephen_Church,_Ooty_04.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Ooty varkey", "kind": "Veg", "about": "A crisp, flaky layered biscuit baked in the Nilgiris. Best with tea.",
+      "eateries": []
+    },
+    {
+      "name": "Homemade chocolate", "kind": "Veg", "about": "Sold loose by weight, from plain to fruit and nut.",
+      "photos": [
+        { "file": "food/chocolate-b8", "alt": "Handmade white and dark chocolate", "by": "Mahfuz1837", "license": "CC BY-SA 4.0", "page": "White_&_dark_chocolates.jpg" }
+      ],
+      "eateries": [
+        { "name": "King Star Chocolates", "area": "Charring Cross" }
+      ]
+    },
+    {
+      "name": "Nilgiri tea", "kind": "Veg", "about": "Bright, fragrant tea from the estates around town.",
+      "photos": [
+        { "file": "food/nilgiritea-4", "alt": "Tea in a steel tumbler", "by": "Rajeeb Dutta", "license": "CC BY-SA 4.0", "page": "South_India_tea-MB48.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Chilli chicken", "kind": "Non-veg", "about": "From a Chinese family kitchen open here since 1954.",
+      "photos": [
+        { "file": "food/chillichicken-b3", "alt": "Chilli chicken", "by": "TanBanMi", "license": "CC BY-SA 4.0", "page": "Kolkata_chilli_chicken.jpg" },
+        { "file": "food/chillichicken-b5", "alt": "Chilli chicken with peppers", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Chicken_Chilli_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Shinkow's Chinese Restaurant", "area": "Commissioner's Road" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "tips": [
+    ["pin", "Only Hindus may enter the Jagannath Temple. Others can see it from the library roof opposite."],
+    ["clock", "See Konark early in the morning, and be back on the beach by noon."],
+    ["calendar", "During the Rath Yatra in June or July the whole city is booked out."]
+  ],
+  "photos": {
+    "Jagannath Temple": [
+      { "file": "puri/jagannath-0", "alt": "Jagannath Temple at night", "by": "Kalyanpuranand", "license": "CC BY-SA 4.0", "page": "Lord_Jagannath_temple_at_night.jpg" },
+      { "file": "puri/jagannath-1", "alt": "The temple and its walls", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Jagannath_Temple,_Puri_04.jpg" },
+      { "file": "puri/jagannath-10", "alt": "The temple at sunset", "by": "Hellohappy", "license": "CC BY-SA 4.0", "page": "Jagannath_Temple_Puri.jpg" }
+    ],
+    "Golden Beach": [
+      { "file": "puri/goldenbeach-0", "alt": "Golden Beach", "by": "Auli Raha (অলি রাহা)", "license": "CC BY-SA 4.0", "page": "Nice_Snap_of_Golden_Beach_of_Puri,_India.jpg" },
+      { "file": "puri/goldenbeach-1", "alt": "Waves at Puri", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Puri_Golden_beach_in_Puri_04.jpg" },
+      { "file": "puri/goldenbeach-12", "alt": "Chairs on the sand", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Puri_Golden_beach_in_Puri_17.jpg" }
+    ],
+    "Konark Sun Temple": [
+      { "file": "puri/konark-6", "alt": "Konark Sun Temple", "by": "Joydeep Chakraborty", "license": "CC BY-SA 4.0", "page": "Konark_Sun_Temple_Puri_district,_Odisha,_India_3.jpg" },
+      { "file": "puri/konark-2", "alt": "A carved stone wheel", "by": "Joydeep", "license": "CC BY-SA 4.0", "page": "Wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg" },
+      { "file": "puri/konark-9", "alt": "Steps up to the temple", "by": "Joydeep", "license": "CC BY-SA 4.0", "page": "Konark_Sun_Temple_Puri_district,_Odisha,_India_2.jpg" }
+    ],
+    "Chandrabhaga Beach": [
+      { "file": "puri/chandrabhaga-0", "alt": "Chandrabhaga Beach", "by": "Mike Prince from Bangalore, India", "license": "CC BY 2.0", "page": "Chandrabhaga_Beach_(17041041972).jpg" },
+      { "file": "puri/chandrabhaga-3", "alt": "Boats off the beach", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Chandrabhaga_Beach_in_Odisha_13.jpg" }
+    ],
+    "Raghurajpur artists’ village": [
+      { "file": "puri/raghurajpur-2", "alt": "A painted village house", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Raghurajpur_-_Decorated_Village_House.jpg" },
+      { "file": "puri/raghurajpur-1", "alt": "Painted masks", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Raghurajpur_3.jpg" },
+      { "file": "puri/raghurajpur-11", "alt": "A Pattachitra of the three deities", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Raghurajpur_10.jpg" }
+    ],
+    "Boat ride on Chilika Lake at Satapada": [
+      { "file": "puri/chilika-1", "alt": "The jetty at Satapada", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Satapada_2.jpg" },
+      { "file": "puri/chilika-0", "alt": "A boat on Chilika Lake", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Satapada_5.jpg" }
+    ],
+    "Dolphin watching": [
+      { "file": "puri/dolphins-0", "alt": "Boats on Chilika Lake", "by": "Sheetal Chandak", "license": "CC BY-SA 4.0", "page": "Second_Largest_Lagoon_In_The_World,Chilika_Odisha.jpg" }
+    ],
+    "Gundicha Temple": [
+      { "file": "puri/gundicha-1", "alt": "Gundicha Temple", "by": "Aliva Sahoo", "license": "CC BY-SA 4.0", "page": "Gundicha_Temple.jpg" },
+      { "file": "puri/gundicha-2", "alt": "The temple gateway", "by": "Kamalakanta777", "license": "CC BY-SA 3.0", "page": "Gundicha_temple_puri.JPG" }
+    ],
+    "Dhauli Peace Pagoda": [
+      { "file": "puri/dhauli-1", "alt": "The Peace Pagoda", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Shanti_Stupa,_Dhauli_01.jpg" },
+      { "file": "puri/dhauli-7", "alt": "The reclining Buddha", "by": "Joydeep", "license": "CC BY-SA 4.0", "page": "Sleeping_Buddha_at_the_Dhauli_Giri_Shanti_Stupa_(Peace_Pagoda)_near_Bhubaneswar,_Odisha,_India..jpg" },
+      { "file": "puri/dhauli-10", "alt": "A golden lion at the stupa", "by": "Joydeep", "license": "CC BY-SA 4.0", "page": "Lion_Statue_at_Shanti_Stupa_(Peace_Pagoda)_at_Dhauligiri,_Odisha,_India.jpg" }
+    ],
+    "Lingaraj Temple, Bhubaneswar": [
+      { "file": "puri/lingaraj-0", "alt": "Lingaraj Temple", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Lingaraja_Temple_01.jpg" },
+      { "file": "puri/lingaraj-5", "alt": "The temple towers", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Lingaraja_Temple_8.jpg" },
+      { "file": "puri/lingaraj-13", "alt": "The path to the temple", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Lingaraja_Temple_7.jpg" }
+    ],
+    "Udayagiri & Khandagiri caves": [
+      { "file": "puri/udayagiri-2", "alt": "The terraces at Udayagiri", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Udayagiri_and_Khandagiri_Caves_2024_45.jpg" },
+      { "file": "puri/udayagiri-12", "alt": "A two-storey cave", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Udayagiri_and_Khandagiri_Caves_2024_43.jpg" },
+      { "file": "puri/udayagiri-9", "alt": "Carved cave doorways", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Udayagiri_and_Khandagiri_Caves_2024_35.jpg" }
+    ],
+    "Pipli appliqué shops": [
+      { "file": "puri/pipli-8", "alt": "Shops in Pipli", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Stree_Shops_in_Pipli.jpg" },
+      { "file": "puri/pipli-4", "alt": "Appliqué on a shop wall", "by": "Rahul Mukherjee", "license": "CC BY-SA 4.0", "page": "Pipli_2.jpg" },
+      { "file": "puri/pipli-2", "alt": "Appliqué lanterns and umbrella", "by": "YashinderBahga", "license": "CC BY-SA 4.0", "page": "Chandua_(Applique)_art).jpg" }
+    ],
+    "Sudarshan Crafts Museum": [
+      { "file": "puri/sudarshan-0", "alt": "Stone carvings at the museum", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Puri_-_Sudarshan_Craft_Museum.jpg" }
+    ],
+    "Evening beach market": [
+      { "file": "puri/beachmarket-3", "alt": "The beach promenade in the evening", "by": "G.-U. Tolkiehn", "license": "CC BY 3.0", "page": "Puri_Beach_Promenade_11021.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Mahaprasad", "kind": "Veg", "about": "Rice and dal cooked in clay pots in the temple kitchen. Sold inside, where only Hindus may enter.",
+      "photos": [
+        { "file": "food/mahaprasad-0", "alt": "Mahaprasad in clay pots", "by": "Reema Jalihal", "license": "CC BY-SA 4.0", "page": "Mahaprasad_of_Jagannath_Temple_in_clay_pots,_Puri_2023.jpg" },
+        { "file": "food/mahaprasad-11", "alt": "Clay pots of mahaprasad", "by": "Yuv103m", "license": "CC BY-SA 4.0", "page": "Jagannath_Puri_Mahaprasadam_03.jpg" }
+      ],
+      "eateries": [
+        { "name": "Ananda Bazar", "area": "Jagannath Temple" }
+      ]
+    },
+    {
+      "name": "Khaja", "kind": "Veg", "about": "Crisp layered pastry dipped in syrup. Easy to carry home.",
+      "photos": [
+        { "file": "food/khaja-2", "alt": "Khaja piled up in Puri", "by": "Jit.roy.chowdhury", "license": "CC BY-SA 4.0", "page": "Khaja_Sweet_from_Puri,_Odisha.jpg" },
+        { "file": "food/khaja-0", "alt": "Khaja at a shop", "by": "Rupasree", "license": "CC BY-SA 4.0", "page": "Khaja_from_Puri,_Odisha.jpg" }
+      ],
+      "eateries": [
+        { "name": "Original Nrusingha Sweets", "area": "Jagannath Temple Road" }
+      ]
+    },
+    {
+      "name": "Chhena poda", "kind": "Veg", "about": "Baked cottage cheese with a burnt-sugar crust.",
+      "photos": [
+        { "file": "food/chhenapoda-3", "alt": "Chhena poda", "by": "Subhransuphotography", "license": "CC BY-SA 4.0", "page": "ChennaPoda.jpg" },
+        { "file": "food/chhenapoda-0", "alt": "Chhena poda fresh from the oven", "by": "Biswarup Ganguly", "license": "CC BY-SA 4.0", "page": "Chhena_Poda_-_Choudwar_-_Cuttack_2018-01-26_9970.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Dalma", "kind": "Veg", "about": "Dal cooked with papaya, plantain and pumpkin.",
+      "photos": [
+        { "file": "food/dalma-0", "alt": "Dalma", "by": "Sibani", "license": "CC BY-SA 4.0", "page": "Dalma(dish).jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

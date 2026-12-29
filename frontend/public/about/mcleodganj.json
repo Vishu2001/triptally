@@ -1,0 +1,120 @@
+{
+  "tips": [
+    ["mountain", "Start the Triund trek early in the morning. The trail gets hot and crowded by noon."],
+    ["clock", "Visit the Dalai Lama Temple complex in the morning, when it's calm."],
+    ["wave", "Bhagsu waterfall is an easy walk from the main square."]
+  ],
+  "photos": {
+    "Tsuglagkhang (Dalai Lama Temple)": [
+      { "file": "mcleodganj/tsuglagkhang-5", "alt": "The main monks' hall", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "Interior_of_Main_Monks'_Hall_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26171197073).jpg" },
+      { "file": "mcleodganj/tsuglagkhang-13", "alt": "A stupa in the temple complex", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "Interior_of_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26775198045).jpg" },
+      { "file": "mcleodganj/tsuglagkhang-10", "alt": "The temple gong", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "Still_Life_in_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26775502815).jpg" }
+    ],
+    "Bhagsu waterfall": [
+      { "file": "mcleodganj/bhagsu-1", "alt": "Bhagsu waterfall", "by": "Bana1989", "license": "CC BY-SA 4.0", "page": "Bhagsu_Waterfall,_Mcleodganj,_Himachal_Pradesh.jpg" },
+      { "file": "mcleodganj/bhagsu-2", "alt": "The stream below the fall", "by": "Ravi Kumar", "license": "CC BY 3.0", "page": "Waterfall_(23559849).jpeg" },
+      { "file": "mcleodganj/bhagsu-9", "alt": "The valley seen from Bhagsu", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "Valley_View_from_Bhagsu_-_Near_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26811668835).jpg" }
+    ],
+    "Dharamkot cafés": [
+      { "file": "mcleodganj/dharamkot-0", "alt": "Mustard fields at Dharamkot", "by": "Dave Kleinschmidt", "license": "CC BY-SA 2.0", "page": "Dharamkot_in_Dharamsala.jpg" },
+      { "file": "mcleodganj/dharamkot-1", "alt": "Painted houses in the village", "by": "Tanvi.sharmaaa", "license": "CC BY 4.0", "page": "Multicolored_Houses_at_Dharamkot_Village.jpg" },
+      { "file": "mcleodganj/dharamkot-7", "alt": "A lane of shops", "by": "Tanvi.sharmaaa", "license": "CC BY 4.0", "page": "Streets_of_Dharamkot.jpg" }
+    ],
+    "Trek to Triund ridge (9 km)": [
+      { "file": "mcleodganj/triund-8", "alt": "The stone path up to Triund", "by": "Tanvi.sharmaaa", "license": "CC BY 4.0", "page": "Triund_Hill_Trek.jpg" },
+      { "file": "mcleodganj/triund-6", "alt": "The ridge below the Dhauladhar", "by": "Aliya Tour Packages", "license": "CC BY-SA 4.0", "page": "Triund-trek-mcleodganj-himachal-pradesh-india.jpg" },
+      { "file": "mcleodganj/triund-0", "alt": "Mist over the forest on the way", "by": "Meerah Dhiman", "license": "CC BY 4.0", "page": "Triund_Trek,_Kangra.jpg" }
+    ],
+    "Sunset over the Dhauladhar range": [
+      { "file": "mcleodganj/sunset-5", "alt": "Last light on the Dhauladhar", "by": "Poorna293", "license": "CC BY-SA 4.0", "page": "The_view_of_Triund_Hill_(Mc_Leod_Ganj).jpg" },
+      { "file": "mcleodganj/sunset-1", "alt": "Sunset from Triund", "by": "Ashish Gupta from Noida, India", "license": "CC BY 2.0", "page": "Sunset_from_Triund_(16098701318).jpg" },
+      { "file": "mcleodganj/sunset-3", "alt": "A peak glowing pink at sunset", "by": "Santosh Shingare from Mumbai, India", "license": "CC BY-SA 2.0", "page": "Mcleodganj_hotel3_(2).jpg" }
+    ],
+    "Optional night camping": [
+      { "file": "mcleodganj/camping-4", "alt": "Tents at Triund", "by": "Sheena Chaudhary", "license": "CC BY-SA 4.0", "page": "Triund_Camps.jpg" },
+      { "file": "mcleodganj/camping-7", "alt": "The campsite at dusk", "by": "Poorna293", "license": "CC BY-SA 4.0", "page": "Night_Camping_on_the_Triund_Hill.jpg" },
+      { "file": "mcleodganj/camping-10", "alt": "A tent below the snowline", "by": "Ashish Gupta from Noida, India", "license": "CC BY 2.0", "page": "Camping_at_Snowline_Cafe_(22518791526).jpg" }
+    ],
+    "Norbulingka Institute": [
+      { "file": "mcleodganj/norbulingka-3", "alt": "The garden and pond", "by": "Japleenpasricha", "license": "CC BY-SA 4.0", "page": "Norbulingka_Institute.jpg" },
+      { "file": "mcleodganj/norbulingka-4", "alt": "A carved makara on the roof", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Norbulingka_Institute_-_Makara.jpg" },
+      { "file": "mcleodganj/norbulingka-12", "alt": "Paints for thangka art", "by": "Gerd Eichmann", "license": "CC BY 4.0", "page": "Dharamsala-Norbulingka-07b-Thangkaschule-2016-gje.jpg" }
+    ],
+    "Kangra Fort": [
+      { "file": "mcleodganj/kangrafort-5", "alt": "The walled passage up to the fort", "by": "Abhijit Saggu", "license": "CC BY-SA 3.0", "page": "Kangra_Fort_Passage.JPG" },
+      { "file": "mcleodganj/kangrafort-8", "alt": "The fort on its hill", "by": "Ajay Kumar", "license": "CC BY-SA 4.0", "page": "Kangra_Fort_View.jpg" },
+      { "file": "mcleodganj/kangrafort-1", "alt": "Carved temples inside", "by": "Ranaa0096", "license": "CC BY-SA 4.0", "page": "Kangra_fort_image_by_Ankit.jpg" }
+    ],
+    "Tea gardens of Dharamshala": [
+      { "file": "mcleodganj/tea-2", "alt": "A tea garden in the Kangra valley", "by": "UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Tea_garden_at_Nagri_in_the_Kangra_Valley_of_Himachal_Pradesh,_India.jpg" },
+      { "file": "mcleodganj/tea-1", "alt": "Tea bushes at Palampur", "by": "UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Tea_Gardens_Dharamshala.jpg" }
+    ],
+    "Naddi viewpoint": [
+      { "file": "mcleodganj/naddi-6", "alt": "The Dhauladhar from Naddi's sunset point", "by": "Madan the maddi", "license": "CC BY-SA 4.0", "page": "God's_creation_Mcleodganj.jpg" },
+      { "file": "mcleodganj/naddi-8", "alt": "Deodars at Dal Lake, near Naddi", "by": "Kiran Jonnalagadda from Bangalore, India", "license": "CC BY-SA 2.0", "page": "Sacred_Dal_Lake_and_Himalayan_Cedars_(2485587092).jpg" },
+      { "file": "mcleodganj/naddi-6b", "alt": "Houses at Naddi", "by": "Anitya dhiman", "license": "CC BY-SA 4.0", "page": "Himachalpradesh.jpg" }
+    ],
+    "Gyuto Monastery": [
+      { "file": "mcleodganj/gyuto-3", "alt": "Gyuto Monastery", "by": "Himalayanlens", "license": "CC BY-SA 4.0", "page": "Gyuto_Tantric_Monastery.jpg" },
+      { "file": "mcleodganj/gyuto-0", "alt": "The steps through the garden", "by": "Tarunima.t", "license": "CC BY-SA 4.0", "page": "Gyuto_Monastery,_Dharamshala,_Himachal_Pradesh.jpg" },
+      { "file": "mcleodganj/gyuto-4", "alt": "The golden front of the temple", "by": "Sridhar Rao", "license": "CC BY-SA 4.0", "page": "Karmapa_Temple_Dharamshala.jpg" }
+    ],
+    "St. John in the Wilderness church": [
+      { "file": "mcleodganj/stjohn-11", "alt": "The stone church", "by": "Motog5plus", "license": "CC BY-SA 4.0", "page": "St._John_in_the_Wilderness_Church.jpg" },
+      { "file": "mcleodganj/stjohn-2", "alt": "Its long nave among the deodars", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "St._John_in_the_Wilderness_Church_03.jpg" },
+      { "file": "mcleodganj/stjohn-3", "alt": "The path to the church", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "St._John_in_the_Wilderness_Church_01.jpg" }
+    ],
+    "HPCA cricket stadium": [
+      { "file": "mcleodganj/stadium-4", "alt": "The stadium below the clouds", "by": "TheSereneRebel", "license": "CC BY-SA 4.0", "page": "Dharamshala_Cricket_Stadium_Landscape.jpg" },
+      { "file": "mcleodganj/stadium-5", "alt": "The pavilion and the ground", "by": "Sidibowy", "license": "CC BY-SA 4.0", "page": "Dharamshala_stadium.jpg" },
+      { "file": "mcleodganj/stadium-10", "alt": "Snow peaks behind the stands", "by": "Sridhar Rao", "license": "CC BY-SA 4.0", "page": "Cricket_Stadium_Dharamshala.jpg" }
+    ],
+    "Paragliding at Bir Billing": [
+      { "file": "mcleodganj/birbilling-0", "alt": "Gliders above the clouds at Billing", "by": "PanWoyteczek, UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Paragliding_at_Bir,_HP.jpg" },
+      { "file": "mcleodganj/birbilling-6", "alt": "The landing site at Bir", "by": "Tanvi.sharmaaa", "license": "CC BY 4.0", "page": "Bir_Billing-_Paragliding_Capital_of_India.jpg" }
+    ],
+    "Tibet Museum": [
+      { "file": "mcleodganj/tibetmuseum-0", "alt": "The Tibet Museum", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Tibet_Museum_(Dharamsala).jpg" },
+      { "file": "mcleodganj/tibetmuseum-8", "alt": "Photographs on show inside", "by": "Wojciech Kocot", "license": "CC BY-SA 4.0", "page": "BirG039-Dharamsala.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Thukpa", "kind": "Non-veg", "about": "Tibetan noodle soup with vegetables or meat. Veg bowls are easy to find.",
+      "photos": [
+        { "file": "food/thukpa-3", "alt": "Thukpa", "by": "Amanbedi1", "license": "CC BY-SA 4.0", "page": "Thukpa,_Manali,_Himachal_Pradesh.JPG" },
+        { "file": "food/thukpa-11", "alt": "Thukpa with vegetables", "by": "Scudsvlad", "license": "CC BY-SA 4.0", "page": "Thukpa_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Tibet Kitchen", "area": "Jogiwara Road" }
+      ]
+    },
+    {
+      "name": "Momos", "kind": "Non-veg", "about": "Steamed or fried dumplings with a hot red chutney. Veg ones too.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" },
+        { "file": "food/momos-b12", "alt": "Momos from Kurseong", "by": "IdeaofSoul", "license": "CC BY-SA 4.0", "page": "Steamed_Chicken_Momos_-_Kurseong.jpg" }
+      ],
+      "eateries": [
+        { "name": "Tibet Kitchen", "area": "Jogiwara Road" }
+      ]
+    },
+    {
+      "name": "Tingmo", "kind": "Veg", "about": "A soft steamed Tibetan bun, torn into gravy or soup.",
+      "photos": [
+        { "file": "food/tingmo-0", "alt": "Tingmo", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Tingmo_or_Ting_Momo.JPG" }
+      ],
+      "eateries": [
+        { "name": "Tibet Kitchen", "area": "Jogiwara Road" }
+      ]
+    },
+    {
+      "name": "Kangri dham", "kind": "Veg", "about": "The Kangra valley's festive meal: rice with madra, dal and sweet-sour khatta.",
+      "photos": [
+        { "file": "food/dham-2", "alt": "Dham with rice and dal", "by": "Niyati Sharma 1505", "license": "CC BY-SA 4.0", "page": "Kangri_Dham_with_chana_dal_,_maani_and_white_rice.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

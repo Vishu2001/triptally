@@ -1,0 +1,120 @@
+{
+  "tips": [
+    ["moon", "The palace is lit up on Sunday evenings. Plan your trip around it if you can."],
+    ["calendar", "At Dasara, around October, the city is at its best and its busiest. Book early."],
+    ["utensils", "Try a Mysore masala dosa and the city's own sweet, Mysore pak."]
+  ],
+  "photos": {
+    "Mysore Palace": [
+      { "file": "mysuru/palace-0", "alt": "Mysore Palace and its domes", "by": "Hari R", "license": "CC BY 2.0", "page": "Mysore_Palace_(1).jpg" },
+      { "file": "mysuru/palace-6", "alt": "The palace through its arches", "by": "Pavanaja", "license": "CC BY-SA 4.0", "page": "Mysore_Palace_WLM_2022_India_21.jpg" },
+      { "file": "mysuru/palace-1", "alt": "Carved palace windows", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Mysore_Palace_Windows.jpg" }
+    ],
+    "Chamundi Hill temple": [
+      { "file": "mysuru/chamundi-9", "alt": "The golden gopuram", "by": "Venkygrams", "license": "CC BY-SA 4.0", "page": "Mysore_-_Chamundeshwari_Temple_1.jpg" },
+      { "file": "mysuru/chamundi-10", "alt": "The temple on Chamundi Hill", "by": "Saravana Kumar", "license": "CC BY-SA 3.0", "page": "Chamundeshwari_Temple_atop_Chamundi_Hills.jpg" },
+      { "file": "mysuru/chamundi-12", "alt": "The tower's carved tiers", "by": "YVSREDDY", "license": "CC BY-SA 3.0", "page": "Chamundeshwari_Temple,_Mysore_(YS).jpg" }
+    ],
+    "Devaraja Market": [
+      { "file": "mysuru/devaraja-5", "alt": "Heaps of kumkum powder", "by": "Kenneth Lu from San Francisco, CA", "license": "CC BY 2.0", "page": "Pigments_at_Devaraja_Market_in_Mysore_(5992956369).jpg" },
+      { "file": "mysuru/devaraja-0", "alt": "The market front and clock tower", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Mysore_-_Devaraja_Mohalla.jpg" },
+      { "file": "mysuru/devaraja-10", "alt": "Flowers for sale", "by": "Christopher J. Fynn", "license": "CC BY-SA 4.0", "page": "Flowers,_Devaraja_Market_(01).jpg" }
+    ],
+    "Brindavan Gardens": [
+      { "file": "mysuru/brindavan-0", "alt": "The fountain lit at night", "by": "Ezhuttukari at Malayalam Wikipedia", "license": "Public domain", "page": "Brindavan_Garden_Mysore_fountain2.JPG" },
+      { "file": "mysuru/brindavan-12", "alt": "Fountains below the dam", "by": "Gpkp", "license": "CC BY-SA 4.0", "page": "Brindavan_Gardens_(Image_11),_Krishna_Raja_Sagara,_Mandya,_Karnataka,_India.jpg" },
+      { "file": "mysuru/brindavan-1", "alt": "Flower beds in the garden", "by": "Joe Ravi", "license": "CC BY-SA 3.0", "page": "Brindavan_Gardens.JPG" }
+    ],
+    "Srirangapatna & Tipu’s summer palace": [
+      { "file": "mysuru/srirangapatna-3", "alt": "Tipu's summer palace and gardens", "by": "Ahmad Faiz Mustafa", "license": "CC BY-SA 3.0", "page": "Daria_Daulat_Bagh_-_View_from_the_entrance.jpg" },
+      { "file": "mysuru/srirangapatna-9", "alt": "The water channel to the palace", "by": "Rohangoel963", "license": "CC BY-SA 3.0", "page": "Dariya_Daulat_bagh_-_rohangoel963.JPG" },
+      { "file": "mysuru/srirangapatna-7", "alt": "The palace veranda", "by": "Manoharn", "license": "CC BY-SA 3.0", "page": "Dariya_Daulat_Bagh_03.JPG" }
+    ],
+    "St Philomena’s Cathedral": [
+      { "file": "mysuru/cathedral-2", "alt": "St Philomena's Cathedral", "by": "Harvinder Chandigarh", "license": "CC BY 4.0", "page": "St._Philomena's_Cathedral_in_Mysuru_(Mysore),_Karnataka._01.jpg" },
+      { "file": "mysuru/cathedral-9", "alt": "The twin spires", "by": "Shashank Mehendale", "license": "CC BY-SA 4.0", "page": "Beautiful_Exterior_view_of_St._Philomena’s_Cathedral,_Mysuru,_Karnataka.jpg" },
+      { "file": "mysuru/cathedral-13", "alt": "The neo-Gothic side walls", "by": "Uttej41", "license": "CC BY-SA 3.0", "page": "St._Philomena's_Church,_Mysore_3.JPG" }
+    ],
+    "Mysuru Zoo": [
+      { "file": "mysuru/zoo-0", "alt": "A giraffe", "by": "Ramesh NG", "license": "CC BY-SA 2.0", "page": "Girraffe_at_Mysore_zoo-1.jpg" },
+      { "file": "mysuru/zoo-13", "alt": "A lion in the shade", "by": "Rijin S", "license": "CC BY-SA 4.0", "page": "Lion_in_Mysore_zoo_02.jpg" },
+      { "file": "mysuru/zoo-3", "alt": "The shaded walk", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Main_Loop_Mysore_Zoo_India_Feb23_R16_07006.jpg" }
+    ],
+    "Jaganmohan Palace art gallery": [
+      { "file": "mysuru/jaganmohan-2", "alt": "Jaganmohan Palace", "by": "Basavaraj M", "license": "CC BY-SA 4.0", "page": "Jaganmohan_Palace_3411.jpg" },
+      { "file": "mysuru/jaganmohan-10", "alt": "A carved, painted doorway", "by": "Christopher J. Fynn", "license": "CC0", "page": "Jaganmohan_palace_detail_01.jpg" }
+    ],
+    "Karanji Lake": [
+      { "file": "mysuru/karanji-5", "alt": "Karanji Lake", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "East_Karanji_Lake_Mysore_Nov23_A7C_08141.jpg" },
+      { "file": "mysuru/karanji-10", "alt": "A darter drying its wings", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Darter_Drying_Wings_Karanji_Mysore_Dec23_A7C_08335.jpg" },
+      { "file": "mysuru/karanji-2", "alt": "The fountain and pedal boats", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Fountain_Pedal_Boat_Karanji_Mysore_Nov23_A7C_08184.jpg" }
+    ],
+    "Palace lights on Sunday evening": [
+      { "file": "mysuru/palacelights-11", "alt": "The palace lit up", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Mysore_palace_at_night_08.jpg" },
+      { "file": "mysuru/palacelights-12", "alt": "Lights along the arcades", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Mysore_palace_at_night_16.jpg" },
+      { "file": "mysuru/palacelights-4", "alt": "The main gate at night", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Mysore_palace_at_night_05.jpg" }
+    ],
+    "Railway Museum": [
+      { "file": "mysuru/railmuseum-9", "alt": "A steam engine", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Mysuru_Rail_Museum_-_Locomotive_TS_7338_-_2.jpg" },
+      { "file": "mysuru/railmuseum-11", "alt": "A small narrow-gauge engine", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Mysuru_Rail_Museum_-_Locomotive_NWR_119E.jpg" },
+      { "file": "mysuru/railmuseum-1", "alt": "A blue rail bus", "by": "Ingo Mehling", "license": "CC BY-SA 4.0", "page": "Mysuru_Rail_Museum_-_Rail_Bus_-_1.jpg" }
+    ],
+    "Somanathapura Temple": [
+      { "file": "mysuru/somanathapura-10", "alt": "The Keshava Temple", "by": "Srinivasa83", "license": "CC BY-SA 3.0", "page": "Somanathapura_Keshava_Temple.jpg" },
+      { "file": "mysuru/somanathapura-13", "alt": "Bands of carving on the wall", "by": "Vasukrishnan57", "license": "CC BY-SA 4.0", "page": "Relief_Sculpture_at_Keshava_Temple,_Somanathapura_(7).jpg" },
+      { "file": "mysuru/somanathapura-8", "alt": "A deity riding an elephant", "by": "Hemanth M Y", "license": "CC BY-SA 3.0", "page": "Deity_riding_elephant_in_relief_at_Keshava_temple_in_Somanathapura.jpg" }
+    ],
+    "Ranganathittu Bird Sanctuary boat ride": [
+      { "file": "mysuru/ranganathittu-8", "alt": "Boats among the islands", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Boats_Pelicans_Islands_Kaveri_Ranganathittu_Jan24_A7C_09122.jpg" },
+      { "file": "mysuru/ranganathittu-0", "alt": "A Eurasian spoonbill", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Eurasian_Spoonbill_Walking_Ranganathittu_Karnataka_Jan24_A7C_09151.jpg" },
+      { "file": "mysuru/ranganathittu-12", "alt": "Painted storks in a tree", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Assorted_Birds_Perched_Ranganathittu_Jan24_A7C_09023.jpg" }
+    ],
+    "Sand Sculpture Museum": [
+      { "file": "mysuru/sandmuseum-0", "alt": "A face carved in sand", "by": "Kunalsaxena2109", "license": "CC BY-SA 4.0", "page": "IMG_MYSORE_SAND_ART_MEUSEUM_DSC001.jpg" }
+    ],
+    "Talakadu": [
+      { "file": "mysuru/talakadu-11", "alt": "The Keerthinarayana Temple", "by": "MaximusPrasad", "license": "CC0", "page": "Talakadu_Shri_Keerthinarayana_Swamy_Temple0.jpg" },
+      { "file": "mysuru/talakadu-7", "alt": "A temple once buried in sand", "by": "రవిచంద్ర", "license": "CC BY-SA 4.0", "page": "A_temple_buried_in_the_sand,_Talakadu.jpg" },
+      { "file": "mysuru/talakadu-0", "alt": "The Vaidyeshvara Temple", "by": "Dineshkannambadi", "license": "CC BY-SA 3.0", "page": "Vaidyeshvara_Temple_(1000_AD)_at_Talakad.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Mysore pak", "kind": "Veg", "about": "Gram flour, sugar and a lot of ghee. The family of its inventor still runs the shop.",
+      "photos": [
+        { "file": "food/mysorepak-1", "alt": "Mysore pak", "by": "Charles Haynes", "license": "CC BY-SA 2.0", "page": "Mysore_pak.jpg" },
+        { "file": "food/mysorepak-5", "alt": "Pieces of Mysore pak", "by": "Dr. Raju Kasambe", "license": "CC BY-SA 4.0", "page": "Mysore_Pak_by_Dr._Raju_Kasambe_DSCN8105_01.jpg" }
+      ],
+      "eateries": [
+        { "name": "Guru Sweet Mart", "area": "Devaraja Market" }
+      ]
+    },
+    {
+      "name": "Mylari dosa", "kind": "Veg", "about": "A soft, thick dosa with a knob of white butter.",
+      "photos": [
+        { "file": "food/mylaridosa-1", "alt": "Mylari dosa", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Mylari_dosa_02.jpg" },
+        { "file": "food/mylaridosa-2", "alt": "Mylari dosa on banana leaf", "by": "Reema Jalihal", "license": "CC BY-SA 4.0", "page": "Mylari_Dosa.jpg" }
+      ],
+      "eateries": [
+        { "name": "Hotel Original Vinayaka Mylari", "area": "Nazarbad Main Road" }
+      ]
+    },
+    {
+      "name": "Mutton pulao", "kind": "Non-veg", "about": "Short-grain rice and mutton, an old Mysuru breakfast.",
+      "photos": [
+        { "file": "food/muttonpulao-1", "alt": "Mutton pulao with gravy", "by": "Nitinsrinivas22", "license": "CC BY-SA 4.0", "page": "Chennuru_Mutton_Pulao.jpg" },
+        { "file": "food/muttonpulao-7", "alt": "Mutton pulao", "by": "赤猫法師", "license": "CC BY-SA 4.0", "page": "Mutton_pulao.jpg" }
+      ],
+      "eateries": [
+        { "name": "Hotel Hanumanthu", "area": "Mandi Mohalla" }
+      ]
+    },
+    {
+      "name": "Filter coffee", "kind": "Veg", "about": "Strong, milky and frothy, in a steel tumbler.",
+      "photos": [
+        { "file": "food/filtercoffee-0", "alt": "Filter coffee, frothy from the pour", "by": "Charles Haynes", "license": "CC BY-SA 2.0", "page": "Foaming_filter_coffee.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

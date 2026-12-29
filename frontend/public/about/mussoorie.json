@@ -1,0 +1,92 @@
+{
+  "tips": [
+    ["cab", "Weekend traffic jams the hill road from Dehradun. Start the climb early in the morning, or go midweek."],
+    ["utensils", "Walk up to Landour early for quiet lanes and breakfast at Char Dukan."],
+    ["cold", "Evenings turn cold even in summer. Pack a light jacket."]
+  ],
+  "photos": {
+    "Ropeway to Gun Hill for Doon valley views": [
+      { "file": "mussoorie/gunhill-3", "alt": "The ropeway up to Gun Hill", "by": "Harshanh", "license": "CC BY-SA 3.0", "page": "Gun_hill,_Mussoorie_03.JPG" },
+      { "file": "mussoorie/gunhill-13", "alt": "Snow peaks seen from Gun Hill", "by": "Harshanh", "license": "CC BY-SA 3.0", "page": "View_from_Gun_hill,_Mussoorie_03.JPG" },
+      { "file": "mussoorie/gunhill-10", "alt": "Mussoorie from the top", "by": "Harshanh", "license": "CC BY-SA 3.0", "page": "Gun_hill,_Mussoorie_13.JPG" }
+    ],
+    "Stroll Mall Road & Camel's Back Road at sunset": [
+      { "file": "mussoorie/mallroad-2", "alt": "A quiet stretch of Mall Road", "by": "Harshanh", "license": "CC BY-SA 3.0", "page": "Mall_Road,_Mussoorie_03.JPG" },
+      { "file": "mussoorie/mallroad-7", "alt": "The hills from Mall Road", "by": "Harshanh", "license": "CC BY-SA 3.0", "page": "Mussoorie_view_from_Mall_road_07.JPG" },
+      { "file": "mussoorie/mallroad-3", "alt": "The town seen from Mall Road", "by": "Harshanh", "license": "CC BY-SA 3.0", "page": "Mussoorie_view_from_Mall_road_08.JPG" }
+    ],
+    "Kempty Falls in the morning, before the crowds": [
+      { "file": "mussoorie/kempty-7", "alt": "Kempty Falls", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Kempty_Falls_at_Lakhwad,_Uttarakhand_03.jpg" },
+      { "file": "mussoorie/kempty-0", "alt": "The top of the falls", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Kempty_Falls_at_Lakhwad,_Kempty_06.jpg" }
+    ],
+    "Landour: Char Dukan & Lal Tibba viewpoint": [
+      { "file": "mussoorie/landour-13", "alt": "Bandarpunch from Lal Tibba", "by": "Paul Hamilton", "license": "CC BY-SA 2.0", "page": "Bandar_Punch_from_Lal_Tibba_(5284501194).jpg" },
+      { "file": "mussoorie/landour-5", "alt": "The café at Lal Tibba", "by": "SMarndi", "license": "CC BY-SA 4.0", "page": "Landour_SM-20-2026-04-07.jpg" },
+      { "file": "mussoorie/landour-0", "alt": "Hills and deodars from Lal Tibba", "by": "SHUVADIP", "license": "CC BY-SA 4.0", "page": "View_of_the_Himalayan_range_from_The_Lal_Tibba,_Landour,_Mussourie.jpg" }
+    ],
+    "Sister's Bazaar for local cheese & jams": [
+      { "file": "mussoorie/sisters-0", "alt": "Houses at Sister's Bazaar", "by": "Paul Hamilton", "license": "CC BY-SA 2.0", "page": "Sisters_Bazaar_(5275305385).jpg" },
+      { "file": "mussoorie/sisters-1", "alt": "Sister's Bazaar in the snow", "by": "Paul Hamilton", "license": "CC BY-SA 2.0", "page": "Snow_at_Sisters_Bazaar_(14644650079).jpg" },
+      { "file": "mussoorie/sisters-2", "alt": "The Himalayas from Sister's Bazaar", "by": "Paul Hamilton", "license": "CC BY-SA 2.0", "page": "Himalayas_from_Sisters_Bazaar_(5275913206).jpg" }
+    ],
+    "Sunrise hike to George Everest Peak": [
+      { "file": "mussoorie/everest-5", "alt": "George Everest's house", "by": "Singh.abhinav 021", "license": "CC BY-SA 4.0", "page": "Sir_George_Everest_Bungalow.jpg" },
+      { "file": "mussoorie/everest-3", "alt": "Trees around Park Estate", "by": "Ps14061990", "license": "CC BY-SA 4.0", "page": "Park_Estate,_George_Everest,_Mussoorie.jpg" }
+    ],
+    "Company Garden": [
+      { "file": "mussoorie/garden-1", "alt": "The garden path and the big wheel", "by": "Nargiskhn4", "license": "CC BY-SA 4.0", "page": "Company_Garden,_Mussoorie_,_Uttrakhand.jpg" },
+      { "file": "mussoorie/garden-0", "alt": "The little waterfall in the garden", "by": "Navneet Sharma", "license": "CC BY-SA 4.0", "page": "Company_garden_Mussoorie_waterfall.jpg" },
+      { "file": "mussoorie/garden-11", "alt": "A flower in the nursery", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Flower_nursery_at_Company_Garden_in_Mussoorie_36.jpg" }
+    ],
+    "Cloud's End forest walk": [
+      { "file": "mussoorie/cloudsend-0", "alt": "Sunset near Cloud's End", "by": "Poorna293", "license": "CC BY-SA 4.0", "page": "Sunset_near_Cloud_End_Forest_Resort,_Mussorie,_India.jpg" }
+    ],
+    "Dhanaulti & Eco Park": [
+      { "file": "mussoorie/dhanaulti-0", "alt": "Inside the Eco Park", "by": "Alok Prasad", "license": "CC BY-SA 3.0", "page": "Dhanaulti_2.jpg" },
+      { "file": "mussoorie/dhanaulti-9", "alt": "The Himalayas from Dhanaulti", "by": "Wander-earth", "license": "CC BY-SA 4.0", "page": "Himalays-viewed-from-Dhanaulti.jpg" },
+      { "file": "mussoorie/dhanaulti-5", "alt": "Deodars at Dhanaulti", "by": "SHUVADIP", "license": "CC BY-SA 4.0", "page": "Pine_forest_at_Dhanaulti,Uttarakhand_1.jpg" }
+    ],
+    "Jharipani Falls walk": [
+      { "file": "mussoorie/jharipani-0", "alt": "Jharipani Falls", "by": "Daniel Romanson", "license": "CC0", "page": "Jharipani_waterfall_is_the_midpoint_of_Kipling_Trail_Dehradoon_India.jpg" }
+    ],
+    "Surkanda Devi temple": [
+      { "file": "mussoorie/surkanda-0", "alt": "The temple at the top", "by": "MatSwiki", "license": "CC BY-SA 4.0", "page": "Surkanda_devi.jpg" },
+      { "file": "mussoorie/surkanda-6", "alt": "The ridge walk to the temple", "by": "Guptaele", "license": "CC BY-SA 4.0", "page": "Surkanda_devi_(32).JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Bun omelette", "kind": "Egg", "about": "A masala omelette in a buttered bun, with ginger lemon honey tea.",
+      "eateries": [
+        { "name": "Anil's Cafe", "area": "Char Dukan, Landour" }
+      ]
+    },
+    {
+      "name": "Cheese omelette", "kind": "Egg", "about": "Fluffy and loaded, from a tiny old shop on the Mall.",
+      "eateries": [
+        { "name": "Lovely Omelette Centre", "area": "Mall Road" }
+      ]
+    },
+    {
+      "name": "Momos and thukpa", "kind": "Non-veg", "about": "Tibetan dumplings and noodle soup. Veg ones too.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" },
+        { "file": "food/momos-b12", "alt": "Momos from Kurseong", "by": "IdeaofSoul", "license": "CC BY-SA 4.0", "page": "Steamed_Chicken_Momos_-_Kurseong.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kalsang", "area": "Mall Road" }
+      ]
+    },
+    {
+      "name": "Maggi in the hills", "kind": "Veg", "about": "Hot noodles on a cold morning.",
+      "photos": [
+        { "file": "food/maggi-6", "alt": "Vegetable Maggi", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Vegetable_Maggi_5.jpg" },
+        { "file": "food/maggi-7", "alt": "A bowl of Maggi", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Vegetable_Maggi_3.jpg" }
+      ],
+      "eateries": [
+        { "name": "Char Dukan", "area": "Landour" }
+      ]
+    }
+  ]
+}

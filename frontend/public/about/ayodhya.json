@@ -1,0 +1,87 @@
+{
+  "tips": [
+    ["phone", "Phones and bags aren't allowed inside the Ram Mandir. Free lockers are near the entrance."],
+    ["ticket", "Book an aarti pass ahead on the temple trust's website. It's free."],
+    ["calendar", "Around Ram Navami and Deepotsav the city is packed. Book your stay long before."]
+  ],
+  "photos": {
+    "Shri Ram Janmabhoomi Temple": [
+      { "file": "ayodhya/rammandir-0", "alt": "The Ram Mandir", "by": "Narendra Modi", "license": "CC BY 3.0", "page": "Ram_Mandir,_Ayodhya.png" },
+      { "file": "ayodhya/rammandir-2", "alt": "A gateway lit in the evening", "by": "Gamerzer", "license": "CC BY-SA 4.0", "page": "Illuminated_gateway_inside_Shri_Ram_Janmabhoomi_Mandir_complex,_Ayodhya.png" }
+    ],
+    "Hanuman Garhi": [
+      { "file": "ayodhya/hanumangarhi-8", "alt": "The temple tower", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Hanuman_Garhi_temple.jpg" },
+      { "file": "ayodhya/hanumangarhi-11", "alt": "The painted ceiling", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Hanuman_Garhi_Temple_(72230).jpg" },
+      { "file": "ayodhya/hanumangarhi-9", "alt": "Painted arches", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Hanuman_Garhi_Temple_(27854).jpg" }
+    ],
+    "Kanak Bhawan": [
+      { "file": "ayodhya/kanakbhawan-4", "alt": "Kanak Bhawan", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Kanak_Bhawan_temple.jpg" },
+      { "file": "ayodhya/kanakbhawan-7", "alt": "The chequered courtyard", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Kanak_Bhawan_temple_(96535).jpg" },
+      { "file": "ayodhya/kanakbhawan-1", "alt": "The golden entrance arch", "by": "Incredibleindiacapture", "license": "CC BY-SA 4.0", "page": "Kanak_bhawan_Ayodhya.jpg" }
+    ],
+    "Ram ki Paidi": [
+      { "file": "ayodhya/ramkipaidi-4", "alt": "The ghats lit at night", "by": "रूही", "license": "CC BY-SA 4.0", "page": "Sarayu_River_night_view,_Ayodhya_001.jpg" },
+      { "file": "ayodhya/ramkipaidi-0", "alt": "Ram ki Paidi at dusk", "by": "Palmtrees2308", "license": "CC BY-SA 3.0", "page": "Ram_Ki_Paidi.jpg" },
+      { "file": "ayodhya/ramkipaidi-13", "alt": "Lamps at Diwali", "by": "Abhimanyu7793", "license": "CC BY-SA 4.0", "page": "Ayodhya_Diwali_2021_15.jpg" }
+    ],
+    "Boat ride on the Saryu": [
+      { "file": "ayodhya/saryuboat-1", "alt": "A boat on the Saryu", "by": "Kripansh01", "license": "CC BY 4.0", "page": "A_boat_in_the_Sarayu_River,_Ayodhya.jpg" },
+      { "file": "ayodhya/saryuboat-2", "alt": "Boats at the bank", "by": "Mukulfaiz", "license": "CC BY-SA 3.0", "page": "Saryu.JPG" }
+    ],
+    "Dashrath Mahal": [
+      { "file": "ayodhya/dashrathmahal-5", "alt": "The painted gateway", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Dashrath_Mahal_(40138).jpg" },
+      { "file": "ayodhya/dashrathmahal-4", "alt": "The courtyard", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Dashrath_Mahal_(18675).jpg" },
+      { "file": "ayodhya/dashrathmahal-6", "alt": "Painted pillars inside", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Dashrath_Mahal_(30763).jpg" }
+    ],
+    "Gulab Bari, Faizabad": [
+      { "file": "ayodhya/gulabbari-3", "alt": "The tomb and garden", "by": "Amsinwala", "license": "CC BY-SA 3.0", "page": "Faizabad_mausoleum.jpg" },
+      { "file": "ayodhya/gulabbari-8", "alt": "The path to the gate", "by": "Amsinwala", "license": "CC BY-SA 3.0", "page": "Way_to_faizabad_tomb.jpg" },
+      { "file": "ayodhya/gulabbari-1", "alt": "Rows of arches", "by": "Ankita", "license": "CC BY-SA 4.0", "page": "Gulab_bagh_Faizabad.jpg" }
+    ],
+    "Guptar Ghat": [
+      { "file": "ayodhya/guptarghat-1", "alt": "The temples at Guptar Ghat", "by": "Mukulfaiz", "license": "CC BY-SA 3.0", "page": "The_temple_complex_at_Guptar_Ghat.jpg" },
+      { "file": "ayodhya/guptarghat-0", "alt": "Temple towers along the ghat", "by": "Mukulfaiz", "license": "CC BY-SA 3.0", "page": "Guptar_Ghat_.jpg" },
+      { "file": "ayodhya/guptarghat-4", "alt": "The ghat from above", "by": "Prashant Kharote", "license": "CC BY 4.0", "page": "River_Saryu,_Guptar_Ghat.jpg" }
+    ],
+    "Bahu Begum ka Maqbara": [
+      { "file": "ayodhya/bahubegum-7", "alt": "The white tomb", "by": "Rakeshyadav38", "license": "CC BY-SA 3.0", "page": "Tomb_of_Bahu_Begam.jpg" },
+      { "file": "ayodhya/bahubegum-5", "alt": "The tomb behind its palms", "by": "Mukulfaiz", "license": "CC BY-SA 3.0", "page": "Maqbara_with_palm_trees.JPG" },
+      { "file": "ayodhya/bahubegum-10", "alt": "Stucco work inside", "by": "Brookbrazzeinlyn", "license": "CC BY-SA 4.0", "page": "Bahu_Beghum's_Tomb_Faizabad.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Kachori sabzi", "kind": "Veg", "price": "₹30–60 a plate", "about": "Dal-stuffed kachoris with potato curry, sold from early morning.",
+      "photos": [
+        { "file": "food/kachorisabzi-2", "alt": "Kachori with sabzi", "by": "Shobhit Dwivedi", "license": "CC BY-SA 4.0", "page": "Aloo_ki_sabji_with_Kachori.JPG" },
+        { "file": "food/kachorisabzi-1", "alt": "Kachoris and sabzi", "by": "Srutiagarwal123", "license": "CC BY-SA 4.0", "page": "Kachori_Sabzi.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Satvik thali", "kind": "Veg", "price": "₹100–200", "about": "Dal, sabzi, roti and rice with no onion or garlic.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Sri Janaki Mahal Trust", "area": "Vasudev Ghat" }
+      ]
+    },
+    {
+      "name": "Makhan malai", "kind": "Veg", "about": "A light saffron milk foam. Winter mornings only.",
+      "photos": [
+        { "file": "food/malaiyo-0", "alt": "Malaiyo in clay cups", "by": "Sadhikapandey", "license": "CC BY-SA 4.0", "page": "Malaiyo_sweet.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Besan laddoo", "kind": "Veg", "about": "The prasad at Hanuman Garhi, sold in the lane outside.",
+      "photos": [
+        { "file": "food/besanladoo-5", "alt": "Besan laddoos", "by": "Mdsmds0", "license": "CC BY-SA 4.0", "page": "Besan_ke_Ladoo.JPG" },
+        { "file": "food/besanladoo-4", "alt": "A besan laddoo up close", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Desi_besan_ke_ladoo.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "tips": [
+    ["mountain", "Rest for the whole first day to adjust to the altitude. Don't plan Khardung La on day one."],
+    ["cash", "Carry cash: ATMs are rare outside Leh town."],
+    ["phone", "Most prepaid SIMs from other states don't work in Ladakh. Postpaid ones do."]
+  ],
+  "photos": {
+    "Shanti Stupa at sunset": [
+      { "file": "leh/shanti-0", "alt": "The stupa under dark clouds", "by": "Yann Forget, Trougnouf", "license": "CC BY-SA 4.0", "page": "Shanti_Stupa,_Leh,_20180814.jpg" },
+      { "file": "leh/shanti-5", "alt": "The stupa on its hilltop", "by": "ClickAR89", "license": "CC BY-SA 4.0", "page": "Shanti_Stupa_Ladakh.jpg" },
+      { "file": "leh/shanti-6", "alt": "Painted panels on the stupa", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Shanti_Stupa_(Ladakh).jpg" }
+    ],
+    "Leh market": [
+      { "file": "leh/market-0", "alt": "Dried apricots and nuts for sale", "by": "Rajani Gairshail", "license": "CC BY-SA 4.0", "page": "Dried_Fruits_for_Sale_in_a_Market,_Leh,_Ladakh.jpg" },
+      { "file": "leh/market-4", "alt": "An alley in the market", "by": "Ktoya", "license": "CC BY-SA 3.0", "page": "Ktoya,_Alley_in_Leh_Market,_Ladakh_11.jpg" }
+    ],
+    "Leh Palace": [
+      { "file": "leh/palace-1", "alt": "The palace above the old town", "by": "Ingo Mehling", "license": "CC BY-SA 3.0", "page": "Leh_Palace_from_Central_Asian_Museum.jpg" },
+      { "file": "leh/palace-3", "alt": "The palace in the morning", "by": "RPSkokie", "license": "CC BY-SA 4.0", "page": "Leh_Palace_Morning_View.jpg" }
+    ],
+    "Thiksey Monastery": [
+      { "file": "leh/thiksey-3", "alt": "The monastery on its hill", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Thiksey_Monastery,_Ladakh_01.jpg" },
+      { "file": "leh/thiksey-4", "alt": "The monastery from the road", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Thiksey_Monastery,_Ladakh_02.jpg" },
+      { "file": "leh/thiksey-1", "alt": "The Maitreya Buddha inside", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Thiksey_Monastery,_Ladakh_16.jpg" }
+    ],
+    "Hall of Fame museum": [
+      { "file": "leh/hall-0", "alt": "Guns at the museum entrance", "by": "Chris Hunkeler", "license": "CC BY-SA 2.0", "page": "Hall_of_Fame_Entrance_(48979441198).jpg" },
+      { "file": "leh/hall-1", "alt": "The museum under a big sky", "by": "Jagseer S Sidhu", "license": "CC BY-SA 4.0", "page": "Hall_of_Fame,_Leh_03.jpg" }
+    ],
+    "Khardung La pass": [
+      { "file": "leh/khardung-0", "alt": "The road near the pass", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Khardung_La_(mountain_pass),_Ladakh,_North_India.jpg" },
+      { "file": "leh/khardung-8", "alt": "Bare ridges at the pass", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Khardung_La_(pass),_Ladakh_Range,_North_India,_Himalaya.jpg" },
+      { "file": "leh/khardung-4", "alt": "The Indus valley from the pass", "by": "Vyacheslav Argenberg", "license": "CC BY 4.0", "page": "Khardung_La_(pass),_Indus_Valley,_Ladakh,_North_India.jpg" }
+    ],
+    "Diskit Monastery": [
+      { "file": "leh/diskit-0", "alt": "The monastery on the mountainside", "by": "Specialsharp87", "license": "CC BY-SA 4.0", "page": "Diskit_Monastery_JP.jpg" },
+      { "file": "leh/diskit-3", "alt": "The giant Maitreya Buddha", "by": "Wingedtree", "license": "CC BY-SA 4.0", "page": "Maitreya_Buddha_-_Diskit_Monastery_-_Ladakh_India.jpg" },
+      { "file": "leh/diskit-2", "alt": "The monastery on its rock", "by": "Hynek Moravec", "license": "CC BY 2.5", "page": "Diskit_gompa_nubra1.jpg" }
+    ],
+    "Double-humped camels at Hunder (shared taxi)": [
+      { "file": "leh/hunder-0", "alt": "Camels resting on the dunes", "by": "Lianguanlun", "license": "CC BY 4.0", "page": "Bactrian_camels_at_Hunder_sand_dunes_Ladakh.jpg" },
+      { "file": "leh/hunder-3", "alt": "A camel ride at the dunes", "by": "Saurabh-ganguli", "license": "CC BY-SA 4.0", "page": "Mackenna's_Gold.jpg" },
+      { "file": "leh/hunder-1", "alt": "The stream by the dunes", "by": "Rupak Sarkar", "license": "CC BY-SA 4.0", "page": "Hunder,_Nubra_valley.jpg" }
+    ],
+    "Drive via Chang La": [
+      { "file": "leh/chang-7", "alt": "The marker at the top", "by": "Siddharth Mallya", "license": "CC BY-SA 4.0", "page": "Chang_La.jpg" },
+      { "file": "leh/chang-6", "alt": "On the way up to the pass", "by": "Jagseer S Sidhu", "license": "CC BY-SA 4.0", "page": "On_the_way_to_Chang_La_pass.jpg" },
+      { "file": "leh/chang-8", "alt": "Prayer flags in the snow", "by": "SlartibErtfass der bertige", "license": "CC BY-SA 3.0", "page": "Chang_La_prayer_flag.jpg" }
+    ],
+    "Pangong Tso lakeside": [
+      { "file": "leh/pangong-0", "alt": "The lake and its bare hills", "by": "KennyOMG", "license": "CC BY-SA 4.0", "page": "Pangong_Tso_2.jpg" },
+      { "file": "leh/pangong-2", "alt": "The deep blue of the lake", "by": "Stanzin1945", "license": "CC BY-SA 4.0", "page": "Pangong_Tso_in_eastern_Ladakh(Changthang).jpg" },
+      { "file": "leh/pangong-3", "alt": "Late afternoon by the water", "by": "Fulvio Spada", "license": "CC BY-SA 2.0", "page": "Late_afternoon_at_the_Pangong_Tso_(10035239163).jpg" }
+    ],
+    "Magnetic Hill": [
+      { "file": "leh/magnetic-1", "alt": "The road at Magnetic Hill", "by": "AKS.9955", "license": "CC BY-SA 4.0", "page": "Magnetic_Hill,_Leh.jpg" },
+      { "file": "leh/magnetic-8", "alt": "The sign that tells you where to park", "by": "Ashwin Kumar", "license": "CC BY-SA 2.0", "page": "Magnetic_Hill_(27988784174).jpg" }
+    ],
+    "Gurudwara Pathar Sahib": [
+      { "file": "leh/pathar-4", "alt": "The gurudwara's gate", "by": "Goutam1962", "license": "CC BY-SA 4.0", "page": "Pathar_sahib_Gurudwara_1.jpg" },
+      { "file": "leh/pathar-1", "alt": "A painted door at the gurudwara", "by": "Goutam1962", "license": "CC BY-SA 4.0", "page": "Pathar_sahib_Gurudwara_2.jpg" }
+    ],
+    "Hemis Monastery": [
+      { "file": "leh/hemis-0", "alt": "The monastery courtyard", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Hemis_Monastery_02.jpg" },
+      { "file": "leh/hemis-3", "alt": "Painted galleries on the courtyard", "by": "Prof Ranga Sai", "license": "CC BY-SA 4.0", "page": "Hemis_Monastery_courtyard.jpg" },
+      { "file": "leh/hemis-8", "alt": "The monastery in its valley", "by": "Stanzin1945", "license": "CC BY-SA 4.0", "page": "17th_century_Hemis_Monastery_in_Ladakh.jpg" }
+    ],
+    "Indus–Zanskar confluence at Sangam": [
+      { "file": "leh/sangam-3", "alt": "Where the two rivers meet", "by": "Sundeep bhardwaj", "license": "CC BY 3.0", "page": "13-10-08_217_CONFLUENCE_OF_INDUS_RIVER_N.jpg" },
+      { "file": "leh/sangam-4", "alt": "The meeting point from the road", "by": "Narender9", "license": "CC BY-SA 4.0", "page": "Confluence_of_Zansakr_and_Indus_River.jpg" },
+      { "file": "leh/sangam-1", "alt": "The Indus on the left, the Zanskar on the right", "by": "Didini Tochhawng", "license": "CC BY-SA 4.0", "page": "Confluence_of_the_Indus_and_Zanskar_rivers_at_Nimmu_valley,_Ladakh,_J%26K.jpg" }
+    ],
+    "Rafting at Sangam": [
+      { "file": "leh/rafting-0", "alt": "A raft near the confluence", "by": "CA ANAND V KAKU", "license": "CC BY-SA 4.0", "page": "Zanskar_Indus_Confluence_Rafting.jpg" },
+      { "file": "leh/rafting-1", "alt": "The rafting point from above", "by": "Drdeepakkochar77", "license": "CC BY-SA 4.0", "page": "Rafting_point_at_confluence_of_indus_%26_zanskar_river.jpg" }
+    ],
+    "Stok Palace museum": [
+      { "file": "leh/stok-0", "alt": "The palace on its hill", "by": "Bernard Gagnon", "license": "CC BY-SA 4.0", "page": "Stok_Palace_01.jpg" },
+      { "file": "leh/stok-8", "alt": "Last light on the hills behind Stok", "by": "Deepank Ranka", "license": "CC BY-SA 4.0", "page": "Stok_Palace,_Ladakh_06.jpg" },
+      { "file": "leh/stok-6", "alt": "The palace on a cloudy day", "by": "Deepank Ranka", "license": "CC BY-SA 4.0", "page": "Stok_Palace,_Ladakh_03.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Skyu", "kind": "Non-veg", "about": "Thumb-pressed pasta stewed with root vegetables, often with meat. Veg bowls too.",
+      "eateries": [
+        { "name": "Alchi Kitchen", "area": "Alchi" }
+      ]
+    },
+    {
+      "name": "Thukpa", "kind": "Non-veg", "price": "₹200–350", "about": "Noodle soup, just right at this height. Veg bowls too. Both places shut for the winter.",
+      "photos": [
+        { "file": "food/thukpa-3", "alt": "Thukpa", "by": "Amanbedi1", "license": "CC BY-SA 4.0", "page": "Thukpa,_Manali,_Himachal_Pradesh.JPG" },
+        { "file": "food/thukpa-11", "alt": "Thukpa with vegetables", "by": "Scudsvlad", "license": "CC BY-SA 4.0", "page": "Thukpa_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "The Tibetan Kitchen", "area": "Fort Road" },
+        { "name": "Gesmo", "area": "Fort Road" }
+      ]
+    },
+    {
+      "name": "Butter tea", "kind": "Veg", "about": "Salted tea churned with butter. The café shuts for the winter.",
+      "photos": [
+        { "file": "food/buttertea-0", "alt": "A cup of butter tea", "by": "Laura Blankenship", "license": "CC BY-SA 2.0", "page": "Butter_tea_20120622.jpg" }
+      ],
+      "eateries": [
+        { "name": "The Tibetan Kitchen", "area": "Fort Road" }
+      ]
+    },
+    {
+      "name": "Apricots", "kind": "Veg", "about": "Fresh in summer, dried all year, and as juice and jam.",
+      "photos": [
+        { "file": "food/apricot-6", "alt": "Dried apricots in Leh's market", "by": "Rajani Gairshail", "license": "CC BY-SA 4.0", "page": "Dried_Apricots_for_Sale_in_a_Market,_Leh,_Ladakh_04.jpg" },
+        { "file": "food/apricot-1", "alt": "Sacks of apricots at Kargil market", "by": "Rajani Gairshail", "license": "CC BY-SA 4.0", "page": "Dried_apricots_for_sale_at_Kargil_Market,_Ladakh,_India,1.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

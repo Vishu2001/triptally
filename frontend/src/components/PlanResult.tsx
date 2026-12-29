@@ -1,7 +1,7 @@
-import { dishesOf } from "@/lib/food";
 import { daysNeeded, whyNot } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
 import type { Mode, ModeChoice, Plan, PlanEdits } from "@/lib/types";
+import { useAbout } from "@/lib/useAbout";
 import DateBanner from "./DateBanner";
 import BookTrip from "./BookTrip";
 import CostBreakdown from "./CostBreakdown";
@@ -32,6 +32,7 @@ export default function PlanResult({ plan, mode, notice, edits, selectedDay, onS
 }) {
   const option = plan.options.find((o) => o.mode === plan.selected && o.available);
   const refused = option && plan.options.find((o) => o.mode === plan.requestedMode && !o.available);
+  const { photos, dishes } = useAbout(plan.destination.key);
 
   // Nothing fits the days picked: the fewest days that would, one tap away.
   const enough = plan.selected ? [] : plan.options.map(daysNeeded).filter((d) => d !== null);
@@ -51,7 +52,7 @@ export default function PlanResult({ plan, mode, notice, edits, selectedDay, onS
           <TripTicket plan={plan} option={option} />
           <div className="slips">
             <Ways plan={plan} mode={mode} notice={notice} onPick={onModeChange} />
-            <DateBanner start={plan.startDate} days={plan.days} best={plan.destination.bestMonths} changes={option.priceChanges} />
+            <DateBanner destination={plan.destination} start={plan.startDate} days={plan.days} changes={option.priceChanges} />
             {option.oneStop && <OneStop offer={option.oneStop} who={hasChildren(plan) ? "per adult" : "each"} onChoose={onOneStopChange} />}
             {plan.tip && (
               <section aria-labelledby="one-more" className="paper slip slip-saving">
@@ -67,9 +68,9 @@ export default function PlanResult({ plan, mode, notice, edits, selectedDay, onS
 
       {option && (
         <>
-          <Itinerary destination={plan.destination} who={hasChildren(plan) ? "per adult" : "per person"} start={plan.startDate} days={option.itinerary} ideas={plan.destination.morePlaces}
+          <Itinerary destination={plan.destination} photos={photos} who={hasChildren(plan) ? "per adult" : "per person"} start={plan.startDate} days={option.itinerary} ideas={plan.destination.morePlaces}
             edits={edits} selectedDay={selectedDay} onSelectDay={onSelectDay} onChange={onEditsChange} />
-          <WhatToEat destination={plan.destination} dishes={dishesOf(plan.destination.key)} />
+          {dishes.length > 0 && <WhatToEat destination={plan.destination} dishes={dishes} />}
           <CostBreakdown plan={plan} option={option} />
           {hasChildren(plan) && <WithChildren option={option} />}
           {/* Once the plan is settled: book it, then tell the group. Each gets a full-width row. */}

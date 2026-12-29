@@ -13,8 +13,8 @@ const HERE_ROW: PlaceRow = { value: HERE, label: "Use my current location", icon
 export type StartList = "closed" | "open" | "asked";
 
 // Where the trip starts: the main cities to scroll through, and every town of India to search for.
-export default function StartPicker({ catalog, value, town, locating, list, chip, onList, onPick }: {
-  catalog: Catalog; value: string; town?: Town; locating: boolean; list: StartList; chip?: { picked: boolean };
+export default function StartPicker({ catalog, value, town, area, locating, list, chip, onList, onPick }: {
+  catalog: Catalog; value: string; town?: Town; area?: string; locating: boolean; list: StartList; chip?: { picked: boolean };
   onList: (list: StartList) => void; onPick: (value: string, town?: Town) => void;
 }) {
   const open = list !== "closed";
@@ -27,8 +27,8 @@ export default function StartPicker({ catalog, value, town, locating, list, chip
     return () => { gone = true; };
   }, [open, towns]);
 
-  // Once found, "From" names the town they're in (with a pin), not the button they pressed to find it.
-  const label = value === HERE ? (locating ? null : town?.name ?? "Your current location") : value === TOWN ? town?.name : starts(catalog).find((s) => s.value === value)?.label;
+  // Once found, "From" names where they are (with a pin), not the button they pressed to find it.
+  const label = value === HERE ? (locating ? null : area ?? town?.name ?? "Your current location") : value === TOWN ? town?.name : starts(catalog).find((s) => s.value === value)?.label;
   const picked = value === TOWN && town ? townValue(town) : value;
 
   /** The page comes without the cities (app/page.tsx): on a slow phone the list can be opened before they're here. */

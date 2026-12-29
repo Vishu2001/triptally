@@ -5,14 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { tripDay } from "@/lib/dates";
 import { inr, joined } from "@/lib/format";
 import { holdInPlace } from "@/lib/holdInPlace";
-import { photoUrl, type DayPhoto } from "@/lib/photo";
-import { photosOf } from "@/lib/placePhotos";
+import { photosOf, photoUrl, type DayPhoto, type PlacePhoto } from "@/lib/photo";
 import type { ExtraPlace, ItineraryDay, PlaceIdea, PlanEdits } from "@/lib/types";
 import Icon from "./Icon";
 import PlaceViewer from "./PlaceViewer";
 
 type Props = {
-  destination: { key: string; name: string };
+  destination: { name: string };
+  /** Of the stops, by name. */
+  photos: Record<string, PlacePhoto[]>;
   /** Who a price is for: "per person", or "per adult" with children along. */
   who: string;
   /** The first day's date, once there is one. */
@@ -26,7 +27,7 @@ type Props = {
 };
 
 // The trip day by day: its days stand along a road like milestones, and the chosen one shows its stops.
-export default function Itinerary({ destination, who, start, days, ideas, edits, selectedDay, onSelectDay, onChange }: Props) {
+export default function Itinerary({ destination, photos, who, start, days, ideas, edits, selectedDay, onSelectDay, onChange }: Props) {
   const [adding, setAdding] = useState(false);
   const [viewing, setViewing] = useState<DayPhoto[] | null>(null);
   const picker = useRef<HTMLDialogElement>(null);
@@ -110,7 +111,7 @@ export default function Itinerary({ destination, who, start, days, ideas, edits,
               const own = place && isOwn(name);
               return <Stop key={day.day + "-" + i + item} name={name} prefix={prefix} own={own}
                 fee={own ? edits.extras.find((p) => p.name === name)?.feePerPerson : undefined}
-                photos={place ? photosOf(destination.key, name) : []} onView={setViewing}
+                photos={place ? photosOf(photos, name) : []} onView={setViewing}
                 onRemove={day.type === "sight" || own ? () => remove(name) : undefined} />;
             })}
           </ul>

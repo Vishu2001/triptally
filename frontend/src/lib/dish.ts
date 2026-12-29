@@ -1,4 +1,4 @@
-// A local dish and the places to try it. The dishes themselves are listed in food.ts.
+// A local dish and the places to try it. The dishes of a place are in its file (see about.ts).
 
 import type { PlacePhoto } from "./photo";
 

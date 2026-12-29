@@ -1,0 +1,118 @@
+{
+  "tips": [
+    ["clock", "Mist covers Pillar Rocks by midday. Go in the morning for the view."],
+    ["cab", "Driving up? Check if you need the free e-pass for Kodaikanal first."],
+    ["utensils", "Vattakanal is quieter than the lake, with good cafés and the walk to Dolphin's Nose."]
+  ],
+  "photos": {
+    "Kodai Lake cycling or boating": [
+      { "file": "kodaikanal/kodailake-3", "alt": "Kodai Lake in the evening", "by": "Navaneethpp", "license": "CC BY-SA 4.0", "page": "Reflection_at_Kodaikanal_Lake.jpg" },
+      { "file": "kodaikanal/kodailake-5", "alt": "A boathouse in the mist", "by": "Mohan Babu V", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Lake_on_a_Foggy_Day.jpg" },
+      { "file": "kodaikanal/kodailake-10", "alt": "The lake among the hills", "by": "Challiyan", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Lake_mountian_view.jpg" }
+    ],
+    "Bryant Park": [
+      { "file": "kodaikanal/bryantpark-4", "alt": "A bank of hydrangeas", "by": "Dprzvhar", "license": "CC BY-SA 4.0", "page": "Flowers_at_Bryant_Park_Kodaikanal,_India.jpg" },
+      { "file": "kodaikanal/bryantpark-10", "alt": "Flowers in the mist", "by": "KARTY JazZ", "license": "CC BY-SA 4.0", "page": "Flower_Show_in_Bryant_Park,_Kodaikanal.jpg" },
+      { "file": "kodaikanal/bryantpark-1", "alt": "A rose in Bryant Park", "by": "VasuVR", "license": "CC BY 4.0", "page": "KOD14-4729_Rose_Bryant_Park_Kodaikanal_Tamil_Nadu.jpg" }
+    ],
+    "Coaker's Walk": [
+      { "file": "kodaikanal/coakerswalk-13", "alt": "The paved walk", "by": "Jaseem Hamza", "license": "CC BY 3.0", "page": "Coaker's_Walk,_Kodaikanal_-_panoramio.jpg" },
+      { "file": "kodaikanal/coakerswalk-4", "alt": "Sunrise over the clouds", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Wildlife_Sanctuary-Coaker's_Walk-WUS04979.jpg" },
+      { "file": "kodaikanal/coakerswalk-3", "alt": "Hills seen from the walk", "by": "VasuVR", "license": "CC BY 4.0", "page": "KOD14-4840_View_from_Coakers_walk_Kodaikanal.jpg" }
+    ],
+    "Pillar Rocks": [
+      { "file": "kodaikanal/pillarrocks-7", "alt": "Pillar Rocks in the mist", "by": "Dhanil K", "license": "CC BY-SA 3.0", "page": "Pillar_Rocks_in_Kodaikanal.jpg" },
+      { "file": "kodaikanal/pillarrocks-10", "alt": "The cliffs on a clear day", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Wildlife_Sanctuary-_Pillar_Rocks-WUS05114.jpg" },
+      { "file": "kodaikanal/pillarrocks-12", "alt": "Cloud rolling past the rocks", "by": "Epsilon eridani jk", "license": "CC BY 4.0", "page": "Pillar_Rocks_of_Kodaikanal.jpg" }
+    ],
+    "Pine Forest": [
+      { "file": "kodaikanal/pineforest-3", "alt": "Tall pines", "by": "Parthan", "license": "CC BY-SA 2.0", "page": "Pine_forest,_Kodaikanal.jpg" },
+      { "file": "kodaikanal/pineforest-0", "alt": "The forest floor", "by": "Sinash", "license": "CC BY-SA 4.0", "page": "Pine_forest,_Kodaikanal,_Tamil_Nadu.jpg" },
+      { "file": "kodaikanal/pineforest-6", "alt": "Looking up through the pines", "by": "Epsilon eridani jk", "license": "CC BY 4.0", "page": "Pine_Forest_of_Kodaikanal.jpg" }
+    ],
+    "Guna Caves viewpoint": [
+      { "file": "kodaikanal/gunacaves-9", "alt": "The cliff by the viewpoint", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Guna_Caves,_Pillar_Rocks,_Kodaikanal,_Tamil_Nadu_-_vrtmrtn2k26_(23).jpg" },
+      { "file": "kodaikanal/gunacaves-4", "alt": "The valley below", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Guna_Caves,_Pillar_Rocks,_Kodaikanal,_Tamil_Nadu_-_vrtmrtn2k26_(19).jpg" },
+      { "file": "kodaikanal/gunacaves-0", "alt": "Tangled roots on the path", "by": "Muralikrishna m", "license": "CC BY-SA 4.0", "page": "Guna_Caves_kodaikanal.jpg" }
+    ],
+    "Dolphin’s Nose walk": [
+      { "file": "kodaikanal/dolphinsnose-0", "alt": "The rock ledge over the valley", "by": "ACKSEN", "license": "CC BY-SA 4.0", "page": "Dolphin_Nose,_Kodaikanal.jpg" },
+      { "file": "kodaikanal/dolphinsnose-4", "alt": "Cloud below the ridge", "by": "Wikitom2", "license": "CC BY-SA 3.0", "page": "Wandern_in_den_Palanis.jpg" },
+      { "file": "kodaikanal/dolphinsnose-6", "alt": "Tree roots on the trail", "by": "Vinoth Selvaraj", "license": "CC BY-SA 4.0", "page": "Awesome_roots.jpg" }
+    ],
+    "Vattakanal": [
+      { "file": "kodaikanal/vattakanal-1", "alt": "Monsoon clouds over Vattakanal", "by": "Amitbalani", "license": "CC0", "page": "Vattakanal_(Kodaikanal)_2025_-_Monsoon_Afternoon.jpg" },
+      { "file": "kodaikanal/vattakanal-10", "alt": "A gaur on the hillside", "by": "Lokesh Ramachandra", "license": "CC BY-SA 4.0", "page": "Vattakanal_bison.jpg" }
+    ],
+    "Poombarai village view": [
+      { "file": "kodaikanal/poombarai-13", "alt": "Poombarai and its terraces", "by": "Parthan", "license": "CC BY-SA 2.0", "page": "Poomparai_village.jpg" },
+      { "file": "kodaikanal/poombarai-0", "alt": "Terraced fields below the mist", "by": "JVN5871", "license": "CC BY-SA 4.0", "page": "Poombarai_village.jpg" },
+      { "file": "kodaikanal/poombarai-10", "alt": "The old Murugan temple", "by": "Cutepraba", "license": "CC BY 3.0", "page": "Poombarai_kuzhandai_vellapar_temple.jpg" }
+    ],
+    "Berijam Lake (forest permit)": [
+      { "file": "kodaikanal/berijam-6", "alt": "Berijam Lake", "by": "DRUID1962", "license": "CC BY-SA 4.0", "page": "BERIJAM_LAKE.jpg" },
+      { "file": "kodaikanal/berijam-13", "alt": "The lake on a clear day", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Berijam_Lake-WUS05180.jpg" },
+      { "file": "kodaikanal/berijam-7", "alt": "The lake deep in the forest", "by": "Keerthirajan007", "license": "CC BY-SA 4.0", "page": "Berijam_lake's_view.jpg" }
+    ],
+    "Silver Cascade falls": [
+      { "file": "kodaikanal/silvercascade-7", "alt": "Silver Cascade in full flow", "by": "R.K.PRAGADHEESH", "license": "CC BY-SA 4.0", "page": "Silver_Cascade_Kodaikanal.jpg" },
+      { "file": "kodaikanal/silvercascade-4", "alt": "The falls up close", "by": "Challiyan", "license": "CC BY-SA 4.0", "page": "Silver_cascade_in_Kodaikanal_close_up.jpg" },
+      { "file": "kodaikanal/silvercascade-3", "alt": "The falls and their pool", "by": "Ganagram", "license": "CC BY 4.0", "page": "Silver_Cascade_Waterfalls-_Kodaikanal.jpg" }
+    ],
+    "Mannavanur Lake": [
+      { "file": "kodaikanal/mannavanur-4", "alt": "Mannavanur Lake", "by": "Harish Govindarajan", "license": "CC BY-SA 4.0", "page": "Mannavanur_Lake.jpg" },
+      { "file": "kodaikanal/mannavanur-1", "alt": "Sheep on the meadows", "by": "Dprzvhar", "license": "CC BY-SA 4.0", "page": "Sheep_Research_Center_(Mannavanur),_India.jpg" },
+      { "file": "kodaikanal/mannavanur-3", "alt": "The valley from above", "by": "Ankush Dey", "license": "CC BY-SA 4.0", "page": "Mannavanur_Valley_2017.jpg" }
+    ],
+    "Kurinji Andavar Temple": [
+      { "file": "kodaikanal/kurinjitemple-2", "alt": "The temple tower", "by": "A.Logananth", "license": "CC BY-SA 4.0", "page": "Kurinji_Andavar_Temple_03.jpg" },
+      { "file": "kodaikanal/kurinjitemple-1", "alt": "The stone shrine", "by": "A.Logananth", "license": "CC BY-SA 4.0", "page": "Kurinji_Andavar_Temple_02.jpg" },
+      { "file": "kodaikanal/kurinjitemple-0", "alt": "Striped temple walls", "by": "A.Logananth", "license": "CC BY-SA 4.0", "page": "Kurinji_Andavar_Temple_01.jpg" }
+    ],
+    "Solar Observatory": [
+      { "file": "kodaikanal/observatory-2", "alt": "The sun's image on a screen", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Solar_Observatory-05242.jpg" },
+      { "file": "kodaikanal/observatory-6", "alt": "The museum room", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Solar_Observatory-05247.jpg" },
+      { "file": "kodaikanal/observatory-10", "alt": "An old telescope", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Kodaikanal_Solar_Observatory-WUS05253.jpg" }
+    ],
+    "Homemade chocolate shopping": [
+      { "file": "kodaikanal/chocolate-0", "alt": "Homemade chocolates in a Kodai shop", "by": "Shilpabindu", "license": "CC BY-SA 4.0", "page": "Homechocolates.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Homemade chocolate", "kind": "Veg", "about": "Sold in slabs by weight in shops around the lake.",
+      "photos": [
+        { "file": "food/chocolate-b8", "alt": "Handmade white and dark chocolate", "by": "Mahfuz1837", "license": "CC BY-SA 4.0", "page": "White_&_dark_chocolates.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Wood-fired pizza", "kind": "Veg", "about": "Baked with local cheese, a Kodai café favourite.",
+      "photos": [
+        { "file": "food/pizza-4", "alt": "A margherita", "by": "Gkm563", "license": "CC0", "page": "Wood-fired_Margherita_pizza_served_on_wooden_board.jpg" },
+        { "file": "food/pizza-5", "alt": "Pizza in a wood oven", "by": "oakwoodfirepizza.com", "license": "CC BY-SA 4.0", "page": "Wood_Oven_Pizza.jpg" }
+      ],
+      "eateries": [
+        { "name": "Cloud Street", "area": "PT Road" }
+      ]
+    },
+    {
+      "name": "Momos and thukpa", "kind": "Non-veg", "about": "From the town's small Tibetan kitchens. Veg ones too.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" },
+        { "file": "food/momos-b12", "alt": "Momos from Kurseong", "by": "IdeaofSoul", "license": "CC BY-SA 4.0", "page": "Steamed_Chicken_Momos_-_Kurseong.jpg" }
+      ],
+      "eateries": [
+        { "name": "Tibetan Kitchen", "area": "PT Road" }
+      ]
+    },
+    {
+      "name": "Kodai cheese", "kind": "Veg", "about": "Cheddar, gouda and more, made in the hills here.",
+      "photos": [
+        { "file": "food/cheese-b7", "alt": "A cheese board", "by": "Daderot", "license": "CC0", "page": "Cheese_board_-_Christchurch,_New_Zealand.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}
