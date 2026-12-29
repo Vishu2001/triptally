@@ -15,8 +15,8 @@ import dev.vishal.triptally.catalog.model.TravelMode;
  * @param hoursOneWay door to door, including reaching the hub and the last mile
  * @param travelHours time on the train, bus or plane itself (for a cab, the whole drive)
  * @param overnight   the journey takes a night each way, so the hotel stay is shorter
- * @param rushed      it only fits by giving up nights at the place: one day there between two nights of
- *                    travel, or two days of travel around one night
+ * @param rushed      it hardly leaves time there: one day between two nights of travel, two days of travel
+ *                    around one night, or fewer days there than nights on the way
  * @param easierDays  how many days would make it comfortable, or 0 when it already is
  * @param easierNights the hotel nights of a trip that long, or 0 when there's none to offer
  * @param layovers    the flights of this option that have a stop; empty when all are direct
@@ -48,7 +48,7 @@ public record TravelOption(
         List<ChildNote> childNotes
 ) {
 
-    /** The cheapest first. A rushed way saves its hotel nights, which isn't a better price for the same trip. */
+    /** The cheapest first. A rushed way comes last: it saves hotel nights, which isn't a better price for the same trip. */
     public static final Comparator<TravelOption> BEST_VALUE =
             Comparator.comparing(TravelOption::rushed).thenComparingInt(TravelOption::total);
 

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ROUGH } from "@/lib/areas";
 import { tripSpan } from "@/lib/dates";
 import { inr, TIER_STAYS } from "@/lib/format";
-import { MODES } from "@/lib/modes";
+import { cheaperButLong, MODES } from "@/lib/modes";
 import { hasChildren } from "@/lib/party";
 import type { Town } from "@/lib/towns";
 import { HERE, type Catalog, type Mode, type ModeChoice, type Plan, type TripForm } from "@/lib/types";
@@ -65,6 +65,7 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
     const o = priced?.options.find((x) => x.available && x.mode === (m === "any" ? priced.cheapest : m));
     return o && { price: inr(o.perPerson), time: m === "any" ? undefined : `${o.hoursOneWay} h` };
   };
+  const long = priced && form.mode === "any" && !notice && cheaperButLong(priced);
   /** The place they miss: "" until it's typed, null when they aren't asking for one. */
   const [asking, setAsking] = useState<string | null>(null);
   const origin = location.state === "locating" ? HERE : form.zone;
@@ -162,6 +163,8 @@ export default function PlannerForm({ catalog, form, location, startList, busy, 
             ))}
           </div>
           <ChoiceNote text={notice?.text} at={CHOICES.findIndex((m) => m.value === notice?.mode)} of={CHOICES.length} />
+          {/* A phone says this under the ticket. */}
+          {long && <p className="mt-2 text-sm leading-snug text-muted max-lg:hidden">{long}</p>}
         </fieldset>
       </div>
 

@@ -4,13 +4,16 @@ import Icon, { type IconName } from "./Icon";
 const ON: Record<Mode, string> = { train: "on the train", bus: "on the bus", flight: "on the way", cab: "on the road" };
 const some = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`;
 
-/**
- * Whether more of the trip goes on the way than at the place. With no hotel night there's one day there, between
- * nights of 10 hours or more each way. On two days it's the 41 hours from 6 am to 11 pm the next day, less the travelling.
- */
-function mostlyTravelling(days: number, o: TravelOption) {
-  return !!o.rushed && (o.nights === 0 || 4 * o.hoursOneWay > 24 * (days - 1) + 17);
-}
+/** The hours left at the place, from 6 am on the first day to 11 pm on the last. */
+const hoursThere = (days: number, o: TravelOption) => 24 * (days - 1) + 17 - 2 * o.hoursOneWay;
+
+const stay = (hours: number) => (hours < 48 ? some(Math.round(hours), "hour") : some(Math.round(hours / 24), "day"));
+
+/** Whether the way there and back takes longer than the stay. */
+const longerOnTheWay = (days: number, o: TravelOption) => 2 * o.hoursOneWay > hoursThere(days, o);
+
+/** The same for this plan, or it has no hotel night: then it's one day there, between two nights of travel. */
+const mostlyTravelling = (days: number, o: TravelOption) => (!!o.rushed && o.nights === 0) || longerOnTheWay(days, o);
 
 /** One length of this trip: how many of its days are spent there, then the way there and the hotel. */
 function pace(option: TravelOption, days: number, nights: number, place: string) {
@@ -18,7 +21,8 @@ function pace(option: TravelOption, days: number, nights: number, place: string)
   const moving = days - 1 - nights;
   const there = moving ? days - moving : Math.max(0, days - 2);
   const facts: [IconName, string][] = [
-    ["sun", moving ? `${some(there, "day")} in ${place}` : there > 0 ? `${some(there, "full day")} in ${place}` : `No full day in ${place}`],
+    ["sun", moving && nights && longerOnTheWay(days, option) ? `About ${stay(hoursThere(days, option))} in ${place}`
+      : moving ? `${some(there, "day")} in ${place}` : there > 0 ? `${some(there, "full day")} in ${place}` : `No full day in ${place}`],
     moving ? ["moon", `${some(moving, "night")} ${ON[option.mode]}`] : ["clock", `${some(option.hoursOneWay, "hour")} each way`],
     ["bed", nights ? some(nights, "hotel night") : "No hotel"],
   ];
@@ -42,8 +46,10 @@ export default function TightTrip({ plan, option, onDaysChange }: { plan: Plan; 
           </h2>
           <p className="mt-2 text-muted">
             {option.rushed && nights === 0 ? `It's ${hours} each way, and you'd sleep on the way ${moving === 2 ? "both nights" : `all ${moving} nights`}.`
-              : option.rushed ? `It's ${hours} each way, so you'd arrive late on day 1 and leave the next morning.`
+              : option.rushed && plan.days === 2 ? `It's ${hours} each way, so you'd arrive late on day 1 and leave the next morning.`
               : plan.days === 2 && option.hoursOneWay >= 5 ? `It's ${hours} each way, so there's no full day in ${place}.`
+              : mostlyTravelling(plan.days, option) ? `It's ${hours} each way, which leaves about ${stay(hoursThere(plan.days, option))} in ${place}.`
+              : option.rushed ? `It's ${hours} each way, so only ${plan.days - moving} of your ${plan.days} days are in ${place}.`
               : `You can do it, but ${place} is nicer with ${easierDays} days or more.`}
           </p>
         </div>

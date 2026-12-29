@@ -31,10 +31,20 @@ const ONLY: Record<Mode, string> = { train: "the train", bus: "the bus", flight:
 /** The trip in a few words, e.g. "5 days by bus". */
 export const tripLine = ({ days, selected }: Plan) => `${days} days${selected ? ` ${BY[selected]}` : ""}`;
 
+/** The cheapest of the ways that cost less than the best one: they hardly leave time at the place, so they aren't put first. */
+export function cheaperButLong({ cheapest, options }: Plan) {
+  const best = options.find((o) => o.mode === cheapest);
+  const less = options.filter((o) => best && o.available && o.perPerson < best.perPerson).sort((a, b) => a.perPerson - b.perPerson)[0];
+  return less && `${ONLY[less.mode][0].toUpperCase()}${ONLY[less.mode].slice(1)} costs less, but takes ${less.hoursOneWay} hours each way.`;
+}
+
 /** Which way is cheapest and which is quickest, in one sentence. */
-export function compareLine({ cheapest, fastest, options }: Plan) {
+export function compareLine(plan: Plan) {
+  const { cheapest, fastest, options } = plan;
   if (!cheapest || !fastest) return "";
   if (options.filter((o) => o.available).length === 1) return `Only ${ONLY[cheapest]} works for this trip.`;
+  const long = cheaperButLong(plan);
+  if (long) return `Best ${BY[cheapest]}. ${long}`;
   return cheapest === fastest ? `Cheapest and fastest ${BY[cheapest]}.` : `Cheapest ${BY[cheapest]}, fastest ${BY[fastest]}.`;
 }
 

@@ -432,8 +432,8 @@ input:focus-visible + .choice { outline: 2px solid var(--ink); outline-offset: 2
 .pace[data-easier] { border-color: var(--hero-accent); }
 @media (min-width: 40rem) { .pace { padding: 1rem 1.15rem; } }
 /* The days as stops on the way: a ring for a day of travel, filled for a day there. */
-.pace-days { display: flex; justify-content: space-between; max-width: 13rem; margin: 0.8rem 0 1rem; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--hero-accent) 45%, transparent) 0 5px, transparent 5px 10px) 0 50% / 100% 2px no-repeat; }
-.pace-days > li { width: 0.8rem; height: 0.8rem; border: 2.5px solid var(--muted); border-radius: 50%; background: var(--field); }
+.pace-days { display: flex; align-items: center; justify-content: space-between; gap: 3px; max-width: 13rem; margin: 0.8rem 0 1rem; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--hero-accent) 45%, transparent) 0 5px, transparent 5px 10px) 0 50% / 100% 2px no-repeat; }
+.pace-days > li { flex: 0 1 0.8rem; min-width: 0; aspect-ratio: 1; border: 2.5px solid var(--muted); border-radius: 50%; background: var(--field); }
 .pace-days > [data-there="true"] { border-color: var(--hero-accent); background: var(--hero-accent); }
 
 /* What's good to know about a place (components/Tips.tsx): a note taped under the planner, and a sheet on a phone. */

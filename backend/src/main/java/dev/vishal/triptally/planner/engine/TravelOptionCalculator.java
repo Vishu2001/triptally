@@ -60,6 +60,8 @@ public class TravelOptionCalculator {
     static final int LEAST_HOURS_WITH_NIGHT = 14;
     /** Each way: on a two-day trip, this much leaves no real day there. With less, the first and last day are mostly spent there. */
     static final double LONG_FOR_TWO_DAYS_HOURS = 5;
+    /** The most days a trip can be planned for. */
+    static final int LONGEST_TRIP_DAYS = 15;
     /** Time to reach the station/airport and wait there. */
     static final double HUB_BUFFER_HOURS = 1;
     static final double EXTRA_BED_FACTOR = 1.3;
@@ -376,7 +378,7 @@ public class TravelOptionCalculator {
      *
      * @param travelling nights on the way, each way
      * @param hotel      nights at the place; 0 when they arrive and leave on the same day
-     * @param rushed     it only fits by giving up the usual nights at the place
+     * @param rushed     it only fits by giving up the usual nights at the place, or by spending more nights on the way than days there
      */
     record Nights(int travelling, int hotel, boolean rushed) {
     }
@@ -385,10 +387,11 @@ public class TravelOptionCalculator {
     static Nights nights(TravelMode mode, double hoursOneWay, int days) {
         int travelling = travelNights(mode, hoursOneWay);
         int hotel = days - 1 - 2 * travelling;
-        if (hotel >= 1) {
-            return new Nights(travelling, hotel, false);
-        }
         double hoursThere = 24 * (days - 1) + LAST_DAY_HOURS - 2 * hoursOneWay;
+        if (hotel >= 1) {
+            // From far away: fewer days there than nights on the way, or less time there than one way takes.
+            return new Nights(travelling, hotel, days < 4 * travelling || hoursThere < hoursOneWay);
+        }
         if (hotel == 0 && hoursThere >= LEAST_HOURS_THERE) {
             return new Nights(travelling, 0, true);
         }
@@ -412,11 +415,20 @@ public class TravelOptionCalculator {
 
     /** How many days would make this trip comfortable, or 0 when it already is. */
     private static int easierDays(TripQuery q, TravelMode mode, double hoursOneWay, boolean rushed) {
-        int easier = Math.max(minDays(q.destination(), mode, hoursOneWay), rushed ? 2 + 2 * travelNights(mode, hoursOneWay) : 0);
+        int easier = Math.max(minDays(q.destination(), mode, hoursOneWay), daysToBeThere(hoursOneWay));
+        if (rushed) {
+            easier = Math.max(easier, 4 * travelNights(mode, hoursOneWay));
+        }
         if (q.days() == 2 && hoursOneWay >= LONG_FOR_TWO_DAYS_HOURS) {
             easier = Math.max(easier, 3);
         }
+        easier = Math.min(easier, LONGEST_TRIP_DAYS);
         return easier > q.days() ? easier : 0;
+    }
+
+    /** The shortest trip with as much time at the place as on the way. */
+    static int daysToBeThere(double hoursOneWay) {
+        return 1 + (int) Math.ceil((4 * hoursOneWay - LAST_DAY_HOURS) / 24);
     }
 
     /** Nights spent travelling, each way: one up to {@link #ONE_NIGHT_HOURS}, and one more for every day after that. */
