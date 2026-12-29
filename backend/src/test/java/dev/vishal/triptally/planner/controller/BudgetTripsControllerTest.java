@@ -2,6 +2,7 @@ package dev.vishal.triptally.planner.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -163,7 +164,7 @@ class BudgetTripsControllerTest {
     @Test
     void answersOverHttp() throws Exception {
         ask("{\"city\":\"mumbai\",\"people\":4}").andExpect(status().isOk())
-                .andExpect(jsonPath("$.from").value("Mumbai")).andExpect(jsonPath("$.people").value(4)).andExpect(jsonPath("$.places", hasSize(42)))
+                .andExpect(jsonPath("$.from").value("Mumbai")).andExpect(jsonPath("$.people").value(4)).andExpect(jsonPath("$.places", hasSize(greaterThan(60))))
                 .andExpect(jsonPath("$.places[?(@.destination == 'goa')].goodMonths").value(contains(List.of(1, 2, 11, 12))))
                 .andExpect(jsonPath("$.places[?(@.destination == 'goa')].ways[?(@.mode == 'train')].stays[?(@.nights == 1)].prices.budget").isNotEmpty())
                 // Without a source for fares there's nothing newer to look up

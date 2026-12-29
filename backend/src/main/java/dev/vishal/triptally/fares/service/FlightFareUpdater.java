@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -21,6 +20,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.Route;
 import dev.vishal.triptally.catalog.model.StoredCatalog;
 import dev.vishal.triptally.catalog.model.TravelMode;
@@ -30,7 +30,6 @@ import dev.vishal.triptally.catalog.validation.CatalogReader;
 import dev.vishal.triptally.fares.client.FareSource;
 import dev.vishal.triptally.fares.client.FareSourceException;
 import dev.vishal.triptally.fares.engine.FareReview;
-import dev.vishal.triptally.fares.model.Airports;
 import dev.vishal.triptally.fares.model.FareCheck;
 import dev.vishal.triptally.fares.repository.FareCheckStore;
 import dev.vishal.triptally.planner.dto.TripDay;
@@ -65,6 +64,7 @@ public class FlightFareUpdater {
     private final FareCheckStore checks;
     private final CatalogStore store;
     private final LiveCatalogRepository live;
+    private final Places places;
     private final CatalogReader reader;
     private final JsonMapper json;
     private final boolean autoApply;
@@ -73,7 +73,7 @@ public class FlightFareUpdater {
     private volatile LocalDate doneOn;
 
     public FlightFareUpdater(FareSource source, FareReview review, FareCheckStore checks, CatalogStore store,
-                             LiveCatalogRepository live, CatalogReader reader, JsonMapper json,
+                             LiveCatalogRepository live, Places places, CatalogReader reader, JsonMapper json,
                              @Value("${app.fares.auto-apply}") boolean autoApply,
                              @Value("${app.fares.not-before}") String notBefore) {
         this.source = source;
@@ -81,6 +81,7 @@ public class FlightFareUpdater {
         this.checks = checks;
         this.store = store;
         this.live = live;
+        this.places = places;
         this.reader = reader;
         this.json = json;
         this.autoApply = autoApply;
@@ -125,15 +126,15 @@ public class FlightFareUpdater {
         int done = 0;
         for (Destination dest : live.findDestinations()) {
             Integer current = usualFare(dest);
-            Optional<String> airport = Airports.of(dest.key());
-            if (current == null || airport.isEmpty()) {
+            Places.DestinationFacts there = places.destinations().get(dest.key());
+            if (current == null || there == null) {
                 continue;
             }
             try {
                 Map<LocalDate, Integer> fares = new TreeMap<>();
                 for (int m = 0; m <= MONTHS_AHEAD; m++) {
                     // Direct only: the catalog's flight hours are for direct flights.
-                    source.cheapestByDay(Airports.DELHI, airport.get(), YearMonth.from(today).plusMonths(m), true)
+                    source.cheapestByDay(Places.DELHI_AIRPORT, there.airportFromDelhi(), YearMonth.from(today).plusMonths(m), true)
                             .forEach((day, ticket) -> fares.put(day, ticket.price()));
                 }
                 checks.save(review.review(dest.key(), fares,

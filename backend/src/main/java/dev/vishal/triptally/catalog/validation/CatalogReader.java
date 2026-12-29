@@ -111,6 +111,8 @@ public class CatalogReader {
             for (SightDay s : d.sights()) {
                 p.require(s.feePerPerson() >= 0, at + ": " + s.title() + " fee can't be negative");
             }
+            p.require(d.closedMonths().stream().allMatch(month -> month >= 1 && month <= 12), at + ": months go from 1 to 12");
+            p.require(d.closedMonths().isEmpty() || d.notice() != null, at + ": when it's closed, a notice has to say why");
             for (PlaceIdea idea : d.morePlaces()) {
                 p.require(idea.feePerPerson() >= 0, at + ": " + idea.name() + " fee can't be negative");
             }

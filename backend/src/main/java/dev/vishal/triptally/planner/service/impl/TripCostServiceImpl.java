@@ -95,7 +95,7 @@ public class TripCostServiceImpl implements TripCostService {
         return new TripCostResponse(dest.key(), dest.name(), dest.state(), nights, PEOPLE, from, example(dest, tier, nights),
                 dest.sights().stream().map(s -> new SightDay(s.title(), s.items(), (int) Math.round(s.feePerPerson() * tier.feeMultiplier()))).toList(),
                 arrivals(dest), dest.bestMonths(), DatePricing.months(dest.bestMonths()).stream().map(Month::getValue).sorted().toList(),
-                catalog.pricesCheckedOn(), usualFlights.checkedOn());
+                dest.notice(), catalog.pricesCheckedOn(), usualFlights.checkedOn());
     }
 
     private CityCostsResponse workOutFrom(String city) {

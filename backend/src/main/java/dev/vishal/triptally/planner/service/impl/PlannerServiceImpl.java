@@ -153,8 +153,9 @@ public class PlannerServiceImpl implements PlannerService {
                 dates(request.startDate()));
         String vibe = request.vibe() == null || request.vibe().isBlank() ? null : request.vibe();
         Integer budget = request.budgetPerPerson() == null || request.budgetPerPerson() == 0 ? null : request.budgetPerPerson();
+        LocalDate from = request.startDate() == null ? TripDay.today() : request.startDate(); // no date yet: as if they left soon
         List<TripQuery> trips = catalog.findDestinations().stream().filter(dest -> vibe == null || dest.vibes().contains(vibe))
-                .map(base::withDestination).toList();
+                .filter(dest -> dest.canBeSuggested(from, from.plusDays(request.days() - 1))).map(base::withDestination).toList();
         if (trips.isEmpty()) {
             throw new UnknownOptionException("vibe", vibe);
         }

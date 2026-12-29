@@ -16,7 +16,7 @@ import java.util.List;
  * @param goodMonths the best months as numbers, 1 to 12
  */
 public record TripCostResponse(String destination, String name, String state, int nights, int people, List<From> from, Example example,
-                               List<SightDay> sights, List<Arrival> arrivals, String bestMonths, List<Integer> goodMonths,
+                               List<SightDay> sights, List<Arrival> arrivals, String bestMonths, List<Integer> goodMonths, String notice,
                                LocalDate pricesCheckedOn, LocalDate flightFaresCheckedOn) {
 
     /**

@@ -123,7 +123,8 @@ public class WeekendTrips {
         int daysOff = Math.min(weekend.days(), place.recommendedDays());
         int days = way.byNight() ? daysOff + 1 : daysOff;
         LocalDate start = way.byNight() ? weekend.from().minusDays(1) : weekend.from();
-        if (!way.fits(daysOff) || days < TravelOptionCalculator.minDays(place, way.mode(), way.hours()) || start.isBefore(today)) {
+        if (!way.fits(daysOff) || days < TravelOptionCalculator.minDays(place, way.mode(), way.hours()) || start.isBefore(today)
+                || !place.canBeSuggested(start, start.plusDays(days - 1))) {
             return Optional.empty();
         }
         Month month = weekend.from().getMonth();
@@ -188,6 +189,7 @@ public class WeekendTrips {
             Destination place = idea.destination();
             return idea.perPerson()
                     * (place.vibes().contains("friends") ? FRIENDS_LIKE_IT : 1)
+                    * (place.lesserKnown() ? Suggestions.LESSER_KNOWN_COUNTS_AS : 1)
                     * Math.pow(SAME_KIND, picked.stream().filter(p -> kind(p).equals(kind(idea))).count())
                     * (lastTime.contains(place) ? SHOWN_LAST_TIME : beforeThat.contains(place) ? SHOWN_BEFORE_THAT : 1);
         }

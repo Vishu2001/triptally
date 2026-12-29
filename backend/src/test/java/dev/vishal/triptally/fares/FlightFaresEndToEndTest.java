@@ -40,10 +40,10 @@ import com.sun.net.httpserver.HttpServer;
 
 import dev.vishal.triptally.TestcontainersConfiguration;
 import dev.vishal.triptally.catalog.model.Destination;
+import dev.vishal.triptally.catalog.model.Places;
 import dev.vishal.triptally.catalog.model.Places.UsualFlight;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
-import dev.vishal.triptally.fares.model.Airports;
 import dev.vishal.triptally.fares.model.RouteFare;
 import dev.vishal.triptally.fares.repository.RouteFareStore;
 import dev.vishal.triptally.fares.service.DatedFares;
@@ -86,6 +86,8 @@ class FlightFaresEndToEndTest {
     JdbcClient jdbc;
     @Autowired
     CatalogRepository catalog;
+    @Autowired
+    Places places;
     @Autowired
     FlightFareUpdater updater;
     @Autowired
@@ -190,7 +192,7 @@ class FlightFaresEndToEndTest {
     @Test
     void everyFlightRouteHasAnAirportCode() {
         assertThat(catalog.findDestinations().stream().filter(d -> d.route(TravelMode.FLIGHT).isPresent()).map(Destination::key))
-                .allSatisfy(key -> assertThat(Airports.of(key)).isPresent());
+                .allSatisfy(key -> assertThat(places.destinations().get(key).airportFromDelhi()).matches("[A-Z]{3}"));
     }
 
     @Test

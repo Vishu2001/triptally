@@ -1,6 +1,7 @@
 package dev.vishal.triptally.planner.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.greaterThan;
@@ -16,6 +17,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.nio.charset.StandardCharsets;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -35,6 +37,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import com.jayway.jsonpath.JsonPath;
 
 import dev.vishal.triptally.TestcontainersConfiguration;
+import dev.vishal.triptally.planner.dto.TripDay;
 
 /** Full-stack HTTP tests: controller → service → engine → catalog.json, plus error handling. */
 @SpringBootTest
@@ -53,7 +56,8 @@ class PlannerControllerTest {
     void catalogListsTheFormOptions() throws Exception {
         mvc.perform(get("/api/catalog"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.destinations", hasSize(42)))
+                .andExpect(jsonPath("$.destinations", hasSize(org.hamcrest.Matchers.greaterThanOrEqualTo(72))))
+                .andExpect(jsonPath("$.destinations[?(@.key == 'shimla')].state").value("Himachal Pradesh"))
                 .andExpect(jsonPath("$.tiers[0].key").value("budget"))
                 // the form greys out ways that don't exist: no flights to Shimla
                 .andExpect(jsonPath("$.destinations[?(@.key == 'shimla')].modes").value(
@@ -259,8 +263,7 @@ class PlannerControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].key").value("shillong"))
                 .andExpect(jsonPath("$[0].reasons", hasSize(0)))
-                .andExpect(jsonPath("$[1].key").value("darjeeling"))
-                .andExpect(jsonPath("$[1].reasons[0]").value("One day there, both nights on the way"));
+                .andExpect(jsonPath("$[?(@.key == 'darjeeling')].reasons[0]").value(org.hamcrest.Matchers.contains("One day there, both nights on the way")));
     }
 
     @Test
@@ -420,10 +423,81 @@ class PlannerControllerTest {
 
     @Test
     void theFormKnowsWhichWaysWorkFromEachCity() throws Exception {
-        mvc.perform(get("/api/catalog"))
-                .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.manali[*]").value(org.hamcrest.Matchers.contains("flight")))
-                .andExpect(jsonPath("$.cities[?(@.key=='mumbai')].modes.goa").isEmpty()) // every way: not listed
-                .andExpect(jsonPath("$.cities[?(@.key=='jaipur')].modes.jaipur[*]").value(org.hamcrest.Matchers.empty()));
+        String catalog = mvc.perform(get("/api/catalog")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(ways(catalog, "mumbai", "manali")).isEqualTo(FLIGHT);
+        assertThat(ways(catalog, "mumbai", "goa")).isEqualTo(TRAIN + BUS + FLIGHT + CAB);
+        assertThat(ways(catalog, "jaipur", "jaipur")).isZero();
+        assertThat(ways(catalog, "lucknow", "lakshadweep")).isEqualTo(FLIGHT);
+        int places = JsonPath.<List<String>>read(catalog, "$.destinations[*].key").size();
+        assertThat(JsonPath.<List<String>>read(catalog, "$.cities[*].ways")).hasSizeGreaterThan(290).allSatisfy(ways -> assertThat(ways).matches("[0-9a-f]{" + places + "}"));
+    }
+
+    private static final int TRAIN = 1, BUS = 2, FLIGHT = 4, CAB = 8;
+
+    /** The ways from a city to a place, added up. */
+    private static int ways(String catalog, String city, String place) {
+        List<String> places = JsonPath.read(catalog, "$.destinations[*].key"), ways = JsonPath.read(catalog, "$.cities[?(@.key=='%s')].ways".formatted(city));
+        return Character.digit(ways.getFirst().charAt(places.indexOf(place)), 16);
+    }
+
+    /** In a straight line it's 330 km from Kolkata to Agartala, but Bangladesh is in between. The sea is, from Mumbai to Dwarka. */
+    @Test
+    void trainsAndCabsGoAroundBangladeshAndTheGulf() throws Exception {
+        postJson("/api/plans", """
+                {"city":"kolkata","destination":"agartala","people":2,"days":10,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.options[?(@.mode == 'train')].hoursOneWay").value(everyItem(greaterThan(26.0))))
+                .andExpect(jsonPath("$.options[?(@.mode == 'cab')].available").value(org.hamcrest.Matchers.contains(false)))
+                .andExpect(jsonPath("$.options[?(@.mode == 'bus')].available").value(org.hamcrest.Matchers.contains(false)));
+        postJson("/api/plans", """
+                {"city":"guwahati","destination":"agartala","people":2,"days":10,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.options[?(@.mode == 'train')].hoursOneWay").value(everyItem(lessThanOrEqualTo(15.0))));
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"dwarka","people":2,"days":7,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.options[?(@.mode == 'train')].hoursOneWay").value(everyItem(greaterThan(17.0))));
+    }
+
+    @Test
+    void delhiIsAPlaceToGoButNotFromDelhi() throws Exception {
+        mvc.perform(get("/api/catalog")).andExpect(jsonPath("$.destinations[?(@.key == 'delhi')].modes[*]").value(org.hamcrest.Matchers.empty()));
+        postJson("/api/plans", """
+                {"zone":"south","destination":"delhi","people":2,"days":3,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.selected").isEmpty())
+                .andExpect(jsonPath("$.note").value("You're already in Delhi. Pick another place to go."));
+        postJson("/api/plans", """
+                {"city":"mumbai","destination":"delhi","people":2,"days":4,"tier":"standard","mode":"flight"}
+                """)
+                .andExpect(jsonPath("$.selected").value("flight"))
+                .andExpect(jsonPath("$.toCode").value("DEL"));
+    }
+
+    /** Kedarnath's temple is shut from November to April. */
+    @Test
+    void saysWhenAPlaceIsClosed() throws Exception {
+        for (int month : new int[]{1, 6}) {
+            LocalDate start = TripDay.today().plusDays(1);
+            while (start.getMonthValue() != month) {
+                start = start.plusDays(1);
+            }
+            postJson("/api/plans", """
+                    {"city":"dehradun","destination":"kedarnath","people":2,"days":5,"tier":"budget","startDate":"%s"}
+                    """.formatted(start))
+                    .andExpect(jsonPath("$.destination.closed").value(month == 1))
+                    .andExpect(jsonPath("$.destination.notice").value(containsString("shut for the winter")));
+            String list = postJson("/api/suggestions", """
+                    {"city":"dehradun","people":2,"days":5,"tier":"budget","vibe":"spiritual","startDate":"%s"}
+                    """.formatted(start)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            if (month == 1) {
+                assertThat(JsonPath.<List<String>>read(list, "$[*].key")).isNotEmpty().doesNotContain("kedarnath");
+            }
+        }
+        postJson("/api/plans", """
+                {"zone":"south","destination":"goa","people":2,"days":5,"tier":"standard"}
+                """)
+                .andExpect(jsonPath("$.destination.closed").value(false)).andExpect(jsonPath("$.destination.notice").isEmpty());
     }
 
     @Test

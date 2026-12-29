@@ -35,6 +35,7 @@ import dev.vishal.triptally.catalog.validation.CatalogReader;
  *
  * <ul>
  *   <li>First start on an empty database: saves catalog.json as version 1.</li>
+ *   <li>catalog.json has places the database doesn't: adds them as a new version. Prices in the database stay.</li>
  *   <li>Prices saved from the admin page: {@link #use} swaps them in at once.</li>
  *   <li>Prices changed by another server or straight in the database: picked up within
  *       {@code app.catalog.refresh-every} (a cheap "is there a newer version?" check).</li>
@@ -54,19 +55,28 @@ public class LiveCatalogRepository implements CatalogRepository {
                                  @Value("${app.catalog.seed-checked-on}") String seedCheckedOn) {
         this.store = store;
         this.reader = reader;
-        use(store.latest().orElseGet(() -> seed(seed, LocalDate.parse(seedCheckedOn))));
+        String file = read(seed);
+        use(store.latest().map(saved -> withNewEntries(saved, file)).orElseGet(() -> {
+            reader.read(file); // refuse to seed a broken file
+            log.info("Empty database: saving {} as the first catalog version", seed.getFilename());
+            return store.save(file, LocalDate.parse(seedCheckedOn), "First version, from " + seed.getFilename());
+        }));
     }
 
-    private StoredCatalog seed(Resource seed, LocalDate checkedOn) {
-        String document;
+    private static String read(Resource seed) {
         try (InputStream in = seed.getInputStream()) {
-            document = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new UncheckedIOException("Could not read the starting catalog from " + seed, e);
         }
-        reader.read(document); // refuse to seed a broken file
-        log.info("Empty database: saving {} as the first catalog version", seed.getFilename());
-        return store.save(document, checkedOn, "First version, from " + seed.getFilename());
+    }
+
+    private StoredCatalog withNewEntries(StoredCatalog saved, String file) {
+        return CatalogAdditions.find(saved.json(), file).map(additions -> {
+            reader.read(additions.document()); // refuse to save a broken one
+            log.info("Adding to the catalog. {}", additions.note());
+            return store.save(additions.document(), saved.checkedOn(), additions.note());
+        }).orElse(saved);
     }
 
     /** Makes this version the live one. */

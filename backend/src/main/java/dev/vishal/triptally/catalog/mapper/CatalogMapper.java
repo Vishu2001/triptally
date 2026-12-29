@@ -29,8 +29,8 @@ public class CatalogMapper {
                 zones.stream().map(z -> new CatalogResponse.Option(z.key(), z.label())).toList(),
                 cityModes.of(cities, destinations),
                 tiers.stream().map(t -> new CatalogResponse.TierOption(t.key(), t.label(), t.hint())).toList(),
-                destinations.stream().map(d -> new CatalogResponse.DestinationOption(d.key(), d.name(), d.emoji(), d.idealDays(), d.minDays(), d.recommendedDays(),
-                        Arrays.stream(TravelMode.values()).filter(m -> d.route(m).isPresent()).map(TravelMode::key).toList())).toList(),
+                destinations.stream().map(d -> new CatalogResponse.DestinationOption(d.key(), d.name(), d.state(), d.emoji(), d.idealDays(), d.minDays(), d.recommendedDays(),
+                        Arrays.stream(TravelMode.values()).filter(m -> !d.delhiItself() && d.route(m).isPresent()).map(TravelMode::key).toList())).toList(),
                 vibes,
                 pricesCheckedOn,
                 flightFaresCheckedOn);

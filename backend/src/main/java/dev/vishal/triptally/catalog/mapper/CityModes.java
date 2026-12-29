@@ -2,9 +2,7 @@ package dev.vishal.triptally.catalog.mapper;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -27,6 +25,8 @@ import dev.vishal.triptally.planner.engine.LegFinder;
 class CityModes {
 
     static final Duration FRESH = Duration.ofMinutes(30);
+    /** The first counts 1, the next 2, then 4 and 8: see {@link CityOption}. */
+    private static final List<TravelMode> WAYS = List.of(TravelMode.TRAIN, TravelMode.BUS, TravelMode.FLIGHT, TravelMode.CAB);
 
     private record Known(List<City> cities, List<Destination> destinations, List<CityOption> options, Instant at) {
     }
@@ -77,15 +77,11 @@ class CityModes {
         return options;
     }
 
-    /** Places that can be reached by every way are left out, to keep the answer small. */
-    private Map<String, List<String>> from(City city, List<Destination> destinations) {
-        Map<String, List<String>> modes = new LinkedHashMap<>();
+    private String from(City city, List<Destination> destinations) {
+        StringBuilder ways = new StringBuilder(destinations.size());
         for (Destination d : destinations) {
-            List<TravelMode> ways = legs.modes(city, d);
-            if (ways.size() < TravelMode.values().length) {
-                modes.put(d.key(), ways.stream().map(TravelMode::key).toList());
-            }
+            ways.append(Integer.toHexString(legs.modes(city, d).stream().mapToInt(mode -> 1 << WAYS.indexOf(mode)).sum()));
         }
-        return modes;
+        return ways.toString();
     }
 }

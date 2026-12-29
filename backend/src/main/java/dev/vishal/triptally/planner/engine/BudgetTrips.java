@@ -1,5 +1,6 @@
 package dev.vishal.triptally.planner.engine;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -56,8 +57,9 @@ public class BudgetTrips {
         this.calculator = calculator;
     }
 
-    public List<PlaceTrips> find(Origin origin, Party party) {
-        return catalog.findDestinations().stream().map(place -> new PlaceTrips(place, ways(origin, place, party))).toList();
+    /** @param today the lists have no dates: a place that's closed now isn't in them */
+    public List<PlaceTrips> find(Origin origin, Party party, LocalDate today) {
+        return catalog.findDestinations().stream().filter(place -> place.canBeSuggested(today, today)).map(place -> new PlaceTrips(place, ways(origin, place, party))).toList();
     }
 
     /** It can be done, but much of it is spent on the way, or the place deserves more days. */

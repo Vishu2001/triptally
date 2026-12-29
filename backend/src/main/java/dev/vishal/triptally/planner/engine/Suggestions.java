@@ -18,7 +18,8 @@ import dev.vishal.triptally.planner.model.TripQuery;
 
 /**
  * "Not sure where to go?": the places that suit a trip, the best first. Those within the budget come before the others,
- * and then it's about the price. A trip with little time there counts as dearer than it is, and so do nights to spare.
+ * and then it's about the price. A trip with little time there counts as dearer than it is, and so do nights to spare and
+ * places that few have heard of.
  */
 @Component
 public class Suggestions {
@@ -27,7 +28,8 @@ public class Suggestions {
     /** When the budget is enough for fewer than this, the cheapest of the others fill up the list. */
     static final int FEWEST = 4;
     static final double TIGHT_COUNTS_AS = 2;
-    static final double EACH_SPARE_NIGHT_ADDS = 0.25;
+    static final double LESSER_KNOWN_COUNTS_AS = 1.3;
+    static final double EACH_SPARE_NIGHT_ADDS = 0.35;
 
     private static final Comparator<Suggestion> BEST_FIRST = Comparator.comparingInt(Suggestion::overBudget).thenComparingDouble(Suggestions::weigh);
 
@@ -61,6 +63,7 @@ public class Suggestions {
 
     private static double weigh(Suggestion s) {
         return s.way().perPerson() * (BudgetTrips.isTight(s.way(), s.trip().days()) ? TIGHT_COUNTS_AS : 1)
+                * (s.trip().destination().lesserKnown() ? LESSER_KNOWN_COUNTS_AS : 1)
                 * (1 + EACH_SPARE_NIGHT_ADDS * spareNights(s.trip(), s.way()));
     }
 

@@ -1,10 +1,12 @@
 package dev.vishal.triptally.planner.engine;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import org.springframework.stereotype.Component;
 
@@ -19,7 +21,6 @@ import dev.vishal.triptally.catalog.model.Route;
 import dev.vishal.triptally.catalog.model.Station;
 import dev.vishal.triptally.catalog.model.TravelMode;
 import dev.vishal.triptally.catalog.repository.CatalogRepository;
-import dev.vishal.triptally.fares.model.Airports;
 import dev.vishal.triptally.fares.service.UsualFlights;
 import dev.vishal.triptally.planner.model.Leg;
 import dev.vishal.triptally.planner.model.Origin;
@@ -80,11 +81,11 @@ public class LegFinder {
     }
 
     public Found find(Origin origin, Destination dest, TravelMode mode) {
-        if (origin.isDelhi()) {
-            return dest.route(mode).map(route -> Found.of(stored(route, dest, mode))).orElseGet(() -> noRoute(dest, mode));
-        }
         if (isThere(origin, dest)) {
             return Found.none("You're already in " + dest.name());
+        }
+        if (origin.isDelhi()) {
+            return dest.route(mode).map(route -> Found.of(stored(route, dest, mode))).orElseGet(() -> noRoute(dest, mode));
         }
         return switch (mode) {
             case TRAIN -> train(origin, dest);
@@ -118,7 +119,7 @@ public class LegFinder {
     /** The airports a trip would use, when flying there is possible at all. */
     public Optional<Leg.Flight> airports(Origin origin, Destination dest) {
         if (origin.isDelhi()) {
-            return dest.route(TravelMode.FLIGHT).flatMap(r -> Airports.of(dest.key())).map(to -> new Leg.Flight(Airports.DELHI, to));
+            return flightFromDelhi(dest);
         }
         Places.CityFacts city = places.cities().get(origin.city().key());
         Places.DestinationFacts there = places.destinations().get(dest.key());
@@ -126,6 +127,11 @@ public class LegFinder {
             return Optional.empty();
         }
         return Optional.of(new Leg.Flight(city.airport(), there.airport()));
+    }
+
+    private Optional<Leg.Flight> flightFromDelhi(Destination dest) {
+        return dest.route(TravelMode.FLIGHT).map(route -> places.destinations().get(dest.key()))
+                .map(there -> new Leg.Flight(Places.DELHI_AIRPORT, there.airportFromDelhi()));
     }
 
     /** Where a train, bus or flight gets to, and the last stretch from there. From Delhi some flights land closer. */
@@ -149,11 +155,10 @@ public class LegFinder {
         Hub hub = catalog.findHub(r.hub()).orElseThrow(() -> new IllegalStateException("Catalog has no hub " + r.hub()));
         if (mode == TravelMode.TRAIN) {
             boolean known = r.railKm() != null;
-            int km = known ? r.railKm() : distances.railKm(hub.location(), station(r.station()).location());
+            int km = known ? r.railKm() : railKm(new ArrayList<>(List.of(hub.location())), wayOut(r.station()));
             return new Leg(hub.key(), hub.name(), r.arrival(), r.hours(), null, r.lastMile(), km, !known, 0, null, true);
         }
-        Leg.Flight flight = mode == TravelMode.FLIGHT
-                ? Airports.of(dest.key()).map(to -> new Leg.Flight(Airports.DELHI, to)).orElse(null) : null;
+        Leg.Flight flight = mode == TravelMode.FLIGHT ? flightFromDelhi(dest).orElse(null) : null;
         return new Leg(hub.key(), hub.name(), r.arrival(), r.hours(), r.fares(), r.lastMile(), 0, false, 0, flight, true);
     }
 
@@ -166,7 +171,7 @@ public class LegFinder {
         if (home == null) {
             return Found.none("There are no trains from " + origin.city().name());
         }
-        int km = distances.railKm(home.location(), station(route.get().station()).location());
+        int km = railKm(wayOut(home.code()), wayOut(route.get().station()));
         if (km < TravelOptionCalculator.MIN_TRAIN_KM) {
             return Found.none("You're already close to " + route.get().arrival() + ": no train needed");
         }
@@ -261,6 +266,9 @@ public class LegFinder {
     }
 
     private boolean isThere(Origin origin, Destination dest) {
+        if (origin.isDelhi()) {
+            return dest.delhiItself();
+        }
         Places.DestinationFacts there = places.destinations().get(dest.key());
         if (there != null && !there.byRoad()) { // islands: a straight line is all there is to go by
             return distances.straightLineKm(origin.here() != null ? origin.here() : centre(origin.city()), there.location()) < ALREADY_THERE_KM;
@@ -292,6 +300,25 @@ public class LegFinder {
 
     private static Found tooFar(int km) {
         return Found.none("Too far by road: about %,d km each way".formatted(Math.round(km / 10.0) * 10));
+    }
+
+    /** From a station to the main lines, through the ones that every train there has to pass. */
+    private List<GeoPoint> wayOut(String station) {
+        List<GeoPoint> way = new ArrayList<>();
+        for (String code = station; code != null; code = places.railVia().get(code)) {
+            way.add(station(code).location());
+        }
+        return way;
+    }
+
+    /** Two ways out make one trip. What they have in common is left out, up to the station where they part. */
+    private int railKm(List<GeoPoint> from, List<GeoPoint> to) {
+        while (from.size() > 1 && to.size() > 1 && from.getLast().equals(to.getLast()) && from.get(from.size() - 2).equals(to.get(to.size() - 2))) {
+            from.removeLast();
+            to.removeLast();
+        }
+        from.addAll(to.reversed());
+        return IntStream.range(1, from.size()).map(i -> distances.railKm(from.get(i - 1), from.get(i))).sum();
     }
 
     private Station station(String code) {

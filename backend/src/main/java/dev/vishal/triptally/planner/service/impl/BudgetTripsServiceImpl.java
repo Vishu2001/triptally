@@ -14,6 +14,7 @@ import dev.vishal.triptally.planner.dto.BudgetTripsResponse;
 import dev.vishal.triptally.planner.dto.BudgetTripsResponse.Place;
 import dev.vishal.triptally.planner.dto.BudgetTripsResponse.Stay;
 import dev.vishal.triptally.planner.dto.BudgetTripsResponse.Way;
+import dev.vishal.triptally.planner.dto.TripDay;
 import dev.vishal.triptally.planner.engine.BudgetTrips;
 import dev.vishal.triptally.planner.engine.BudgetTrips.PlaceTrips;
 import dev.vishal.triptally.planner.engine.DatePricing;
@@ -55,7 +56,7 @@ public class BudgetTripsServiceImpl implements BudgetTripsService {
     private BudgetTripsResponse workOut(BudgetTripsRequest request) {
         Origin origin = origins.resolve(request.zone(), request.city(), request.lat(), request.lng(), request.town(), request.near());
         return new BudgetTripsResponse(origin.label(), request.people(),
-                trips.find(origin, Party.of(request.people(), null, null, null)).stream().map(found -> toDto(found, origin)).toList());
+                trips.find(origin, Party.of(request.people(), null, null, null), TripDay.today()).stream().map(found -> toDto(found, origin)).toList());
     }
 
     private Place toDto(PlaceTrips found, Origin origin) {

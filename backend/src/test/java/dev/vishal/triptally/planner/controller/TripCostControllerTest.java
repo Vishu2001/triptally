@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -90,13 +91,16 @@ class TripCostControllerTest {
         assertThat(checked).isGreaterThan(1500);
     }
 
+    /** Places that go by another name as a start. */
+    private static final Map<String, String> ITSELF = Map.of("delhi", "central", "vizag", "visakhapatnam");
+
     @Test
     void everyPlaceHasAWholePage() {
-        assertThat(pages()).hasSize(42).allSatisfy(page -> {
+        assertThat(pages()).hasSizeGreaterThanOrEqualTo(72).allSatisfy(page -> {
             assertThat(page.nights()).isBetween(2, 4);
-            // The city of the same name is left out; otherwise there's a way from everywhere.
+            // The city itself is left out; otherwise there's a way from everywhere.
             assertThat(page.from()).extracting(From::city).doesNotHaveDuplicates()
-                    .containsExactlyInAnyOrderElementsOf(places.bigCities().stream().filter(city -> !city.equals(page.destination())).toList());
+                    .containsExactlyInAnyOrderElementsOf(places.bigCities().stream().filter(city -> !city.equals(ITSELF.getOrDefault(page.destination(), page.destination()))).toList());
             assertThat(page.from()).extracting(from -> Stream.of(from.land(), from.flight()).filter(Objects::nonNull).mapToInt(Way::perPerson).min().orElseThrow())
                     .isSorted();
             assertThat(page.example().trip().itinerary()).hasSize(page.example().days());
@@ -129,7 +133,7 @@ class TripCostControllerTest {
             CityCostsResponse list = tripCosts.from(city);
             assertThat(list.places()).extracting(CityCostsResponse.Place::destination)
                     .containsExactlyElementsOf(catalog.findDestinations().stream().map(Destination::key).toList());
-            assertThat(list.places()).filteredOn(place -> place.land() != null || place.flight() != null).hasSizeGreaterThanOrEqualTo(41).allSatisfy(place ->
+            assertThat(list.places()).filteredOn(place -> place.land() != null || place.flight() != null).hasSizeGreaterThanOrEqualTo(list.places().size() - 1).allSatisfy(place ->
                     assertThat(tripCosts.to(place.destination()).from()).filteredOn(from -> from.city().equals(city))
                             .containsExactly(new From(city, list.name(), place.land(), place.flight())));
         }
@@ -142,7 +146,7 @@ class TripCostControllerTest {
                 .andExpect(jsonPath("$.from", hasSize(16))).andExpect(jsonPath("$.example.name").value("Mumbai"))
                 .andExpect(jsonPath("$.goodMonths", contains(1, 2, 11, 12))).andExpect(jsonPath("$.pricesCheckedOn").exists());
         mvc.perform(get("/api/trip-costs?city=central")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value("Delhi")).andExpect(jsonPath("$.places", hasSize(42)));
+                .andExpect(jsonPath("$.name").value("Delhi")).andExpect(jsonPath("$.places", hasSize(catalog.findDestinations().size())));
     }
 
     @Test

@@ -48,8 +48,12 @@ public record PlanResponse(
         String tip
 ) {
 
+    /**
+     * @param notice something to know before booking, such as when the place is closed; or null
+     * @param closed the place is closed on the dates of this trip
+     */
     public record DestinationSummary(String key, String name, String state, String emoji, String bestMonths, int idealDays,
-                                     List<dev.vishal.triptally.catalog.model.PlaceIdea> morePlaces) {
+                                     List<dev.vishal.triptally.catalog.model.PlaceIdea> morePlaces, String notice, boolean closed) {
     }
 
     public record TravelOptionDto(

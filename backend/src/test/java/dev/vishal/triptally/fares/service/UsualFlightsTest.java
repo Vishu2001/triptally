@@ -66,7 +66,7 @@ class UsualFlightsTest {
 
     private UsualFlights flights(Map<String, List<Integer>> saved, List<RouteFare> nightly) {
         UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(RealLongWeekends.read()), new DistanceCalculator(),
-                new Places(AIRPORTS, Map.of(), List.of(), Map.of(), List.of(), saved));
+                new Places(AIRPORTS, Map.of(), List.of(), Map.of(), Map.of(), List.of(), saved));
         flights.useNightly(nightly);
         return flights;
     }

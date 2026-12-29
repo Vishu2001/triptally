@@ -32,7 +32,8 @@ public class PlanMapper {
         TripQuery q = plan.query();
         Destination d = q.destination();
         return new PlanResponse(
-                new PlanResponse.DestinationSummary(d.key(), d.name(), d.state(), d.emoji(), d.bestMonths(), d.idealDays(), d.morePlaces()),
+                new PlanResponse.DestinationSummary(d.key(), d.name(), d.state(), d.emoji(), d.bestMonths(), d.idealDays(), d.morePlaces(),
+                        d.notice(), q.dates() != null && d.isClosed(q.dates().start(), q.dates().start().plusDays(q.days() - 1))),
                 q.origin().label(),
                 q.origin().nearestZone(),
                 q.origin().isDelhi() ? null : q.origin().city().key(),
