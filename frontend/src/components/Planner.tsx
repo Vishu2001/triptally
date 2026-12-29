@@ -294,10 +294,11 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
         syncTrips().then(fill, () => {}); // what they planned on another device
       }
     };
-    api.savedCatalog().then((c) => use(c, false)).catch(() => {});
+    const saved = api.savedCatalog().then((c) => use(c, false)).catch(() => {});
     api.catalog()
       .then((c) => use(c, true))
-      .catch((e) => {
+      .catch(async (e) => {
+        await saved; // it may still be on its way
         if (linkRead) return;
         setOpened(true);
         setError(e instanceof ApiError ? e.message : "Couldn't load the planner.");
@@ -457,7 +458,8 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option} folded={folded}
         busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
       <p role="status" className="sr-only">{news}</p>
-      <div className="trip-grid">
+      {/* Until the last trip is in the form, taps made before the page ran have to wait (EarlyTaps.tsx). */}
+      <div className="trip-grid" data-filling={opened ? undefined : ""}>
         <TripTitle look={look} bare={bare} name={place?.name ?? null} line={line} />
         {/* The corner across from the logo. On a phone that one is taken: there it's the photo's, just above the ticket. */}
         <div className={`trip-corner ${started && place ? "" : "max-lg:hidden"}`}>

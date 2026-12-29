@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { getImageProps } from "next/image";
 
+import EarlyTaps from "@/components/EarlyTaps";
 import { SCENE_SIZES } from "@/components/photos";
+import { NOTE_EARLY_TAPS } from "@/lib/earlyTaps";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -76,8 +78,8 @@ const FIRST = `{
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${sansMore.variable} h-full antialiased`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: FIRST }} /></head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head><script dangerouslySetInnerHTML={{ __html: FIRST + NOTE_EARLY_TAPS }} /></head>
+      <body className="min-h-full flex flex-col">{children}<EarlyTaps /></body>
     </html>
   );
 }
