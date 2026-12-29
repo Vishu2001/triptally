@@ -17,6 +17,7 @@ import type { Poll } from "@/lib/types";
 import Analytics from "./Analytics";
 import Ballot from "./Ballot";
 import DestinationPhoto, { Scene } from "./DestinationPhoto";
+import Footer from "./Footer";
 import Logo from "./Logo";
 import { SharePageButton, useShare } from "./ShareButton";
 import { Counting } from "./Tally";
@@ -225,15 +226,7 @@ export default function VoteView({ example, focus }: {
           </div>
         ) : <Beginning example={example} focus={focus} />}
       </main>
-      <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted lg:px-10">
-        <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/budget-trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips by budget</Link>
-          <Link href="/trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips from your city</Link>
-          <Link href="/long-weekends-2027" prefetch={false} className="underline underline-offset-2 hover:text-ink">Long weekends 2027</Link>
-          <Link href="/privacy" prefetch={false} className="underline underline-offset-2 hover:text-ink">Privacy</Link>
-        </nav>
-        <span>Prices are planning estimates, not live fares.</span>
-      </footer>
+      <Footer here="/vote" />
       <Analytics />
     </div>
   );

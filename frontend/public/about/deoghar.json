@@ -1,0 +1,73 @@
+{
+  "tips": [
+    ["calendar", "In Shravan, July to August, lakhs of kanwariyas walk here. Go in any other month for a calm darshan."],
+    ["ticket", "The temple sells a quick-darshan pass at the counter. It saves hours on Mondays and holidays."],
+    ["clock", "The temple shuts for the afternoon. Go in the morning, or for the evening shringar."]
+  ],
+  "photos": {
+    "Baidyanath Temple": [
+      { "file": "deoghar/baidyanath-0", "alt": "Baidyanath Temple", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Baidyanath_temple_and_temple_complex,_Deoghar_02.jpg" }
+    ],
+    "Naulakha Temple": [
+      { "file": "deoghar/naulakha-0", "alt": "Naulakha Temple", "by": "Anindya sadhukhan", "license": "CC BY-SA 4.0", "page": "Temple_at_Deogarh.jpg" },
+      { "file": "deoghar/naulakha-1", "alt": "The temple’s tall towers", "by": "Paramanu Sarkar", "license": "CC BY-SA 4.0", "page": "Naulakha_Temple,_Deoghar,_Jharkhand.jpg" }
+    ],
+    "Trikut Hill": [
+      { "file": "deoghar/trikut-0", "alt": "Trikut Hill", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Deoghar_-_Trikut_Hill.jpg" }
+    ],
+    "Basukinath Temple": [
+      { "file": "deoghar/basukinath-0", "alt": "Basukinath Temple", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Baba_Basukinath_Temple_complex_at_Basukinath,_Jharkhand_04.jpg" }
+    ],
+    "Satsang Ashram": [
+      { "file": "deoghar/satsang-0", "alt": "A shaded path in the ashram", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Satsang_Ashram,_in_Deoghar_01.jpg" },
+      { "file": "deoghar/satsang-1", "alt": "One of the ashram's houses", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Satsang_Ashram,_in_Deoghar_06.jpg" }
+    ],
+    "Ramakrishna Mission Vidyapith": [
+      { "file": "deoghar/ramakrishna-0", "alt": "The school of the Ramakrishna Mission", "by": "Gourabdas2128", "license": "CC BY-SA 4.0", "page": "The_Secondary_School_Building.jpg" },
+      { "file": "deoghar/ramakrishna-1", "alt": "Ramakrishna Mission Vidyapith", "by": "Gourabdas2128", "license": "CC BY-SA 4.0", "page": "Ramakrishna_Mission_Vidyapith,_Deoghar.jpg" }
+    ],
+    "Massanjore Dam": [
+      { "file": "deoghar/massanjore-0", "alt": "Massanjore Dam and its lake", "by": "Pinakpani", "license": "CC BY-SA 4.0", "page": "Massanjore_Dam_and_Lake_on_Mayurakshi_River_12.jpg" },
+      { "file": "deoghar/massanjore-1", "alt": "The power house below the dam", "by": "Tarunsamanta", "license": "CC BY-SA 4.0", "page": "Massanjore_Dam_27.jpg" }
+    ],
+    "Maluti’s terracotta temples": [
+      { "file": "deoghar/maluti-0", "alt": "Terracotta temples of Maluti", "by": "SuvadipSanyal", "license": "CC BY-SA 4.0", "page": "Temples_of_Maluti_in_Jharkhand_40.jpg" },
+      { "file": "deoghar/maluti-1", "alt": "A carved temple front at Maluti", "by": "SuvadipSanyal", "license": "CC BY-SA 4.0", "page": "Temples_of_Maluti_in_Jharkhand_39.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Deoghar peda", "kind": "Veg", "price": "₹400–500 a kg", "about": "Khoya cooked down till it’s brown and grainy. The town’s prasad.",
+      "photos": [
+        { "file": "food/peda-1", "alt": "Pedas with a pressed pattern", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Peda_Sweet.jpg" },
+        { "file": "food/peda-12", "alt": "Mathura-style pedas", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Pera_-_Sweet_-_Banke_Bihari_Mandir_Area_-_Vrindavan_-_2013-02-22_4793.JPG" }
+      ],
+      "eateries": [
+        { "name": "Peda shops", "area": "Temple lane" }
+      ]
+    },
+    {
+      "name": "Litti chokha", "kind": "Veg", "price": "₹40–80", "about": "Sattu-stuffed wheat balls from the coals, with mashed aubergine and potato.",
+      "photos": [
+        { "file": "food/littichokha-0", "alt": "Litti with ghee and chokha", "by": "RASHMITHAKURSHARMA", "license": "CC BY-SA 4.0", "page": "Bihari_Cusine-_Litti_and_its_associates.JPG" },
+        { "file": "food/littichokha-1", "alt": "Litti chokha", "by": "Rajdeep Das", "license": "CC BY-SA 4.0", "page": "Des_iLitti_Chokha.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Dahi chura", "kind": "Veg", "about": "Flattened rice with thick curd and jaggery. Breakfast in this part of India.",
+      "photos": [
+        { "file": "food/dahichura-0", "alt": "Dahi chura at a feast in Mithila", "by": "Sntshkumar750", "license": "CC BY-SA 4.0", "page": "Chura-Dahi_Bhoj_of_Maithil_Brahmin.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Kachori jalebi", "kind": "Veg", "about": "Hot kachoris with potato curry, then jalebi.",
+      "photos": [
+        { "file": "food/kachorisabzi-2", "alt": "Kachori with sabzi", "by": "Shobhit Dwivedi", "license": "CC BY-SA 4.0", "page": "Aloo_ki_sabji_with_Kachori.JPG" },
+        { "file": "food/kachorisabzi-1", "alt": "Kachoris and sabzi", "by": "Srutiagarwal123", "license": "CC BY-SA 4.0", "page": "Kachori_Sabzi.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

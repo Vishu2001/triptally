@@ -1,0 +1,71 @@
+{
+  "tips": [
+    ["sign", "Indians need an Inner Line Permit for Mizoram. Apply online before you travel: it’s checked at the airport and at Sairang station."],
+    ["calendar", "On Sundays everything shuts: shops, cafés and most taxis. Plan a quiet day near your hotel."],
+    ["clock", "Shops close by 6 or 7 in the evening. Eat early, or ask your hotel to cook."]
+  ],
+  "photos": {
+    "Solomon’s Temple": [
+      { "file": "aizawl/solomon-0", "alt": "Solomon’s Temple", "by": "BhuyanBhaskar", "license": "CC BY 4.0", "page": "Solomon's_Temple,_Aizawl.jpg" },
+      { "file": "aizawl/solomon-1", "alt": "The temple and its white spires", "by": "Amishjnu", "license": "CC0", "page": "Solomon_Temple_Aizawl_2.jpg" }
+    ],
+    "Mizoram State Museum": [
+      { "file": "aizawl/mizoram-0", "alt": "Mizo dresses in the museum", "by": "Irina Gelbukh", "license": "CC BY-SA 4.0", "page": "Mizoram_State_Museum_-_12.jpg" },
+      { "file": "aizawl/mizoram-1", "alt": "The museum’s front", "by": "Irina Gelbukh", "license": "CC BY-SA 4.0", "page": "Mizoram_State_Museum_-_0.jpg" }
+    ],
+    "Bara Bazar": [
+      { "file": "aizawl/bara-0", "alt": "The steps of Aizawl's bazaar", "by": "Coolcolney", "license": "CC BY-SA 3.0", "page": "Aizawl_Bazar.JPG" }
+    ],
+    "Reiek Tlang viewpoint": [
+      { "file": "aizawl/reiek-0", "alt": "Reiek mountain", "by": "Coolcolney", "license": "CC BY-SA 3.0", "page": "Reiek.JPG" },
+      { "file": "aizawl/reiek-1", "alt": "The view from the top of Reiek", "by": "Bodhisattwa", "license": "CC BY-SA 4.0", "page": "View_from_Reiek_top.jpg" }
+    ],
+    "Mizo village at Reiek": [
+      { "file": "aizawl/mizo-0", "alt": "Reiek Heritage Village", "by": "Coolcolney", "license": "CC BY-SA 3.0", "page": "Reiek_Heritage_Village.JPG" },
+      { "file": "aizawl/mizo-1", "alt": "A zawlbuk, the young men’s house", "by": "Chhandama", "license": "CC BY-SA 3.0", "page": "Zawlbuk.JPG" }
+    ],
+    "Vantawng Falls": [
+      { "file": "aizawl/vantawng-0", "alt": "Vantawng Falls", "by": "Bodhisattwa", "license": "CC BY-SA 4.0", "page": "Vantawng_waterfall,_Mizoram,India.JPG" },
+      { "file": "aizawl/vantawng-1", "alt": "The pool below the falls", "by": "Photos Worldwide", "license": "CC0", "page": "Vantawng_falls_base_Pond-2,_Mizoram_India.jpg" }
+    ],
+    "Hmuifang’s green hills": [
+      { "file": "aizawl/hmuifang-0", "alt": "Hmuifang under the clouds", "by": "Suaktawta", "license": "CC BY-SA 4.0", "page": "Hmuifang_tlang.jpg" },
+      { "file": "aizawl/hmuifang-1", "alt": "The cliffs near Hmuifang", "by": "R london", "license": "CC BY-SA 3.0", "page": "Near_town_of_Hmuifang_in_Mizoram_India_-_panoramio.jpg" }
+    ],
+    "Tam Dil lake": [
+      { "file": "aizawl/tam-0", "alt": "Tam Dil lake", "by": "Georgeluvpotato", "license": "CC0", "page": "Tam_Dil_Lake_in_Saitual.jpg" }
+    ],
+    "Champhai, near Myanmar": [
+      { "file": "aizawl/champhai-0", "alt": "Champhai in its valley", "by": "Bogman", "license": "CC BY-SA 3.0", "page": "Champhai,_Mizoram,_from_south,_with_Zotlang_in_the_foreground.jpg" },
+      { "file": "aizawl/champhai-1", "alt": "Champhai at dusk", "by": "Anoymous", "license": "CC BY-SA 4.0", "page": "Champhai,_Aizawl.jpg" }
+    ],
+    "Phawngpui, the Blue Mountain": [
+      { "file": "aizawl/phawngpui-0", "alt": "Phawngpui National Park", "by": "Garima Singh", "license": "CC BY-SA 4.0", "page": "Phawngpui_national_park.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Bai", "kind": "Non-veg", "about": "Greens, bamboo shoot and herbs boiled with a little fermented pork.",
+      "eateries": []
+    },
+    {
+      "name": "Vawksa rep", "kind": "Non-veg", "about": "Smoked pork fried with ginger, onion and greens.",
+      "eateries": []
+    },
+    {
+      "name": "Sawhchiar", "kind": "Non-veg", "about": "Rice porridge with chicken, served at every feast.",
+      "photos": [
+        { "file": "food/sawhchiar-0", "alt": "Sawhchiar, served at Reiek", "by": "Bodhisattwa", "license": "CC BY-SA 4.0", "page": "Sawchiar_served_at_Reiek.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Momos", "kind": "Non-veg", "about": "Pork or chicken, steamed or fried, with a sharp chutney.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "tips": [
+    ["clock", "Be at Mehrangarh by 9, when it opens. By noon the ramparts are hot and crowded."],
+    ["camera", "For the blue houses, walk down the back of the fort to Navchokiya in the late afternoon."],
+    ["cash", "Spice and cloth prices near the Clock Tower are a starting point. Bargain, or buy from marked shops."]
+  ],
+  "photos": {
+    "Mehrangarh Fort": [
+      { "file": "jodhpur/mehrangarh-0", "alt": "Mehrangarh Fort above the blue city", "by": "Reema Jalihal", "license": "CC BY-SA 4.0", "page": "Mehrangarh_Fort_and_the_Blue_City_at_dawn,_Jodhpur.jpg" },
+      { "file": "jodhpur/mehrangarh-1", "alt": "The fort on its rock", "by": "Shubh168", "license": "CC0", "page": "Jodhpur_543.jpg" }
+    ],
+    "Jaswant Thada": [
+      { "file": "jodhpur/jaswant-0", "alt": "Jaswant Thada, the white marble cenotaph", "by": "Kanad Sanyal", "license": "CC BY-SA 4.0", "page": "Jaswant_Thada_-_cenotaph_located_in_Jodhpur,_Rajasthan.jpg" },
+      { "file": "jodhpur/jaswant-1", "alt": "Jaswant Thada from the garden", "by": "Mustang Joe", "license": "CC0", "page": "Jaswant_Thada_(54339309036).jpg" }
+    ],
+    "Blue lanes of Navchokiya": [
+      { "file": "jodhpur/blue-0", "alt": "Blue houses from a roof in the old town", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Stare_Miasto_w_Dźodhpurze_-_widok_z_jednego_z_dachów,_20191210_0817_7746.jpg" },
+      { "file": "jodhpur/blue-1", "alt": "Sunrise over the old town", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Sunrise_over_Jodhpur_20191210_0746_7736.jpg" }
+    ],
+    "Umaid Bhawan Palace museum": [
+      { "file": "jodhpur/umaid-0", "alt": "Umaid Bhawan Palace", "by": "Shivani28g", "license": "CC BY-SA 4.0", "page": "Umaid_bhawan.jpg" },
+      { "file": "jodhpur/umaid-1", "alt": "The palace on its hill", "by": "Mauryansshivam", "license": "CC BY-SA 4.0", "page": "\"Umaid_Bhawan_Palace,_jodhpur(_Far_View).jpg" }
+    ],
+    "Mandore Gardens": [
+      { "file": "jodhpur/mandore-0", "alt": "Cenotaphs in Mandore Gardens", "by": "Ritesham", "license": "CC BY-SA 4.0", "page": "Mandore_Chatriyaan.jpg" }
+    ],
+    "Clock Tower & Sardar Market": [
+      { "file": "jodhpur/clock-0", "alt": "Ghanta Ghar, the clock tower", "by": "Prashant Kharote", "license": "CC BY-SA 4.0", "page": "Ghanta_Ghar_at_Jaipur,_Rajasthan.jpg" }
+    ],
+    "Jeep safari to the Bishnoi villages": [
+      { "file": "jodhpur/jeep-0", "alt": "Trying the potter’s wheel in a Bishnoi village", "by": "Omprakash bishnoi 12451", "license": "CC BY-SA 4.0", "page": "Bishnoi_village.jpg" }
+    ],
+    "Guda Bishnoi lake": [
+      { "file": "jodhpur/guda-0", "alt": "Flamingos near a Bishnoi village", "by": "Nagarjun Kandukuru", "license": "CC BY 2.0", "page": "Flamingo_Birds_Bishnoi_village_near_Jodhpur_Rajasthan_India.jpg" }
+    ],
+    "Osian’s temples and dunes": [
+      { "file": "jodhpur/osian-0", "alt": "Sachiya Mata Temple at Osian", "by": "राजु सुथार", "license": "CC BY-SA 3.0", "page": "Sachiya-mata-rest.jpg" },
+      { "file": "jodhpur/osian-1", "alt": "The temple’s carved gateway", "by": "Schwiki", "license": "CC BY-SA 3.0", "page": "Osiya-temple_and_Architecture_05.jpg" }
+    ],
+    "Toorji Ka Jhalra stepwell": [
+      { "file": "jodhpur/toorji-0", "alt": "Toorji Ka Jhalra, the old stepwell", "by": "Ramesh Deuba", "license": "CC BY-SA 3.0", "page": "Toorji_Ka_Jhalra.jpg" },
+      { "file": "jodhpur/toorji-1", "alt": "The steps down to the water", "by": "Dr. Raju Kasambe", "license": "CC BY-SA 4.0", "page": "Toorji_Ka_Jhalra_Toorji's_Step_Well_Jodhpur_DSCN0671_(1)_01.jpg" }
+    ],
+    "Rao Jodha Desert Rock Park": [
+      { "file": "jodhpur/rao-0", "alt": "The fort’s walls from the rock park", "by": "Jakub Hałun", "license": "CC BY-SA 4.0", "page": "Mehrangarh_Fort,_Rao_Jodha_Desert_Rock_Park,_Jodhpur,_20191210_1142_7903.jpg" },
+      { "file": "jodhpur/rao-1", "alt": "The fort above the park", "by": "T. R. Shankar Raman", "license": "CC BY-SA 4.0", "page": "Mehrangarh_RaoJodhaDNP_DSC0158.jpg" }
+    ],
+    "Zip-line at Mehrangarh": [
+      { "file": "jodhpur/zip-0", "alt": "On the zip-line above the lake", "by": "Sbohra", "license": "CC BY-SA 3.0", "page": "Flying_Fox_at_Mehrangarh_Fort_(Jodhpur).jpg" }
+    ],
+    "Kaylana Lake": [
+      { "file": "jodhpur/kaylana-0", "alt": "Kaylana Lake", "by": "Archan dave", "license": "CC BY-SA 3.0", "page": "Kaylana.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Makhaniya lassi", "kind": "Veg", "price": "₹50–80", "about": "So thick with saffron and butter that it comes with a spoon.",
+      "eateries": [
+        { "name": "Shri Mishrilal Hotel", "area": "Clock Tower" }
+      ]
+    },
+    {
+      "name": "Mirchi bada", "kind": "Veg", "price": "₹25–40", "about": "A big green chilli stuffed with spiced potato, in crisp batter.",
+      "photos": [
+        { "file": "food/mirchivada-4", "alt": "Mirchi vada", "by": "Pyaaz Kachori", "license": "CC0", "page": "Mirchi_Bada_from_Jodhpur_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Shahi Samosa", "area": "near the Clock Tower" }
+      ]
+    },
+    {
+      "name": "Mawa kachori", "kind": "Veg", "about": "A flaky pastry filled with sweet khoya and nuts, dipped in syrup.",
+      "photos": [
+        { "file": "food/mawakachori-0", "alt": "Mawa kachoris", "by": "Prasant iitd", "license": "CC BY-SA 4.0", "page": "Khoya_Kachodi.JPG" }
+      ],
+      "eateries": [
+        { "name": "Janta Sweet Home", "area": "Nai Sarak" }
+      ]
+    },
+    {
+      "name": "Rajasthani thali", "kind": "Veg", "about": "Dal baati, gatte, ker sangri and more, refilled until you stop them.",
+      "photos": [
+        { "file": "food/rajasthanithali-6", "alt": "Rajasthani thali", "by": "Bhuppigraphy", "license": "CC BY-SA 4.0", "page": "Rajasthani_thali_-_Mahabhog_Thali,_Pune_-_Maharashtra_-_001.jpg" },
+        { "file": "food/rajasthanithali-2", "alt": "A thali with many small bowls", "by": "Dharmadhyaksha", "license": "CC BY-SA 4.0", "page": "Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg" }
+      ],
+      "eateries": [
+        { "name": "Gypsy Vegetarian Restaurant", "area": "Sardarpura" }
+      ]
+    },
+    {
+      "name": "Laal maas", "kind": "Non-veg", "about": "Mutton in a fiery red Mathania-chilli gravy.",
+      "photos": [
+        { "file": "jaipur/food-laalmaas-0", "alt": "Laal maas in its red chilli gravy", "by": "AugustineKajur", "license": "CC BY-SA 4.0", "page": "Lal_Mans-NCR.jpg" },
+        { "file": "jaipur/food-laalmaas-1", "alt": "Laal maas cooking over a wood fire", "by": "Aakash Singh Chauhan", "license": "CC BY-SA 4.0", "page": "Lal_Maas.jpg" }
+      ],
+      "eateries": [
+        { "name": "Indique, Pal Haveli", "area": "near the Clock Tower" }
+      ]
+    }
+  ]
+}

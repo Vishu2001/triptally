@@ -4,6 +4,7 @@ import Link from "next/link";
 import AllTrips, { type PlaceCard, type Trip } from "@/components/AllTrips";
 import Analytics from "@/components/Analytics";
 import { Scene } from "@/components/DestinationPhoto";
+import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import { PHOTOS } from "@/components/photos";
 import { SharePageButton } from "@/components/ShareButton";
@@ -63,18 +64,7 @@ export default async function TripsPage() {
           </ul>
         )}
       </main>
-      <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted lg:px-10">
-        <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/budget-trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips by budget</Link>
-          <Link href="/vote" prefetch={false} className="underline underline-offset-2 hover:text-ink">Vote with friends</Link>
-          <Link href="/long-weekends-2027" prefetch={false} className="underline underline-offset-2 hover:text-ink">Long weekends 2027</Link>
-          <Link href="/privacy" prefetch={false} className="underline underline-offset-2 hover:text-ink">Privacy</Link>
-        </nav>
-        <span>
-          Prices are planning estimates, not live fares. Towns and distances ©{" "}
-          <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2 hover:text-ink">OpenStreetMap</a> contributors.
-        </span>
-      </footer>
+      <Footer here="/trips" />
       <Analytics />
     </div>
   );

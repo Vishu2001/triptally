@@ -1,0 +1,102 @@
+{
+  "tips": [
+    ["wave", "From June to September the sea is too rough for boats or a swim, and many shacks close."],
+    ["sun", "Finish the beach trek before dark. The cliff path has no lights and few signs."],
+    ["cash", "Carry some cash. The ATMs in town run dry on long weekends."]
+  ],
+  "photos": {
+    "Mahabaleshwar Temple": [
+      { "file": "gokarna/mahabaleshwar-0", "alt": "The path around the temple", "by": "Nvvchar", "license": "CC BY-SA 3.0", "page": "Pradakshinapath_of_Mahakaleshwar_temple_at_Gokaran.jpg" }
+    ],
+    "Koti Teertha tank": [
+      { "file": "gokarna/koti-0", "alt": "Koti Teertha tank", "by": "Deepak Patil", "license": "CC BY-SA 3.0", "page": "A_view_of_Koti_Teerth_at_Gokarna_-_panoramio.jpg" }
+    ],
+    "Sunset on Gokarna Beach": [
+      { "file": "gokarna/gokarna-0", "alt": "Camels on Gokarna Beach", "by": "Andy Wright from Sheffield, UK", "license": "CC BY 2.0", "page": "Camels_Gokarna.jpg" },
+      { "file": "gokarna/gokarna-1", "alt": "Rocks at the end of the beach", "by": "Vinod Bhandari", "license": "CC BY 3.0", "page": "Gokarna,_Karnataka_581326,_India_-_panoramio.jpg" }
+    ],
+    "Kudle Beach": [
+      { "file": "gokarna/kudle-1", "alt": "Kudle Beach from the hill", "by": "Infoayan", "license": "CC BY-SA 3.0", "page": "Kodalu_beach_at_Gokarna.JPG" },
+      { "file": "gokarna/kudle-2", "alt": "Kudle Beach between its hills", "by": "Happyshopper", "license": "CC BY 2.5", "page": "Kudle_beach_gokarna.jpg" }
+    ],
+    "Om Beach": [
+      { "file": "gokarna/om-0", "alt": "Om Beach", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260103_115312399_Dogs_Beach_and_Human_at_Om_Beach_Gokarna,_Karnataka_06.jpg" }
+    ],
+    "Half Moon & Paradise beaches, on foot": [
+      { "file": "gokarna/half-0", "alt": "The cliff path to Half Moon Beach", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260103_091848995.MP_Half_Moon_Beach_Gokarna_Karnatak_06.jpg" },
+      { "file": "gokarna/half-1", "alt": "The sea below the path", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260103_091848995.MP_Half_Moon_Beach_Gokarna_Karnatak_03.jpg" }
+    ],
+    "Mirjan Fort": [
+      { "file": "gokarna/mirjan-0", "alt": "Mirjan Fort’s walls", "by": "FarEnd2018", "license": "CC BY-SA 4.0", "page": "Mirjan_fort-different_views_of_the_ruins_(5).jpg" },
+      { "file": "gokarna/mirjan-1", "alt": "Grass over the old fort", "by": "FarEnd2018", "license": "CC BY-SA 4.0", "page": "Mirjan_fort-different_views_of_the_ruins_(8).jpg" }
+    ],
+    "Apsarakonda Falls": [
+      { "file": "gokarna/apsarakonda-0", "alt": "Apsarakonda Falls", "by": "Tiruka.yatrika", "license": "CC BY-SA 3.0", "page": "Apsarakonda_Falls.jpg" },
+      { "file": "gokarna/apsarakonda-1", "alt": "The pool below the falls", "by": "Kartik Ramanathan", "license": "CC BY-SA 4.0", "page": "Apsarkonda_Falls_01.jpg" }
+    ],
+    "Murudeshwar’s giant Shiva": [
+      { "file": "gokarna/murudeshwar-0", "alt": "The giant Shiva of Murudeshwar", "by": "Joygopal008", "license": "CC BY-SA 4.0", "page": "Murudeshwar_Shiva_Statue.jpg" },
+      { "file": "gokarna/murudeshwar-1", "alt": "Shiva above the temple", "by": "Ajeeshkumar4u", "license": "CC BY-SA 4.0", "page": "Murudeswar-karnataka.jpg" }
+    ],
+    "Yana’s black rocks": [
+      { "file": "gokarna/yana-0", "alt": "Yana's black rocks above the temple", "by": "Photos Worldwide", "license": "CC0", "page": "Yana_Rocks_Karnataka_India.jpg" },
+      { "file": "gokarna/yana-1", "alt": "One of Yana's great rocks", "by": "Dgbhat99", "license": "CC BY-SA 4.0", "page": "The_Great_Shiva_Rock,_Yana.jpg" },
+      { "file": "gokarna/yana-2", "alt": "The rocks through the forest", "by": "solarisgirl", "license": "CC BY-SA 2.0", "page": "Yana_(48029172048).jpg" }
+    ],
+    "Vibhuti Falls": [
+      { "file": "gokarna/vibhuti-0", "alt": "Vibhuti Falls", "by": "Rohan Dhule", "license": "CC BY-SA 4.0", "page": "Vibhooti_Falls_-_Ankola.jpg" }
+    ],
+    "Boat back from Paradise Beach": [
+      { "file": "gokarna/back-0", "alt": "The shore at Paradise Beach", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260103_051305830.MP_Belekan_Beach_Paradise_Beach_Huts,_Belekan,_Karnataka_581326_01.jpg" }
+    ],
+    "Mangrove boardwalk, Honnavar": [
+      { "file": "gokarna/mangrove-0", "alt": "Mangroves at Honnavar", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260104_053515762.MP_Honnavar_Backwater_Boating_at_Badagani_River_and_Mangrove_Forest_09.jpg" },
+      { "file": "gokarna/mangrove-1", "alt": "The backwaters at Honnavar", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20260104_053515762.MP_Honnavar_Backwater_Boating_at_Badagani_River_and_Mangrove_Forest_10.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Neer dosa", "kind": "Veg", "about": "Soft, lacy rice crepes with coconut and jaggery, or any curry.",
+      "photos": [
+        { "file": "food/neerdosa-0", "alt": "Neer dosa with curry", "by": "Ramuias13", "license": "CC BY-SA 4.0", "page": "NeerDosa.jpg" },
+        { "file": "food/neerdosa-1", "alt": "Neer dosa with chutney powder", "by": "Kart127", "license": "CC BY-SA 4.0", "page": "Neeru_Dosa_with_Chutney_pudi.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Goli baje", "kind": "Veg", "about": "Fluffy fried dumplings, crisp outside, with coconut chutney.",
+      "photos": [
+        { "file": "food/golibaje-0", "alt": "Goli baje with chutney", "by": "Rayabhari", "license": "CC BY-SA 3.0", "page": "Goli_baje_or_Mangalore_bajji.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Fish thali", "kind": "Non-veg", "about": "The day’s catch fried, with rice, curry and sol kadhi.",
+      "photos": [
+        { "file": "goa/food-thali-0", "alt": "Fish thali with fried fish, curry and rice", "by": "Chiring chandan", "license": "CC BY-SA 4.0", "page": "Goan_Fish_Thali_-_Goa_-_20221204_134740.jpg" },
+        { "file": "goa/food-thali-1", "alt": "Fried fish, curry, rice and sides", "by": "Tanisha Chorao", "license": "CC BY 4.0", "page": "Fish_thali_of_Goa.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Gadbad ice cream", "kind": "Veg", "about": "Layers of ice cream, fruit, jelly and nuts in a tall glass.",
+      "photos": [
+        { "file": "food/gadbad-0", "alt": "Gadbad ice cream in a tall glass", "by": "Yakshitha", "license": "CC BY-SA 4.0", "page": "Gadbad_Ice_cream_at_Charcoals_Restaurant_Moodbidri,_Mangalore.jpg" },
+        { "file": "food/gadbad-1", "alt": "Gadbad, layer on layer of ice cream", "by": "Melwinenator", "license": "CC BY-SA 4.0", "page": "Gadbad.jpg" }
+      ],
+      "eateries": [
+        { "name": "Uma Cold Point", "area": "Gokarna Beach Road" }
+      ]
+    },
+    {
+      "name": "Beach café breakfast", "kind": "Egg", "about": "Pancakes, eggs and coffee with your feet in the sand.",
+      "photos": [
+        { "file": "food/pancakes-1", "alt": "Pancakes", "by": "Douglas Perkins", "license": "CC BY 4.0", "page": "Pancakes_in_Musashino.jpg" },
+        { "file": "food/pancakes-4", "alt": "Pancakes with berries", "by": "Benoît Prieur", "license": "CC0", "page": "Café_Bastille_(Miami)_-_pancakes.JPG" }
+      ],
+      "eateries": [
+        { "name": "Namaste Cafe", "area": "Om Beach" }
+      ]
+    }
+  ]
+}

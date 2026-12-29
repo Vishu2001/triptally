@@ -1,0 +1,123 @@
+{
+  "tips": [
+    ["calendar", "Red Fort, the Lotus Temple and Akshardham are shut on Mondays. Humayun’s Tomb and Qutub Minar are open all week."],
+    ["train", "Use the metro: it reaches almost every sight, and the airport. Avoid it from 9 to 11 and 5 to 8."],
+    ["cold", "In late December and January, fog delays morning flights and trains. Leave slack in your plan."]
+  ],
+  "photos": {
+    "Red Fort": [
+      { "file": "delhi/red-0", "alt": "The Red Fort’s Lahori Gate", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20231129_095855671_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_03.jpg" },
+      { "file": "delhi/red-1", "alt": "Marble halls inside the fort", "by": "Arush goutam", "license": "CC0", "page": "History_of_the_Red_Fort.jpg" }
+    ],
+    "Jama Masjid": [
+      { "file": "delhi/jama-0", "alt": "Jama Masjid through an arch", "by": "Kavaljeet Singh", "license": "CC BY-SA 4.0", "page": "Jama_Masjid,_Delhi_Framed_by_a_Red_Sandstone_Arch,_India.jpg" },
+      { "file": "delhi/jama-1", "alt": "The gate seen from the street", "by": "The social view", "license": "CC BY-SA 4.0", "page": "Jama_Masjid_(24882).jpg" }
+    ],
+    "Chandni Chowk & the spice market": [
+      { "file": "delhi/chandni-0", "alt": "Rickshaws in Chandni Chowk", "by": "Juan Antonio Segal from Madrid, Spain", "license": "CC BY 2.0", "page": "Chandni_Chowk._Delhi,_India_(22870459643).jpg" },
+      { "file": "delhi/chandni-1", "alt": "A cycle rickshaw by Jama Masjid", "by": "Juan Antonio Segal from Madrid, Spain", "license": "CC BY 2.0", "page": "Chandni_Chowk._Delhi,_India_(23389084162).jpg" }
+    ],
+    "Humayun’s Tomb": [
+      { "file": "delhi/humayun-0", "alt": "Humayun’s Tomb", "by": "Siddiqui038", "license": "CC0", "page": "Humayun_ka_Maqbaraa.jpg" },
+      { "file": "delhi/humayun-1", "alt": "The tomb from its garden", "by": "Komal Sambhudas", "license": "CC0", "page": "Humayun's_Tomb-Delhi_front_view.jpg" }
+    ],
+    "Lodhi Garden": [
+      { "file": "delhi/lodhi-0", "alt": "The mosque in Lodhi Garden", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Lodhi_Garden_Mosque.jpg" },
+      { "file": "delhi/lodhi-1", "alt": "The painted ceiling", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20231130_051658841_Bara_Gumbad_Mosque_and_Bara_Gumbad_Lodhi_Gardens,_Lodhi_Estate,_New_Delhi,_Delhi_110003_24.jpg" },
+      { "file": "delhi/lodhi-2", "alt": "Bara Gumbad", "by": "Kavaljeet Singh", "license": "CC BY-SA 4.0", "page": "Bara_Gumbad_at_Lodi_Gardens,_Delhi,_India.jpg" }
+    ],
+    "India Gate at night": [
+      { "file": "delhi/india-0", "alt": "India Gate after sunset", "by": "Realsushil", "license": "CC BY-SA 4.0", "page": "INDIA_GATE_BEAUTIFUL_SIDE_VIEW_AT_NIGHT.jpg" },
+      { "file": "delhi/india-1", "alt": "India Gate lit up at night", "by": "Aravindjnath", "license": "CC BY-SA 3.0", "page": "India_Gate_at_night,_New_Delhi,_India.JPG" },
+      { "file": "delhi/india-2", "alt": "India Gate early in the morning", "by": "Kavali Chandrakanth KCK", "license": "CC BY-SA 4.0", "page": "Early_Morning_view_of_India_Gate_Delhi.jpg" }
+    ],
+    "Qutub Minar": [
+      { "file": "delhi/qutub-0", "alt": "Qutub Minar", "by": "BhuyanBhaskar", "license": "CC BY 4.0", "page": "Qutub_minar_emage.jpg" },
+      { "file": "delhi/qutub-1", "alt": "The minar lit up at night", "by": "Aashaa", "license": "CC BY-SA 4.0", "page": "The_Qutb_Minar_lighting.jpg" }
+    ],
+    "Lotus Temple": [
+      { "file": "delhi/lotus-0", "alt": "Lotus Temple", "by": "Muthukumaran Esakkiappan", "license": "CC BY-SA 4.0", "page": "LOTUS_TEMPLE_2024.jpg" },
+      { "file": "delhi/lotus-1", "alt": "The temple’s marble petals", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Lotus_Temple,_Delhi,_around_vrtmrgmpksk_(18).jpg" }
+    ],
+    "Dilli Haat": [
+      { "file": "delhi/dilli-0", "alt": "Lamps at Dilli Haat", "by": "Slyronit", "license": "CC BY-SA 4.0", "page": "Lamps_at_Dilli_Haat,_New_Delhi.jpg" }
+    ],
+    "Akshardham Temple": [
+      { "file": "delhi/akshardham-0", "alt": "Akshardham from its gardens", "by": "rajaraman sundaram", "license": "CC BY 3.0", "page": "Akshardham_temple_gardens,delhi_-_panoramio.jpg" }
+    ],
+    "Pradhanmantri Sangrahalaya": [
+      { "file": "delhi/pradhanmantri-0", "alt": "Pradhanmantri Sangrahalaya", "by": "Madhrakangri", "license": "CC BY 4.0", "page": "Pradhanmantri_Sangrahalaya_Building.jpg" }
+    ],
+    "National Museum": [
+      { "file": "delhi/national-0", "alt": "Pottery from the Indus Valley", "by": "SpeakingArch", "license": "CC BY-SA 4.0", "page": "Reconstructed_sherds,_Indus_Valley_Civilisation,_Mature_Harappan_Phase,_National_Museum_New_Delhi.jpg" }
+    ],
+    "Rashtrapati Bhavan tour": [
+      { "file": "delhi/rashtrapati-0", "alt": "Rashtrapati Bhavan’s dome", "by": "SUNIDHI CHOUDHARY", "license": "CC BY-SA 4.0", "page": "Rashtrapati_bhawan_new_Delhi.jpg" },
+      { "file": "delhi/rashtrapati-1", "alt": "The gates of Rashtrapati Bhavan", "by": "Nvvchar", "license": "CC BY-SA 3.0", "page": "Entrance_gate_to_Rashtrapati_Bhavan1.jpg" }
+    ],
+    "Sunder Nursery": [
+      { "file": "delhi/sunder-0", "alt": "Sundarwala Mahal", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20231129_035024495_Sundarwala_Mahal_Sunder_Nursery,_Nizamuddin,_National_Zoological_Park,_Sundar_Nagar,_New_Delhi,_Delhi_110013_05.jpg" },
+      { "file": "delhi/sunder-1", "alt": "The gate of Sunder Nursery", "by": "कृष्ण कान्त शर्मा", "license": "CC BY-SA 4.0", "page": "Sunder_Nursery_2.jpg" }
+    ],
+    "Gurdwara Bangla Sahib": [
+      { "file": "delhi/gurdwara-0", "alt": "The gurdwara and its pool", "by": "Thomas Fuhrmann", "license": "CC BY-SA 4.0", "page": "New_Dehli_building_in_2016_03.jpg" },
+      { "file": "delhi/gurdwara-1", "alt": "Gurdwara Bangla Sahib", "by": "Thomas Fuhrmann", "license": "CC BY-SA 4.0", "page": "New_Dehli_building_in_2016_02.jpg" }
+    ],
+    "Hauz Khas": [
+      { "file": "delhi/hauz-0", "alt": "Domed pavilions at Hauz Khas", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Hauz_Khas_2016_P2.jpg" },
+      { "file": "delhi/hauz-1", "alt": "The old madrasa’s ruins", "by": "SIDRA ALI ANWAR", "license": "CC BY-SA 4.0", "page": "Hauz_Khas_in_Delhi.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Chole bhature", "kind": "Veg", "price": "₹90–180", "about": "Paneer-stuffed bhature with dark, spicy chickpeas.",
+      "photos": [
+        { "file": "food/cholebhature-2", "alt": "Chole bhature", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_1.jpg" },
+        { "file": "food/cholebhature-4", "alt": "Chole bhature with onion and lemon", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_3.jpg" }
+      ],
+      "eateries": [
+        { "name": "Sita Ram Diwan Chand", "area": "Paharganj" }
+      ]
+    },
+    {
+      "name": "Butter chicken", "kind": "Non-veg", "price": "₹400–700", "about": "Invented in this city, from leftover tandoori chicken.",
+      "photos": [
+        { "file": "food/butterchicken-0", "alt": "Butter chicken", "by": "Famartin", "license": "CC BY-SA 4.0", "page": "2020-02-22_20_57_16_Butter_chicken_in_tomato_sauce_with_fenugreek_at_Karma_Modern_Indian_in_Washington,_D.C.jpg" },
+        { "file": "food/butterchicken-1", "alt": "Butter chicken with cream", "by": "Affaf Ali", "license": "CC BY-SA 4.0", "page": "Butter_Chicken_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Moti Mahal", "area": "Daryaganj" }
+      ]
+    },
+    {
+      "name": "Nihari and kebabs", "kind": "Non-veg", "about": "Meat stewed overnight, with seekh kebabs off the coals.",
+      "photos": [
+        { "file": "food/nihari-0", "alt": "Chicken nihari with naan", "by": "Miansari66", "license": "CC0", "page": "Murgh_Nihari.JPG" },
+        { "file": "food/nihari-1", "alt": "Mutton nihari", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Mutton_Nihari.jpg" }
+      ],
+      "eateries": [
+        { "name": "Karim’s", "area": "Jama Masjid" }
+      ]
+    },
+    {
+      "name": "Stuffed parathas", "kind": "Veg", "price": "₹80–150", "about": "Fried in ghee, with fillings from potato to rabri.",
+      "photos": [
+        { "file": "food/paratha-13", "alt": "Aloo paratha with curd", "by": "AjayDas", "license": "CC BY-SA 4.0", "page": "Aloo_paratha_served_with_curd_(dahi)_and_pickle_(achar)_on_a_black_plate_in_Sohra,_Meghalaya,_India.jpg" },
+        { "file": "food/paratha-0", "alt": "A stuffed paratha", "by": "Ravi Dwivedi", "license": "CC BY-SA 4.0", "page": "Paratha_stuffed_with_Moong_Dal_in_North_India.jpg" }
+      ],
+      "eateries": [
+        { "name": "Paranthe Wali Gali", "area": "Chandni Chowk" }
+      ]
+    },
+    {
+      "name": "Daulat ki chaat", "kind": "Veg", "price": "₹50–80", "about": "Milk whipped into a cloud on winter nights. Sold only from November to February.",
+      "photos": [
+        { "file": "food/daulatkichaat-0", "alt": "Daulat ki chaat with saffron", "by": "Ravi Dwivedi", "license": "CC BY-SA 4.0", "page": "Daulat_ki_Chat,_Delhi.jpg" },
+        { "file": "food/daulatkichaat-1", "alt": "A cup of daulat ki chaat", "by": "Ravi Dwivedi", "license": "CC BY-SA 4.0", "page": "Daulat_ki_Chat,_Delhi_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Street stalls", "area": "Chandni Chowk" }
+      ]
+    }
+  ]
+}

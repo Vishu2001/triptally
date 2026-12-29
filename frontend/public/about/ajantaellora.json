@@ -1,0 +1,94 @@
+{
+  "tips": [
+    ["calendar", "Ellora is shut on Tuesdays and Ajanta on Mondays. Plan the two days around that."],
+    ["bulb", "Flash harms Ajanta’s paintings and isn’t allowed. Let your eyes get used to the dark."],
+    ["bus", "Ajanta is 100 km out, about 2.5 hours each way. Leave by 7 in the morning."]
+  ],
+  "photos": {
+    "Kailasa Temple": [
+      { "file": "ajantaellora/kailasa-0", "alt": "Kailasa Temple, cut from one rock", "by": "Jmadhu", "license": "CC BY-SA 4.0", "page": "KailasaTemple-Cave-16-Ellora-Maharashtra-JM33.jpg" },
+      { "file": "ajantaellora/kailasa-1", "alt": "Kailasa Temple, seen from a cave", "by": "Jmadhu", "license": "CC BY-SA 4.0", "page": "KailasaTemple-Cave-16-Ellora-Maharashtra-JM13.jpg" }
+    ],
+    "Ellora’s Buddhist and Jain caves": [
+      { "file": "ajantaellora/ellora-0", "alt": "Ellora’s Buddhist caves", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Ellora_caves_-_cave_9_and_cave_10_vrvbajel0924_(11).jpg" },
+      { "file": "ajantaellora/ellora-1", "alt": "The front of cave 10", "by": "Anjan Kumar Kundu", "license": "CC BY 4.0", "page": "Cave_No._10,_Ellora_02.jpg" }
+    ],
+    "Grishneshwar Temple": [
+      { "file": "ajantaellora/grishneshwar-0", "alt": "Grishneshwar Temple", "by": "Ms Sarah Welch", "license": "CC BY-SA 4.0", "page": "Grishneshwar_Shiva_temple_Maharashtra.jpg" }
+    ],
+    "Painted caves 1, 2, 16 and 17": [
+      { "file": "ajantaellora/painted-0", "alt": "Inside cave 1 at Ajanta", "by": "Sharvarism", "license": "CC BY-SA 4.0", "page": "Ajanta_Cave_No._1.jpg" },
+      { "file": "ajantaellora/painted-1", "alt": "Paintings in cave 1", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Ajanta_caves_-_cave_1_vrvbajel0924_(26).jpg" }
+    ],
+    "The reclining Buddha in cave 26": [
+      { "file": "ajantaellora/reclining-0", "alt": "The front of cave 26", "by": "Sailko", "license": "CC BY 3.0", "page": "Ajanta,_grotta_25,_chaityagriha_del_V_secolo_dc._,_esterno,_01_m.jpg" }
+    ],
+    "Daulatabad Fort": [
+      { "file": "ajantaellora/daulatabad-0", "alt": "Daulatabad Fort on its hill", "by": "Nayandandage143", "license": "CC BY-SA 4.0", "page": "Daultabad_nature.jpg" },
+      { "file": "ajantaellora/daulatabad-1", "alt": "The old tank inside the fort", "by": "Shagil Muzhappilangad", "license": "CC BY-SA 4.0", "page": "Daulatabad_Fort,_originally_Devagiri_Fort_by_Shagil_23_26_05_067000.jpeg" }
+    ],
+    "Bibi Ka Maqbara": [
+      { "file": "ajantaellora/bibi-0", "alt": "Bibi Ka Maqbara", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Bibi_ka_Maqbara,_Aurangabad,_Maharashtra_01.jpg" },
+      { "file": "ajantaellora/bibi-1", "alt": "The tomb behind its garden wall", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Decorative_elements_of_Bibi_Ka_Maqbara_in_the_morning_hours,_Aurangabad,_Maharashtra,_India_80.jpg" }
+    ],
+    "Panchakki water mill": [
+      { "file": "ajantaellora/panchakki-0", "alt": "Panchakki’s water tank", "by": "Gunjanppatel99", "license": "CC BY-SA 4.0", "page": "Pan_chakki.jpg" },
+      { "file": "ajantaellora/panchakki-1", "alt": "Panchakki", "by": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "Aurangabad_Panchakki.jpg" }
+    ],
+    "Aurangabad Caves": [
+      { "file": "ajantaellora/aurangabad-0", "alt": "Aurangabad Caves", "by": "Yashs999", "license": "CC BY-SA 4.0", "page": "Aurangabad_Caves_-_1_-_Aurangabad_-_Maharashtra.jpg" },
+      { "file": "ajantaellora/aurangabad-1", "alt": "A carved cave front", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Aurangabad_caves_(50750645686).jpg" }
+    ],
+    "Khuldabad’s tombs": [
+      { "file": "ajantaellora/khuldabad-0", "alt": "Aurangzeb’s tomb in Khuldabad", "by": "PP Yoonus", "license": "CC BY-SA 3.0", "page": "Tomb_Aurangzeb.jpg" }
+    ],
+    "Lonar crater lake": [
+      { "file": "ajantaellora/lonar-0", "alt": "Lonar’s crater lake", "by": "Dupisingh", "license": "CC BY-SA 3.0", "page": "Lonar_Crater_d8_1.JPG" },
+      { "file": "ajantaellora/lonar-1", "alt": "Sunset at Lonar", "by": "Pranabk", "license": "CC BY-SA 4.0", "page": "Lonar.jpg" }
+    ],
+    "Bhadra Maruti Temple": [
+      { "file": "ajantaellora/bhadra-0", "alt": "The temple in Khuldabad", "by": "KINNERA ARAVIND", "license": "CC BY-SA 4.0", "page": "Bhadra_Maruti_Temple,_Khuldabad.jpg" },
+      { "file": "ajantaellora/bhadra-1", "alt": "Hanuman lying down, under flowers", "by": "Balurbala", "license": "CC BY-SA 4.0", "page": "Bhadra_Maruti_Temple_2.jpg" },
+      { "file": "ajantaellora/bhadra-2", "alt": "The temple from its gate", "by": "K.Venkataramana", "license": "CC0", "page": "Bhadra_Maruti_Temple,_Khuldabad,_Maharashtra,_India.jpg" }
+    ],
+    "Viewpoint over the gorge": [
+      { "file": "ajantaellora/viewpoint-1", "alt": "The caves along their gorge", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Bird's_eye_view_of_Ajanta_Caves_from_View_Point,_Maharashtra,_India_11.jpg" },
+      { "file": "ajantaellora/viewpoint-2", "alt": "Ajanta, seen from the viewpoint", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Bird's_eye_view_of_Ajanta_Caves_from_View_Point,_Maharashtra,_India_03.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Naan qalia", "kind": "Non-veg", "about": "Slow-cooked mutton curry with soft, golden naan: army food from Tughlaq’s days.",
+      "photos": [
+        { "file": "food/naanqalia-0", "alt": "Naan qalia", "by": "Nefirious", "license": "CC BY-SA 3.0", "page": "Naan_Qalia.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Maharashtrian thali", "kind": "Veg", "about": "Bhakri, pithla, thecha and a sweet, served without end.",
+      "photos": [
+        { "file": "food/maharashtrianthali-0", "alt": "A Maharashtrian thali", "by": "Sharvarism", "license": "CC BY-SA 4.0", "page": "Maharashtrian_Mejwani.jpg" }
+      ],
+      "eateries": [
+        { "name": "Bhoj Thali Restaurant", "area": "near the Central Bus Stand" }
+      ]
+    },
+    {
+      "name": "Paan", "kind": "Veg", "price": "from ₹20", "about": "Dozens of kinds, from sweet meetha to wildly expensive ones.",
+      "photos": [
+        { "file": "food/paan-0", "alt": "Banarasi paan", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Banarasi_Ice_Paan_-_Kolkata_2016-02-02_0449.JPG" }
+      ],
+      "eateries": [
+        { "name": "Tara Pan Center", "area": "New Usmanpura" }
+      ]
+    },
+    {
+      "name": "Misal pav", "kind": "Veg", "price": "₹60–120", "about": "Spicy sprouts, farsan and pav.",
+      "photos": [
+        { "file": "food/misal-6", "alt": "Misal pav", "by": "Dheerajk88", "license": "CC BY-SA 4.0", "page": "Misal_Pav_from_Maharashtra.JPG" },
+        { "file": "food/misal-11", "alt": "Misal with soft pav", "by": "Karanchheda13495", "license": "CC BY-SA 4.0", "page": "MISAL_PAV.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

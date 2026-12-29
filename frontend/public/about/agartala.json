@@ -1,0 +1,85 @@
+{
+  "tips": [
+    ["calendar", "The museum in Ujjayanta Palace is shut on Mondays."],
+    ["sign", "Indians don’t need a permit for Tripura, unlike Mizoram next door."],
+    ["train", "Unakoti is about 150 km away. Take the morning train towards Dharmanagar and an auto from there."]
+  ],
+  "photos": {
+    "Ujjayanta Palace": [
+      { "file": "agartala/ujjayanta-0", "alt": "Sunset over the palace lake", "by": "Debatosh Chakraborty", "license": "CC BY-SA 4.0", "page": "The_Sunset_and_the_reflection.jpg" },
+      { "file": "agartala/ujjayanta-1", "alt": "The avenue to Ujjayanta Palace", "by": "Kingshuk Mondal", "license": "CC BY 4.0", "page": "Ujjayanta_Palace_as_seen_from_the_midpoint_of_the_avenue_01.JPG" }
+    ],
+    "Heritage Park": [
+      { "file": "agartala/heritage-0", "alt": "The open-air stage in Heritage Park", "by": "Piyushozarde", "license": "CC BY-SA 4.0", "page": "Heritage_Park_Stage_Agartala_Tripura.jpg" },
+      { "file": "agartala/heritage-1", "alt": "The park’s gate at night", "by": "Swarupskd.wiki", "license": "CC BY-SA 3.0", "page": "Main_gate_of_the_Heritage_park.jpg" }
+    ],
+    "Tripura Sundari Temple": [
+      { "file": "agartala/tripura-0", "alt": "Tripura Sundari Temple", "by": "Yash raina", "license": "CC BY-SA 4.0", "page": "Tripura_Sundari_Temple_in_Udaipur,_Tripura_2018-03-25_-1.jpg" },
+      { "file": "agartala/tripura-1", "alt": "Inside the temple’s hall", "by": "Yash raina", "license": "CC BY-SA 4.0", "page": "Tripura_Sundari_Temple_in_Udaipur,_Tripura_-_premises_2018-03-25_-1.jpg" }
+    ],
+    "Boat to Neermahal, the lake palace": [
+      { "file": "agartala/neermahal-0", "alt": "Neermahal in its lake", "by": "Abhijit1989", "license": "CC BY-SA 4.0", "page": "Neer_Mahal_Palace,_Tripura.jpg" },
+      { "file": "agartala/neermahal-1", "alt": "The lake palace from the water", "by": "Kingshuk Mondal", "license": "CC BY 4.0", "page": "Neer_Mahal,_the_water_palace_of_Tripura_02.jpg" }
+    ],
+    "Sepahijala sanctuary": [
+      { "file": "agartala/sepahijala-0", "alt": "Deer at Sepahijala", "by": "Pritamg24", "license": "CC BY-SA 4.0", "page": "Deer,_Sepahijala_WLS.jpg" },
+      { "file": "agartala/sepahijala-1", "alt": "A Bengal tiger at Sepahijala", "by": "Owasim raja ahmed", "license": "CC BY-SA 4.0", "page": "Royal_Bengal_Tiger3.jpg" }
+    ],
+    "Unakoti’s rock-cut faces": [
+      { "file": "agartala/unakoti-0", "alt": "Faces cut into the rock wall", "by": "Barunghosh", "license": "CC BY-SA 4.0", "page": "Unakoti_3.jpg" },
+      { "file": "agartala/unakoti-1", "alt": "Gods carved at Unakoti", "by": "Kanad Sanyal", "license": "CC BY-SA 4.0", "page": "Gods_Carved_out_of_Rock,_Unakoti,_Tripura.jpg" }
+    ],
+    "Shiva’s head, ten metres high": [
+      { "file": "agartala/shiva-0", "alt": "Shiva’s head at Unakoti", "by": "Shivam22383", "license": "CC BY-SA 4.0", "page": "Imposing_Shiva.jpg" },
+      { "file": "agartala/shiva-1", "alt": "The giant head from the steps", "by": "Shivam22383", "license": "CC BY-SA 4.0", "page": "Lord_Shiva_at_Unakoti.jpg" }
+    ],
+    "Chabimura’s river carvings, by boat": [
+      { "file": "agartala/chabimura-0", "alt": "Carvings above the river", "by": "Sanjibroy56", "license": "CC BY-SA 4.0", "page": "3)Chabimura,_the_archaeological_site_at_Devtamura.jpg" },
+      { "file": "agartala/chabimura-1", "alt": "The rock wall at Chabimura", "by": "Sanjibroy56", "license": "CC BY-SA 4.0", "page": "2)Chabimura,_the_archaeological_site_at_Devtamura.jpg" }
+    ],
+    "Jampui Hills": [
+      { "file": "agartala/jampui-0", "alt": "Mizoram’s hills from Jampui", "by": "Barunghosh", "license": "CC BY-SA 4.0", "page": "Jampui_2.jpg" }
+    ],
+    "Pilak’s ruins": [
+      { "file": "agartala/pilak-0", "alt": "Terracotta plaques at Pilak", "by": "Sanjibroy56", "license": "CC BY-SA 4.0", "page": "Pilak_Terracotta_Works.jpg" },
+      { "file": "agartala/pilak-1", "alt": "Brick ruins at Pilak", "by": "Sanjibroy56", "license": "CC BY-SA 4.0", "page": "Pilak_Buddhist_Stupa_and_Emblem_of_Surya_Deva.jpg" }
+    ],
+    "Dumboor Lake": [
+      { "file": "agartala/dumboor-0", "alt": "An island in Dumboor Lake", "by": "Yapri Debbarma", "license": "CC BY-SA 4.0", "page": "In_the_middle_of_the_Deep_Dumboor_Lake.jpg" },
+      { "file": "agartala/dumboor-1", "alt": "Forest along the lake", "by": "Yapri Debbarma", "license": "CC BY-SA 4.0", "page": "Forest_Area_wihthin_the_Deep_Dumboor_Lake.jpg" }
+    ],
+    "Fourteen Gods Temple": [
+      { "file": "agartala/fourteen-0", "alt": "The temple across its pond", "by": "Sanjibroy56", "license": "CC BY-SA 4.0", "page": "Temple_of_14_gods-Tripura.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Mui borok", "kind": "Non-veg", "about": "Tripura’s own cooking: dried fish, bamboo shoot, pork and hardly any oil.",
+      "photos": [
+        { "file": "food/muiborok-0", "alt": "Wahan mosdeng, a smoked pork salad", "by": "Tuhi2001", "license": "CC BY-SA 4.0", "page": "Wahan_Mosdeng_and_Ruti-_Agartala-_Tripura.jpg" },
+        { "file": "food/muiborok-1", "alt": "Bhangui, rice steamed in leaves", "by": "Mannamajumder", "license": "CC BY-SA 4.0", "page": "Bhangui.PNG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Bengali fish thali", "kind": "Non-veg", "about": "Rice, dal, something fried, and river fish in mustard.",
+      "photos": [
+        { "file": "food/bengalifishthali-0", "alt": "A Bengali thali with fish and luchi", "by": "Arijit Golui", "license": "CC BY-SA 4.0", "page": "আমিষ_থালি.png" },
+        { "file": "food/bengalifishthali-1", "alt": "A Bengali non-veg thali", "by": "Mithirmayerhenshel", "license": "CC BY-SA 4.0", "page": "Bengali_Thali_Non_Veg.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Awan bangwi", "kind": "Veg", "about": "Sticky rice cakes steamed in a leaf cone.",
+      "eateries": []
+    },
+    {
+      "name": "Rosogolla", "kind": "Veg", "price": "₹15–30", "about": "Soft cheese balls in syrup, from the sweet shops in the old bazaar.",
+      "photos": [
+        { "file": "food/rosogolla-0", "alt": "Rosogollas", "by": "Mdsmds0", "license": "CC BY-SA 4.0", "page": "Rasgulla_Sweet.JPG" },
+        { "file": "food/rosogolla-1", "alt": "Rosogollas in rose syrup", "by": "Prakrutim", "license": "CC BY-SA 4.0", "page": "Rasgulla_With_Rabdi.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

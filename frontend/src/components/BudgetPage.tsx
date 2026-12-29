@@ -6,6 +6,7 @@ import { TRIP_CITIES } from "@/lib/weekendCities.mjs";
 import Analytics from "./Analytics";
 import BudgetTrips, { type CityIdea } from "./BudgetTrips";
 import { Scene } from "./DestinationPhoto";
+import Footer from "./Footer";
 import Logo from "./Logo";
 import { PHOTOS } from "./photos";
 import { SharePageButton } from "./ShareButton";
@@ -40,18 +41,7 @@ export default async function BudgetPage({ city }: { city: string | null }) {
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">
         <BudgetTrips city={city} first={first} cities={cities} focus={FOCUS} wall={<Scene place="wall" shown />} />
       </main>
-      <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted lg:px-10">
-        <nav aria-label="More pages" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/trips" prefetch={false} className="underline underline-offset-2 hover:text-ink">Trips from your city</Link>
-          <Link href="/vote" prefetch={false} className="underline underline-offset-2 hover:text-ink">Vote with friends</Link>
-          <Link href="/long-weekends-2027" prefetch={false} className="underline underline-offset-2 hover:text-ink">Long weekends 2027</Link>
-          <Link href="/privacy" prefetch={false} className="underline underline-offset-2 hover:text-ink">Privacy</Link>
-        </nav>
-        <span>
-          Prices are planning estimates, not live fares. Towns and distances ©{" "}
-          <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2 hover:text-ink">OpenStreetMap</a> contributors.
-        </span>
-      </footer>
+      <Footer here="/budget-trips" />
       <Analytics />
     </div>
   );

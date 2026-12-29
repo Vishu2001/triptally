@@ -1,0 +1,119 @@
+{
+  "tips": [
+    ["train", "Local trains are packed from 8 to 11 and 5 to 9 on weekdays. Ride them in between."],
+    ["boat", "The Elephanta Caves are closed on Mondays, and ferries stop when the monsoon sea is rough."],
+    ["bed", "Colaba and Fort are close to the sights but dear. Hotels near a metro or train stop in Andheri cost less."]
+  ],
+  "photos": {
+    "Gateway of India & the Taj": [
+      { "file": "mumbai/gateway-0", "alt": "The Gateway of India", "by": "Asteroid destroyer 1513", "license": "CC BY-SA 4.0", "page": "Gate_way_of_india_22.9.2024.jpg" },
+      { "file": "mumbai/gateway-1", "alt": "The Gateway in the morning", "by": "Surendra Chaurasiya", "license": "CC BY-SA 3.0", "page": "SUCHA0322.JPG" }
+    ],
+    "Colaba Causeway": [
+      { "file": "mumbai/colaba-0", "alt": "Antiques on Colaba Causeway", "by": "ghoseb", "license": "CC BY-SA 2.0", "page": "Antiques_being_sold_on_Colaba_Causeway.jpg" },
+      { "file": "mumbai/colaba-1", "alt": "Colaba Causeway", "by": "Udaykumar PR", "license": "CC BY 3.0", "page": "Colaba_Causeway,Mumbai_-_panoramio.jpg" }
+    ],
+    "Marine Drive at sunset": [
+      { "file": "mumbai/marine-0", "alt": "Sunset on Marine Drive", "by": "GiffyTiffy", "license": "CC BY 4.0", "page": "Sunset_at_Marine_Drive_2026.jpg" },
+      { "file": "mumbai/marine-1", "alt": "Marine Drive and its sea wall", "by": "Pranay3030", "license": "CC BY-SA 4.0", "page": "Marine_Drive.jpg" }
+    ],
+    "Ferry to the Elephanta Caves": [
+      { "file": "mumbai/ferry-0", "alt": "A rock-cut shrine on Elephanta", "by": "StonesThatRemember", "license": "CC BY-SA 4.0", "page": "Rock-Cut_Shrine_at_Elephanta_Caves,_Maharashtra.jpg" },
+      { "file": "mumbai/ferry-1", "alt": "Carved pillars on Elephanta", "by": "SudeshnaM27", "license": "CC BY-SA 4.0", "page": "History_keeps_itself.jpg" }
+    ],
+    "CSMVS museum": [
+      { "file": "mumbai/csmvs-0", "alt": "The museum’s dome and garden", "by": "Ramesh lalwani", "license": "CC BY-SA 4.0", "page": "Prince_of_Wales_Museum_Facade.jpg" },
+      { "file": "mumbai/csmvs-1", "alt": "The museum among its palms", "by": "Harvinder Chandigarh", "license": "CC BY-SA 4.0", "page": "Building_of_Chhatrapati_Shivaji_Maharaj_Vastu_Sangrahalaya,Mumbai,_India.jpg" }
+    ],
+    "CSMT station, lit up at night": [
+      { "file": "mumbai/csmt-0", "alt": "CSMT’s front", "by": "Manukrishnan80", "license": "CC BY-SA 3.0", "page": "Chhatrapati_Shivaji_Maharaj_Terminus_(52417).jpg" },
+      { "file": "mumbai/csmt-1", "alt": "The station in the evening", "by": "Amitbalani", "license": "CC0", "page": "Chatrapati_Shivaji_Terminus_Bombay.jpg" }
+    ],
+    "Haji Ali Dargah": [
+      { "file": "mumbai/haji-0", "alt": "Haji Ali Dargah in the sea", "by": "Craftofolio.media", "license": "CC BY-SA 4.0", "page": "Haji_Ali_Mosque_and_Dargah,_Mumbai,_Maharashtra,_India.jpg" },
+      { "file": "mumbai/haji-1", "alt": "The dargah", "by": "Irfan indo", "license": "CC BY-SA 4.0", "page": "Haji_ali_dargah_mumbai_-_irfani.jpg" }
+    ],
+    "Bandstand & Bandra Fort": [
+      { "file": "mumbai/bandstand-0", "alt": "The Bandra–Worli Sea Link", "by": "Koushik 7", "license": "CC BY-SA 4.0", "page": "Bandra–Worli_Sea_Link_2018-09-12-001.jpg" },
+      { "file": "mumbai/bandstand-1", "alt": "The Sea Link and the skyline", "by": "Yash parmar123", "license": "CC BY-SA 4.0", "page": "Bandra_sea_link.jpg" }
+    ],
+    "Juhu Beach at sunset": [
+      { "file": "mumbai/juhu-0", "alt": "Sunset on Juhu Beach", "by": "lensnmatter", "license": "CC BY 2.0", "page": "Juhu,_bombay!_(47187395891).jpg" },
+      { "file": "mumbai/juhu-1", "alt": "Juhu Beach in the monsoon", "by": "Ray Swi-hymn from Sijhih-Taipei, Taiwan", "license": "CC BY-SA 2.0", "page": "20170810_Juhu_5420_(37876955041).jpg" }
+    ],
+    "Kanheri Caves, Sanjay Gandhi National Park": [
+      { "file": "mumbai/kanheri-0", "alt": "Kanheri’s rock-cut caves", "by": "सुबोध कुलकर्णी", "license": "CC BY-SA 4.0", "page": "Kanheri_caves3.jpg" },
+      { "file": "mumbai/kanheri-1", "alt": "The rocky valley at Kanheri", "by": "Dinesh Valke from Thane, India", "license": "CC BY-SA 2.0", "page": "Kanheri_caves_(49443871256).jpg" }
+    ],
+    "Siddhivinayak Temple": [
+      { "file": "mumbai/siddhivinayak-0", "alt": "Siddhivinayak Temple", "by": "Darwininan", "license": "CC BY-SA 3.0", "page": "Shree_Siddhivinayak_Temple_Mumbai_(cropped).jpg" }
+    ],
+    "Global Vipassana Pagoda": [
+      { "file": "mumbai/global-0", "alt": "The pagoda and its gong", "by": "Sailko", "license": "CC BY 3.0", "page": "Mumbai,_global_vipassana_pagoda,_gong_01.jpg" },
+      { "file": "mumbai/global-1", "alt": "The pagoda’s terrace in the monsoon", "by": "Suraj Digrase", "license": "CC0", "page": "Global_Vipassana_Pagoda_(79053).jpg" }
+    ],
+    "Mani Bhavan": [
+      { "file": "mumbai/mani-0", "alt": "A room in Mani Bhavan", "by": "Jon Hurd", "license": "CC BY 2.0", "page": "Mani_Bhavan.jpg" }
+    ],
+    "Crawford Market": [
+      { "file": "mumbai/crawford-0", "alt": "Crawford Market’s clock tower", "by": "David Brossard", "license": "CC BY-SA 2.0", "page": "Crawford_Market_(15282337115).jpg" },
+      { "file": "mumbai/crawford-1", "alt": "The market’s old front", "by": "PJeganathan", "license": "CC BY-SA 3.0", "page": "Crawford_Market_JEG1875.JPG" }
+    ],
+    "Banganga Tank": [
+      { "file": "mumbai/banganga-0", "alt": "Banganga Tank", "by": "Sntshkumar750", "license": "CC BY-SA 4.0", "page": "Banganga.jpg" },
+      { "file": "mumbai/banganga-1", "alt": "Banganga and the sea from above", "by": "harshrrao", "license": "CC BY-SA 3.0", "page": "Banganga_Talav_2013-09-05_13-52-18.jpg" }
+    ],
+    "Dharavi walking tour": [
+      { "file": "mumbai/dharavi-0", "alt": "Homes and shops in Dharavi", "by": "M M from Switzerland", "license": "CC BY-SA 2.0", "page": "Dharavi_DSC3254_(5842973175).jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Vada pav", "kind": "Veg", "price": "₹20–40", "about": "Hot potato vada in soft pav with garlic chutney. The city runs on it.",
+      "photos": [
+        { "file": "food/vadapav-5", "alt": "Vada pav with a fried chilli", "by": "Rutvi Mistry", "license": "CC BY-SA 4.0", "page": "Vada_Pav-Indian_street_food.JPG" },
+        { "file": "food/vadapav-3", "alt": "Vada pav with dry chutney", "by": "Yakshitha", "license": "CC BY-SA 4.0", "page": "Vada_Paav.jpg" }
+      ],
+      "eateries": [
+        { "name": "Ashok Vada Pav", "area": "Kirti College, Dadar" },
+        { "name": "Aram Vada Pav", "area": "opposite CSMT" }
+      ]
+    },
+    {
+      "name": "Pav bhaji", "kind": "Veg", "price": "₹150–250", "about": "Buttery mashed vegetables with toasted pav.",
+      "photos": [
+        { "file": "food/pavbhaji-0", "alt": "Pav bhaji with soft buns", "by": "BHAAGIi", "license": "CC BY-SA 4.0", "page": "Bhaji_pav.jpg" },
+        { "file": "food/pavbhaji-1", "alt": "Butter pav bhaji", "by": "Shah Naisargi", "license": "CC BY-SA 4.0", "page": "AmulButterPaavbhaji_SardaarPavBhaji_Mumbai.jpg" }
+      ],
+      "eateries": [
+        { "name": "Sardar Pav Bhaji", "area": "Tardeo" }
+      ]
+    },
+    {
+      "name": "Bun maska and Irani chai", "kind": "Veg", "price": "₹50–120", "about": "Soft buttered bun to dunk in sweet, strong tea.",
+      "photos": [
+        { "file": "food/bunmaska-0", "alt": "Bun maska with Irani chai", "by": "Anoopb15", "license": "CC BY-SA 4.0", "page": "Bun-Maska.jpg" },
+        { "file": "food/bunmaska-1", "alt": "Tea and bun maska", "by": "PJeganathan", "license": "CC BY-SA 4.0", "page": "Tea_and_Bun_Muska_from_Cafe_Niloufer_Hyderabad_JEG_IMG_20260829_112104521.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kyani & Co.", "area": "Marine Lines" }
+      ]
+    },
+    {
+      "name": "Bombil fry", "kind": "Non-veg", "about": "Bombay duck, a soft local fish, in a crisp rava coat.",
+      "eateries": [
+        { "name": "Gajalee", "area": "Vile Parle East" }
+      ]
+    },
+    {
+      "name": "Bhel puri", "kind": "Veg", "price": "₹50–80", "about": "Puffed rice, sev, onion and sweet-sour chutney, mixed in front of you.",
+      "photos": [
+        { "file": "food/bhelpuri-0", "alt": "Bhel puri", "by": "Aarti tripathi pandey", "license": "CC BY-SA 4.0", "page": "CHATPATI_BHELPURI.JPG" },
+        { "file": "food/bhelpuri-1", "alt": "A plate of bhel puri", "by": "Manoj2095", "license": "CC BY-SA 4.0", "page": "BHEL_PURI_PUNE_050.jpg" }
+      ],
+      "eateries": [
+        { "name": "Stalls", "area": "Girgaon Chowpatty" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "tips": [
+    ["ticket", "Register for the Char Dham Yatra online before you go. Your pass is checked on the way up."],
+    ["rain", "Landslides close the road in July and August. Keep a spare day in any month."],
+    ["cold", "It’s 3,580 m up: nights are near freezing even in June. Pack woollens and a raincoat."]
+  ],
+  "photos": {
+    "Shuttle from Sonprayag to Gaurikund": [
+      { "file": "kedarnath/sonprayag-0", "alt": "The trail at Gaurikund", "by": "Photos Worldwide", "license": "CC0", "page": "Kedarnath_Trail_at_Gaurikund_Hamlet.jpg" }
+    ],
+    "The 16 km trek by Bhimbali and Linchauli": [
+      { "file": "kedarnath/km-0", "alt": "The bridge at Bhimbali", "by": "Photos Worldwide", "license": "CC0", "page": "Bhimbali_-Uttrakhand.jpg" },
+      { "file": "kedarnath/km-1", "alt": "Evening at Linchauli", "by": "Photos Worldwide", "license": "CC0", "page": "Lincholi_area_Uttarakhand.jpg" },
+      { "file": "kedarnath/km-2", "alt": "Clouds over the valley on the way", "by": "Imjha1", "license": "CC BY-SA 4.0", "page": "Kedarnath_trekking.jpg" }
+    ],
+    "Evening aarti at Kedarnath Temple": [
+      { "file": "kedarnath/aarti-0", "alt": "Sun rays and snow over the temple", "by": "Sharmaprakharr", "license": "CC BY-SA 4.0", "page": "Majestic_view_of_kedarnath.jpg" }
+    ],
+    "Morning darshan at Kedarnath Temple": [
+      { "file": "kedarnath/darshan-0", "alt": "The temple below the snow peaks", "by": "Surendra 1999", "license": "CC BY-SA 4.0", "page": "Panorama_Kedarnath_Uttarakhand.jpg" },
+      { "file": "kedarnath/darshan-1", "alt": "Kedarnath Temple", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Kedarnath_temple,_Uttrakhand_02.jpg" }
+    ],
+    "Trek back down to Gaurikund": [
+      { "file": "kedarnath/trek-0", "alt": "The Mandakini river", "by": "Karunamay Mukhopadhyay", "license": "CC BY-SA 4.0", "page": "Mandakini_River.jpg" },
+      { "file": "kedarnath/trek-1", "alt": "The Mandakini rushing down the valley", "by": "Akshita.b1", "license": "CC BY-SA 4.0", "page": "River_mandakini.jpg" }
+    ],
+    "Triyuginarayan Temple": [
+      { "file": "kedarnath/triyuginarayan-0", "alt": "Triyuginarayan Temple", "by": "Shaq774", "license": "CC BY-SA 4.0", "page": "Triyuginarayan_Temple.jpg" },
+      { "file": "kedarnath/triyuginarayan-1", "alt": "Triyuginarayan village", "by": "Shrvn.K", "license": "CC BY-SA 4.0", "page": "Triyuginarayan_Village,_Uttarakhand,_India_-_March_2026.jpg" }
+    ],
+    "Vishwanath Temple, Guptkashi": [
+      { "file": "kedarnath/vishwanath-0", "alt": "The temple in Guptkashi", "by": "ShalinishuklaV", "license": "CC BY-SA 4.0", "page": "Guptkashi.jpg" }
+    ],
+    "Omkareshwar Temple, Ukhimath": [
+      { "file": "kedarnath/omkareshwar-0", "alt": "Omkareshwar Temple, Ukhimath", "by": "Shubhamanand2580", "license": "CC BY-SA 4.0", "page": "Ukhimath,_Uttarakhand.jpg" },
+      { "file": "kedarnath/omkareshwar-1", "alt": "Ukhimath below the snow peaks", "by": "Navdeep Gusain", "license": "CC BY-SA 4.0", "page": "Ukhimath_temple.jpg" }
+    ],
+    "Helicopter from Sersi, both ways": [
+      { "file": "kedarnath/helicopter-0", "alt": "A helicopter on its way to Kedarnath", "by": "Asdelhi95", "license": "CC BY-SA 4.0", "page": "A_helicopter_taking_pilgrims_to_kedarnath.jpg" }
+    ],
+    "Pony up to the temple": [
+      { "file": "kedarnath/pony-0", "alt": "Mules waiting on the Kedarnath trail", "by": "Gul-Wiki", "license": "CC BY-SA 4.0", "page": "Mules_are_waiting_at_a_transit_point_on_the_Kedarnath_trek_route.jpg" },
+      { "file": "kedarnath/pony-1", "alt": "Where the ponies rest", "by": "Prateek as a traveller", "license": "CC BY-SA 4.0", "page": "Pony's_Shelter_.jpg" }
+    ],
+    "Vasuki Tal trek": [
+      { "file": "kedarnath/vasuki-0", "alt": "A camp at Vasuki Tal", "by": "Atudu", "license": "CC BY-SA 4.0", "page": "Campsite_at_Vasuki_Tal_WTK2015-DSC_4372.jpg" }
+    ],
+    "Tungnath from Chopta": [
+      { "file": "kedarnath/tungnath-0", "alt": "Tungnath, the highest Shiva temple", "by": "Koustav", "license": "CC BY-SA 4.0", "page": "Tunganath.jpg" },
+      { "file": "kedarnath/tungnath-1", "alt": "The path to Tungnath", "by": "Ayushbisht1", "license": "CC BY-SA 4.0", "page": "Tungnath_way.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Garhwali thali", "kind": "Veg", "about": "Mandua roti, dark lentil chainsoo and greens with ghee.",
+      "eateries": []
+    },
+    {
+      "name": "Rajma chawal", "kind": "Veg", "about": "Hill rajma, slow-cooked, over rice. Every stop on the way has it.",
+      "photos": [
+        { "file": "food/rajmachawal-0", "alt": "A plate with rajma", "by": "Tgatwork", "license": "CC BY-SA 4.0", "page": "A_North-Indian_Dinner.jpg" },
+        { "file": "food/rajmachawal-1", "alt": "Rajma, cooked till thick", "by": "Arshita Singhal", "license": "CC BY-SA 4.0", "page": "Rajma...perfect_colour.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Maggi and chai", "kind": "Veg", "price": "₹60–100", "about": "The trail’s own lunch, at the tea stalls on the climb.",
+      "photos": [
+        { "file": "food/maggi-6", "alt": "Vegetable Maggi", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Vegetable_Maggi_5.jpg" },
+        { "file": "food/maggi-7", "alt": "A bowl of Maggi", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Vegetable_Maggi_3.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Aloo ke gutke", "kind": "Veg", "about": "Potatoes tossed with cumin, chilli and jakhiya seeds.",
+      "eateries": []
+    }
+  ]
+}

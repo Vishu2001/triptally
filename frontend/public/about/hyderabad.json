@@ -1,0 +1,110 @@
+{
+  "tips": [
+    ["calendar", "Salar Jung Museum and Chowmahalla Palace are shut on Fridays. Golconda is open all week."],
+    ["clock", "Go up Golconda after 4, then stay for the sound and light show."],
+    ["utensils", "Haleem is a Ramzan dish: that month the whole city eats it, and the best places sell little else."]
+  ],
+  "photos": {
+    "Charminar & Laad Bazaar": [
+      { "file": "hyderabad/charminar-0", "alt": "Charminar above the old bazaar", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Charminar_-_Distant_view_of_the_main_facade_framed_by_bustling_historic_market_streets.jpg" },
+      { "file": "hyderabad/charminar-1", "alt": "Charminar from Laad Bazaar", "by": "PJeganathan", "license": "CC BY-SA 3.0", "page": "View_of_Charminar_from_Laad_Bazzar,_Hyderabad_(48371).jpg" }
+    ],
+    "Mecca Masjid": [
+      { "file": "hyderabad/mecca-0", "alt": "Mecca Masjid", "by": "Sailko", "license": "CC BY 3.0", "page": "Hyderabad,_mecca_masjid,_02.jpg" },
+      { "file": "hyderabad/mecca-1", "alt": "Pigeons on a minaret", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Pigeons_on_a_Minaret_of_Mecca_Masjid_(September_2019)_1.jpg" }
+    ],
+    "Chowmahalla Palace": [
+      { "file": "hyderabad/chowmahalla-0", "alt": "Chowmahalla Palace", "by": "Kavali Chandrakanth KCK", "license": "CC0", "page": "Chowmahalla_Palace_Hyderabad_Tealagana_India.jpg" },
+      { "file": "hyderabad/chowmahalla-1", "alt": "The palace’s courtyard", "by": "Donvikro", "license": "CC BY-SA 4.0", "page": "Chowmahalla_Palace_Hyderabad_India.jpg" }
+    ],
+    "Qutb Shahi Tombs": [
+      { "file": "hyderabad/qutb-0", "alt": "A royal tomb at dusk", "by": "Shiva16pixels", "license": "CC BY 4.0", "page": "Majestic_Dome_of_Qutb_Shahi_Tombs_at_Dusk.jpg" },
+      { "file": "hyderabad/qutb-1", "alt": "The domes of the Qutb Shahi Tombs", "by": "Dudva", "license": "CC0", "page": "Qutb_Shahi_Tombs_3.jpg" }
+    ],
+    "Golconda Fort": [
+      { "file": "hyderabad/golconda-0", "alt": "Golconda Fort", "by": "Mukesh721", "license": "CC BY-SA 4.0", "page": "Golconda_fort_Hyderabad_main_view.jpg" },
+      { "file": "hyderabad/golconda-1", "alt": "Arches inside the fort", "by": "Fz rahman", "license": "CC BY-SA 4.0", "page": "Golconda_fort_inn.jpg" }
+    ],
+    "Golconda’s sound and light show": [
+      { "file": "hyderabad/golcondasound-0", "alt": "Golconda lit up for the show", "by": "Zahed.zk", "license": "CC BY-SA 4.0", "page": "Golkonda_during_light_show_at_night.jpg" },
+      { "file": "hyderabad/golcondasound-1", "alt": "The fort’s arches in colour", "by": "Devsneha", "license": "CC BY-SA 4.0", "page": "Night_View_of_the_Great_Golconda.jpg" }
+    ],
+    "Salar Jung Museum": [
+      { "file": "hyderabad/salar-0", "alt": "A temple carved in ivory", "by": "Harshil Mehta", "license": "CC BY-SA 4.0", "page": "Brihadeswara_Temple_in_ivory.jpg" },
+      { "file": "hyderabad/salar-1", "alt": "Inside the museum", "by": "Aliva Sahoo", "license": "CC BY-SA 4.0", "page": "Salar_Jung_Museum_138.jpg" }
+    ],
+    "Birla Mandir": [
+      { "file": "hyderabad/birla-0", "alt": "Birla Mandir at night", "by": "Karthik Easvur", "license": "CC BY-SA 3.0", "page": "Birla_Temple_no_1.jpg" },
+      { "file": "hyderabad/birla-1", "alt": "Birla Mandir in white marble", "by": "Nikhilb239", "license": "CC BY-SA 4.0", "page": "Birla_Mandir_in_Hyderabad,_2015.JPG" }
+    ],
+    "Boat to the Buddha on Hussain Sagar": [
+      { "file": "hyderabad/buddha-0", "alt": "The Buddha on Hussain Sagar", "by": "Bhemanthb", "license": "CC BY-SA 4.0", "page": "Buddha_-_Hussain_Sagar.jpg" },
+      { "file": "hyderabad/buddha-1", "alt": "The lake at sunset", "by": "Kavali Chandrakanth KCK", "license": "CC BY-SA 4.0", "page": "Dr_B_R_Ambedkar_Telangana_State_Secretariat_at_Hussain_Sagar_Lake_in_Sunset.jpg" }
+    ],
+    "Ramoji Film City": [
+      { "file": "hyderabad/ramoji-0", "alt": "The sign at Ramoji Film City", "by": "Pratish Khedekar", "license": "CC BY-SA 4.0", "page": "Name_of_Ramoji_Film_City_01.jpg" },
+      { "file": "hyderabad/ramoji-1", "alt": "The Baahubali set", "by": "Srilakshmi1991", "license": "CC BY 4.0", "page": "Bahubali_Set_in_RFC_2.jpg" }
+    ],
+    "Statue of Equality": [
+      { "file": "hyderabad/statue-0", "alt": "The Statue of Equality", "by": "BHARATHESHA ALASANDEMAJALU", "license": "CC BY-SA 4.0", "page": "Statue_of_Sri_Ramanuja_named_as_statue_of_Equality_in_Telangana,_India_(13).jpg" },
+      { "file": "hyderabad/statue-1", "alt": "The statue among its temples", "by": "Harshadpai", "license": "CC BY-SA 4.0", "page": "StatueOfEquality.jpg" }
+    ],
+    "Nehru Zoological Park": [
+      { "file": "hyderabad/nehru-0", "alt": "Tortoises at the zoo", "by": "Gaurav Jhammat", "license": "CC BY-SA 4.0", "page": "Indian_tortoise_at_Hyderabad.jpg" },
+      { "file": "hyderabad/nehru-1", "alt": "The sculpture at the zoo’s entrance", "by": "Bala1645", "license": "CC BY-SA 4.0", "page": "Nehuru_zoological_park_Hyderabad_India_Entrance.jpg" }
+    ],
+    "Shilparamam": [
+      { "file": "hyderabad/shilparamam-0", "alt": "The lake at Shilparamam", "by": "Unsungsolider646", "license": "CC BY-SA 3.0", "page": "Serene_lake_at_Shilparamam.jpg" },
+      { "file": "hyderabad/shilparamam-1", "alt": "A village scene in sculptures", "by": "A.Murali", "license": "CC0", "page": "Shilparamam_9,,_Hyderabad,_Telangana_15.jpg" }
+    ],
+    "Taramati Baradari": [
+      { "file": "hyderabad/taramati-0", "alt": "Taramati Baradari", "by": "Sriharsha", "license": "CC BY-SA 2.0", "page": "Taramati_Baradari_0002.jpg" },
+      { "file": "hyderabad/taramati-1", "alt": "Taramati Baradari at night", "by": "ujjwal", "license": "CC BY-SA 3.0", "page": "Taramati_Baradari_(night).JPG" }
+    ],
+    "Bidar Fort for the day": [
+      { "file": "hyderabad/bidar-0", "alt": "The walls and a gate of Bidar Fort", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Sharza_Darwaza_in_Bidar_fort.jpg" },
+      { "file": "hyderabad/bidar-1", "alt": "Bidar Fort", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Bidar_fort_complex_from_Solah_Khambha_Masjid.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Hyderabadi biryani", "kind": "Non-veg", "price": "₹250–400", "about": "Rice and raw marinated meat sealed in one pot and cooked together.",
+      "photos": [
+        { "file": "food/hyderabadibiryani-0", "alt": "Dum biryani in its copper pot", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Hyderabadi_Biryani_with_Raita,_Mirchi_Ka_Salan_and_Salad.JPG" },
+        { "file": "food/hyderabadibiryani-1", "alt": "Hyderabadi biryani", "by": "Miansari66", "license": "CC0", "page": "Hyderabadi_Dum_Ki_Biryani.JPG" }
+      ],
+      "eateries": [
+        { "name": "Hotel Shadab", "area": "Ghansi Bazaar" },
+        { "name": "Bawarchi", "area": "RTC Cross Roads" }
+      ]
+    },
+    {
+      "name": "Haleem", "kind": "Non-veg", "price": "₹200–300", "about": "Meat, wheat and lentils pounded for hours into a thick, rich stew.",
+      "photos": [
+        { "file": "food/haleem-0", "alt": "Hyderabadi haleem", "by": "Chandu7299", "license": "CC BY-SA 4.0", "page": "Haleem_hyderabadi.jpg" },
+        { "file": "food/haleem-1", "alt": "Chicken haleem", "by": "Tarunsamanta", "license": "CC BY-SA 4.0", "page": "Chicken_Halim_Hyderabad_06.jpg" }
+      ],
+      "eateries": [
+        { "name": "Pista House", "area": "Shalibanda" }
+      ]
+    },
+    {
+      "name": "Irani chai and Osmania biscuits", "kind": "Veg", "price": "₹20–60", "about": "Milky, strong tea with a sweet-salty biscuit.",
+      "photos": [
+        { "file": "food/iranichai-0", "alt": "Irani chai", "by": "అహ్మద్ నిసార్", "license": "Public domain", "page": "Irani_Chai.jpeg" },
+        { "file": "food/iranichai-1", "alt": "Biscuits from a Hyderabad bakery", "by": "Jyothivalaboju", "license": "CC BY-SA 4.0", "page": "Subhan_biscuits.jpg" }
+      ],
+      "eateries": [
+        { "name": "Nimrah Cafe", "area": "Charminar" }
+      ]
+    },
+    {
+      "name": "Qubani ka meetha", "kind": "Veg", "about": "Stewed dried apricots with cream or custard.",
+      "photos": [
+        { "file": "food/qubani-0", "alt": "Qubani ka meetha", "by": "Manna16", "license": "CC BY-SA 4.0", "page": "Kuch_meetha_ho_jae.jpg" },
+        { "file": "food/qubani-1", "alt": "Apricots with cream", "by": "Miansari66", "license": "CC0", "page": "Khobani_Ka_Meetha.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "tips": [
+    ["phone", "Phones aren’t allowed inside the Mahabodhi complex. Leave them in the lockers at the gate."],
+    ["calendar", "In December and January monks and pilgrims fill the town. Book early, and expect higher prices."],
+    ["sun", "April to June is fiercely hot, often above 42°C. Keep to early mornings."]
+  ],
+  "photos": {
+    "Mahabodhi Temple & the Bodhi Tree": [
+      { "file": "bodhgaya/mahabodhi-0", "alt": "Shrines in the Mahabodhi complex", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Animesh_Lochan_Chaitya,_Mahabodhi_temple_complex,_Bodhgaya,_India.jpg" },
+      { "file": "bodhgaya/mahabodhi-1", "alt": "Buddhas on the temple’s south wall", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Mahabodhi_Temple_South_Wall_(2).jpg" }
+    ],
+    "The 25-metre Great Buddha": [
+      { "file": "bodhgaya/metre-0", "alt": "The Great Buddha", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "80_Feet_Buddha_-_Bodh_Gaya_(1).jpg" },
+      { "file": "bodhgaya/metre-1", "alt": "The Buddha at the end of the avenue", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Great_Buddha_Statue,_Bodhgaya_1.jpg" }
+    ],
+    "Thai, Japanese and Bhutanese monasteries": [
+      { "file": "bodhgaya/thai-0", "alt": "The Thai monastery", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Wat_Thai_Monastery_premises_at_Bodhgaya_in_the_state_of_Bihar,_India_21.jpg" },
+      { "file": "bodhgaya/thai-1", "alt": "The way up to the Thai monastery", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Wat_Thai_Monastery_premises_at_Bodhgaya_in_the_state_of_Bihar,_India_16.jpg" }
+    ],
+    "Vishnupad Temple": [
+      { "file": "bodhgaya/vishnupad-0", "alt": "Vishnupad Temple", "by": "Somujha88", "license": "CC BY-SA 3.0", "page": "Vishnupad_temple_at_gaya.JPG" },
+      { "file": "bodhgaya/vishnupad-1", "alt": "The temple by the river", "by": "Surajkumar12111", "license": "CC BY-SA 4.0", "page": "Vishnupad_temple_gaya_bihar.jpg" }
+    ],
+    "Dungeshwari Caves": [
+      { "file": "bodhgaya/dungeshwari-0", "alt": "The golden Buddha in the cave", "by": "Hiroki Ogawa", "license": "CC BY 3.0", "page": "Dungeshwari_Cave_Bodh_Gaya_India_-_panoramio.jpg" },
+      { "file": "bodhgaya/dungeshwari-1", "alt": "The road to the caves", "by": "Photo Dharma from Penang, Malaysia", "license": "CC BY 2.0", "page": "002_Approach_Road_(9222382260).jpg" }
+    ],
+    "Sujata Stupa": [
+      { "file": "bodhgaya/sujata-0", "alt": "Sujata Stupa", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Sujata_Stupa_in_the_village_of_Senanigrama_(Bakraur)_located_east_of_Bodh_Gaya_in_the_state_of_Bihar_36.jpg" }
+    ],
+    "Ruins of Nalanda university": [
+      { "file": "bodhgaya/ruins-0", "alt": "Temple 12 at Nalanda", "by": "Indianvagabond", "license": "CC BY-SA 4.0", "page": "Temple_No._12_At_Nalanda_Mahavihara.jpg" },
+      { "file": "bodhgaya/ruins-1", "alt": "Temple 3, the great stupa of Nalanda", "by": "Indianvagabond", "license": "CC BY-SA 4.0", "page": "Temple_No_3_-_Nalanda_Mahavihara.jpg" }
+    ],
+    "Ropeway to the Peace Pagoda, Rajgir": [
+      { "file": "bodhgaya/ropeway-0", "alt": "The Peace Pagoda in Rajgir", "by": "Photo Dharma from Penang, Malaysia", "license": "CC BY 2.0", "page": "Rajgir_-_047_Side_View_(9244832388).jpg" },
+      { "file": "bodhgaya/ropeway-1", "alt": "Vishwa Shanti Stupa", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Vishwa_Shanti_Stupa,_Rajgir_2.jpg" }
+    ],
+    "Barabar Caves": [
+      { "file": "bodhgaya/barabar-0", "alt": "The Lomas Rishi Cave", "by": "Amitabha Gupta", "license": "CC BY 4.0", "page": "Lomas_Rishi_Cave_at_Barabar_hills_of_Jehanabad_district_in_Bihar,_India_01.jpg" },
+      { "file": "bodhgaya/barabar-1", "alt": "The Barabar rocks", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Barabar_And_Nagarjuni_Caves_(3).jpg" }
+    ],
+    "Royal Bhutan Monastery": [
+      { "file": "bodhgaya/royal-0", "alt": "The gate of the Bhutan monastery", "by": "Deepak-nsk", "license": "CC0", "page": "Entrance_gate_of_the_Royal_Bhutan_Monastery,_Bodh_Gaya.jpg" },
+      { "file": "bodhgaya/royal-1", "alt": "The Buddha in the shrine hall", "by": "Deepak-nsk", "license": "CC0", "page": "Buddha_statue_in_the_shrine_hall_of_the_Royal_Bhutan_Monastery,_Bodh_Gaya.jpg" }
+    ],
+    "Archaeological Museum": [
+      { "file": "bodhgaya/archaeological-0", "alt": "The nine planets, carved in the 9th century", "by": "Sumitsurai", "license": "CC BY-SA 4.0", "page": "Artefacts_-_ASIBGMG-2S-5_-_Bodh_Gaya_ASI_Museum_-_01_-_Navagraha_-_01.jpg" }
+    ],
+    "Mangla Gauri Temple": [
+      { "file": "bodhgaya/mangla-0", "alt": "Red cloth over the old temple", "by": "Mumbaipsytrance", "license": "CC BY-SA 4.0", "page": "Mangala_Gauri_Temple_at_Gaya,_Bihar.jpg" },
+      { "file": "bodhgaya/mangla-1", "alt": "Gaya from the temple's hill", "by": "Ianasaman", "license": "CC BY-SA 4.0", "page": "View_of_Gaya_from_Hills_of_Mangla_Gauri.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Litti chokha", "kind": "Veg", "price": "₹40–100", "about": "Roasted wheat balls stuffed with sattu, with smoky mashed aubergine.",
+      "photos": [
+        { "file": "food/littichokha-0", "alt": "Litti with ghee and chokha", "by": "RASHMITHAKURSHARMA", "license": "CC BY-SA 4.0", "page": "Bihari_Cusine-_Litti_and_its_associates.JPG" },
+        { "file": "food/littichokha-1", "alt": "Litti chokha", "by": "Rajdeep Das", "license": "CC BY-SA 4.0", "page": "Des_iLitti_Chokha.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Tilkut", "kind": "Veg", "about": "Pounded sesame and sugar in crisp discs. Gaya’s own winter sweet.",
+      "photos": [
+        { "file": "food/tilkut-0", "alt": "Tilkut made for Sankranti", "by": "Goutam1962", "license": "CC BY-SA 4.0", "page": "Tilkut_preparation_during_Sankranti_40.jpg" }
+      ],
+      "eateries": [
+        { "name": "Tilkut shops", "area": "Ramna Road, Gaya" }
+      ]
+    },
+    {
+      "name": "Khaja", "kind": "Veg", "about": "Flaky layers fried and dipped in syrup, from Silao near Nalanda.",
+      "photos": [
+        { "file": "food/khaja-2", "alt": "Khaja piled up in Puri", "by": "Jit.roy.chowdhury", "license": "CC BY-SA 4.0", "page": "Khaja_Sweet_from_Puri,_Odisha.jpg" },
+        { "file": "food/khaja-0", "alt": "Khaja at a shop", "by": "Rupasree", "license": "CC BY-SA 4.0", "page": "Khaja_from_Puri,_Odisha.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Thukpa", "kind": "Veg", "about": "Tibetan noodle soup, in the cafés around the monasteries.",
+      "photos": [
+        { "file": "food/thukpa-3", "alt": "Thukpa", "by": "Amanbedi1", "license": "CC BY-SA 4.0", "page": "Thukpa,_Manali,_Himachal_Pradesh.JPG" },
+        { "file": "food/thukpa-11", "alt": "Thukpa with vegetables", "by": "Scudsvlad", "license": "CC BY-SA 4.0", "page": "Thukpa_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Tibetan Om Cafe", "area": "Bodh Gaya" }
+      ]
+    }
+  ]
+}

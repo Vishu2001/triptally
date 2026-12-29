@@ -1,0 +1,103 @@
+{
+  "tips": [
+    ["train", "The morning train to Araku runs through dozens of tunnels. Its glass-roofed coach sells out, so book ahead."],
+    ["calendar", "The submarine and aircraft museums are shut on Mondays."],
+    ["wave", "The sea is rough here, with strong currents. Swim only where a lifeguard says it’s fine."]
+  ],
+  "photos": {
+    "INS Kursura submarine museum": [
+      { "file": "vizag/ins-0", "alt": "INS Kursura on the beach", "by": "Pranayraj1985", "license": "CC BY-SA 4.0", "page": "Submarine_Museum,_Vizag.jpg" },
+      { "file": "vizag/ins-1", "alt": "The submarine at night", "by": "Av9", "license": "CC BY-SA 4.0", "page": "INS_Kursura_Night.jpg" }
+    ],
+    "TU-142 aircraft museum": [
+      { "file": "vizag/tu-1", "alt": "The TU-142, a giant navy plane", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "TU_142_aircraft_museum,_Vizag_(2018)_30.jpg" },
+      { "file": "vizag/tu-0", "alt": "The museum on Beach Road", "by": "Bhuvanpolaki", "license": "CC BY-SA 4.0", "page": "The_Air_Craft_Museum.jpg" }
+    ],
+    "Kailasagiri by ropeway": [
+      { "file": "vizag/kailasagiri-0", "alt": "Sunset from Kailasagiri", "by": "SriSatyaLokesh", "license": "CC BY-SA 4.0", "page": "Sunset_beach_view_from_Kailasagiri.jpg" },
+      { "file": "vizag/kailasagiri-1", "alt": "The city’s lights from the hill", "by": "Chandu Saragadam", "license": "CC BY-SA 4.0", "page": "Night_View_of_Vizag.jpg" }
+    ],
+    "Rushikonda Beach": [
+      { "file": "vizag/rushikonda-0", "alt": "Rushikonda Beach from the air", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Aerial_view_of_Rushikonda_beach.jpg" },
+      { "file": "vizag/rushikonda-1", "alt": "The beach at dusk", "by": "iMahesh", "license": "CC BY-SA 4.0", "page": "Rushikonda_beach_at_the_dusk.jpg" }
+    ],
+    "Thotlakonda Buddhist site": [
+      { "file": "vizag/thotlakonda-0", "alt": "Thotlakonda’s Buddhist ruins", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Thotlakonda_Buddhist_Complex_in_Visakhapatnam_in_2024,_March_11.jpg" },
+      { "file": "vizag/thotlakonda-1", "alt": "The remains of the monastery", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Thotlakonda_Buddhist_Complex_in_Visakhapatnam_in_2024,_March_12.jpg" }
+    ],
+    "Bheemili Beach & the Dutch cemetery": [
+      { "file": "vizag/bheemili-0", "alt": "Fishing boats at Bheemili", "by": "Adityamadhav83", "license": "CC BY-SA 4.0", "page": "Fishing_boats_at_Bheemili_beach.jpg" }
+    ],
+    "Borra Caves": [
+      { "file": "vizag/borra-0", "alt": "Inside Borra Caves", "by": "Sravan21", "license": "CC BY-SA 4.0", "page": "Caves218.jpg" },
+      { "file": "vizag/borra-1", "alt": "Looking out from the cave", "by": "Adityamadhav83", "license": "CC BY 4.0", "page": "2026_Borra_caves_near_Araku.jpg" }
+    ],
+    "Tribal Museum & coffee house, Araku": [
+      { "file": "vizag/tribal-0", "alt": "Araku’s Tribal Museum", "by": "Dissoxciate", "license": "CC BY-SA 4.0", "page": "Tribal_Museum,_Araku_Valley.jpg" },
+      { "file": "vizag/tribal-1", "alt": "The path through the museum’s garden", "by": "Pinakpani", "license": "CC BY 4.0", "page": "Araku_Tribal_Museum_at_Araku_in_Andhra_Pradesh_02.jpg" }
+    ],
+    "Katiki Falls": [
+      { "file": "vizag/katiki-0", "alt": "Katiki Falls", "by": "Arkadeep Meta", "license": "CC BY-SA 4.0", "page": "Katiki_Waterfall.jpg" },
+      { "file": "vizag/katiki-1", "alt": "The stream near the falls", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "Long_Exposure_shot_in_a_canal_near_Katiki_Waterfalls_2.jpg" }
+    ],
+    "Yarada Beach": [
+      { "file": "vizag/yarada-0", "alt": "Yarada Beach", "by": "Krishna Potluri", "license": "CC BY-SA 4.0", "page": "Yarada_Beach.jpg" },
+      { "file": "vizag/yarada-1", "alt": "Yarada Beach below its hills", "by": "I revanth", "license": "CC BY-SA 4.0", "page": "Beach_yarada.jpg" }
+    ],
+    "Dolphin’s Nose & its lighthouse": [
+      { "file": "vizag/dolphin-0", "alt": "Sunset behind Dolphin’s Nose", "by": "DrRohithgurugubelli", "license": "CC BY-SA 4.0", "page": "Sunset_at_harbour.jpg" },
+      { "file": "vizag/dolphin-1", "alt": "Dolphin’s Nose from the beach", "by": "Arunkm44", "license": "CC BY-SA 4.0", "page": "Dolphin_Nose.jpg" }
+    ],
+    "Simhachalam Temple": [
+      { "file": "vizag/simhachalam-0", "alt": "Simhachalam Temple", "by": "Chandu Saragadam", "license": "CC BY-SA 4.0", "page": "Simhachalam_Temple_vizag.jpg" }
+    ],
+    "Indira Gandhi Zoo": [
+      { "file": "vizag/indira-0", "alt": "A pond at the zoo", "by": "IM3847", "license": "CC BY-SA 4.0", "page": "Estuarine_Crocodiles_in_Indira_Gandhi_Zoological_park.jpg" }
+    ],
+    "Scuba dive at Rushikonda": [
+      { "file": "vizag/scuba-0", "alt": "The sea off Rushikonda, with a fisherman", "by": "Drashokk", "license": "CC BY-SA 4.0", "page": "Fishing_at_Rushikonda.jpg" }
+    ],
+    "Kambalakonda forest trails": [
+      { "file": "vizag/kambalakonda-0", "alt": "Kambalakonda after sunrise", "by": "Srichakra Pranav", "license": "CC BY-SA 4.0", "page": "Kambalakonda_wildlife_sanctuary_Landscape.jpg" },
+      { "file": "vizag/kambalakonda-1", "alt": "A winter sunrise in the forest", "by": "Drashokk", "license": "CC BY-SA 4.0", "page": "A_winter_sunrise_at_Kambalakonda.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Andhra meals", "kind": "Veg", "about": "Rice with pappu, gongura, podi and ghee on a banana leaf.",
+      "photos": [
+        { "file": "food/andhrameals-1", "alt": "A vegetarian Andhra meal", "by": "PriyaBooks", "license": "CC BY 2.0", "page": "Vegetarian_Andhra_Meal.jpg" },
+        { "file": "food/andhrameals-0", "alt": "Andhra meals", "by": "SnapMeUp", "license": "CC BY-SA 4.0", "page": "Andhra_meals_in_restaurant.jpg" }
+      ],
+      "eateries": [
+        { "name": "Dharani, Hotel Daspalla", "area": "Suryabagh" }
+      ]
+    },
+    {
+      "name": "Punugulu", "kind": "Veg", "price": "₹30–60", "about": "Crisp, hot balls of idli batter with peanut chutney. The beach’s evening snack.",
+      "photos": [
+        { "file": "food/punugulu-0", "alt": "Punugulu", "by": "Nitinshrinivas", "license": "CC BY-SA 4.0", "page": "Street_Punugulu.jpg" },
+        { "file": "food/punugulu-1", "alt": "Punugulu with chutney", "by": "Balajijagadesh", "license": "CC BY-SA 4.0", "page": "Punugulu_with_chutney.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Bamboo chicken", "kind": "Non-veg", "about": "Chicken and spices sealed in bamboo and cooked on embers, without oil. Eat it at Araku.",
+      "photos": [
+        { "file": "food/bamboochicken-0", "alt": "Bamboo chicken from Araku", "by": "Rajasekhar Seerapu", "license": "CC BY-SA 4.0", "page": "BambooChicken.jpg" },
+        { "file": "food/bamboochicken-1", "alt": "Bamboo chicken", "by": "Nsubhash15", "license": "CC BY-SA 4.0", "page": "Bamboo_Chicken.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Prawn curry", "kind": "Non-veg", "about": "Fresh from the harbour, in a hot, tangy gravy.",
+      "photos": [
+        { "file": "food/prawncurry-5", "alt": "Prawn malai curry", "by": "Prads2189", "license": "CC BY-SA 4.0", "page": "Prawn_Malai_Curry.jpg" },
+        { "file": "food/prawncurry-8", "alt": "Prawns in coconut masala", "by": "Batterypacks", "license": "CC BY-SA 4.0", "page": "Prawn_coconut_masala.jpg" }
+      ],
+      "eateries": [
+        { "name": "Sea Inn (Raju Gari Dhaba)", "area": "Rushikonda" }
+      ]
+    }
+  ]
+}

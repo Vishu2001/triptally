@@ -1,0 +1,77 @@
+{
+  "tips": [
+    ["ticket", "Book the bhasma aarti on the temple’s own website, weeks ahead. You report around 2 in the morning."],
+    ["shirt", "For the bhasma aarti men wear a dhoti and women a sari. Shops nearby rent both."],
+    ["calendar", "Shivratri and the Mondays of Sawan are packed. Any other weekday is calmer."]
+  ],
+  "photos": {
+    "Mahakaleshwar Temple": [
+      { "file": "ujjain/mahakaleshwar-0", "alt": "Mahakaleshwar Temple", "by": "Ashverse", "license": "CC BY-SA 4.0", "page": "Mahakaleshwar_Temple,_Ujjain.jpg" }
+    ],
+    "Mahakal Lok": [
+      { "file": "ujjain/mahakal-0", "alt": "The chariot at Mahakal Lok", "by": "Nilimajhapate", "license": "CC BY-SA 4.0", "page": "Ujjain_Mahakal_Temple_04.jpg" },
+      { "file": "ujjain/mahakal-1", "alt": "The chariot at night", "by": "Krishnakant", "license": "CC BY-SA 4.0", "page": "Mahakal_Lok_ujjain_1.jpg" }
+    ],
+    "Harsiddhi Temple and its lamp towers": [
+      { "file": "ujjain/harsiddhi-0", "alt": "Harsiddhi Temple", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Harsiddhi_Temple,_Ujjain_02.jpg" },
+      { "file": "ujjain/harsiddhi-1", "alt": "A lamp tower lit at night", "by": "Rajveer Bairagi", "license": "CC BY 4.0", "page": "Ujjain_Shree_Harsiddhi_Mata_Shaktipeeth_at_Night_–_Sep_2025.jpg" }
+    ],
+    "Kal Bhairav Temple": [
+      { "file": "ujjain/kal-0", "alt": "Kal Bhairav Temple", "by": "Utcursch", "license": "CC BY-SA 4.0", "page": "Kal_Bhairav_temple_Ujjain.jpg" },
+      { "file": "ujjain/kal-1", "alt": "The temple’s gate", "by": "Utcursch", "license": "CC BY-SA 4.0", "page": "Kal_Bhairav_Ujjain_-_entrance.jpg" }
+    ],
+    "Sandipani Ashram": [
+      { "file": "ujjain/sandipani-0", "alt": "The ashram’s gate", "by": "Gyanendrasinghchauha…", "license": "CC BY 3.0", "page": "Maharshi_Sandipani_Ashram_Ujjain_-_panoramio.jpg" },
+      { "file": "ujjain/sandipani-1", "alt": "The ashram’s old tank", "by": "Gyanendrasinghchauha…", "license": "CC BY 3.0", "page": "Kund_at_Maharshi_Sandipani_Ashram_Ujjain_-_panoramio.jpg" }
+    ],
+    "Shipra aarti at Ram Ghat": [
+      { "file": "ujjain/shipra-0", "alt": "Temples along Ram Ghat", "by": "Shruti Lata", "license": "CC BY-SA 4.0", "page": "Ram_ghat,_Ujjain.jpg" },
+      { "file": "ujjain/shipra-1", "alt": "Ram Ghat on the Shipra", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Ram_Ghat,_Ujjain_02.jpg" }
+    ],
+    "Bhasma aarti at dawn": [
+      { "file": "ujjain/bhasma-0", "alt": "The tower of Mahakaleshwar", "by": "Gyanendra Singh Chau…", "license": "CC BY 3.0", "page": "Shri_Mahakaleshwar_Temple_Ujjain_-_panoramio_(4).jpg" }
+    ],
+    "Jantar Mantar (Vedh Shala)": [
+      { "file": "ujjain/jantar-0", "alt": "The Samrat Yantra at Vedh Shala", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Vedh_Shala,_Ujjain_02.jpg" },
+      { "file": "ujjain/jantar-1", "alt": "The great sundial", "by": "Gyanendra Singh Chau…", "license": "CC BY 3.0", "page": "Samrat_Yantra_Jantar_Mantar_,Ujjain_-_panoramio.jpg" }
+    ],
+    "Omkareshwar for the day": [
+      { "file": "ujjain/omkareshwar-0", "alt": "Omkareshwar Temple", "by": "Bernard Gagnon", "license": "CC BY-SA 3.0", "page": "Omkareshwar_Temple_03.jpg" }
+    ],
+    "Sarafa night market, Indore": [
+      { "file": "ujjain/sarafa-1", "alt": "Sarafa market at night", "by": "आर्या जोशी", "license": "CC BY-SA 4.0", "page": "Sarafa_Galli,_Indore.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Dal bafla", "kind": "Veg", "about": "Wheat balls boiled, then baked, broken into dal and ghee.",
+      "photos": [
+        { "file": "food/dalbafla-1", "alt": "Dal bafla", "by": "Sumit Surai", "license": "CC BY-SA 4.0", "page": "Daal_Bafla.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Poha jalebi", "kind": "Veg", "price": "₹30–60", "about": "Soft, steamed poha with sev, fennel and a hot jalebi. Malwa’s breakfast.",
+      "photos": [
+        { "file": "food/pohajalebi-0", "alt": "Poha with fresh coriander", "by": "Ajay Suresh from New York, NY, USA", "license": "CC BY 2.0", "page": "Poha_(49790895152).jpg" },
+        { "file": "food/pohajalebi-1", "alt": "A bowl of poha", "by": "Subhrajyoti07", "license": "CC BY-SA 4.0", "page": "Home_made_poha_served_on_a_steel_bowl_with_a_spoon_placed_on_a_table.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Sabudana khichdi", "kind": "Veg", "about": "Sago tossed with peanuts and potato, topped with crisp sev.",
+      "photos": [
+        { "file": "food/sabudanakhichdi-0", "alt": "Sabudana khichdi with sweet curd", "by": "Dheerajk88", "license": "CC BY-SA 4.0", "page": "Sabudana_Khichdi_with_Sweet_curd.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Rabri", "kind": "Veg", "about": "Milk boiled down for hours, thick and sweet.",
+      "photos": [
+        { "file": "food/rabri-3", "alt": "Rabri", "by": "Shukanto Das", "license": "CC BY-SA 4.0", "page": "Benarasi_Rabdi.jpg" },
+        { "file": "food/rabri-4", "alt": "Rabri in a clay cup", "by": "Pullak Parag Khetan", "license": "CC BY-SA 4.0", "page": "Kesar_Rabdi.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

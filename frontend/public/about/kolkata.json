@@ -1,0 +1,126 @@
+{
+  "tips": [
+    ["calendar", "Victoria Memorial’s galleries and the Indian Museum are shut on Mondays."],
+    ["bed", "In Durga Puja week, in October, the city stays up all night. Book a room two months ahead."],
+    ["train", "The metro now runs under the river to Howrah. It’s the quickest way from the station into the centre."]
+  ],
+  "photos": {
+    "Victoria Memorial": [
+      { "file": "kolkata/victoria-0", "alt": "Victoria Memorial at dusk", "by": "Yooktashree barai", "license": "CC BY-SA 4.0", "page": "Victoria_Memorial_-_illuminated.jpg" },
+      { "file": "kolkata/victoria-1", "alt": "Victoria Memorial in white marble", "by": "কুমুদ ঘোষ", "license": "CC BY 4.0", "page": "Victoria_Memorial_(Marble_monument).jpg" }
+    ],
+    "St. Paul’s Cathedral": [
+      { "file": "kolkata/st-0", "alt": "St. Paul’s Cathedral", "by": "Srijitdutta.10", "license": "CC BY-SA 4.0", "page": "St._Paul’s_Cathedral_A_Neo_Gothic_Marvel.jpg" },
+      { "file": "kolkata/st-1", "alt": "The cathedral and its tall tower", "by": "Sanjib 13", "license": "CC BY-SA 4.0", "page": "St._Paul's_Cathedral_(Monument).jpg" }
+    ],
+    "Dinner on Park Street": [
+      { "file": "kolkata/park-0", "alt": "Christmas lights over Park Street", "by": "Sujay25", "license": "CC BY-SA 4.0", "page": "Chistmas_night_celebration_in_Park_Street,_Kolkata_20111225-DSC_6762.jpg" },
+      { "file": "kolkata/park-1", "alt": "Park Street on Christmas night", "by": "Billjones94", "license": "CC BY-SA 4.0", "page": "Park_Street_in_Kolkata_during_Christmas.jpg" },
+      { "file": "kolkata/park-2", "alt": "Moulin Rouge on Park Street", "by": "Sujay25", "license": "CC BY-SA 4.0", "page": "Chistmas_night_celebration_in_Moulin_Rouge,Park_Street,_Kolkata.jpg" }
+    ],
+    "Flower market at Mallick Ghat, under Howrah Bridge": [
+      { "file": "kolkata/flower-0", "alt": "Flowers by the armful at Mallick Ghat", "by": "Sumita Roy Dutta", "license": "CC BY-SA 4.0", "page": "Petals_and_People_The_Rhythm_of_Flower_Trade_of_Mullick_Ghat_Flower_Market_06.jpg" }
+    ],
+    "Idol makers of Kumartuli": [
+      { "file": "kolkata/idol-0", "alt": "A craftsman at work in Kumartuli", "by": "Pritviswa", "license": "CC BY-SA 4.0", "page": "The_Craftsman’s_Silent_Devotion.jpg" },
+      { "file": "kolkata/idol-1", "alt": "A cat among the clay idols", "by": "Pritviswa", "license": "CC BY-SA 4.0", "page": "Where_is_Mouse.jpg" }
+    ],
+    "Tagore’s home, Jorasanko": [
+      { "file": "kolkata/tagore-0", "alt": "Jorasanko Thakur Bari, Tagore’s home", "by": "Srijitdutta.10", "license": "CC BY-SA 4.0", "page": "The_Red_Mansion_of_Jorasanko_and_the_Legacy_of_Rabindranath_Tagore.jpg" },
+      { "file": "kolkata/tagore-1", "alt": "The courtyard of the house", "by": "Srijitdutta.10", "license": "CC BY-SA 4.0", "page": "The_Courtyard_of_Renaissance_Echoes.jpg" }
+    ],
+    "Dakshineswar Kali Temple": [
+      { "file": "kolkata/dakshineswar-0", "alt": "Dakshineswar Kali Temple", "by": "Krishnaprianair", "license": "CC BY-SA 4.0", "page": "Beauty_of_Dakshineshwar_Kali_temple.jpg" },
+      { "file": "kolkata/dakshineswar-1", "alt": "The ferry jetty, the temple behind", "by": "Dhrubajyoti", "license": "CC BY-SA 4.0", "page": "Dakshineswar_Kali_Temple_view_from_Ganga.jpg" }
+    ],
+    "Ferry to Belur Math": [
+      { "file": "kolkata/ferry-2", "alt": "Belur Math from the river", "by": "Kinjal bose 78", "license": "CC BY-SA 4.0", "page": "Belur_Math_Howrah.jpg" },
+      { "file": "kolkata/ferry-1", "alt": "The gardens of Belur Math", "by": "LangfordK", "license": "CC BY-SA 4.0", "page": "Belur_Math_greenery_inside.jpg" }
+    ],
+    "Coffee House, College Street": [
+      { "file": "kolkata/coffee-0", "alt": "The Coffee House on a busy Saturday", "by": "Billjones94", "license": "CC BY-SA 4.0", "page": "Inside_view_of_the_College_Street_Coffee_House_on_a_busy_Saturday.jpg" },
+      { "file": "kolkata/coffee-1", "alt": "Inside the Coffee House", "by": "Indrajit Das", "license": "CC BY-SA 4.0", "page": "Coffee_House_in_Kolkata_-_Interior_01.jpg" }
+    ],
+    "Indian Museum": [
+      { "file": "kolkata/indian-0", "alt": "Head of the Buddha, 2nd century", "by": "SpeakingArch", "license": "CC BY-SA 4.0", "page": "Head_of_Buddha,_circa_2nd_century_CE,_Mathura,_Uttar_Pradesh,_Mathura_School_of_Art,_Indian_Museum_Kolkata.jpg" },
+      { "file": "kolkata/indian-1", "alt": "Hariti and Panchika, 2nd century", "by": "SpeakingArch", "license": "CC BY-SA 4.0", "page": "Hariti_and_Panchika,_circa_2nd_century_CE,_Bhutesar,_Uttar_Pradesh,_Mathura_School_of_Art,._Indian_Museum,_Kolkata.jpg" }
+    ],
+    "Science City": [
+      { "file": "kolkata/science-0", "alt": "The domes of Science City", "by": "KETAKI ADHIKARY", "license": "CC BY-SA 4.0", "page": "SCIENCE_CITY_FROM_TOP.jpg" },
+      { "file": "kolkata/science-1", "alt": "Science City from above", "by": "KETAKI ADHIKARY", "license": "CC BY-SA 4.0", "page": "TOP_VIEW_OF_SCIENCE_CITY.jpg" }
+    ],
+    "Kalighat Temple": [
+      { "file": "kolkata/kalighat-0", "alt": "Kalighat Temple and its bazaar", "by": "Balajijagadesh", "license": "CC BY-SA 3.0", "page": "Kalighat_temple_with_bazzar.JPG" },
+      { "file": "kolkata/kalighat-1", "alt": "Kalighat Temple", "by": "Ankur P from Pune, India", "license": "CC BY 2.0", "page": "Kalighat_Temple_Kolkata_(38325615391).jpg" }
+    ],
+    "Eco Park, New Town": [
+      { "file": "kolkata/eco-0", "alt": "A pavilion at Eco Park", "by": "Yercaud-elango", "license": "CC BY-SA 4.0", "page": "Eco_park-4-new_town_smart_city-kolkata-India.jpg" },
+      { "file": "kolkata/eco-1", "alt": "The toy train at Eco Park", "by": "Sbb1413", "license": "CC BY 4.0", "page": "Toy_Train_(25_February_2024).jpg" }
+    ],
+    "Sundarbans, a day by boat": [
+      { "file": "kolkata/sundarbans-0", "alt": "Creeks through the mangroves", "by": "Ujwala Dahake", "license": "CC0", "page": "Creeks_of_Sundarbans.jpg" },
+      { "file": "kolkata/sundarbans-1", "alt": "A kingfisher in the Sundarbans", "by": "Fabian Roudra Baroi", "license": "CC BY-SA 4.0", "page": "White_Throated_Kingfisher_in_Sundarbans_02.jpg" }
+    ],
+    "Alipore Zoo": [
+      { "file": "kolkata/alipore-0", "alt": "The lake at the zoo", "by": "SAMPURNA ROY", "license": "CC BY-SA 4.0", "page": "The_lake_view.jpg" },
+      { "file": "kolkata/alipore-1", "alt": "Flowers at the zoo", "by": "SOUVIK CHATTERJEE", "license": "CC BY-SA 4.0", "page": "Flowers_of_alipore_zoo,_kolkata.jpg" }
+    ],
+    "Boat ride from Princep Ghat": [
+      { "file": "kolkata/princep-2", "alt": "Princep Ghat under the big bridge", "by": "Iamarnab369", "license": "CC BY-SA 4.0", "page": "James_Prinsep_Ghat,_Kolkata.jpg" },
+      { "file": "kolkata/princep-3", "alt": "The columns lit up in the evening", "by": "Debojyoti.wiki", "license": "CC BY-SA 4.0", "page": "James_princep_ghat,_kolkata_01.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Kathi roll", "kind": "Non-veg", "price": "₹60–150", "about": "Kebab, onion and lime in a flaky egg paratha.",
+      "photos": [
+        { "file": "food/kathiroll-0", "alt": "A paneer kathi roll", "by": "Shafana jasmine", "license": "CC BY-SA 4.0", "page": "Paneer_kathi_roll_homemade.jpg" },
+        { "file": "food/kathiroll-1", "alt": "Kathi rolls with sauces", "by": "Dhanwanthkurup", "license": "CC BY-SA 4.0", "page": "Kaati_roll.jpg" }
+      ],
+      "eateries": [
+        { "name": "Nizam’s", "area": "New Market" },
+        { "name": "Kusum Rolls", "area": "Park Street" }
+      ]
+    },
+    {
+      "name": "Kolkata biryani", "kind": "Non-veg", "price": "₹250–400", "about": "Light and fragrant, and always with a whole potato.",
+      "photos": [
+        { "file": "food/kolkatabiryani-0", "alt": "Kolkata biryani with egg", "by": "Indrajit Das", "license": "CC BY-SA 4.0", "page": "Homemade_Kolkata_Biriyani_02.jpg" },
+        { "file": "food/kolkatabiryani-1", "alt": "Homemade Kolkata biryani", "by": "Indrajit Das", "license": "CC BY-SA 4.0", "page": "Homemade_Kolkata_Biriyani_03.jpg" }
+      ],
+      "eateries": [
+        { "name": "Arsalan", "area": "Park Circus" },
+        { "name": "Aminia", "area": "New Market" }
+      ]
+    },
+    {
+      "name": "Phuchka", "kind": "Veg", "price": "₹20–50", "about": "Pani puri with mashed potato and tamarind water, sharper than anywhere else.",
+      "photos": [
+        { "file": "food/phuchka-0", "alt": "Phuchka", "by": "Suyash.dwivedi", "license": "CC BY-SA 4.0", "page": "Golgappe_Puchka_2.jpg" },
+        { "file": "food/phuchka-1", "alt": "Phuchka with tamarind water", "by": "Suyash.dwivedi", "license": "CC BY-SA 4.0", "page": "Golgappe_Puchka_3.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Kosha mangsho", "kind": "Non-veg", "about": "Mutton stirred slowly till the gravy is almost black.",
+      "photos": [
+        { "file": "food/koshamangsho-0", "alt": "Kosha mangsho, cooked slowly", "by": "Sumit Surai", "license": "CC BY-SA 3.0", "page": "Kosha_Mangsho.jpg" },
+        { "file": "food/koshamangsho-1", "alt": "Golbari's kosha mangsho", "by": "Daliadasgupta2022", "license": "CC BY-SA 4.0", "page": "Golbari_r_Kosha_Mangsho.jpg" }
+      ],
+      "eateries": [
+        { "name": "Golbari", "area": "Shyambazar" }
+      ]
+    },
+    {
+      "name": "Rosogolla and mishti doi", "kind": "Veg", "price": "₹20–60", "about": "Spongy sweets in syrup, and yoghurt set with caramelised sugar.",
+      "photos": [
+        { "file": "food/rosogolla-0", "alt": "Rosogollas", "by": "Mdsmds0", "license": "CC BY-SA 4.0", "page": "Rasgulla_Sweet.JPG" },
+        { "file": "food/rosogolla-1", "alt": "Rosogollas in rose syrup", "by": "Prakrutim", "license": "CC BY-SA 4.0", "page": "Rasgulla_With_Rabdi.jpg" }
+      ],
+      "eateries": [
+        { "name": "K.C. Das", "area": "Esplanade" },
+        { "name": "Balaram Mullick & Radharaman Mullick", "area": "Bhowanipore" }
+      ]
+    }
+  ]
+}

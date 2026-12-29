@@ -1,0 +1,70 @@
+{
+  "tips": [
+    ["calendar", "The Gita Mahotsav, around early December, brings craft stalls and lamps to Brahma Sarovar."],
+    ["clock", "The sarovar is best at sunrise and after dark, when the steps are lit."],
+    ["cab", "The sights are spread over 10 km. An e-rickshaw for half a day covers most of them."]
+  ],
+  "photos": {
+    "Brahma Sarovar": [
+      { "file": "kurukshetra/brahma-0", "alt": "Brahma Sarovar", "by": "Namasl", "license": "CC BY 4.0", "page": "Bramha_Sarovar.jpg" },
+      { "file": "kurukshetra/brahma-1", "alt": "The temple in the sarovar", "by": "आशीष भटनागर", "license": "CC BY-SA 3.0", "page": "Brahma_Sarovar,_Kurukshetra_2.jpg" }
+    ],
+    "Sri Krishna Museum & Panorama": [
+      { "file": "kurukshetra/sri-0", "alt": "Kurukshetra Panorama", "by": "Kavurisgs", "license": "CC BY-SA 4.0", "page": "Kurukshetra_Panorama_and_Science_centre.jpg" }
+    ],
+    "Evening aarti at the sarovar": [
+      { "file": "kurukshetra/aarti-0", "alt": "The sarovar at night", "by": "Dr GSB", "license": "CC BY-SA 4.0", "page": "Night_View_of_the_Sarovar.jpg" }
+    ],
+    "Jyotisar, under the old banyan": [
+      { "file": "kurukshetra/jyotisar-0", "alt": "The sacred banyan at Jyotisar", "by": "Ravinder M A from Bangalore, India", "license": "CC BY 2.0", "page": "Banyan_tree_at_Jyotisar.jpg" },
+      { "file": "kurukshetra/jyotisar-1", "alt": "The Gita told at Jyotisar", "by": "आशीष भटनागर", "license": "CC BY-SA 3.0", "page": "Geeta_upadesh_sthali,_Jyotisar,_Kurukshetra.jpg" }
+    ],
+    "Bhadrakali Temple": [
+      { "file": "kurukshetra/bhadrakali-0", "alt": "The temple between tall trees", "by": "Kavurisgs", "license": "CC BY-SA 4.0", "page": "Shaktipeeth_Shri_Devikoop_Bhadrakali_Mandir,_Kurukshetra.jpg" },
+      { "file": "kurukshetra/bhadrakali-1", "alt": "The way up to the temple", "by": "आशीष भटनागर", "license": "CC BY-SA 3.0", "page": "Devi_koop_Bhadrakali_Mandir,_Kurukshetra.jpg" }
+    ],
+    "Sheikh Chehli’s Tomb": [
+      { "file": "kurukshetra/sheikh-0", "alt": "Sheikh Chehli’s Tomb", "by": "Chiragb678", "license": "CC BY-SA 4.0", "page": "Panoramic_view_of_tomb_and_interior_complex_consist_galleries.jpg" },
+      { "file": "kurukshetra/sheikh-1", "alt": "The tomb and its courtyard", "by": "Chiragb678", "license": "CC BY-SA 4.0", "page": "Panoramic_view_of_tomb_complex_showing_tomb,_galleries_and_water_pond.jpg" }
+    ],
+    "Sannihit Sarovar": [
+      { "file": "kurukshetra/sannihit-0", "alt": "Sannihit Sarovar", "by": "Cssambala", "license": "CC BY-SA 4.0", "page": "Sannihit_Sarovar_Large_View.jpg" },
+      { "file": "kurukshetra/sannihit-1", "alt": "Nabha House, next to the sarovar", "by": "Rahul86.dev", "license": "CC BY-SA 3.0", "page": "Nabha_House_Inside_View.jpg" }
+    ],
+    "Pehowa’s ghats": [
+      { "file": "kurukshetra/pehowa-0", "alt": "The temple pool at Arunai, near Pehowa", "by": "Manojkhurana", "license": "CC BY-SA 3.0", "page": "Pehowa,_Arunai_-_5.jpeg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Stuffed parathas", "kind": "Veg", "price": "₹90–150", "about": "Tandoori, with a slab of white butter. Stop at Murthal on the way.",
+      "photos": [
+        { "file": "food/paratha-13", "alt": "Aloo paratha with curd", "by": "AjayDas", "license": "CC BY-SA 4.0", "page": "Aloo_paratha_served_with_curd_(dahi)_and_pickle_(achar)_on_a_black_plate_in_Sohra,_Meghalaya,_India.jpg" },
+        { "file": "food/paratha-0", "alt": "A stuffed paratha", "by": "Ravi Dwivedi", "license": "CC BY-SA 4.0", "page": "Paratha_stuffed_with_Moong_Dal_in_North_India.jpg" }
+      ],
+      "eateries": [
+        { "name": "Amrik Sukhdev", "area": "Murthal, on the highway" }
+      ]
+    },
+    {
+      "name": "Bajra khichdi", "kind": "Veg", "about": "Millet and lentils cooked soft, with ghee or lassi.",
+      "eateries": []
+    },
+    {
+      "name": "Kadhi pakora", "kind": "Veg", "about": "Tangy yoghurt curry with onion fritters, over rice.",
+      "photos": [
+        { "file": "food/kadhipakora-0", "alt": "Kadhi pakora", "by": "Mdsmds0", "license": "CC BY-SA 4.0", "page": "Kadhi_Pakoda.JPG" },
+        { "file": "food/kadhipakora-1", "alt": "Kadhi with spinach pakoras", "by": "Nizil Shah", "license": "CC BY-SA 4.0", "page": "Kadhi_Pakoda_-_Mehsana_-_Gujarat_-_01.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Lassi", "kind": "Veg", "price": "₹40–80", "about": "Thick, from the dairies this state is known for.",
+      "photos": [
+        { "file": "food/lassi-2", "alt": "Sweet lassi", "by": "Hartej.hundal", "license": "CC BY-SA 4.0", "page": "Lassi(sweet).JPG" },
+        { "file": "food/lassi-0", "alt": "A glass of lassi", "by": "Miansari66", "license": "Public domain", "page": "Punjabi_Lassi.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

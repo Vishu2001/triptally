@@ -1,0 +1,74 @@
+{
+  "tips": [
+    ["sign", "Check the latest travel advice before you book: there has been unrest in the state since 2023."],
+    ["ticket", "Indians need an Inner Line Permit for Manipur. Apply online, or get one at the airport."],
+    ["cab", "Hire a local driver through your hotel. They know which roads are open."]
+  ],
+  "photos": {
+    "Kangla Fort": [
+      { "file": "imphal/kangla-0", "alt": "The tomb of Maharaja Bodhachandra in Kangla", "by": "Haoreima", "license": "CC BY 4.0", "page": "Tomb_of_Meitei_King_Maharaja_Bodhachandra,_the_last_sovereign_ruler_of_Kangleipak_(Manipur_kingdom)_-_Kangla_Fort,_Imphal_02.jpg" }
+    ],
+    "Ima Keithel, the women’s market": [
+      { "file": "imphal/ima-0", "alt": "Ima Market from above", "by": "PP Yoonus", "license": "CC BY-SA 3.0", "page": "Ima_Market,_imphal.jpeg" },
+      { "file": "imphal/ima-1", "alt": "Dried river fish at the market", "by": "Goumisao", "license": "CC BY-SA 4.0", "page": "Dried_freshwater_fish.JPG" }
+    ],
+    "INA Memorial, Moirang": [
+      { "file": "imphal/ina-0", "alt": "INA Museum in Moirang", "by": "PP Yoonus", "license": "CC BY-SA 3.0", "page": "INA_War.jpeg" }
+    ],
+    "Floating islands from Sendra": [
+      { "file": "imphal/floating-0", "alt": "Lotus leaves on Loktak", "by": "Obingbing", "license": "CC BY 4.0", "page": "Loktak_lake_covered_with_Lotus_leaves,_Manipur,_India.jpg" },
+      { "file": "imphal/floating-1", "alt": "The floating islands from the air", "by": "Ishani Nath", "license": "CC BY-SA 4.0", "page": "The_Phumdis_on_Loktak_Lake.jpg" }
+    ],
+    "Keibul Lamjao, home of the sangai deer": [
+      { "file": "imphal/keibul-0", "alt": "The lake’s shore at Moirang", "by": "Bhavikaed", "license": "CC BY-SA 4.0", "page": "Shore_of_the_Loktak_lake_in_Moirang_1.jpg" }
+    ],
+    "Andro potters’ village": [
+      { "file": "imphal/andro-0", "alt": "Carvings at Andro", "by": "Haoreima", "license": "CC BY-SA 4.0", "page": "Relief_carvings_and_sculptures_in_the_Cultural_Heritage_Complex_in_Andro,_Imphal_East_district,_Manipur,_India.jpg" },
+      { "file": "imphal/andro-1", "alt": "An ancient guard, carved in Andro", "by": "Haoreima", "license": "CC BY-SA 4.0", "page": "AN_IDOL_OF_AN_ANCIENT_GUARD.jpg" }
+    ],
+    "Shri Govindajee Temple": [
+      { "file": "imphal/shri-0", "alt": "Shri Govindajee Temple", "by": "Bimal thongam", "license": "CC BY-SA 4.0", "page": "FB7A9290.jpg" },
+      { "file": "imphal/shri-1", "alt": "The temple’s open hall", "by": "kknila", "license": "CC BY-SA 2.0", "page": "Shree_Govindaji_temple,_Manipur.jpg" }
+    ],
+    "India Peace Memorial, Red Hill": [
+      { "file": "imphal/india-0", "alt": "The Peace Museum’s foundation stone", "by": "Brajeshwar", "license": "CC BY-SA 4.0", "page": "Imphal_Peace_Museum_Foundation_Stone.jpg" }
+    ],
+    "A Manipuri dance show": [
+      { "file": "imphal/manipuri-1", "alt": "A classical Manipuri dancer", "by": "Sudip kumar ghosh", "license": "CC BY-SA 4.0", "page": "Classical_Manipuri_Dancer_Sudip_Kumar_Ghosh.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Eromba", "kind": "Non-veg", "about": "Boiled vegetables mashed with fermented fish and chilli.",
+      "photos": [
+        { "file": "food/eromba-0", "alt": "Eromba with stink beans", "by": "Punshiba18", "license": "CC BY-SA 3.0", "page": "Yongchaak_eromba_(2).jpg" },
+        { "file": "food/eromba-1", "alt": "Eromba, ready to eat", "by": "Haoreima", "license": "CC BY-SA 4.0", "page": "ꯄꯨꯂꯩ_ꯏꯂꯣꯟꯄ.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Singju", "kind": "Veg", "about": "A crunchy salad of raw cabbage, lotus stem and herbs.",
+      "photos": [
+        { "file": "food/singju-0", "alt": "Singju with stink beans", "by": "Punshiba18", "license": "CC BY-SA 3.0", "page": "Yongchaak_Singju_with_Hawai_Maton.jpg" },
+        { "file": "food/singju-1", "alt": "Singju of lotus root", "by": "Punshiba18", "license": "CC BY-SA 3.0", "page": "Thambou_singju.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Chak-hao kheer", "kind": "Veg", "about": "Black rice pudding, naturally purple.",
+      "photos": [
+        { "file": "food/chakhao-0", "alt": "Black rice pudding", "by": "BengaliHindu", "license": "CC BY-SA 4.0", "page": "Chahao_kheer.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Manipuri thali", "kind": "Non-veg", "about": "Rice with a dozen small bowls, from fish curry to ooti.",
+      "photos": [
+        { "file": "food/manipurithali-1", "alt": "A Manipuri thali with its side dishes", "by": "Goumisao", "license": "CC BY-SA 4.0", "page": "Traditional_Manipuri_Thali_and_side_dishes.JPG" }
+      ],
+      "eateries": [
+        { "name": "Luxmi Kitchen", "area": "Wahengbam Leikai" }
+      ]
+    }
+  ]
+}

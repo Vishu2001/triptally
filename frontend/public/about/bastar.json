@@ -1,0 +1,70 @@
+{
+  "tips": [
+    ["rain", "The falls are at their widest from July to October. By April there’s far less water."],
+    ["calendar", "The caves of Kanger Valley close for the monsoon in mid-June. Before November, ask if they’re open again."],
+    ["users", "Hire a local guide for the haats and villages, and ask before you photograph anyone."]
+  ],
+  "photos": {
+    "Boat to the foot of Chitrakote Falls": [
+      { "file": "bastar/foot-0", "alt": "Chitrakote Falls", "by": "Gsrinivasarao4", "license": "CC BY-SA 4.0", "page": "Chitrakote_water_fall.jpg" },
+      { "file": "bastar/foot-1", "alt": "A rainbow at the foot of the falls", "by": "BABUNAPATRUNI", "license": "CC BY-SA 4.0", "page": "INDRAVATI.jpg" }
+    ],
+    "Narayanpal Temple": [
+      { "file": "bastar/narayanpal-0", "alt": "Narayanpal Temple", "by": "শরদিন্দু ভট্টাচার্য্য", "license": "CC BY-SA 4.0", "page": "নারায়ণপাল_মন্দির_২৫.jpg" },
+      { "file": "bastar/narayanpal-1", "alt": "The temple and its lawn", "by": "শরদিন্দু ভট্টাচার্য্য", "license": "CC BY-SA 4.0", "page": "নারায়ণপাল_মন্দির_২৭.jpg" }
+    ],
+    "Tirathgarh Falls": [
+      { "file": "bastar/tirathgarh-0", "alt": "Tirathgarh Falls", "by": "Pranabk", "license": "CC BY-SA 4.0", "page": "Waterfall_at_Tirathgarh.jpg" },
+      { "file": "bastar/tirathgarh-1", "alt": "The falls, step by step", "by": "Theasg sap", "license": "CC BY-SA 3.0", "page": "Kanger_valley11.JPG" }
+    ],
+    "Kutumsar Cave": [
+      { "file": "bastar/kutumsar-0", "alt": "Inside Kutumsar Cave", "by": "Theasg sap", "license": "CC BY-SA 3.0", "page": "Kanger_valley3.JPG" },
+      { "file": "bastar/kutumsar-1", "alt": "The way into the cave", "by": "Biospeleologist", "license": "CC BY-SA 3.0", "page": "Entrance_of_Kotumsar_cave.jpg" }
+    ],
+    "Jeep drive through the forest": [
+      { "file": "bastar/jeep-0", "alt": "Kanger Valley National Park", "by": "Harminder singh saini", "license": "CC BY-SA 4.0", "page": "Kanger_valley_National_park.jpg" },
+      { "file": "bastar/jeep-1", "alt": "Monkeys in Kanger Valley", "by": "Harminder singh saini", "license": "CC BY-SA 4.0", "page": "Monkeys_Family_of_Kanger_valley_National_park.jpg" }
+    ],
+    "Bastar Palace": [
+      { "file": "bastar/bastar-0", "alt": "Danteshwari Temple, beside the palace", "by": "Rajeshjena453", "license": "CC BY-SA 4.0", "page": "Danteshwari_Temple_,_Jagdalpur.jpg" }
+    ],
+    "Danteshwari Temple, Dantewada": [
+      { "file": "bastar/danteshwari-0", "alt": "The old stone lion at Danteshwari Temple", "by": "Ms Sarah Welch", "license": "CC0", "page": "0011122_Dantewada_Danteswari_Mata_Mandir_Chattisgarh_833.jpg" },
+      { "file": "bastar/danteshwari-1", "alt": "Carvings in the temple", "by": "শরদিন্দু ভট্টাচার্য্য", "license": "CC BY-SA 4.0", "page": "দন্তেশ্বরী_মন্দির_১.jpg" }
+    ],
+    "Bell-metal makers of Kondagaon": [
+      { "file": "bastar/bell-0", "alt": "A pair of bell-metal deer", "by": "Sumita Roy Dutta", "license": "CC BY-SA 4.0", "page": "Dokra_from_tribes_of_Bastar_DSCN1172_03.jpg" },
+      { "file": "bastar/bell-1", "alt": "Musicians in bell metal", "by": "Sumita Roy Dutta", "license": "CC BY-SA 4.0", "page": "Dokra_from_tribes_of_Bastar_DSCN1172_01.jpg" },
+      { "file": "bastar/bell-2", "alt": "Bell-metal work laid out for sale", "by": "Sumita Roy Dutta", "license": "CC BY-SA 4.0", "page": "Dokra_from_tribes_of_Bastar_DSCN1172_02.jpg" }
+    ],
+    "Barsur’s twin Ganesha": [
+      { "file": "bastar/barsur-0", "alt": "The great Ganesha of Barsur", "by": "Aman Mohan Mishra", "license": "CC BY-SA 4.0", "page": "Barsoor_Ganesh_Statue_AMM.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Bastar thali", "kind": "Non-veg", "about": "Rice, amat (a sour vegetable and bamboo-shoot stew) and local chicken.",
+      "photos": [
+        { "file": "food/bastarthali-0", "alt": "Rice, dal and drumstick curry", "by": "Dr Suryakanta Acharya", "license": "CC BY-SA 4.0", "page": "Rice_dal_drumstick_curry_pickle-Konta-Chhatisgarh-27.jpg" },
+        { "file": "food/bastarthali-1", "alt": "Angakar roti", "by": "Mettle30", "license": "CC BY-SA 4.0", "page": "Angakar_roti_,_Chhattisgarhi_Cuisine.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Chapda chutney", "kind": "Non-veg", "about": "Red ants ground with chilli and salt: sour, sharp and sold at every haat.",
+      "eateries": []
+    },
+    {
+      "name": "Farra", "kind": "Veg", "about": "Steamed rice rolls tossed with sesame and curry leaves.",
+      "eateries": []
+    },
+    {
+      "name": "Bamboo chicken", "kind": "Non-veg", "about": "Cooked inside green bamboo over a fire, without oil.",
+      "photos": [
+        { "file": "food/bamboochicken-0", "alt": "Bamboo chicken from Araku", "by": "Rajasekhar Seerapu", "license": "CC BY-SA 4.0", "page": "BambooChicken.jpg" },
+        { "file": "food/bamboochicken-1", "alt": "Bamboo chicken", "by": "Nsubhash15", "license": "CC BY-SA 4.0", "page": "Bamboo_Chicken.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

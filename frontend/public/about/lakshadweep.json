@@ -1,0 +1,57 @@
+{
+  "tips": [
+    ["sign", "You need an entry permit, even as an Indian. Apply on the government’s ePermit site at least two weeks ahead, and book flights once it’s approved."],
+    ["flight", "Only a few small planes fly to Agatti, most of them from Kochi. They fill up weeks ahead."],
+    ["cash", "Take cash: there are few ATMs, and phone signal is weak."]
+  ],
+  "photos": {
+    "Swim in Agatti’s lagoon": [
+      { "file": "lakshadweep/swim-0", "alt": "White sand on Agatti", "by": "Rudolph.A.furtado", "license": "CC BY 4.0", "page": "Anthan_Beach_in_Agatti.jpg" },
+      { "file": "lakshadweep/swim-1", "alt": "Agatti and its airstrip from the air", "by": "Julio", "license": "CC BY-SA 2.0", "page": "Agatti_Airstrip.jpg" }
+    ],
+    "Glass-bottom boat over the reef": [
+      { "file": "lakshadweep/glass-0", "alt": "Coral in the Arabian Sea", "by": "Susmitad830", "license": "CC BY-SA 3.0", "page": "Coral_Reef_Under_the_Ocean.jpg" }
+    ],
+    "Cycle to the island’s south tip": [
+      { "file": "lakshadweep/cycle-0", "alt": "Coconut palms on Agatti", "by": "Rupankar Mahanta", "license": "CC BY-SA 2.0", "page": "India_Tree.jpg" }
+    ],
+    "Speedboat to Bangaram": [
+      { "file": "lakshadweep/speedboat-0", "alt": "The sea off Bangaram", "by": "binux", "license": "CC BY-SA 2.0", "page": "Sea_off_Bangaram_island,_Lakshadweep.jpg" }
+    ],
+    "Sandbank between the islands": [
+      { "file": "lakshadweep/sandbank-0", "alt": "Palms over the lagoon", "by": "Shagil Kannur", "license": "CC BY-SA 4.0", "page": "Kalpeni_Atoll_of_Lakshdweep_by_Shagil_Kannur_7.jpg" }
+    ],
+    "Ferry to Kavaratti": [
+      { "file": "lakshadweep/ferry-1", "alt": "A beach on Kavaratti", "by": "Thejas", "license": "CC BY 2.0", "page": "A_beach_at_Kavaratti,_Lakshadweep.jpg" }
+    ],
+    "Marine aquarium": [
+      { "file": "lakshadweep/marine-0", "alt": "A Moorish idol in the aquarium", "by": "Mike Prince from Bangalore, India", "license": "CC BY 2.0", "page": "Fish_at_Kavaratti_Aquarium_(5799665573).jpg" },
+      { "file": "lakshadweep/marine-1", "alt": "A lionfish in the aquarium", "by": "Mike Prince from Bangalore, India", "license": "CC BY 2.0", "page": "Volitan_Lionfish_(Pterois_volitans)_(5800221042).jpg" }
+    ],
+    "Scuba dive": [
+      { "file": "lakshadweep/scuba-0", "alt": "A manta ray off Minicoy", "by": "PoojaRathod", "license": "CC BY-SA 4.0", "page": "Manta_ray_Minicoy.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Tuna curry", "kind": "Non-veg", "about": "Fresh skipjack in coconut, with rice.",
+      "eateries": []
+    },
+    {
+      "name": "Grilled fish", "kind": "Non-veg", "about": "Straight off the boat, over coconut husks.",
+      "photos": [
+        { "file": "food/grilledfish-b7", "alt": "Tandoori fish with salad", "by": "Mohmadsoyab Qureshi", "license": "CC BY-SA 4.0", "page": "Tandoori_Fish_-_Fisherman's_Family_Bar_&_Restaurant_,_Palolem_-_South_Goa_-_20180912_155327.jpg" },
+        { "file": "food/grilledfish-b12", "alt": "A whole tandoori fish", "by": "Jpatokal", "license": "CC BY-SA 4.0", "page": "TandooriFish.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Coconut water", "kind": "Veg", "about": "Picked from the tree behind your homestay.",
+      "photos": [
+        { "file": "food/coconut-9", "alt": "Tender coconuts", "by": "Tshrinivasan", "license": "CC BY-SA 3.0", "page": "Tender_coconut_for_sale.jpeg" },
+        { "file": "food/coconut-13", "alt": "A heap of tender coconuts", "by": "Gatursingh", "license": "CC BY-SA 3.0", "page": "Tender_coconut_2.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "tips": [
+    ["sun", "Here the sun both rises and sets over the sea. October to February has the clearest skies."],
+    ["boat", "Ferries to the rock run from about 8 to 4, and stop when the sea is rough. Go first thing: the queue grows fast."],
+    ["calendar", "Padmanabhapuram Palace is shut on Mondays."]
+  ],
+  "photos": {
+    "Ferry to the Vivekananda Rock": [
+      { "file": "kanyakumari/ferry-0", "alt": "Vivekananda Rock Memorial", "by": "Shanze1", "license": "CC BY-SA 4.0", "page": "Vivekananda_Rock_Memorial_New.jpg" }
+    ],
+    "Thiruvalluvar Statue, over the glass bridge": [
+      { "file": "kanyakumari/thiruvalluvar-0", "alt": "The Thiruvalluvar Statue", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Thiruvalluvar_Statue,_Kanyakumari_2014_(7).jpg" },
+      { "file": "kanyakumari/thiruvalluvar-1", "alt": "The statue from the ferry", "by": "Abhjeethsmenon123", "license": "CC BY-SA 4.0", "page": "Thiruvalluvar_Statue-_A_kanyakumari_trip.jpg" }
+    ],
+    "Sunset at the Triveni Sangam": [
+      { "file": "kanyakumari/triveni-0", "alt": "The rock and the statue at day’s end", "by": "Charlie4404", "license": "CC BY-SA 4.0", "page": "Vivekananda_Mandapam_and_Thiruvalluvar_Statue.jpg" }
+    ],
+    "Padmanabhapuram Palace": [
+      { "file": "kanyakumari/padmanabhapuram-0", "alt": "A courtyard in the wooden palace", "by": "Timothy A", "license": "CC BY-SA 4.0", "page": "Interior_Courtyard_Padmanabhapuram_Palace_Mar24_A7C_10143.jpg" },
+      { "file": "kanyakumari/padmanabhapuram-1", "alt": "Padmanabhapuram Palace", "by": "ANAMIKA99varma", "license": "CC BY-SA 4.0", "page": "Padmanabhapuram,_Kanyakumari.jpg" }
+    ],
+    "Suchindram Temple": [
+      { "file": "kanyakumari/suchindram-0", "alt": "Suchindram Temple", "by": "Arunpnair 787", "license": "CC BY-SA 4.0", "page": "SuchindrumTempleNagercoil.jpg" },
+      { "file": "kanyakumari/suchindram-1", "alt": "The temple tower at Suchindram", "by": "Sbgoplek", "license": "CC BY-SA 3.0", "page": "Suchindrum_temple.jpg" }
+    ],
+    "Vattakottai Fort": [
+      { "file": "kanyakumari/vattakottai-0", "alt": "Vattakottai Fort by the sea", "by": "Dileeshvar", "license": "CC BY-SA 3.0", "page": "Vattakottai_Fort.jpg" },
+      { "file": "kanyakumari/vattakottai-1", "alt": "The fort’s gate", "by": "Prabhup25", "license": "CC BY-SA 4.0", "page": "Vattakottai_Fort_Main_entrance.jpg" }
+    ],
+    "Kumari Amman Temple": [
+      { "file": "kanyakumari/kumari-0", "alt": "The lane along the temple’s wall", "by": "Sujithshivam511", "license": "CC BY-SA 4.0", "page": "Kanyakumari_Bhagavathy_Amman.jpg" }
+    ],
+    "Thirparappu Falls": [
+      { "file": "kanyakumari/thirparappu-0", "alt": "Thirparappu Falls", "by": "Shagil Kannur", "license": "CC BY-SA 4.0", "page": "Thirparappu_waterfalls_in_Thamilnadu_(33742).jpg" },
+      { "file": "kanyakumari/thirparappu-1", "alt": "The wide falls", "by": "Naagesh2509", "license": "CC BY-SA 4.0", "page": "Thirparappu_Waterfalls_02.jpg" }
+    ],
+    "Mathur Aqueduct": [
+      { "file": "kanyakumari/mathur-0", "alt": "Mathur Aqueduct above the valley", "by": "GopalKannan22", "license": "CC BY-SA 4.0", "page": "Mathur_Hanging_Trough.jpg" },
+      { "file": "kanyakumari/mathur-1", "alt": "The walk along the aqueduct", "by": "Hellowikidoc", "license": "CC BY-SA 4.0", "page": "Mathur_aqueduct.jpg" }
+    ],
+    "Muttom Beach": [
+      { "file": "kanyakumari/muttom-0", "alt": "Sunset at Muttom", "by": "AishwaryaGovindarajan", "license": "CC BY-SA 4.0", "page": "Muttam_Sunset_Point.jpg" },
+      { "file": "kanyakumari/muttom-1", "alt": "Muttom Beach", "by": "Jeganr44", "license": "CC BY-SA 4.0", "page": "In_Muttom_Beach1.jpg" }
+    ],
+    "Gandhi Memorial": [
+      { "file": "kanyakumari/gandhi-0", "alt": "Gandhi Memorial", "by": "Arunpnair 787", "license": "CC BY-SA 4.0", "page": "GandhiMandapam_Kanyakumari.jpg" },
+      { "file": "kanyakumari/gandhi-1", "alt": "The memorial by the sea", "by": "Schüler1000", "license": "CC BY-SA 4.0", "page": "Mahatma_Gandhi_Mandapam_-Kanyakumari_-Tamil_Nadu_-20190120_161356.jpg" }
+    ],
+    "Our Lady of Ransom Church": [
+      { "file": "kanyakumari/our-0", "alt": "The church from the jetty", "by": "Kondephy", "license": "CC BY-SA 4.0", "page": "Our_Lady_Ransom_Church_from_Jetty.jpg" },
+      { "file": "kanyakumari/our-1", "alt": "Golden cars at the church’s festival", "by": "Alanbrindo", "license": "CC BY-SA 4.0", "page": "Our_lady_of_Ransom.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Fish curry meals", "kind": "Non-veg", "about": "Rice with a coconut fish curry, close to how Kerala makes it.",
+      "photos": [
+        { "file": "food/fishcurry-0", "alt": "Tamil fish curry", "by": "Deviselvam", "license": "CC BY-SA 4.0", "page": "Tamil_Nadu_Fish_Curry.jpg" },
+        { "file": "food/fishcurry-6", "alt": "Fish curry on the stove", "by": "PJeganathan", "license": "CC BY-SA 4.0", "page": "Fish_curry_from_Tamil_Nadu_IMG_20190430_112956487.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Banana chips", "kind": "Veg", "about": "Sliced straight into hot coconut oil, from the bananas grown around here.",
+      "photos": [
+        { "file": "food/bananachips-0", "alt": "Banana chips", "by": "Shijan Kaakkara", "license": "CC BY-SA 4.0", "page": "Banana_Chips_-_കായ_വറുത്തത്_-_കായ_ഉപ്പേരി.jpg" },
+        { "file": "food/bananachips-1", "alt": "Chips frying in coconut oil", "by": "Ramesh NG", "license": "CC BY-SA 2.0", "page": "Banana_Chips_preparation.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Idli and vada", "kind": "Veg", "about": "With sambar and two chutneys, from early morning.",
+      "photos": [
+        { "file": "food/idlivada-0", "alt": "Idli and vada", "by": "Saind147", "license": "CC BY-SA 4.0", "page": "South_Indian_Breakast_Idli_Vada_Sambar_Chutney.JPG" },
+        { "file": "food/idlivada-9", "alt": "Idli, vada and sambar", "by": "Hrish Thota from Bangalore, India", "license": "CC BY 2.0", "page": "Awesome_idly-vada-sambhar_at_New_Modern_Hotel_(4497249974).jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Parotta and salna", "kind": "Non-veg", "about": "Flaky, layered bread with a thin, spicy gravy. The evening meal of the south.",
+      "photos": [
+        { "file": "food/parotta-0", "alt": "Porotta with chicken roast", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Kerala_porotta_with_chicken_roast.jpg" },
+        { "file": "food/parotta-1", "alt": "Porotta with chilli chicken", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Chilli_chicken_and_Kerala_porotta.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "tips": [
+    ["calendar", "The Ardh Kumbh runs from January to April 2027. Rooms sell out around the main bathing days."],
+    ["clock", "Reach Har Ki Pauri an hour before sunset: the front steps fill up fast for the aarti."],
+    ["utensils", "It’s a holy town: no meat, eggs or alcohol near the ghats."]
+  ],
+  "photos": {
+    "Mansa Devi Temple by ropeway": [
+      { "file": "haridwar/mansa-0", "alt": "Haridwar and the Ganga from Mansa Devi hill", "by": "DeeKayGangwar", "license": "CC BY-SA 4.0", "page": "Mansa_Devi_Hill_Top.jpg" },
+      { "file": "haridwar/mansa-1", "alt": "Mansa Devi Temple", "by": "Ssriram mt", "license": "CC BY-SA 4.0", "page": "Mansadevi_temple2.JPG" }
+    ],
+    "Bara Bazaar": [
+      { "file": "haridwar/bara-0", "alt": "Wooden boxes and toys in Bara Bazaar", "by": "McKay Savage from London, UK", "license": "CC BY 2.0", "page": "India_-_Haridwar_-_009_-_Wooden_products_for_sale_in_Bara_Bazaar_(2086517918).jpg" },
+      { "file": "haridwar/bara-1", "alt": "Red tikka powder and jewellery", "by": "McKay Savage from London, UK", "license": "CC BY 2.0", "page": "India_-_Haridwar_-_007_-_Red_tikka_powder_&_jewelry_(2085726831).jpg" }
+    ],
+    "Ganga aarti at Har Ki Pauri": [
+      { "file": "haridwar/ganga-0", "alt": "Har Ki Pauri on the Ganga", "by": "Kiran arya", "license": "CC BY-SA 4.0", "page": "Har_Ki_Pauri_Haridwar_aryagraphy.jpg" },
+      { "file": "haridwar/ganga-1", "alt": "The evening aarti", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Ganga_Aarti_in_Haridwar.jpg" }
+    ],
+    "Chandi Devi Temple by ropeway": [
+      { "file": "haridwar/chandi-0", "alt": "Chandi Devi Temple", "by": "Ssriram mt", "license": "CC BY-SA 4.0", "page": "Chandidevi_temple2.JPG" }
+    ],
+    "Daksha Mahadev Temple, Kankhal": [
+      { "file": "haridwar/daksha-0", "alt": "Daksha Mahadev Temple in Kankhal", "by": "Aashishraja7", "license": "CC BY-SA 4.0", "page": "Raksha_temple2.jpg" },
+      { "file": "haridwar/daksha-1", "alt": "The temple’s towers", "by": "World8115", "license": "CC BY-SA 3.0", "page": "Daksheshwar_Mahadev_temple,_Kankhal2.JPG" }
+    ],
+    "Bharat Mata Mandir": [
+      { "file": "haridwar/bharat-0", "alt": "The Bharat Mata statue in the temple", "by": "Nilesh shukla", "license": "CC BY-SA 4.0", "page": "Bharat_mata_mandir,_haridwar.jpg" }
+    ],
+    "Jeep safari in Rajaji, from the Chilla gate": [
+      { "file": "haridwar/jeep-0", "alt": "On safari in Rajaji", "by": "Tarun802", "license": "CC BY-SA 4.0", "page": "Safari_at_Rajaji_National_Park_(Haridwar).jpg" },
+      { "file": "haridwar/jeep-1", "alt": "Forest and grass in Rajaji", "by": "DeepakBerwal12", "license": "CC BY-SA 4.0", "page": "Rajaji_National_Park,_Haridwar_2.jpg" }
+    ],
+    "Rishikesh for the day": [
+      { "file": "rishikesh/laxman-8", "alt": "Laxman Jhula over the Ganga", "by": "McKay Savage", "license": "CC BY 2.0", "page": "Rishikesh,_Lakshman_Jhula.jpg" },
+      { "file": "rishikesh/triveni-8", "alt": "Aarti at Triveni Ghat", "by": "ArmouredCyborg", "license": "CC BY-SA 4.0", "page": "Aarti_at_Triveni_Ghat_Rishikesh.jpg" },
+      { "file": "rishikesh/beatles-0", "alt": "Painted meditation domes", "by": "Chris Dyer Peru", "license": "CC BY-SA 4.0", "page": "I_am_the_Eggman,_Beatles_Ashram,_Rishikesh,_India.jpg" }
+    ],
+    "Pawan Dham": [
+      { "file": "haridwar/pawan-0", "alt": "Pawan Dham’s glass work", "by": "आशीष भटनागर", "license": "CC BY-SA 3.0", "page": "Pawan_dham,_Haridwar.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Aloo puri", "kind": "Veg", "price": "₹60–120", "about": "Hot puris with a thin, spicy potato curry. The breakfast of the ghats.",
+      "photos": [
+        { "file": "food/aloopuri-b0", "alt": "Puris with potato sabzi", "by": "Sridhar Rao", "license": "CC BY-SA 4.0", "page": "Poori_sabzi.jpg" },
+        { "file": "food/aloopuri-b7", "alt": "Puri bhaji with chutney", "by": "Ask27", "license": "CC BY-SA 4.0", "page": "Puri_Bhajji_in_Mumbai_Restaurant.JPG" }
+      ],
+      "eateries": [
+        { "name": "Mohan Ji Puri Wale", "area": "Har Ki Pauri" }
+      ]
+    },
+    {
+      "name": "Kachori sabzi", "kind": "Veg", "about": "Crisp dal kachoris with potato curry and tangy chutney.",
+      "photos": [
+        { "file": "food/kachorisabzi-2", "alt": "Kachori with sabzi", "by": "Shobhit Dwivedi", "license": "CC BY-SA 4.0", "page": "Aloo_ki_sabji_with_Kachori.JPG" },
+        { "file": "food/kachorisabzi-1", "alt": "Kachoris and sabzi", "by": "Srutiagarwal123", "license": "CC BY-SA 4.0", "page": "Kachori_Sabzi.JPG" }
+      ],
+      "eateries": [
+        { "name": "Kashyap Kachori Bhandar", "area": "Bara Bazaar" }
+      ]
+    },
+    {
+      "name": "Pure veg thali", "kind": "Veg", "about": "Dal, paneer, seasonal sabzi, roti and kheer.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Hoshiyar Puri", "area": "Upper Road" }
+      ]
+    },
+    {
+      "name": "Kulhad lassi", "kind": "Veg", "about": "Thick, sweet lassi in a clay cup, with malai on top.",
+      "photos": [
+        { "file": "food/blueslassi-0", "alt": "Lassi in Varanasi", "by": "Patrick Barry from san francisco, ca, usa", "license": "CC BY-SA 2.0", "page": "Lassi_in_Varanasi.jpg" },
+        { "file": "food/blueslassi-2", "alt": "Lassi from Blue Lassi", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "World's_Best_Lassi_-_Blue_Lassi_-_Old_City_-_Varanasi_-_Uttar_Pradesh_-_India_(12498958194).jpg" }
+      ],
+      "eateries": [
+        { "name": "Prakash Lok", "area": "Bara Bazaar" }
+      ]
+    }
+  ]
+}

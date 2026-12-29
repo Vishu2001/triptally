@@ -1,0 +1,104 @@
+{
+  "tips": [
+    ["calendar", "The palace in Mattancherry is shut on Fridays and the synagogue on Saturdays. From Sunday to Thursday you can see both."],
+    ["clock", "Reach the Kathakali show an hour early to watch the actors put on their make-up."],
+    ["boat", "Between Ernakulam and Fort Kochi, take the ferry or the Water Metro. It costs little and skips the traffic."]
+  ],
+  "photos": {
+    "Chinese fishing nets": [
+      { "file": "kochi/chinese-0", "alt": "The nets at sunset", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Sunset_with_Chinese_Fishing_Nets,_Fort_Kochi_1.jpg" },
+      { "file": "kochi/chinese-1", "alt": "A row of nets by the beach", "by": "Ranjithsiji", "license": "CC BY-SA 4.0", "page": "Chinese_fishing_nets_at_Fort_Kochi_beach_IMG_20251227_153229872.jpg" },
+      { "file": "kochi/chinese-2", "alt": "Chinese fishing nets at Fort Kochi", "by": "Ashwin Kumar from Bangalore, India", "license": "CC BY-SA 2.0", "page": "Chinese_Fishing_Nets_(24284904065).jpg" }
+    ],
+    "St. Francis Church & Santa Cruz Basilica": [
+      { "file": "kochi/st-0", "alt": "St. Francis Church", "by": "Batthini Vinay Kumar Goud", "license": "CC BY-SA 4.0", "page": "St.Francis_CSI_Church,_Fort_Kochi.jpg" },
+      { "file": "kochi/st-1", "alt": "Inside St. Francis Church", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "St._Francis_Church,_Kochi_-_interior.jpg" }
+    ],
+    "Sunset at Fort Kochi Beach": [
+      { "file": "kochi/fort-0", "alt": "Sunset at Fort Kochi", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Fort_Kochi_Beach_Sunset_3.jpg" },
+      { "file": "kochi/fort-1", "alt": "The beach at sunset", "by": "Alexey Komarov", "license": "CC BY-SA 4.0", "page": "Sunset_in_Fort_Kochi,_India,_2_March_2019.jpg" }
+    ],
+    "Mattancherry Palace": [
+      { "file": "kochi/mattancherry-0", "alt": "Mattancherry Palace", "by": "Tarunsamanta", "license": "CC BY-SA 4.0", "page": "Mattancherry_Palace_at_Mattancherry,_Kochi_001.jpg" },
+      { "file": "kochi/mattancherry-1", "alt": "The palace from its garden", "by": "Tarunsamanta", "license": "CC BY-SA 4.0", "page": "Mattancherry_Palace_at_Mattancherry,_Kochi_005.jpg" }
+    ],
+    "Paradesi Synagogue & Jew Town": [
+      { "file": "kochi/paradesi-0", "alt": "Jew Town, with the synagogue’s clock tower", "by": "Rangan Datta Wiki", "license": "CC BY-SA 4.0", "page": "Paradesi_Synagogue_2.jpg" },
+      { "file": "kochi/paradesi-1", "alt": "Blue tiles and glass lamps inside", "by": "Rainer Halama", "license": "CC BY-SA 4.0", "page": "Mattancherry-Paradesi_Synagogue-WUS09382.jpg" }
+    ],
+    "A Kathakali show in the evening": [
+      { "file": "kochi/kathakali-0", "alt": "Kathakali on stage", "by": "Tonynirappathu", "license": "CC BY 4.0", "page": "Nalacharitham_2nd_day_03.jpg" },
+      { "file": "kochi/kathakali-1", "alt": "Kathakali before a full house", "by": "Tonynirappathu", "license": "CC BY 4.0", "page": "Nalacharitham_2nd_day_01.jpg" }
+    ],
+    "Ferry to Vypin": [
+      { "file": "kochi/ferry-0", "alt": "A church in Njarakkal, on Vypin", "by": "Vijayanrajapuram", "license": "CC BY-SA 4.0", "page": "St._Marys_Church._Njarakkal.jpg" }
+    ],
+    "Cherai Beach": [
+      { "file": "kochi/cherai-0", "alt": "Sunrise at Cherai Beach", "by": "Jan J George", "license": "CC BY-SA 4.0", "page": "Sunrise_at_Cherai_Beach.jpg" },
+      { "file": "kochi/cherai-1", "alt": "Cherai Beach", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Cherai_beach_2022.jpg" }
+    ],
+    "Water Metro across the backwaters": [
+      { "file": "kochi/water-0", "alt": "A Water Metro boat", "by": "Shyamal", "license": "CC0", "page": "Kochi_water_metro.jpg" },
+      { "file": "kochi/water-1", "alt": "The High Court boat station", "by": "Galib Tufan", "license": "CC BY-SA 4.0", "page": "High_Court_Water_Metro_Terminal_and_Marine_Drive_Skyline_Kochi_2026-09-06.jpg" }
+    ],
+    "Athirappilly Falls for the day": [
+      { "file": "kochi/athirappilly-0", "alt": "Athirappilly Falls from above", "by": "Athulvis", "license": "CC BY-SA 4.0", "page": "Athirappilly_waterfalls_6.jpg" },
+      { "file": "kochi/athirappilly-1", "alt": "The falls in July, full of rain", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Athirappilly_Waterfalls_July_2022_P08.jpg" }
+    ],
+    "Kumbalangi fishing village": [
+      { "file": "kochi/kumbalangi-0", "alt": "Chinese nets at Kumbalangi", "by": "Aruna at Malayalam Wikipedia", "license": "CC BY-SA 3.0", "page": "Kumbalangi_ChineseNets.JPG" },
+      { "file": "kochi/kumbalangi-1", "alt": "The backwaters at Kumbalangi", "by": "Arun.pokkalath", "license": "CC BY-SA 4.0", "page": "Kumbalangi-backwater.jpg" }
+    ],
+    "Marine Drive, Ernakulam": [
+      { "file": "kochi/marine-0", "alt": "Goshree Bridge and the city", "by": "Galib Tufan", "license": "CC BY-SA 4.0", "page": "Kochi_backwaters_with_Goshree_Bridge_and_apartment_buildings,_Kerala_2026-09-06.jpg" },
+      { "file": "kochi/marine-1", "alt": "Marine Drive’s skyline", "by": "Galib Tufan", "license": "CC BY-SA 4.0", "page": "Marine_Drive_skyline_with_High_Court_Water_Metro_Terminal_Kochi_2026-09-06_05491.jpg" }
+    ],
+    "Hill Palace, Tripunithura": [
+      { "file": "kochi/hill-0", "alt": "Hill Palace", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Hill_Palace_museum_-_front.jpg" },
+      { "file": "kochi/hill-1", "alt": "The palace grounds", "by": "Vinayaraj", "license": "CC BY-SA 4.0", "page": "Views_around_Hill_Palace,_Tripunithura_(36).jpg" }
+    ],
+    "Kerala Folklore Museum": [
+      { "file": "kochi/kerala-0", "alt": "Old wood and brass in the museum", "by": "Ranjithsiji", "license": "CC BY-SA 4.0", "page": "Artifacts_displayed_in_Kerala_Folklore_Museum,_Thevara,_Kochi_IMG_20250325_150154_862.jpg" },
+      { "file": "kochi/kerala-1", "alt": "Kerala Folklore Museum", "by": "Oleg Yunakov", "license": "CC BY-SA 4.0", "page": "2025_-_Kerala_Folklore_Museum_-_80.jpg" }
+    ],
+    "Vallarpadam church": [
+      { "file": "kochi/vallarpadam-0", "alt": "Vallarpadam church", "by": "കാക്കര", "license": "CC BY-SA 4.0", "page": "Vallarpadam_Church_-_വല്ലാർപാടം_പള്ളി_03.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Karimeen pollichathu", "kind": "Non-veg", "about": "Pearl spot in masala, wrapped in banana leaf and grilled.",
+      "photos": [
+        { "file": "food/pollichathu-0", "alt": "Fish pollichathu in its leaf", "by": "Anupama1002", "license": "CC BY-SA 4.0", "page": "Karimeen_Pollichathu.jpg" },
+        { "file": "food/pollichathu-1", "alt": "Karimeen pollichathu", "by": "Jiss Tom palelil", "license": "CC BY-SA 4.0", "page": "Karimeen_Ilayill_Pollichathu.JPG" }
+      ],
+      "eateries": [
+        { "name": "Fusion Bay", "area": "Fort Kochi" }
+      ]
+    },
+    {
+      "name": "Mutton biryani", "kind": "Non-veg", "about": "Short-grain rice with light masala and a date pickle.",
+      "photos": [
+        { "file": "food/malabarbiryani-2", "alt": "Malabar chicken biryani", "by": "Nita Abbey", "license": "CC BY-SA 4.0", "page": "Malabar_Chicken_Biryani_Kerala_Style.jpg" },
+        { "file": "food/malabarbiryani-4", "alt": "Kozhikode biryani", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Kozhikode_Biryani.jpg" }
+      ],
+      "eateries": [
+        { "name": "Kayees Rahmathulla Hotel", "area": "Mattancherry" }
+      ]
+    },
+    {
+      "name": "Appam and stew", "kind": "Veg", "about": "Lacy rice pancakes with vegetables in mild coconut milk.",
+      "photos": [
+        { "file": "food/appam-1", "alt": "Appam and stew", "by": "Triv.rao", "license": "CC BY-SA 4.0", "page": "Aapam-Stew.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Beef fry", "kind": "Non-veg", "about": "Dry-roasted with coconut slivers and curry leaves, for scooping up with parotta.",
+      "photos": [
+        { "file": "food/beeffry-0", "alt": "Porotta and beef", "by": "Vis M", "license": "CC BY-SA 4.0", "page": "Porotta_and_beef.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

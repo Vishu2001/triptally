@@ -1,0 +1,77 @@
+{
+  "tips": [
+    ["sign", "Indians need an Inner Line Permit for Nagaland. Apply online a few days before you go."],
+    ["calendar", "Shops and most eateries are shut on Sundays. Keep that day for a village or a walk."],
+    ["bed", "The Hornbill Festival is on 1–10 December. Rooms go months ahead and cost far more."]
+  ],
+  "photos": {
+    "Kohima War Cemetery": [
+      { "file": "kohima/kohima-0", "alt": "The war cemetery above the city", "by": "Kanad Sanyal", "license": "CC BY-SA 4.0", "page": "Kohima_War_Cemetery,_Kohima,_Nagaland.jpg" },
+      { "file": "kohima/kohima-1", "alt": "The memorial in the cemetery", "by": "Sourabh.biswas003", "license": "CC BY-SA 4.0", "page": "PXL_20231219_145058568_Kohima_War_Cemetery_London12.jpg" }
+    ],
+    "Nagaland State Museum": [
+      { "file": "kohima/nagaland-0", "alt": "The state museum", "by": "PP Yoonus", "license": "CC BY-SA 3.0", "page": "Kohima_State_Museum.jpeg" }
+    ],
+    "Kohima Cathedral": [
+      { "file": "kohima/kohimacathedral-0", "alt": "Kohima Cathedral", "by": "Rita Willaert", "license": "CC BY 2.0", "page": "Mary_Help_of_Christians_Cathedral_Kohima.jpg" },
+      { "file": "kohima/kohimacathedral-1", "alt": "The cathedral’s front", "by": "deepgoswami", "license": "CC BY 2.0", "page": "KOHIMA_CATHEDRAL.jpg" }
+    ],
+    "Kisama Heritage Village": [
+      { "file": "kohima/kisama-0", "alt": "The gate of Kisama", "by": "Ganesh Mohan T", "license": "CC BY-SA 4.0", "page": "Naga_Heritage_Village_03.jpg" },
+      { "file": "kohima/kisama-1", "alt": "The arena at Hornbill time", "by": "Aravind Manickam", "license": "CC BY-SA 4.0", "page": "Kisama_main_arena_Hornbill_Festival_2019.jpg" }
+    ],
+    "Khonoma, India’s first green village": [
+      { "file": "kohima/khonoma-0", "alt": "A stone lane through Khonoma", "by": "Ly.n0m", "license": "CC BY-SA 4.0", "page": "View_of_Khonoma_(2024).jpg" },
+      { "file": "kohima/khonoma-1", "alt": "Khonoma above its terraced fields", "by": "Joli Rumi", "license": "CC BY-SA 4.0", "page": "A_view_of_Khonoma_village,_Nagaland,_India.jpg" }
+    ],
+    "Dzüleke and its clear stream": [
+      { "file": "kohima/dzuleke-0", "alt": "A chestnut bunting, seen at Dzüleke", "by": "Dibyendu Ash", "license": "CC BY 4.0", "page": "Chestnut_Bunting_Dzuleke_Nagaland_India_05.11.2019.jpg" }
+    ],
+    "Climb up from Viswema": [
+      { "file": "kohima/climb-0", "alt": "The way up to the valley", "by": "Suraj Digrase", "license": "CC BY-SA 3.0", "page": "Dzükou_Valley_Nagaland_(93705).jpg" },
+      { "file": "kohima/climb-1", "alt": "Hills seen on the climb", "by": "Suraj Digrase", "license": "CC BY-SA 3.0", "page": "Dzükou_Valley_Nagaland_(44057).jpg" }
+    ],
+    "Dzükou’s rolling green hills": [
+      { "file": "kohima/dzukou-0", "alt": "Dzükou’s green hills", "by": "Suraj Digrase", "license": "CC BY-SA 3.0", "page": "Dzükou_Valley_Nagaland_(93532).jpg" }
+    ],
+    "Tea at the valley rest house": [
+      { "file": "kohima/tea-0", "alt": "The valley near the rest house", "by": "Suraj Digrase", "license": "CC BY-SA 3.0", "page": "Dzükou_Valley_Nagaland_(26766).jpg" }
+    ],
+    "Hornbill Festival, 1–10 December": [
+      { "file": "kohima/hornbill-0", "alt": "The Hornbill Festival’s arena", "by": "পাপৰি বৰা", "license": "CC BY-SA 4.0", "page": "Hornbill_Festival,2024_3.jpg" },
+      { "file": "kohima/hornbill-1", "alt": "A Rengma group at the festival", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Rengma_Community.jpg" }
+    ],
+    "Kigwema village": [
+      { "file": "kohima/kigwema-0", "alt": "General Sato’s cabin in Kigwema", "by": "Shyamal", "license": "CC BY-SA 4.0", "page": "Sato_20231216_123501_stitch.jpg" },
+      { "file": "kohima/kigwema-1", "alt": "Kigwema village", "by": "Alono Thorie", "license": "CC BY-SA 4.0", "page": "Kigwema_.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Smoked pork with axone", "kind": "Non-veg", "about": "Pork smoked over the kitchen fire, cooked with fermented soybean.",
+      "photos": [
+        { "file": "food/smokedpork-0", "alt": "Smoked pork with sticky rice", "by": "Satdeep Gill", "license": "CC BY-SA 4.0", "page": "Naga_Smoked_Pork_with_Sticky_Rice_at_Dzukou_Tribal_Kitchen,_New_Delhi_1.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Naga thali", "kind": "Non-veg", "about": "Rice, boiled greens, meat and a chilli chutney to be careful with.",
+      "photos": [
+        { "file": "food/nagathali-0", "alt": "A Naga-style meal", "by": "Kevin628", "license": "CC BY-SA 4.0", "page": "Naga_meal.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Galho", "kind": "Non-veg", "about": "Soft rice cooked down with greens and smoked meat.",
+      "eateries": []
+    },
+    {
+      "name": "Momos", "kind": "Non-veg", "about": "Steamed pork or chicken momos, all over town.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

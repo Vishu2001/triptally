@@ -1,0 +1,75 @@
+{
+  "tips": [
+    ["ticket", "Collect your free yatra card in Katra before you start. Nobody gets past Banganga without it."],
+    ["moon", "The 13 km path is lit and open all night. Many climb in the evening, when it’s cool."],
+    ["phone", "Prepaid SIMs from other states don’t work in Jammu & Kashmir. Postpaid ones do."]
+  ],
+  "photos": {
+    "Start from Banganga or Tarakote Marg": [
+      { "file": "vaishnodevi/start-0", "alt": "On the way up", "by": "Anubhav Sinha", "license": "CC BY-SA 2.0", "page": "A_image_from_a_place_called_Vaishno_Davi.jpg" },
+      { "file": "vaishnodevi/start-1", "alt": "The path cut into the mountain", "by": "Arnab.pani1", "license": "CC BY-SA 4.0", "page": "Vaishno_Devi_wayout.jpg" }
+    ],
+    "Ardhkuwari cave": [
+      { "file": "vaishnodevi/ardhkuwari-0", "alt": "The mountains around the shrine", "by": "BIPROJYOTI", "license": "CC BY-SA 4.0", "page": "Mata_vaishno_devi_mountain.jpg" }
+    ],
+    "Darshan at the Bhawan": [
+      { "file": "vaishnodevi/darshan-0", "alt": "The Bhawan below the holy cave", "by": "Raulcaeser", "license": "CC BY-SA 3.0", "page": "Vaishno_Devi_Bhawan.jpg" }
+    ],
+    "Katra bazaar": [
+      { "file": "vaishnodevi/katra-0", "alt": "Katra in the blue hour", "by": "Himanshu Nagar", "license": "CC BY 2.0", "page": "The_Blue_Hour_(26905940176).jpg" }
+    ],
+    "Shiv Khori cave temple": [
+      { "file": "vaishnodevi/shiv-0", "alt": "The way into the cave", "by": "Devika Robin Singh", "license": "CC BY-SA 4.0", "page": "Shiv_khori_2.jpg" }
+    ],
+    "Bhimgarh Fort, Reasi": [
+      { "file": "vaishnodevi/bhimgarh-0", "alt": "Bhimgarh Fort above Reasi", "by": "Shubham Sharma", "license": "CC BY-SA 4.0", "page": "Bhimgarh_Fort,_Reasi.jpg" },
+      { "file": "vaishnodevi/bhimgarh-1", "alt": "The fort’s walls", "by": "Housemdjk", "license": "CC BY-SA 4.0", "page": "Bhimgarh_fort_reasi_1.jpg" }
+    ],
+    "Baba Dhansar waterfall": [
+      { "file": "vaishnodevi/baba-0", "alt": "The shrine at Baba Dhansar", "by": "Mr. Debapriya Hore", "license": "CC BY 4.0", "page": "The_temple_of_Baba_Dhansar,_Reasi,_Jammu_&_Kashmir,_India.jpg" }
+    ],
+    "Patnitop for the day": [
+      { "file": "vaishnodevi/patnitop-0", "alt": "Meadows near Patnitop", "by": "Cjsinghpup", "license": "CC BY-SA 4.0", "page": "CjPatnitop.jpg" },
+      { "file": "vaishnodevi/patnitop-1", "alt": "Houses at Patnitop", "by": "Shikhil sharma p", "license": "CC BY-SA 4.0", "page": "Houses_at_patnitop.jpg" }
+    ],
+    "Bahu Fort, Jammu": [
+      { "file": "vaishnodevi/bahu-0", "alt": "Bahu Fort in Jammu", "by": "Vedant Sharma", "license": "CC BY-SA 4.0", "page": "Bahu_Fort,_Jammu.jpg" },
+      { "file": "vaishnodevi/bahu-1", "alt": "The fort across the lake", "by": "Tejan gupta", "license": "CC BY-SA 4.0", "page": "BAHU_FORT_JAMMU_&_KASHMIR.jpg" }
+    ],
+    "Chenab rail bridge": [
+      { "file": "vaishnodevi/chenab-2", "alt": "The bridge high above the Chenab", "by": "Konkan Railway Corporation Limited", "license": "GODL-India", "page": "Chenab_Rail_Bridge,_Reasi_district,_Jammu_and_Kashmir,_India.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Rajma chawal", "kind": "Veg", "about": "Small red rajma from the hills nearby, with rice, ghee and anardana chutney.",
+      "photos": [
+        { "file": "food/rajmachawal-0", "alt": "A plate with rajma", "by": "Tgatwork", "license": "CC BY-SA 4.0", "page": "A_North-Indian_Dinner.jpg" },
+        { "file": "food/rajmachawal-1", "alt": "Rajma, cooked till thick", "by": "Arshita Singhal", "license": "CC BY-SA 4.0", "page": "Rajma...perfect_colour.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Kalari kulcha", "kind": "Veg", "about": "Jammu’s own cheese, seared till it melts, in a soft kulcha.",
+      "eateries": []
+    },
+    {
+      "name": "Chole bhature", "kind": "Veg", "about": "Fluffy bhature with dark, spicy chickpeas. No onion or garlic in Katra.",
+      "photos": [
+        { "file": "food/cholebhature-2", "alt": "Chole bhature", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_1.jpg" },
+        { "file": "food/cholebhature-4", "alt": "Chole bhature with onion and lemon", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_3.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Veg thali", "kind": "Veg", "about": "The shrine board’s own kitchens serve simple meals along the climb.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Shrine Board Bhojanalaya", "area": "on the track" }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-// Real photos for the hero, one per destination, without people: from Unsplash and Pexels, free under
-// their licenses (https://unsplash.com/license, https://www.pexels.com/license/), which don't require
-// credit on the page. The source is kept here as our own record.
+// Real photos for the hero, one per destination, without people. Most are from Unsplash and Pexels, free under
+// their licenses (https://unsplash.com/license, https://www.pexels.com/license/). Those with a license here are
+// from Wikimedia Commons and must be credited: /credits does it, for every photo.
 // Files live in public/scenes/<key>.jpg.
 // The place's name stands on the photo in plain letters, so each photo says where it has calm room for
 // them, and whether white or dark letters read best there. A laptop shows it wide and a phone tall. On the place's own
@@ -14,6 +14,8 @@ export type Photo = {
   by?: string;
   /** The photo's own page. */
   url: string;
+  /** Where the photographer asks to be named, with a link to these terms. */
+  license?: string;
   /** CSS object-position for small copies: the photo's main subject. */
   focus: string;
   /** Laptops. */
@@ -67,6 +69,36 @@ export const PHOTOS: Record<string, Photo> = {
   puri: { by: "anik das", url: "https://unsplash.com/photos/MGCk4knIQFk", focus: "48% 50%", wide: ["40% 40%", "tr", "dark", 1.05], tall: ["0% 60%", "bl", "dark", 1.15], strip: ["50% 41%", "tl", "dark"] },
   andaman: { by: "Deepak Kumar", url: "https://unsplash.com/photos/Zwa0f934c2M", focus: "60% 60%", wide: ["60% 20%", "tl", "dark"], tall: ["40% 0%", "tl", "dark"], strip: ["50% 17%", "tl", "dark"] },
   varkala: { by: "Sreenivas", url: "https://unsplash.com/photos/06nbUMm_vdc", focus: "45% 50%", wide: ["45% 60%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"], strip: ["50% 51%", "tr", "white"] },
+  haridwar: { by: "Jyotirmoy Gupta", url: "https://unsplash.com/photos/Qtk-1cN1EJY", focus: "40% 45%", wide: ["40% 48%", "tr", "dark"], tall: ["38% 0%", "tl", "dark"], strip: ["50% 38%", "tr", "dark"] },
+  kedarnath: { by: "Rohit Sharma", url: "https://commons.wikimedia.org/wiki/File:Kedarnath_temple%2C_Uttrakhand_04.jpg", license: "CC BY-SA 4.0", focus: "50% 75%", wide: ["0% 20%", "tr", "dark", 1.3], tall: ["15% 60%", "tl", "dark"], strip: ["50% 24%", "tr", "dark"] },
+  vaishnodevi: { by: "Puru Raj", url: "https://unsplash.com/photos/Ja8_0ccsEmo", focus: "50% 50%", wide: ["50% 8%", "tr", "white", 1.1], tall: ["100% 0%", "tl", "white"], strip: ["50% 10%", "tr", "white"] },
+  jodhpur: { by: "Vishal Gehlot", url: "https://unsplash.com/photos/U2Ji6d9CEGM", focus: "73% 40%", wide: ["73% 20%", "tl", "dark"], tall: ["73% 0%", "tl", "dark"], strip: ["50% 34%", "tl", "dark"] },
+  mathura: { by: "Praveen Gautam", url: "https://unsplash.com/photos/YUrOfqZ6xc0", focus: "25% 40%", wide: ["25% 100%", "tr", "dark"], tall: ["38% 0%", "tl", "dark"], strip: ["100% 43%", "tr", "dark", 1.2] },
+  ujjain: { by: "Nitish Patel", url: "https://unsplash.com/photos/q-3uMANhPBw", focus: "70% 55%", wide: ["70% 0%", "tl", "dark"], tall: ["45% 0%", "tl", "dark"], strip: ["50% 14%", "tl", "dark"] },
+  shirdi: { by: "Thurlapati", url: "https://commons.wikimedia.org/wiki/File:Shiridi2.jpg", license: "CC BY-SA 4.0", focus: "40% 60%", wide: ["60% 12%", "tr", "white"], tall: ["45% 0%", "tl", "white"], strip: ["50% 16%", "tl", "white"] },
+  mumbai: { by: "Previn Samuel", url: "https://unsplash.com/photos/vr6nMSlyTJs", focus: "85% 50%", wide: ["85% 30%", "tl", "dark"], tall: ["90% 0%", "tl", "dark"], strip: ["50% 56%", "tl", "dark"] },
+  ajantaellora: { by: "Arundhati Pathak", url: "https://unsplash.com/photos/rClMjWhaVwE", focus: "30% 55%", wide: ["30% 30%", "tr", "dark"], tall: ["60% 0%", "tl", "dark"], strip: ["50% 20%", "tr", "dark"] },
+  hyderabad: { by: "Jayanth Muppaneni", url: "https://unsplash.com/photos/9a4o97E3nhQ", focus: "50% 45%", wide: ["0% 0%", "tr", "white", 1.25], tall: ["72% 0%", "tl", "dark"], strip: ["0% 29%", "tl", "dark", 1.38] },
+  vizag: { by: "Eshwar", url: "https://unsplash.com/photos/4UeDRhp2CWk", focus: "50% 60%", wide: ["50% 80%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"], strip: ["50% 40%", "tr", "dark"] },
+  kochi: { by: "gaurav kumar", url: "https://unsplash.com/photos/33Z4FsBTiAY", focus: "60% 50%", wide: ["0% 45%", "tl", "dark", 1.3], tall: ["45% 0%", "tl", "dark"], strip: ["50% 31%", "tl", "dark"] },
+  gokarna: { by: "Tirth Jivani", url: "https://unsplash.com/photos/Z9CnSmEFWiE", focus: "50% 60%", wide: ["50% 100%", "tr", "dark"], tall: ["60% 100%", "tl", "dark", 1.4], strip: ["50% 56%", "tr", "dark"] },
+  kanyakumari: { by: "Subash Matheswaran", url: "https://unsplash.com/photos/OFpmoFFc63c", focus: "48% 50%", wide: ["48% 48%", "tr", "dark"], tall: ["48% 0%", "tl", "white"], strip: ["100% 46%", "tr", "dark", 1.2] },
+  madurai: { by: "Richard Mortel", url: "https://commons.wikimedia.org/wiki/File:Tank_of_the_Golden_Lotus%2C_Meenakshi_Temple%2C_Madurai_(1)_(23675274148).jpg", license: "CC BY 2.0", focus: "70% 40%", wide: ["50% 0%", "tr", "dark"], tall: ["10% 0%", "tl", "dark"], strip: ["50% 16%", "tr", "dark"] },
+  kolkata: { by: "Paras Verma", url: "https://unsplash.com/photos/KucspYX1Ft0", focus: "65% 45%", wide: ["65% 70%", "tl", "dark"], tall: ["100% 100%", "tl", "dark", 1.25], strip: ["50% 51%", "tl", "dark"] },
+  kaziranga: { by: "Omkar Rane", url: "https://unsplash.com/photos/DgJF_SX30Zc", focus: "50% 55%", wide: ["40% 12%", "tr", "dark", 1.1], tall: ["50% 5%", "tl", "dark"], strip: ["50% 34%", "tr", "dark"] },
+  tawang: { by: "Mayur More", url: "https://unsplash.com/photos/hmK1AMi_tF8", focus: "50% 55%", wide: ["50% 100%", "tl", "dark"], tall: ["65% 100%", "tl", "dark", 1.35], strip: ["50% 49%", "tl", "dark"] },
+  kohima: { by: "Arindam Saha", url: "https://unsplash.com/photos/PwzISwC2kLs", focus: "50% 60%", wide: ["50% 100%", "tl", "dark"], tall: ["20% 100%", "tl", "dark", 1.4], strip: ["50% 61%", "tr", "dark"] },
+  agartala: { by: "Kingshuk Mondal", url: "https://commons.wikimedia.org/wiki/File:Ujjayanta_Palace_as_seen_from_the_midpoint_of_the_avenue_01.JPG", license: "CC BY 4.0", focus: "50% 60%", wide: ["50% 48%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"], strip: ["0% 40%", "tr", "dark", 1.2] },
+  aizawl: { by: "RK Vanlaldinpuia", url: "https://unsplash.com/photos/O6-k7s_NWzo", focus: "50% 60%", wide: ["50% 20%", "tr", "dark"], tall: ["80% 100%", "tl", "dark", 1.2], strip: ["50% 68%", "tr", "white"] },
+  imphal: { by: "sayan Nath", url: "https://unsplash.com/photos/-cpOccOSY74", focus: "50% 50%", wide: ["50% 40%", "tl", "white"], tall: ["50% 30%", "tl", "white"], strip: ["50% 27%", "tl", "white"] },
+  bodhgaya: { by: "abhijeet gourav", url: "https://unsplash.com/photos/0DZOkSqiFdY", focus: "50% 45%", wide: ["100% 45%", "tr", "white", 1.25], tall: ["28% 0%", "tl", "dark"], strip: ["100% 14%", "tr", "white", 1.4] },
+  deoghar: { by: "Pinakpani", url: "https://commons.wikimedia.org/wiki/File:Baidyanath_temple_and_temple_complex%2C_Deoghar_11.jpg", license: "CC BY 4.0", focus: "50% 40%", wide: ["50% 38%", "tl", "dark"], tall: ["100% 0%", "tl", "dark"], strip: ["100% 16%", "tl", "dark", 1.3] },
+  bastar: { by: "Gotul", url: "https://commons.wikimedia.org/wiki/File:Citrakoot%2C_Chitar_Kot_Water_falls_at_Bastar_Chhattisgarh.jpg", license: "CC BY-SA 4.0", focus: "55% 60%", wide: ["55% 30%", "tl", "dark"], tall: ["55% 0%", "tl", "dark"], strip: ["100% 46%", "tr", "white", 1.2] },
+  chandigarh: { by: "Ankit Pai N", url: "https://unsplash.com/photos/AXE5rDRK4Aw", focus: "50% 60%", wide: ["50% 45%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"], strip: ["50% 34%", "tl", "dark"] },
+  delhi: { by: "Jayanth Muppaneni", url: "https://unsplash.com/photos/_ymJkgX4Vhw", focus: "50% 55%", wide: ["50% 45%", "tl", "dark"], tall: ["50% 0%", "tl", "dark"], strip: ["50% 29%", "tl", "dark"] },
+  diu: { by: "Nirmal Rajendharkumar", url: "https://unsplash.com/photos/CFi7Y7GqV7Y", focus: "50% 50%", wide: ["50% 55%", "tl", "white"], tall: ["50% 30%", "tl", "white"], strip: ["50% 51%", "tr", "white"] },
+  lakshadweep: { by: "Anuj Chauhan", url: "https://unsplash.com/photos/LQ_SoWQDk84", focus: "75% 35%", wide: ["75% 0%", "tl", "white"], tall: ["70% 40%", "tl", "white"], strip: ["50% 9%", "tl", "white"] },
+  kurukshetra: { by: "Abhinav Saini", url: "https://unsplash.com/photos/N-dafxZnZQU", focus: "50% 45%", wide: ["100% 0%", "tr", "dark", 1.2], tall: ["100% 0%", "tl", "dark", 1.15], strip: ["0% 18%", "tl", "dark", 1.25] },
 };
 
 /** Shown while the traveller hasn't settled on a place: open sea and sky, with calm room for the whole headline. */

@@ -1,0 +1,106 @@
+{
+  "tips": [
+    ["clock", "Most temples close from about noon to 4. Start early, then go again in the evening."],
+    ["phone", "Monkeys snatch glasses and phones near Banke Bihari. Keep both in a bag."],
+    ["calendar", "Holi lasts over a week here, starting in Barsana. Rooms go months ahead."]
+  ],
+  "photos": {
+    "ISKCON Temple": [
+      { "file": "mathura/iskcon-0", "alt": "ISKCON Temple in Vrindavan", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "ISKCON_Temple_(25238).jpg" },
+      { "file": "mathura/iskcon-1", "alt": "The shrine of Radha Shyamsundar", "by": "Kridha20", "license": "CC BY-SA 4.0", "page": "Iskcon_Vrindavan.jpg" }
+    ],
+    "Prem Mandir after dark": [
+      { "file": "mathura/prem-0", "alt": "Prem Mandir lit up after dark", "by": "Kasisripada17", "license": "CC BY-SA 4.0", "page": "Prem_mandir_brindavanam.jpg" },
+      { "file": "mathura/prem-1", "alt": "Prem Mandir", "by": "Nikhilesh Prajapati", "license": "CC BY-SA 4.0", "page": "Prem_Mandir_(The_Temple_of_Divine_Love).jpg" }
+    ],
+    "Shri Krishna Janmabhoomi": [
+      { "file": "mathura/shri-0", "alt": "Shri Krishna Janmabhoomi Temple", "by": "Diego Delso", "license": "CC BY-SA 3.0", "page": "Mathura_Temple-Mathura-India0002.JPG" },
+      { "file": "mathura/shri-1", "alt": "The temple at Krishna’s birthplace", "by": "Diego Delso", "license": "CC BY-SA 3.0", "page": "Mathura_Temple-Mathura-India0001.JPG" }
+    ],
+    "Dwarkadhish Temple": [
+      { "file": "mathura/dwarkadhish-0", "alt": "The temple’s courtyard", "by": "Deepak-nsk", "license": "CC0", "page": "Courtyard_facade_of_Shri_Shyam_Sunder_Shri_Yamuna_Maharani_temple,_Mathura.jpg" },
+      { "file": "mathura/dwarkadhish-1", "alt": "A white shrine with yellow arches", "by": "Deepak-nsk", "license": "CC0", "page": "Yamuna_Maharani_shrine,_Dwarkadheesh_temple_complex,_Mathura.jpg" }
+    ],
+    "Yamuna aarti at Vishram Ghat": [
+      { "file": "mathura/yamuna-0", "alt": "Vishram Ghat at nightfall", "by": "Umang108", "license": "CC BY-SA 4.0", "page": "Vishram_Ghat.jpg" },
+      { "file": "mathura/yamuna-1", "alt": "Painted boats on the Yamuna", "by": "Aleksandr Zykov from Russia", "license": "CC BY-SA 2.0", "page": "Mathura,_India_(21001787409).jpg" },
+      { "file": "mathura/yamuna-2", "alt": "A misty morning on the river", "by": "Aleksandr Zykov from Russia", "license": "CC BY-SA 2.0", "page": "Mathura,_India_(21000490740).jpg" }
+    ],
+    "Govardhan Hill": [
+      { "file": "mathura/govardhan-0", "alt": "Govardhan Hill", "by": "Bhupesh arya", "license": "CC BY-SA 4.0", "page": "Giriraj_ji_2.jpg" }
+    ],
+    "Kusum Sarovar": [
+      { "file": "mathura/kusum-0", "alt": "The chhatris of Kusum Sarovar", "by": "Ashishsharmaaa", "license": "CC BY-SA 4.0", "page": "Chhatris_of_Kusum_Sarovar.jpg" },
+      { "file": "mathura/kusum-1", "alt": "Domes and arches at Kusum Sarovar", "by": "Aman.arch", "license": "CC BY-SA 4.0", "page": "Kusum_Sarovar_Mathura_DSC_2595.jpg" }
+    ],
+    "Radha Rani Temple, Barsana": [
+      { "file": "mathura/radha-0", "alt": "Barsana from the temple", "by": "Kridha20", "license": "CC BY-SA 4.0", "page": "Barsana_View_from_Shriji_Temple.jpg" },
+      { "file": "mathura/radha-1", "alt": "The gate of Barsana", "by": "Kridha20", "license": "CC BY-SA 4.0", "page": "Barsana_2.jpg" }
+    ],
+    "Gokul & Raman Reti": [
+      { "file": "mathura/gokul-0", "alt": "A temple in Gokul", "by": "Hidden macy", "license": "CC BY 3.0", "page": "Gokul_temple.JPG" },
+      { "file": "mathura/gokul-1", "alt": "A deer at Raman Reti", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Ramanreti_Ashram's_Cattle_Ward_(92594).jpg" }
+    ],
+    "Nandgaon": [
+      { "file": "mathura/nandgaon-0", "alt": "A lane in Nandgaon", "by": "Abhijit Kar Gupta from Kolkata, India", "license": "CC BY 2.0", "page": "Life_in_another_lane_(25553479543).jpg" },
+      { "file": "mathura/nandgaon-1", "alt": "Nandgaon on its hill", "by": "Hemant Shesh", "license": "CC BY-SA 4.0", "page": "नंदगाँव_का_एक_दृश्य.JPG" }
+    ],
+    "Mathura Museum": [
+      { "file": "mathura/mathura-0", "alt": "Vishnu, carved in the 5th century", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Visnu_Visvarupa,_5th_century_CE,_Mathura.jpg" },
+      { "file": "mathura/mathura-1", "alt": "Vasudeva carrying baby Krishna", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Vasudeva_Carrying_Baby_Krishna_in_Basket_Across_Yamuna_-_Circa_1st_Century_CE_-_Gatashram_Narayan_Temple.jpg" }
+    ],
+    "Nidhivan": [
+      { "file": "mathura/nidhivan-0", "alt": "The low trees of Nidhivan", "by": "Kridha20", "license": "CC BY-SA 4.0", "page": "Nidhivan.jpg" }
+    ],
+    "Radha Kund": [
+      { "file": "mathura/radhakund-0", "alt": "Radha Kund", "by": "Bhupesh arya", "license": "CC BY-SA 4.0", "page": "Radha_kund.jpg" }
+    ],
+    "Govind Dev Temple": [
+      { "file": "mathura/govind-0", "alt": "Govind Dev Temple in red sandstone", "by": "Aman.arch", "license": "CC BY-SA 4.0", "page": "Gonind_Devji_Temple,_Brindavan.jpg" },
+      { "file": "mathura/govind-1", "alt": "Inside the temple", "by": "MADHURANTHAKAN JAGADEESAN", "license": "CC BY-SA 4.0", "page": "N-UP-A195_GovindDevTemple-SanctumInner.jpg" }
+    ],
+    "Banke Bihari Temple": [
+      { "file": "mathura/banke-1", "alt": "The front of Banke Bihari Temple", "by": "आशीष भटनागर", "license": "CC BY-SA 3.0", "page": "Bankebihari_temple_main_gate_Vrindavan.JPG" },
+      { "file": "mathura/banke-2", "alt": "The hall decked with flowers for darshan", "by": "Aliva Sahoo", "license": "CC BY-SA 3.0", "page": "Banke_Bihari_Mandir_Vrindavan_-_Phool_Bangla_Darshan.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Mathura peda", "kind": "Veg", "price": "₹400–600 a kg", "about": "Khoya roasted till brown, rolled in sugar. The box everyone takes home.",
+      "photos": [
+        { "file": "food/peda-1", "alt": "Pedas with a pressed pattern", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Peda_Sweet.jpg" },
+        { "file": "food/peda-12", "alt": "Mathura-style pedas", "by": "Biswarup Ganguly", "license": "CC BY 3.0", "page": "Pera_-_Sweet_-_Banke_Bihari_Mandir_Area_-_Vrindavan_-_2013-02-22_4793.JPG" }
+      ],
+      "eateries": [
+        { "name": "Brijwasi Sweets", "area": "Chatta Bazar" }
+      ]
+    },
+    {
+      "name": "Bedmi puri", "kind": "Veg", "about": "Lentil-stuffed puri with spicy potato curry and a jalebi on the side.",
+      "photos": [
+        { "file": "food/bedai-0", "alt": "Bedai and sabzi", "by": "Ravi Talwar", "license": "CC BY-SA 4.0", "page": "Bedai_and_Sabzi.JPG" }
+      ],
+      "eateries": [
+        { "name": "Oma Pahalwan Kachori Wale", "area": "Holi Gate" }
+      ]
+    },
+    {
+      "name": "Lassi", "kind": "Veg", "about": "Sweet and thick, in a kulhad.",
+      "photos": [
+        { "file": "food/blueslassi-0", "alt": "Lassi in Varanasi", "by": "Patrick Barry from san francisco, ca, usa", "license": "CC BY-SA 2.0", "page": "Lassi_in_Varanasi.jpg" },
+        { "file": "food/blueslassi-2", "alt": "Lassi from Blue Lassi", "by": "Adam Jones from Kelowna, BC, Canada", "license": "CC BY-SA 2.0", "page": "World's_Best_Lassi_-_Blue_Lassi_-_Old_City_-_Varanasi_-_Uttar_Pradesh_-_India_(12498958194).jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Sattvic thali", "kind": "Veg", "about": "Temple-style food without onion or garlic.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Govinda’s", "area": "ISKCON Temple, Vrindavan" }
+      ]
+    }
+  ]
+}

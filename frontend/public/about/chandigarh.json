@@ -1,0 +1,90 @@
+{
+  "tips": [
+    ["ticket", "You can see the Capitol Complex only on its free guided tours, at 10, 12 and 3. Take a photo ID."],
+    ["cab", "Addresses here go by sector number. Tell the driver the sector, not only the name of the place."],
+    ["calendar", "The Government Museum is shut on Mondays."]
+  ],
+  "photos": {
+    "Capitol Complex tour": [
+      { "file": "chandigarh/capitol-0", "alt": "The Palace of Assembly", "by": "UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Palace_of_Assembly_Chandigarh.jpg" },
+      { "file": "chandigarh/capitol-1", "alt": "The Assembly lit up at night", "by": "Shanmugamp7", "license": "CC BY-SA 3.0", "page": "Assembly_Building_Chandigarh.jpg" }
+    ],
+    "Rock Garden": [
+      { "file": "chandigarh/rock-0", "alt": "Figures in the Rock Garden", "by": "Anilsahu84", "license": "CC BY-SA 4.0", "page": "Men_at_rock_garden_chandigarh.jpg" },
+      { "file": "chandigarh/rock-1", "alt": "Clay pots threaded on poles", "by": "Anilsahu84", "license": "CC BY-SA 4.0", "page": "Pattern_in_Rock_garden.jpg" }
+    ],
+    "Sunset at Sukhna Lake": [
+      { "file": "chandigarh/sukhna-0", "alt": "The sun low over Sukhna Lake", "by": "Unpetitprole", "license": "CC BY-SA 4.0", "page": "Sunrise_over_Sukhna.jpg" },
+      { "file": "chandigarh/sukhna-1", "alt": "The lake under evening clouds", "by": "UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Sukhna_gallery,_Chandigarh,_India.jpg" }
+    ],
+    "Rose Garden": [
+      { "file": "chandigarh/rose-0", "alt": "The Rose Garden in spring", "by": "UnpetitproleX", "license": "CC BY-SA 4.0", "page": "Rose_Garden_Chandigarh.jpg" },
+      { "file": "chandigarh/rose-1", "alt": "Roses in the garden", "by": "Vengolis", "license": "CC BY-SA 4.0", "page": "Zakir_Hussain_Rose_Garden_20180907_150858.jpg" }
+    ],
+    "Government Museum & Art Gallery": [
+      { "file": "chandigarh/government-0", "alt": "The museum by Le Corbusier", "by": "shankar s. from Poona (pune), India, India", "license": "CC BY 2.0", "page": "A_rather_industrial_looking_building_of_the_Chandigarh_Museum_(43554594424).jpg" }
+    ],
+    "Evening at the Sector 17 plaza": [
+      { "file": "chandigarh/sector-0", "alt": "The fountain in Sector 17", "by": "Medhavigandhi", "license": "CC BY 3.0", "page": "Rooster_Fountain,_Sector_17_Chandigarh.jpg" }
+    ],
+    "Pinjore Gardens": [
+      { "file": "chandigarh/pinjore-0", "alt": "Fountains at Pinjore", "by": "Shobhit Dwivedi", "license": "CC BY-SA 4.0", "page": "Mugal_garnden_pinjour.jpg" }
+    ],
+    "Chhatbir Zoo": [
+      { "file": "chandigarh/chhatbir-0", "alt": "A Bengal tiger at Chhatbir", "by": "Kiran katoch raizada", "license": "CC BY-SA 4.0", "page": "Bengal_tiger_in_chaatbir.jpg" },
+      { "file": "chandigarh/chhatbir-1", "alt": "A white tiger", "by": "Sunil Sharma", "license": "CC BY-SA 4.0", "page": "The_White_Bengal_Tiger,.jpg" }
+    ],
+    "Kasauli for the day": [
+      { "file": "chandigarh/kasauli-0", "alt": "The hills from Kasauli", "by": "Pankajchib2507", "license": "CC BY-SA 4.0", "page": "Lower_Himalays,_Kasauli,_Himachal_Pradesh,_India.jpg" },
+      { "file": "chandigarh/kasauli-1", "alt": "Sunset Point, Kasauli", "by": "Maskaravivek", "license": "CC BY-SA 3.0", "page": "Sum-Sunset_at_see-Sunset_Point.jpg" }
+    ],
+    "Virasat-e-Khalsa, Anandpur Sahib": [
+      { "file": "chandigarh/virasat-0", "alt": "Virasat-e-Khalsa", "by": "Vimalvimiroxy", "license": "CC BY-SA 4.0", "page": "Virasat-e-Khalsa-Roxy.jpg" },
+      { "file": "chandigarh/virasat-1", "alt": "The museum across the water", "by": "Gurlal Maan", "license": "CC BY-SA 3.0", "page": "Virast-e-Khalsa,_Anandpur_Sahib.jpg" }
+    ],
+    "Le Corbusier Centre": [
+      { "file": "chandigarh/le-0", "alt": "Inside the Le Corbusier Centre", "by": "Rhythm kataria", "license": "CC BY-SA 4.0", "page": "Le_Corbusier_Centre,_Sector_19.jpg" },
+      { "file": "chandigarh/le-1", "alt": "The centre’s porch", "by": "Kamalpassi2102", "license": "CC BY-SA 4.0", "page": "Porch_at_Le_Corbusier_Centre_in_Chandigarh.jpg" }
+    ],
+    "Morni Hills": [
+      { "file": "chandigarh/morni-0", "alt": "The road to Morni", "by": "Aamir Siddiquii", "license": "CC BY-SA 4.0", "page": "Morni_Hills.jpg" },
+      { "file": "chandigarh/morni-1", "alt": "A hut in the Morni Hills", "by": "Patiala.singh", "license": "CC BY-SA 4.0", "page": "Small_Hutment_in_the_hills.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Butter chicken", "kind": "Non-veg", "price": "₹350–500", "about": "Tandoori chicken in a rich tomato and butter gravy.",
+      "photos": [
+        { "file": "food/butterchicken-0", "alt": "Butter chicken", "by": "Famartin", "license": "CC BY-SA 4.0", "page": "2020-02-22_20_57_16_Butter_chicken_in_tomato_sauce_with_fenugreek_at_Karma_Modern_Indian_in_Washington,_D.C.jpg" },
+        { "file": "food/butterchicken-1", "alt": "Butter chicken with cream", "by": "Affaf Ali", "license": "CC BY-SA 4.0", "page": "Butter_Chicken_1.jpg" }
+      ],
+      "eateries": [
+        { "name": "Pal Dhaba", "area": "Sector 28" }
+      ]
+    },
+    {
+      "name": "Chole bhature", "kind": "Veg", "price": "₹80–180", "about": "Puffed bhature with spicy chickpeas, onion and pickle.",
+      "photos": [
+        { "file": "food/cholebhature-2", "alt": "Chole bhature", "by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_1.jpg" },
+        { "file": "food/cholebhature-4", "alt": "Chole bhature with onion and lemon", "by": "Gannu03", "license": "CC BY-SA 4.0", "page": "Chole_Bhature_3.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Dal makhani", "kind": "Veg", "about": "Black lentils simmered overnight, with butter and tandoori roti.",
+      "photos": [
+        { "file": "food/dalmakhani-1", "alt": "Dal makhani", "by": "TarnishedPath", "license": "CC BY-SA 4.0", "page": "Dal_makhani.jpg" },
+        { "file": "food/dalmakhani-0", "alt": "Dal makhani with rotis", "by": "Barry Pousman from New York, NY", "license": "CC BY 2.0", "page": "Dal_Makhani_along_with_Naan.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Lassi", "kind": "Veg", "price": "₹50–100", "about": "A tall steel glass, thick and sweet, with cream on top.",
+      "photos": [
+        { "file": "food/lassi-2", "alt": "Sweet lassi", "by": "Hartej.hundal", "license": "CC BY-SA 4.0", "page": "Lassi(sweet).JPG" },
+        { "file": "food/lassi-0", "alt": "A glass of lassi", "by": "Miansari66", "license": "Public domain", "page": "Punjabi_Lassi.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

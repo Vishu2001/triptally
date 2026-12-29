@@ -1,0 +1,88 @@
+{
+  "tips": [
+    ["ticket", "Book jeep safaris ahead. Each range lets in a fixed number, once in the morning and once after lunch."],
+    ["cold", "Open jeeps are freezing at dawn from December to February. Wear layers."],
+    ["camera", "Bagori has the most rhinos, Kohora the best chance of a tiger, and Agaratoli the birds."]
+  ],
+  "photos": {
+    "Jeep safari at dawn": [
+      { "file": "kaziranga/jeep-0", "alt": "A rhino and her calf", "by": "Horshadeep Saikia", "license": "CC BY-SA 4.0", "page": "One_horned_Rhinoceros_and_its_baby_in_the_Kaziranga_National_Park.jpg" },
+      { "file": "kaziranga/jeep-1", "alt": "A rhino on the safari track", "by": "Drpranjit", "license": "CC BY-SA 4.0", "page": "The_endangered_species.jpg" }
+    ],
+    "Orchid & Biodiversity Park": [
+      { "file": "kaziranga/orchid-0", "alt": "An orchid in the park", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Phalaenopsis_orchid,_Kaziranga_Orchid_Park,_Assam.jpg" },
+      { "file": "kaziranga/orchid-1", "alt": "Wild dendrobium in bloom", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Dendrobium_Goldschmidtianum,_Kaziranga_Orchid_Park,_Assam.jpg" },
+      { "file": "kaziranga/orchid-2", "alt": "A loom in the park's museum", "by": "JyotiPN", "license": "CC BY-SA 4.0", "page": "Kaziranga_Orchid_and_Biodiversity_Park_Museum19.jpg" }
+    ],
+    "Bihu and Jhumur dances in the evening": [
+      { "file": "kaziranga/bihu-0", "alt": "Bihu dancers", "by": "Advaraut", "license": "CC BY-SA 4.0", "page": "Bihu_Dance,_Assam.jpg" }
+    ],
+    "Afternoon safari": [
+      { "file": "kaziranga/afternoon-0", "alt": "A track through the park", "by": "Vigneswaran Nainar", "license": "CC BY-SA 4.0", "page": "Track_in_a_National_Park.jpg" },
+      { "file": "kaziranga/afternoon-1", "alt": "The safari road", "by": "MitaliBaruah", "license": "CC BY-SA 4.0", "page": "Kaziranga_safari_Route.jpg" }
+    ],
+    "Hathikuli tea estate": [
+      { "file": "kaziranga/hathikuli-0", "alt": "A tea estate in Assam", "by": "Joli", "license": "CC BY-SA 4.0", "page": "A_tea_estate_in_North_Lakhimpur,_Assam.jpg" },
+      { "file": "kaziranga/hathikuli-1", "alt": "Rows of tea in Assam", "by": "AjayDas", "license": "CC BY-SA 4.0", "page": "Hukanpukri_Tea_Estate_of_Tinsukia.jpg" }
+    ],
+    "Safari to the pelican lakes": [
+      { "file": "kaziranga/safari-0", "alt": "Spot-billed pelicans", "by": "Tisha Mukherjee", "license": "CC BY-SA 4.0", "page": "Spot-billed_Pelican_by_Tisha_Mukherjee_01.jpg" },
+      { "file": "kaziranga/safari-1", "alt": "Pelicans on the water", "by": "Tisha Mukherjee", "license": "CC BY-SA 4.0", "page": "Spot-billed_Pelican_by_Tisha_Mukherjee_03.jpg" }
+    ],
+    "Ruins at Deopahar, Numaligarh": [
+      { "file": "kaziranga/ruins-0", "alt": "The ruins at Deopahar", "by": "Nayan j Nath", "license": "CC BY 4.0", "page": "Deopahar_Ruins_Numaligarh_Golaghat_Assam_01.jpg" },
+      { "file": "kaziranga/ruins-1", "alt": "Carved stones at Deopahar", "by": "Nayan j Nath", "license": "CC BY 4.0", "page": "Deopahar_Ruins_Numaligarh_Golaghat_Assam_04.jpg" }
+    ],
+    "Elephant-back safari at dawn": [
+      { "file": "kaziranga/elephant-0", "alt": "Rangers on elephants", "by": "Horshadeep Saikia", "license": "CC BY-SA 4.0", "page": "Kaziranga_Forest_Rangers_Riding_on_two_Elephants_on_the_NH-47_Kaziranga_highway.jpg" }
+    ],
+    "Majuli island for the day": [
+      { "file": "kaziranga/majuli-0", "alt": "Evening sky over Majuli", "by": "Shikhers", "license": "CC BY-SA 4.0", "page": "Pastures_of_Majuli_1.jpg" },
+      { "file": "kaziranga/majuli-1", "alt": "Fishing nets on Majuli", "by": "Kandukuru Nagarjun", "license": "CC BY 4.0", "page": "Kandukuru_Nagarjun,_Fishing_nets.jpg" }
+    ],
+    "Sivasagar’s Ahom palaces": [
+      { "file": "kaziranga/sivasagar-0", "alt": "Rang Ghar in Sivasagar", "by": "কুমুদ ঘোষ", "license": "CC BY-SA 4.0", "page": "The_Rang_Ghar_(IMG_9926).jpg" },
+      { "file": "kaziranga/sivasagar-1", "alt": "The two floors of Rang Ghar", "by": "Thapalens", "license": "CC BY-SA 4.0", "page": "Royal_Ahom_Amphitheatre.jpg" }
+    ],
+    "Hoolock gibbon sanctuary, Jorhat": [
+      { "file": "kaziranga/hoolock-0", "alt": "A male hoolock gibbon", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Male_Hoolock_Gibbon_West_Garo_Oct24_A7CR_03491.jpg" },
+      { "file": "kaziranga/hoolock-1", "alt": "A female hoolock gibbon", "by": "Timothy A. Gonsalves", "license": "CC BY-SA 4.0", "page": "Portrait_Female_Hoolock_Gibbon_West_Garo_Oct24_A7CR_03496.jpg" }
+    ],
+    "Walk through a Karbi village": [
+      { "file": "kaziranga/through-1", "alt": "A Karbi mud house", "by": "Pallaveearora", "license": "CC BY-SA 4.0", "page": "A_Karbi_Mudhouse.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Assamese thali", "kind": "Non-veg", "about": "Rice with khar, greens, mashed pitika and a light fish curry.",
+      "photos": [
+        { "file": "food/assamesethali-0", "alt": "A homemade Assamese thali", "by": "Anindita Hazarika156", "license": "CC BY-SA 4.0", "page": "Assamese_Homemade_thali.jpg" },
+        { "file": "food/assamesethali-1", "alt": "An Assamese meal", "by": "Subhashish Panigrahi", "license": "CC BY-SA 3.0", "page": "Assamese_cuisine.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Masor tenga", "kind": "Non-veg", "about": "Thin, sour fish curry with tomato or elephant apple.",
+      "photos": [
+        { "file": "food/masortenga-0", "alt": "Masor tenga with rice", "by": "Meandmyflairs", "license": "CC BY-SA 4.0", "page": "Masor_tenga.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Til pitha", "kind": "Veg", "about": "Crisp rice rolls filled with sesame and jaggery.",
+      "photos": [
+        { "file": "food/tilpitha-0", "alt": "Til pitha on the pan", "by": "NabaJyoti", "license": "CC BY-SA 4.0", "page": "Til_Pitha.jpg" },
+        { "file": "food/tilpitha-1", "alt": "Bihu sweets with til pitha", "by": "NabaJyoti", "license": "CC BY-SA 4.0", "page": "Bhogali_Bihu_Delicacies.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Momos", "kind": "Non-veg", "about": "Steamed, with a fiery chutney, at the stalls on the highway.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

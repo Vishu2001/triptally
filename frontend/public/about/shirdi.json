@@ -1,0 +1,67 @@
+{
+  "tips": [
+    ["ticket", "Book darshan and aarti passes on the Sai Sansthan’s website to skip the longest queues."],
+    ["calendar", "Thursdays, Ram Navami and Guru Purnima are the busiest. Go on a Tuesday or Wednesday."],
+    ["utensils", "The trust’s Prasadalaya feeds tens of thousands a day. The simple meal costs next to nothing."]
+  ],
+  "photos": {
+    "Samadhi Mandir": [
+      { "file": "shirdi/samadhi-0", "alt": "Sai Baba’s samadhi on Ram Navami", "by": "Kisna007", "license": "CC BY-SA 4.0", "page": "Sai_Temple_Shirdi_(tomb)_,2024.jpg" },
+      { "file": "shirdi/samadhi-1", "alt": "The temple grounds", "by": "Udaykumar PR", "license": "CC BY 3.0", "page": "Shirdi_-_panoramio_(3).jpg" }
+    ],
+    "Shani Shingnapur, a village without doors": [
+      { "file": "shirdi/shani-0", "alt": "Shani Temple", "by": "Shivashanky", "license": "CC BY-SA 4.0", "page": "Shree_Shanidev_Temple,_Shani_Shingnapur.jpg" },
+      { "file": "shirdi/shani-1", "alt": "The temple grounds at Shani Shingnapur", "by": "K.Venkataramana", "license": "CC0", "page": "Shani_Temple_at_Shani_Shingnapur,_Maharastra,_India.jpg" }
+    ],
+    "Dhoop aarti in Shirdi": [
+      { "file": "shirdi/dhoop-0", "alt": "The temple’s golden spire at night", "by": "Thurlapati", "license": "CC BY-SA 4.0", "page": "Shiridi2.jpg" }
+    ],
+    "Sai Teerth theme park": [
+      { "file": "shirdi/sai-0", "alt": "The carved wheel on Sai Teerth’s front", "by": "Krishnav25", "license": "CC0", "page": "Sai_teerth_1.jpg" },
+      { "file": "shirdi/sai-1", "alt": "The way into Sai Teerth", "by": "Krishnav25", "license": "CC0", "page": "Sai_teerth_2.jpg" }
+    ],
+    "Trimbakeshwar, near Nashik": [
+      { "file": "shirdi/trimbakeshwar-0", "alt": "Trimbakeshwar Temple", "by": "Abhideo21", "license": "CC BY-SA 4.0", "page": "Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg" },
+      { "file": "shirdi/trimbakeshwar-1", "alt": "The temple’s stone tower", "by": "Savitr1915", "license": "CC BY-SA 4.0", "page": "Tryambakeshvara1.jpg" }
+    ],
+    "Ellora Caves for the day": [
+      { "file": "shirdi/ellora-0", "alt": "Ellora’s caves", "by": "Anupamg", "license": "CC BY-SA 4.0", "page": "Ellora_Caves_33(R)_and_34(L).jpg" },
+      { "file": "shirdi/ellora-1", "alt": "Rock-cut halls at Ellora", "by": "Dudva", "license": "CC0", "page": "Ellora_Caves_2026_2.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Prasad meal", "kind": "Veg", "about": "Dal, rice, chapati, sabzi and a sweet, in one of India’s biggest kitchens.",
+      "photos": [
+        { "file": "food/northindianthali-3", "alt": "Dal, roti and sabzi", "by": "Devika", "license": "CC BY-SA 2.0", "page": "A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg" },
+        { "file": "food/northindianthali-1", "alt": "A vegetarian thali", "by": "Marajozkee", "license": "CC BY-SA 4.0", "page": "North_Indian_veg_thali.jpg" }
+      ],
+      "eateries": [
+        { "name": "Shri Sai Prasadalaya", "area": "Nagar–Manmad Road" }
+      ]
+    },
+    {
+      "name": "Misal pav", "kind": "Veg", "price": "₹60–120", "about": "Spicy sprouts under crunchy farsan, with soft pav.",
+      "photos": [
+        { "file": "food/misal-6", "alt": "Misal pav", "by": "Dheerajk88", "license": "CC BY-SA 4.0", "page": "Misal_Pav_from_Maharashtra.JPG" },
+        { "file": "food/misal-11", "alt": "Misal with soft pav", "by": "Karanchheda13495", "license": "CC BY-SA 4.0", "page": "MISAL_PAV.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Vada pav", "kind": "Veg", "price": "₹20–40", "about": "Maharashtra’s potato burger, with garlic chutney.",
+      "photos": [
+        { "file": "food/vadapav-5", "alt": "Vada pav with a fried chilli", "by": "Rutvi Mistry", "license": "CC BY-SA 4.0", "page": "Vada_Pav-Indian_street_food.JPG" },
+        { "file": "food/vadapav-3", "alt": "Vada pav with dry chutney", "by": "Yakshitha", "license": "CC BY-SA 4.0", "page": "Vada_Paav.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Sabudana khichdi", "kind": "Veg", "about": "Sago with peanuts and green chilli, eaten on fasting days and any other.",
+      "photos": [
+        { "file": "food/sabudanakhichdi-0", "alt": "Sabudana khichdi with sweet curd", "by": "Dheerajk88", "license": "CC BY-SA 4.0", "page": "Sabudana_Khichdi_with_Sweet_curd.JPG" }
+      ],
+      "eateries": []
+    }
+  ]
+}

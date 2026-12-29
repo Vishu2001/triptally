@@ -1,0 +1,92 @@
+{
+  "tips": [
+    ["sign", "Indians need an Inner Line Permit for Arunachal Pradesh. Apply online before you leave home."],
+    ["ticket", "Bum La needs a second permit. Your hotel or driver in Tawang can get it the day before."],
+    ["cold", "The road crosses Sela at 4,170 m. Break the drive at Dirang, and expect snow from December to March."]
+  ],
+  "photos": {
+    "Tawang Monastery": [
+      { "file": "tawang/tawang-0", "alt": "Tawang Monastery", "by": "PP Yoonus", "license": "CC BY-SA 4.0", "page": "Tawang,_Arunachal_Pradesh_(21).jpg" },
+      { "file": "tawang/tawang-1", "alt": "The great Buddha inside", "by": "PP Yoonus", "license": "CC BY 4.0", "page": "Tawang_Monastery,_AP_(64).jpg" }
+    ],
+    "Giant Buddha statue": [
+      { "file": "tawang/giant-0", "alt": "Statues beside the giant Buddha", "by": "Chandrasen31", "license": "CC BY-SA 4.0", "page": "The_five_disciples,_near_the_giant_Buddha_statue,_Tawang.jpg" }
+    ],
+    "Tawang War Memorial": [
+      { "file": "tawang/tawangwar-0", "alt": "Tawang War Memorial", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Tawang_War_Memorial.jpg" },
+      { "file": "tawang/tawangwar-1", "alt": "The gate of the war memorial", "by": "Kunal Dalui", "license": "CC BY-SA 3.0", "page": "War_Memorial_Tawang.JPG" }
+    ],
+    "Pankang Teng Tso Lake": [
+      { "file": "tawang/pankang-0", "alt": "Pankang Teng Tso under the clouds", "by": "Prof Ranga Sai", "license": "CC BY-SA 4.0", "page": "PT_Tso,_Tawang,_India.jpg" }
+    ],
+    "Bum La Pass, on the China border": [
+      { "file": "tawang/bum-0", "alt": "Snow at Bum La", "by": "Saptaparnipal.32", "license": "CC BY-SA 4.0", "page": "Bomla_pass_in_ARUNACHAL_PRADESH.jpg" },
+      { "file": "tawang/bum-1", "alt": "Bum La Pass", "by": "Itrajib", "license": "CC BY-SA 4.0", "page": "Bum_La_Pass.jpg" }
+    ],
+    "Madhuri Lake": [
+      { "file": "tawang/madhuri-0", "alt": "Madhuri Lake and its drowned trees", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Sangestar_Tso,_Tawang,_Arunachal_Pradesh,_India.jpg" }
+    ],
+    "Nuranang Falls, Jang": [
+      { "file": "tawang/nuranang-0", "alt": "Nuranang Falls", "by": "Sdasamdabad", "license": "CC BY-SA 4.0", "page": "Nuranang_Waterfall.jpg" },
+      { "file": "tawang/nuranang-1", "alt": "The falls from the path", "by": "Vishnu1991nair", "license": "CC BY-SA 4.0", "page": "Narunang_falls.jpg" }
+    ],
+    "Jaswant Garh war memorial": [
+      { "file": "tawang/jaswant-0", "alt": "Jaswant Garh War Memorial", "by": "Ani ttbr", "license": "CC BY-SA 3.0", "page": "Indian_Flag_hosted_in_Jaswant_Garh.JPG" },
+      { "file": "tawang/jaswant-1", "alt": "The flags at Jaswant Garh", "by": "Saurabhgupta8", "license": "CC BY-SA 4.0", "page": "Jaswant_Garh_War_Memorial.JPG" }
+    ],
+    "Sela Pass and its lake": [
+      { "file": "tawang/sela-0", "alt": "The gate at Sela Pass", "by": "Dhrubazaanphotography", "license": "CC BY-SA 4.0", "page": "Tawang_Gate.jpg" },
+      { "file": "tawang/sela-1", "alt": "Snow at Sela Pass", "by": "Saurabhgupta8", "license": "CC BY-SA 4.0", "page": "Sela_Pass2.JPG" }
+    ],
+    "Sangti Valley": [
+      { "file": "tawang/sangti-0", "alt": "The river through Sangti Valley", "by": "Neelanjana234", "license": "CC BY-SA 4.0", "page": "Sangti_river.jpg" }
+    ],
+    "Bomdila Monastery": [
+      { "file": "tawang/bomdila-0", "alt": "Bomdila Monastery", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Bomdila_monastery_(Gentse_Gaden_Rabgye_Ling).jpg" },
+      { "file": "tawang/bomdila-1", "alt": "The monastery at Bomdila", "by": "Chaduvari", "license": "CC BY-SA 4.0", "page": "Bomdila_Monastery,_Arunachal_Pradesh.jpg" }
+    ],
+    "Gorsam Chorten, Zemithang": [
+      { "file": "tawang/gorsam-0", "alt": "Gorsam Chorten", "by": "Kingshuk Mondal", "license": "CC BY-SA 4.0", "page": "Gorsam_Chorten,_near_Zemithang,_Tawang_District,_Arunachal_Pradesh,_India_01.jpg" },
+      { "file": "tawang/gorsam-1", "alt": "The white stupa at Zemithang", "by": "Prof Ranga Sai", "license": "CC BY-SA 4.0", "page": "Gorsam_Stupa,_Zemithang_India.jpg" }
+    ],
+    "Urgelling Monastery": [
+      { "file": "tawang/urgelling-0", "alt": "Prayer flags on the old oak", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Ugyenling_monastery_oak_tree.jpg" },
+      { "file": "tawang/urgelling-1", "alt": "Stone art at the monastery", "by": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "Ugyenling_monastery_stone_art.jpg" }
+    ],
+    "Dirang’s apple and kiwi orchards": [
+      { "file": "tawang/dirangapple-0", "alt": "Kiwis ripening in the Dirang valley", "by": "Arpita Dutta", "license": "CC BY-SA 4.0", "page": "Kiwi_fruits_orchard.jpg" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Thukpa", "kind": "Non-veg", "about": "Noodles in a clear, warming broth with vegetables and meat.",
+      "photos": [
+        { "file": "food/thukpa-3", "alt": "Thukpa", "by": "Amanbedi1", "license": "CC BY-SA 4.0", "page": "Thukpa,_Manali,_Himachal_Pradesh.JPG" },
+        { "file": "food/thukpa-11", "alt": "Thukpa with vegetables", "by": "Scudsvlad", "license": "CC BY-SA 4.0", "page": "Thukpa_1.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Momos", "kind": "Non-veg", "about": "Filled with pork, chicken or cabbage, with a very hot chilli paste.",
+      "photos": [
+        { "file": "food/momos-b1", "alt": "Steamed momos with chutney", "by": "Sarkar Sayantan", "license": "CC BY-SA 4.0", "page": "Steamed_momos_-_Tibetan_cuisine.jpg" },
+        { "file": "food/momos-b4", "alt": "Momos with red chutney and onion", "by": "Moulikjoshi91", "license": "CC BY-SA 4.0", "page": "Indian_Steamed_Momos_with_Red_Chutney.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Zan", "kind": "Non-veg", "about": "Millet dough eaten with a stew of greens, cheese and meat. The Monpa staple.",
+      "photos": [
+        { "file": "food/zan-0", "alt": "Zan with a cheese and chilli dip", "by": "Prabhat nhpc", "license": "CC BY-SA 4.0", "page": "Tzan_&_Chhurpi.JPG" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Butter tea", "kind": "Veg", "about": "Salty tea churned with yak butter. It’s made for this cold.",
+      "photos": [
+        { "file": "food/buttertea-0", "alt": "A cup of butter tea", "by": "Laura Blankenship", "license": "CC BY-SA 2.0", "page": "Butter_tea_20120622.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}

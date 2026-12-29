@@ -1,0 +1,98 @@
+{
+  "tips": [
+    ["bike", "Rent a scooty. The island is 11 km long, flat and nearly empty."],
+    ["sign", "Alcohol is legal in Diu but not in Gujarat. Don’t carry any out: cars are checked at the border."],
+    ["calendar", "Diwali and New Year fill every room, at two or three times the price."]
+  ],
+  "photos": {
+    "Diu Fort": [
+      { "file": "diu/diu-0", "alt": "Diu Fort", "by": "Vipulvaibhav5", "license": "CC BY-SA 4.0", "page": "Portugese_Fort3.jpg" }
+    ],
+    "St. Paul’s Church": [
+      { "file": "diu/st-0", "alt": "St. Paul’s Church", "by": "Vipulvaibhav5", "license": "CC BY-SA 4.0", "page": "St_Paul_Church_Diu.jpg" },
+      { "file": "diu/st-1", "alt": "The church’s white front", "by": "Akshita raina", "license": "CC BY-SA 4.0", "page": "St._Paul_Church_-_Diu_-_002.jpg" }
+    ],
+    "Fortim do Mar, the sea fort": [
+      { "file": "diu/fortim-0", "alt": "Fortim do Mar in the sea", "by": "Ttsudipto", "license": "CC BY-SA 3.0", "page": "Fortim-do-Mar.jpg" },
+      { "file": "diu/fortim-1", "alt": "The sea fort from the shore", "by": "Srimoyeedatta23", "license": "CC BY-SA 4.0", "page": "The_long_shot.jpg" }
+    ],
+    "Naida Caves": [
+      { "file": "diu/naida-0", "alt": "Light in Naida Caves", "by": "Vipulvaibhav5", "license": "CC BY-SA 4.0", "page": "Naida_Caves2.jpg" },
+      { "file": "diu/naida-1", "alt": "Naida Caves", "by": "Dr.kpsingh111", "license": "CC BY-SA 4.0", "page": "Naida_caves_in_diu_,_india.jpg" }
+    ],
+    "INS Khukri Memorial": [
+      { "file": "diu/ins-0", "alt": "The ship INS Khukri by the sea", "by": "Shambhavivats", "license": "CC BY-SA 4.0", "page": "INS_Khukri_2026.jpg" },
+      { "file": "diu/ins-1", "alt": "A model of the ship at the memorial", "by": "Archan dave", "license": "CC BY-SA 3.0", "page": "Model_of_INS_Khukri_at_memorial_of_the_ship,_2012.jpg" }
+    ],
+    "Sunset at Nagoa Beach": [
+      { "file": "diu/nagoa-0", "alt": "Sunset at Nagoa Beach", "by": "Sudhakar Kumawat", "license": "CC BY-SA 4.0", "page": "Nagoa_Beach_2_DIU.jpg" },
+      { "file": "diu/nagoa-1", "alt": "Palms on Nagoa Beach", "by": "JediPro", "license": "CC BY-SA 3.0", "page": "Nagoa_Beach_-_panoramio.jpg" }
+    ],
+    "Gangeshwar Temple, in the waves": [
+      { "file": "diu/gangeshwar-0", "alt": "Offerings under a carved cobra, by the sea", "by": "Shakti", "license": "CC BY-SA 3.0", "page": "Gangeshwar_Temple.jpg" }
+    ],
+    "Vanakbara’s fishing harbour": [
+      { "file": "diu/vanakbara-0", "alt": "Fishing boats at Vanakbara", "by": "SMarndi", "license": "CC BY-SA 4.0", "page": "Vanakbara_Port,_Diu,_Diu-42-_29.06.2021.jpg" },
+      { "file": "diu/vanakbara-1", "alt": "A painted fishing boat", "by": "SMarndi", "license": "CC BY-SA 4.0", "page": "Vanakbara_Port,_Diu,_Diu-34-_29.06.2021.jpg" }
+    ],
+    "Ghoghla Beach": [
+      { "file": "diu/ghoghla-0", "alt": "Clean sand near Ghoghla", "by": "SMarndi", "license": "CC BY-SA 4.0", "page": "Clean_coast_between_Ghoghla_and_Khodighar_Beach,_Diu-20-_29.06.2021.jpg" },
+      { "file": "diu/ghoghla-1", "alt": "Waves on the rocks near Ghoghla", "by": "SMarndi", "license": "CC BY-SA 4.0", "page": "Wide_landscape_of_textured_rocks_during_high_tide,_Diu-3-_29.06.2021.jpg" }
+    ],
+    "Water sports at Nagoa": [
+      { "file": "diu/water-0", "alt": "Nagoa Beach", "by": "JediPro", "license": "CC BY-SA 3.0", "page": "Nagoa_Beach_-_panoramio_(1).jpg" }
+    ],
+    "Somnath Temple for the day": [
+      { "file": "diu/somnath-0", "alt": "Somnath Temple from the air", "by": "Ms Sarah Welch", "license": "CC0", "page": "\"Aerial_view_of_Somnath_temple_01,_Prabhas_Patan_Gujarat.jpg" },
+      { "file": "diu/somnath-1", "alt": "The old temple at Somnath", "by": "VasuVR", "license": "CC BY-SA 4.0", "page": "Guj21_Somnath_Temple_built_by_Ahilya_Bai_Holkar.jpg" }
+    ],
+    "Lion safari, Sasan Gir": [
+      { "file": "diu/lion-0", "alt": "A lioness in Gir", "by": "A. J. T. Johnsingh, WWF-India and NCF", "license": "CC BY-SA 4.0", "page": "Lioness_Gir_10_Jan_2014_AJT_Johnsingh_DSCN0010.jpg" },
+      { "file": "diu/lion-1", "alt": "Lions at a waterhole", "by": "A. J. T. Johnsingh, WWF-India and NCF", "license": "CC BY-SA 4.0", "page": "Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg" }
+    ],
+    "Zampa Gateway": [
+      { "file": "diu/zampa-0", "alt": "Zampa Gateway", "by": "Viraat Kothare", "license": "CC BY-SA 3.0", "page": "View_of_Zampa_Gateway.JPG" },
+      { "file": "diu/zampa-1", "alt": "The old city’s gate", "by": "Amitabhtk", "license": "CC BY-SA 4.0", "page": "Gate_of_diu_city_in_India.jpg" }
+    ],
+    "Diu Museum, St. Thomas Church": [
+      { "file": "diu/diumuseum-0", "alt": "St. Thomas Church, now the museum", "by": "Srinath G M", "license": "CC BY-SA 3.0", "page": "Diu,Gujarat,India_(32).jpg" },
+      { "file": "diu/diumuseum-1", "alt": "The front of St. Thomas Church", "by": "Viraat Kothare", "license": "CC BY-SA 3.0", "page": "Front_View_Thomas_Church.JPG" }
+    ]
+  },
+  "dishes": [
+    {
+      "name": "Grilled fish", "kind": "Non-veg", "about": "The morning’s catch with garlic, lime and chilli.",
+      "photos": [
+        { "file": "food/grilledfish-b7", "alt": "Tandoori fish with salad", "by": "Mohmadsoyab Qureshi", "license": "CC BY-SA 4.0", "page": "Tandoori_Fish_-_Fisherman's_Family_Bar_&_Restaurant_,_Palolem_-_South_Goa_-_20180912_155327.jpg" },
+        { "file": "food/grilledfish-b12", "alt": "A whole tandoori fish", "by": "Jpatokal", "license": "CC BY-SA 4.0", "page": "TandooriFish.JPG" }
+      ],
+      "eateries": [
+        { "name": "O’Coqueiro", "area": "Diu town" }
+      ]
+    },
+    {
+      "name": "Prawn curry", "kind": "Non-veg", "about": "Goan-style, with coconut, from Diu’s Portuguese kitchens.",
+      "photos": [
+        { "file": "food/prawncurry-5", "alt": "Prawn malai curry", "by": "Prads2189", "license": "CC BY-SA 4.0", "page": "Prawn_Malai_Curry.jpg" },
+        { "file": "food/prawncurry-8", "alt": "Prawns in coconut masala", "by": "Batterypacks", "license": "CC BY-SA 4.0", "page": "Prawn_coconut_masala.jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Kathiyawadi thali", "kind": "Veg", "about": "Sev tameta, bajra rotla, ringan no olo and chaas.",
+      "photos": [
+        { "file": "food/gujaratithali-3", "alt": "Gujarati thali", "by": "Amol Sinha", "license": "CC BY-SA 4.0", "page": "Gujarati_Thali_1.jpg" },
+        { "file": "food/gujaratithali-12", "alt": "Thali with rotis and sweets", "by": "SwatiGupta1986", "license": "CC BY-SA 4.0", "page": "Indian_Thali_(Gujrati).jpg" }
+      ],
+      "eateries": []
+    },
+    {
+      "name": "Coconut water", "kind": "Veg", "price": "₹40–60", "about": "Cut open at the beach, any hour of the day.",
+      "photos": [
+        { "file": "food/coconut-9", "alt": "Tender coconuts", "by": "Tshrinivasan", "license": "CC BY-SA 3.0", "page": "Tender_coconut_for_sale.jpeg" },
+        { "file": "food/coconut-13", "alt": "A heap of tender coconuts", "by": "Gatursingh", "license": "CC BY-SA 3.0", "page": "Tender_coconut_2.jpg" }
+      ],
+      "eateries": []
+    }
+  ]
+}
