@@ -361,7 +361,10 @@ public class TravelOptionCalculator {
         if (leg.flight() == null) {
             return " · estimated fare: check that a bus runs on your day";
         }
-        return leg.estimated() ? " · estimated fare, may have a stop" : leg.stops() > 0 ? " · usually 1 stop" : " · direct";
+        if (leg.stops() == 0) {
+            return leg.estimated() ? " · direct, estimated fare" : " · direct";
+        }
+        return leg.estimated() ? " · estimated fare, may have a stop" : " · usually 1 stop";
     }
 
     static int travelNights(TravelMode mode, double hoursOneWay) {

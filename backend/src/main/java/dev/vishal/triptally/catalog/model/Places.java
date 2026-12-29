@@ -3,6 +3,7 @@ package dev.vishal.triptally.catalog.model;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * places.json: facts that plans from any city need. Where things are and how far apart, not what
@@ -11,6 +12,7 @@ import java.util.Optional;
  * @param bigCities where most trips start: city keys, and a Delhi zone's for Delhi. The page of a place has its price from each
  * @param railVia   for some stations, the one before it that every train from the main lines comes through. A single railway leads
  *                  into the North-East, past Bangladesh, and those to Gujarat's west coast go around the Gulf of Khambhat
+ * @param directFlights for an airport, others that a direct flight connects it with. Each pair is here once
  */
 public record Places(
         Map<String, Airport> airports,
@@ -19,7 +21,8 @@ public record Places(
         Map<String, String> railVia,
         Map<String, DestinationFacts> destinations,
         List<FarTown> farTowns,
-        Map<String, List<Integer>> flights
+        Map<String, List<Integer>> flights,
+        Map<String, Set<String>> directFlights
 ) {
 
     public static final String DELHI_AIRPORT = "DEL";
@@ -97,8 +100,13 @@ public record Places(
         return facts == null ? null : facts.state();
     }
 
-    /** The usual flight as of the day places.json was made: the starting point until newer fares are fetched. */
+    /** The usual flight as of the day places.json was made: the starting point until newer fares are fetched. The way back costs about the same. */
     public Optional<UsualFlight> flight(String from, String to) {
-        return Optional.ofNullable(flights.get(from + "-" + to)).map(f -> new UsualFlight(f.get(0), f.get(1), f.get(2), false));
+        return Optional.ofNullable(flights.getOrDefault(from + "-" + to, flights.get(to + "-" + from)))
+                .map(f -> new UsualFlight(f.get(0), f.get(1), f.get(2), false));
+    }
+
+    public boolean fliesDirect(String from, String to) {
+        return directFlights.getOrDefault(from, Set.of()).contains(to) || directFlights.getOrDefault(to, Set.of()).contains(from);
     }
 }

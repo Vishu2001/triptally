@@ -71,6 +71,17 @@ class PlacesTest {
         });
     }
 
+    @Test
+    void directFlightsAreBetweenAirportsWeKnow() {
+        assertThat(places.directFlights()).isNotEmpty().allSatisfy((from, others) -> {
+            assertThat(places.airports()).containsKey(from).containsKeys(others.toArray(String[]::new));
+            assertThat(others).doesNotContain(from);
+        });
+        assertThat(places.fliesDirect("BOM", "VTZ")).isTrue();
+        assertThat(places.fliesDirect("VTZ", "BOM")).isTrue();
+        assertThat(places.fliesDirect("PAT", "AGX")).isFalse();
+    }
+
     /** The bus rules are found by state name, so a misspelt one would quietly go missing. */
     @Test
     void everyStateBusRuleBelongsToAStateWeKnow() throws Exception {

@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -32,6 +33,7 @@ class UsualFlightsTest {
     private Ticket direct;
     private int directDays = 28;
     private Ticket any;
+    private Map<String, Set<String>> directFlights = Map.of();
 
     private final FareSource source = new FareSource() {
         @Override
@@ -66,7 +68,7 @@ class UsualFlightsTest {
 
     private UsualFlights flights(Map<String, List<Integer>> saved, List<RouteFare> nightly) {
         UsualFlights flights = new UsualFlights(new DatedFares(source), new DatePricing(RealLongWeekends.read()), new DistanceCalculator(),
-                new Places(AIRPORTS, Map.of(), List.of(), Map.of(), Map.of(), List.of(), saved));
+                new Places(AIRPORTS, Map.of(), List.of(), Map.of(), Map.of(), List.of(), saved, directFlights));
         flights.useNightly(nightly);
         return flights;
     }
@@ -92,6 +94,16 @@ class UsualFlightsTest {
         });
     }
 
+    /** Too few tickets when asking for direct flights only, enough when asking for all: those can still be direct. */
+    @Test
+    void aFlightMostlyFoundWithoutAStopIsDirect() {
+        any = new Ticket(4000, 0, 80, 80);
+        assertThat(find(Map.of())).satisfies(f -> {
+            assertThat(f.stops()).isZero();
+            assertThat(f.estimated()).isFalse();
+        });
+    }
+
     @Test
     void neverPlansOnANightAtAnAirportOrTwoStops() {
         any = new Ticket(5000, 1, 200, 1300);
@@ -109,6 +121,28 @@ class UsualFlightsTest {
             assertThat(f.estimated()).isTrue();
             assertThat(f.fare()).isBetween(3000, 8000);
         });
+    }
+
+    @Test
+    void theSavedFareOfTheWayBackIsBetterThanAnEstimate() {
+        assertThat(find(Map.of("GOI-BOM", List.of(3900, 0, 70)))).isEqualTo(new UsualFlight(3900, 0, 70, false));
+    }
+
+    @Test
+    void anEstimateHasAStopOnlyWhereNobodyFliesDirect() {
+        assertThat(find(Map.of())).satisfies(f -> {
+            assertThat(f.stops()).isEqualTo(1);
+            assertThat(f.minutes()).isGreaterThan(300);
+        });
+        for (Map<String, Set<String>> either : List.of(Map.of("BOM", Set.of("GOI")), Map.of("GOI", Set.of("BOM")))) {
+            directFlights = either;
+            assertThat(find(Map.of())).satisfies(f -> {
+                assertThat(f.estimated()).isTrue();
+                assertThat(f.stops()).isZero();
+                assertThat(f.fare()).isBetween(4000, 4800); // 425 km
+                assertThat(f.minutes()).isBetween(60, 80);
+            });
+        }
     }
 
     @Test

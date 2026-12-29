@@ -106,12 +106,14 @@ public class UsualFlights {
     /** The middle fare and time over many departure days, so a few odd tickets can't move them. */
     private Optional<UsualFlight> usual(Leg.Flight route, boolean directOnly, LocalDate today, Tickets tickets) {
         List<Double> prices = new ArrayList<>();
+        List<Integer> stops = new ArrayList<>();
         List<Integer> minutes = new ArrayList<>();
         for (YearMonth month : months(today)) {
             tickets.of(route.from(), route.to(), month, directOnly).forEach((day, ticket) -> {
                 if (day.isAfter(today) && usable(ticket)) {
                     // A late or holiday booking isn't the usual price: take out what DatePricing adds back for such a day.
                     prices.add(ticket.price() / datePricing.flight(day, today).value());
+                    stops.add(ticket.stops());
                     minutes.add(ticket.totalMinutes());
                 }
             });
@@ -119,7 +121,7 @@ public class UsualFlights {
         if (prices.size() < MIN_DAYS) {
             return Optional.empty();
         }
-        return Optional.of(new UsualFlight((int) Math.round(FareReview.median(prices) / 100) * 100, directOnly ? 0 : 1,
+        return Optional.of(new UsualFlight(toHundreds(FareReview.median(prices)), (int) Math.round(FareReview.median(stops)),
                 (int) Math.round(FareReview.median(minutes)), false));
     }
 
@@ -127,12 +129,24 @@ public class UsualFlights {
         return t.stops() <= 1 && t.totalMinutes() > 0 && t.totalMinutes() <= LONGEST_MINUTES;
     }
 
-    /** No ticket known: one stop on the way, at the price and time that fit 147 such routes with tickets (Dec 2026; half are within 18%). */
+    /**
+     * No ticket known: the price and time that fit the saved routes, 343 with a direct flight and 522 without
+     * (Dec 2026; half are within 19%).
+     */
     private UsualFlight estimate(String from, String to) {
         double km = distances.straightLineKm(places.airports().get(from).location(), places.airports().get(to).location());
-        int fare = (int) Math.round((5000 + 2.5 * km) / 100) * 100;
-        double hours = 2 * 0.6 + km * 1.2 / CRUISE_KMPH + STOP_HOURS;
-        return new UsualFlight(fare, 1, (int) Math.round(hours * 60), true);
+        if (places.fliesDirect(from, to)) {
+            return new UsualFlight(toHundreds(2600 + 4 * km), 0, toMinutes(0.6 + km / CRUISE_KMPH), true);
+        }
+        return new UsualFlight(toHundreds(5000 + 2.5 * km), 1, toMinutes(2 * 0.6 + km * 1.2 / CRUISE_KMPH + STOP_HOURS), true);
+    }
+
+    private static int toHundreds(double fare) {
+        return (int) Math.round(fare / 100) * 100;
+    }
+
+    private static int toMinutes(double hours) {
+        return (int) Math.round(hours * 60);
     }
 
     private static List<YearMonth> months(LocalDate today) {
