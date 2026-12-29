@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/budget-trips/[cit
   const answer = await savedBudgetTrips(key);
   const some = answer && cheapestTrips(answer, FIRST_WISH.days).slice(0, 3).map((t) => t.name);
   const title = titleFrom(name);
-  const description = `Every place you can go from ${name}${key in ALSO ? ` (${ALSO[key]})` : ""} for ₹5,000, ₹10,000 or more${some?.length ? `: ${some.join(", ")} and others` : ""}. Each with the cost per person of travel, stay and food.`;
+  const description = `Every trip from ${name}${key in ALSO ? ` (${ALSO[key]})` : ""} for ₹5,000, ₹10,000 or more${some?.length ? `: ${some.join(", ")} and others` : ""}. The cost per person covers travel, stay and food.`;
   return {
     title,
     description,
