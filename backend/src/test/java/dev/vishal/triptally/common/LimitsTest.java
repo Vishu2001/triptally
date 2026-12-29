@@ -26,7 +26,8 @@ import dev.vishal.triptally.admin.security.AdminTokenInterceptor;
 import dev.vishal.triptally.common.limits.Counter;
 
 /** One visitor can't flood the API or guess the admin token, and nobody else notices. */
-@SpringBootTest(properties = {"app.admin.token=test-admin-token", "app.limits.requests-per-minute=20", "app.limits.places-per-hour=2", "app.limits.polls-per-hour=2"})
+@SpringBootTest(properties = {"app.admin.token=test-admin-token", "app.limits.requests-per-minute=20", "app.limits.places-per-hour=2", "app.limits.polls-per-hour=2",
+        "app.limits.sign-ins-per-hour=2"})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class LimitsTest {
@@ -77,6 +78,16 @@ class LimitsTest {
         from("10.0.0.6", get("/api/polls/abcdefghij")).andExpect(status().isNotFound());
         from("10.0.0.6", post("/api/polls/abcdefghij/votes").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"voter\":\"4d1c1a5e-0000-4000-8000-000000000000\",\"name\":\"Aman\",\"place\":\"goa\"}")).andExpect(status().isNotFound());
+    }
+
+    /** Without Google's settings nobody can sign in: 503. Trying still counts. */
+    @Test
+    void andSigningIn() throws Exception {
+        String body = "{\"code\":\"4/abc\",\"verifier\":\"%s\",\"nonce\":\"%s\"}".formatted("v".repeat(43), "n".repeat(43));
+        for (int expected : new int[] {503, 503, 429}) {
+            from("10.0.0.7", post("/api/sign-in").header(HttpHeaders.ORIGIN, "http://localhost:3000").contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().is(expected));
+        }
     }
 
     @Test

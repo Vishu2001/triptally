@@ -8,6 +8,7 @@ import java.util.List;
  *
  * @param from  where they start, as it's shown
  * @param votes in the order they were given
+ * @param mine  the place voted for by the account that asks, or null
  */
 public record PollResponse(
         String id,
@@ -22,7 +23,8 @@ public record PollResponse(
         int toddlers,
         int infants,
         List<Trip> trips,
-        List<Vote> votes
+        List<Vote> votes,
+        String mine
 ) {
 
     /**

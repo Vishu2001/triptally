@@ -15,7 +15,8 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Stops one address from keeping the server busy. Generous on purpose: Indian mobile networks put many
  * phones behind one address, and a real visitor makes a handful of requests a minute.
- * Asking for a new place or for a vote writes to the database, so each of these has its own, lower limit.
+ * Asking for a new place or for a vote writes to the database, and signing in asks Google, so each of these has its own,
+ * lower limit.
  */
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
@@ -37,11 +38,13 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     private final List<HourlyLimit> hourly;
 
     public RateLimitInterceptor(@Value("${app.limits.requests-per-minute}") int requestsPerMinute,
-            @Value("${app.limits.places-per-hour}") int placesPerHour, @Value("${app.limits.polls-per-hour}") int pollsPerHour) {
+            @Value("${app.limits.places-per-hour}") int placesPerHour, @Value("${app.limits.polls-per-hour}") int pollsPerHour,
+            @Value("${app.limits.sign-ins-per-hour}") int signInsPerHour) {
         this.requestsPerMinute = requestsPerMinute;
         this.hourly = List.of(
                 new HourlyLimit("/api/place-requests", placesPerHour, "Thanks, that's plenty of places for now. Please try again in an hour."),
-                new HourlyLimit("/api/polls", pollsPerHour, "That's plenty of polls for now. Please try again in an hour."));
+                new HourlyLimit("/api/polls", pollsPerHour, "That's plenty of polls for now. Please try again in an hour."),
+                new HourlyLimit("/api/sign-in", signInsPerHour, "A lot of people signed in from here just now. Please try again in an hour."));
     }
 
     @Override

@@ -4,6 +4,7 @@ import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
@@ -14,6 +15,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import dev.vishal.triptally.accounts.model.Account;
 import dev.vishal.triptally.common.exception.TooManyRequestsException;
 import dev.vishal.triptally.common.exception.UnknownOptionException;
 import dev.vishal.triptally.planner.dto.PlanRequest;
@@ -43,6 +45,8 @@ public class PollServiceImpl implements PollService {
     private static final Pattern ID = Pattern.compile("[" + LETTERS + "]{" + ID_LENGTH + "}");
     /** More friends than go on one trip. */
     static final int MOST_VOTES = 50;
+    /** As many as the website lists. */
+    private static final int LATEST = 6;
 
     /**
      * What the trips cost now.
@@ -65,32 +69,40 @@ public class PollServiceImpl implements PollService {
     }
 
     @Override
-    public PollResponse ask(PollTrips trips) {
+    public PollResponse ask(PollTrips trips, Account by) {
         String problem = prices.to(trips).problem(); // before it's saved. An unknown place or start stops here too
         if (problem != null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, problem);
         }
-        return store.add(newId(), trips).map(this::toResponse)
+        return store.add(newId(), trips, by == null ? null : by.id()).map(poll -> toResponse(poll, by))
                 .orElseThrow(() -> new TooManyRequestsException("We've had a lot of new polls today. Please try again tomorrow."));
     }
 
     @Override
-    public PollResponse find(String id) {
-        return toResponse(get(id));
+    public PollResponse find(String id, Account by) {
+        return toResponse(get(id), by);
     }
 
     @Override
-    public PollResponse vote(String id, NewVote vote) {
+    public List<PollResponse> of(Account account) {
+        return store.of(account.id(), LATEST).stream().map(poll -> toResponse(poll, account)).toList();
+    }
+
+    @Override
+    public PollResponse vote(String id, NewVote vote, Account by) {
         Poll poll = get(id);
+        UUID voter = by == null ? vote.voter() : by.id();
+        String name = by == null ? vote.name().strip().replaceAll("\\s+", " ") : by.name();
         if (vote.place() != null) {
             if (!poll.trips().has(vote.place())) {
                 throw new UnknownOptionException("place", vote.place());
             }
-            if (poll.votes().size() >= MOST_VOTES && poll.votes().stream().noneMatch(given -> given.voter().equals(vote.voter()))) {
+            if (poll.votes().size() >= MOST_VOTES
+                    && poll.votes().stream().noneMatch(given -> given.voter().equals(voter) || given.voter().equals(vote.voter()))) {
                 throw new TooManyRequestsException("%d friends have voted here, and there's no room for more.".formatted(MOST_VOTES));
             }
         }
-        return toResponse(store.vote(id, new Vote(vote.voter(), vote.name().strip().replaceAll("\\s+", " "), vote.place())));
+        return toResponse(store.vote(id, new Vote(voter, name, vote.place()), vote.voter()), by);
     }
 
     /** Between the first look at flight fares and the backup, so the database is awake anyway. */
@@ -127,13 +139,14 @@ public class PollServiceImpl implements PollService {
         return TripDay.inRange(start) ? start : null;
     }
 
-    private PollResponse toResponse(Poll poll) {
+    private PollResponse toResponse(Poll poll, Account by) {
         PollTrips t = poll.trips();
         Party party = Party.of(t.people(), t.children(), t.toddlers(), t.infants());
         Priced now = prices.to(t);
         return new PollResponse(poll.id(), now.from(), t.zone(), t.city(), t.lat(), t.lng(), t.town(),
                 party.people(), party.children(), party.toddlers(), party.infants(), now.trips(),
-                poll.votes().stream().map(vote -> new PollResponse.Vote(vote.name(), vote.place())).toList());
+                poll.votes().stream().map(vote -> new PollResponse.Vote(vote.name(), vote.place())).toList(),
+                by == null ? null : poll.votes().stream().filter(vote -> vote.voter().equals(by.id())).map(Vote::place).findFirst().orElse(null));
     }
 
     private static PollResponse.Trip toDto(PollTrips.Trip trip, PlanResponse plan) {

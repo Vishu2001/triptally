@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs in the "backup" container. Saves the database (prices, fare history, requested places, votes) to
+# Runs in the "backup" container. Saves the database (prices, fare history, requested places, votes, accounts) to
 # deploy/backups every night at 03:45 India time, and keeps the last 14. That's just after the daily fare
 # check, so Neon is awake anyway. The database is at Neon and the copies are here: losing either one loses nothing.
 #

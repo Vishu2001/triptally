@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Pattern;
 /**
  * DTO: the JSON body of POST /api/polls/{id}/votes.
  *
+ * Signed in, the account's own number and name count, and a vote this phone gave before that goes.
+ *
  * @param voter made up by the phone for this poll. The same one again changes its vote
  * @param name  a first name in any script (some need a joiner between two letters). No links or markup: friends read it
  * @param place the destination they'd like, or null to take the vote back

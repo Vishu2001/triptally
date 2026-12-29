@@ -46,6 +46,7 @@ services:
       ADMIN_TOKEN: ${ADMIN_TOKEN:?set it in .env}
       TRAVELPAYOUTS_TOKEN: ${TRAVELPAYOUTS_TOKEN:-}
       FARES_AUTO_APPLY: ${FARES_AUTO_APPLY:-true}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       APP_ADMIN_TOKEN_MIN_LENGTH: 32
       SERVER_FORWARD_HEADERS_STRATEGY: native   # the visitor's own address, from Caddy: the rate limit counts per address
       APP_CORS_ALLOWED_ORIGINS: ${SITE_ORIGIN:?set it in .env}

@@ -107,7 +107,7 @@ class PollControllerTest {
         String date = TripDay.today().plusDays(40).toString();
         String withDate = OOTY.replace("}", ",\"startDate\":\"" + date + "\",\"oneStop\":true}");
         for (String start : List.of(MUMBAI, "\"zone\":\"noida\",\"people\":5,\"children\":2", "\"lat\":12.037,\"lng\":75.36,\"town\":\"Taliparamba\",\"people\":2")) {
-            PollResponse poll = polls.find(asked(body(start, GOA, JAIPUR, withDate).replace("\"bus\"", "\"train\"")));
+            PollResponse poll = polls.find(asked(body(start, GOA, JAIPUR, withDate).replace("\"bus\"", "\"train\"")), null);
             assertThat(poll.trips()).hasSize(3).allSatisfy(trip -> {
                 PlanResponse plan = planner.plan(new PlanRequest(poll.zone(), poll.city(), poll.lat(), poll.lng(), poll.town(), null, trip.destination(),
                         poll.people(), poll.children(), poll.toddlers(), poll.infants(), trip.days(), trip.tier(), trip.mode(), null, null, trip.startDate(), trip.oneStop()));
