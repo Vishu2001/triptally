@@ -182,13 +182,13 @@ Neon's free plan counts the hours the database is awake, so the backend keeps pr
 
 ## Signing in (optional)
 
-Until there's a client at Google, the site has no sign-in and everything else works. To make one:
+The live site has its own client at Google, and your copy needs one too. Until its secret is in place nobody can sign in, and everything else works. To make one:
 
-1. In the [Google Auth Platform](https://console.cloud.google.com/auth/clients), **Create client**, type **Web application**.
-2. **Authorised redirect URIs:** `https://<your site>/signed-in`, and `http://localhost:3000/signed-in` for your own machine.
-3. Its ID is public. It goes in `frontend/src/lib/signIn.ts` and in `application.properties` (`app.google.client-id`).
-4. Its secret isn't. It goes in `.env` as `GOOGLE_CLIENT_SECRET`, on your machine and in `deploy/` on the server.
-5. Under **Audience**, **Publish app**. Until then only the test users you list can sign in.
+1. In the [Google Auth Platform](https://console.cloud.google.com/auth/clients), **Get started**: the app's name, your email, audience **External**.
+2. Under **Branding**, give the home page, the privacy page and the domain. Then, under **Audience**, **Publish app**. Until then only the test users you list can sign in.
+3. **Create client**, type **Web application**. **Authorised redirect URIs:** `https://<your site>/signed-in`, and `http://localhost:3000/signed-in` for your own machine.
+4. Its ID is public. It goes in `frontend/src/lib/signIn.ts` and in `application.properties` (`app.google.client-id`).
+5. Its secret isn't, and Google shows it only once. It goes in `.env` as `GOOGLE_CLIENT_SECRET`, on your machine and in `deploy/` on the server.
 
 The browser goes to Google's page and comes back to `/signed-in` with a code (the authorization code flow, with PKCE). The backend swaps it for the person's number and first name, and gives the device a random token of our own for a year. The database keeps only the token's SHA-256, so a copy of it lets nobody in.
 
