@@ -246,13 +246,13 @@ a.link-out:hover, a:hover .link-out { text-decoration: underline; text-underline
 .top-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sand); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity 0.25s; }
 .top-bar[data-solid="true"]::before { opacity: 1; }
 .bar-button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99rem; background: rgb(15 34 35 / 0.78); color: #fff; }
-.bar-pill { width: auto; grid-auto-flow: column; gap: 0.4rem; padding-inline: 1.1rem; font-weight: 500; }
-.bar-pill > :is(.initial, .google-chip) { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-left: -0.65rem; border-radius: 50%; }
+.bar-pill { --side: 1.1rem; width: auto; grid-auto-flow: column; gap: 0.4rem; padding-inline: var(--side); font-weight: 500; }
+.bar-pill > :is(.initial, .google-chip) { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-left: calc(0.5rem - var(--side)); border-radius: 50%; } /* as far from the left as from the top */
 .bar-pill > .initial { background: var(--amber); color: #0f2223; font-weight: 600; line-height: 1; }
 .bar-pill > .google-chip { background: #fff; }
 .sign-in-pill { transition: opacity 0.4s; }
 .sign-in-pill[data-ready="false"] { visibility: hidden; opacity: 0; }
-@media (width < 22.5rem) { .bar-pill { padding-inline: 0.6rem; } } /* the smallest phones */
+@media (width < 22.5rem) { .bar-pill { --side: 0.6rem; } } /* the smallest phones */
 a.bar-pill:hover { background: rgb(15 34 35 / 0.95); }
 .price-bar { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .price-bar[data-away="true"] { transform: translateY(100%); }

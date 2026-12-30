@@ -10,7 +10,7 @@ import { useHydrated } from "./useHydrated";
 // https://developers.google.com/identity/protocols/oauth2/web-server
 
 /** Our client at Google. Everyone can see it in the address of Google's page. "": signing in is switched off. */
-const CLIENT = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
+const CLIENT = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "931082986318-4vq20k830rool476oholvoodl7eeiagf.apps.googleusercontent.com";
 /** Where Google sends them back to (app/signed-in). It's in the client's settings at Google and in the API too. */
 const RETURN_PAGE = "/signed-in";
 
