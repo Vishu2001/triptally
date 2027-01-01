@@ -69,9 +69,9 @@ public class AccountServiceImpl implements AccountService {
         byte[] token = new byte[TOKEN_BYTES];
         random.nextBytes(token);
         String text = Base64.getUrlEncoder().withoutPadding().encodeToString(token);
-        Account account = store.of(person.id(), firstName(person.name()));
+        Account account = store.of(person.id(), firstName(person.name()), person.email());
         store.signIn(hash(text), account);
-        return new SignInResponse(text, account.name());
+        return new SignInResponse(text, account.name(), account.email());
     }
 
     @Override
@@ -90,7 +90,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public AccountResponse look(Account account) {
-        return new AccountResponse(account.name(), store.trips(account.id()));
+        return new AccountResponse(account.name(), account.email(), store.trips(account.id()));
     }
 
     /** A place we no longer have is left out: the rest still counts. */

@@ -4,10 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -132,9 +134,13 @@ class AccountControllerTest {
         return send(post("/api/sign-in").header(HttpHeaders.ORIGIN, SITE), null, "{\"code\":\"4/abc\",\"verifier\":\"%s\",\"nonce\":\"%s\"}".formatted(VERIFIER, NONCE));
     }
 
-    /** The token of a device that's signed in now. */
     private String signIn(String id, String name) throws Exception {
-        says = person(id, name);
+        return signIn(id, name, null, false);
+    }
+
+    /** The token of a device that's signed in now. */
+    private String signIn(String id, String name, String email, boolean checked) throws Exception {
+        says = email == null ? person(id, name) : person(id, name).replace("{", "{\"email\":\"%s\",\"email_verified\":%b,".formatted(email, checked));
         return JsonPath.read(tryToSignIn().andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8), "$.token");
     }
 
@@ -166,6 +172,24 @@ class AccountControllerTest {
                 Map.entry("code", "4/abc"), Map.entry("code_verifier", VERIFIER), Map.entry("redirect_uri", SITE + "/signed-in"));
         // A copy of the database signs nobody in
         assertThat(jdbc.sql("select token_hash from sign_in").query(String.class).single()).hasSize(64).isNotEqualTo(token);
+    }
+
+    @Test
+    void onlyTheyThemselvesSeeTheirEmail() throws Exception {
+        String before = signIn("1001", "Santosh"); // the website didn't ask Google for it yet
+        me(before).andExpect(status().isOk()).andExpect(jsonPath("$.email").isEmpty());
+
+        String token = signIn("1001", "Santosh", "santosh@example.com", true), poll = poll(token);
+        me(token).andExpect(jsonPath("$.email").value("santosh@example.com"));
+        me(before).andExpect(jsonPath("$.email").value("santosh@example.com")); // on their other devices too
+        says = person("1001", "Santosh").replace("{", "{\"email\":\"new@example.com\",\"email_verified\":true,");
+        tryToSignIn().andExpect(jsonPath("$.email").value("new@example.com"));
+        // One that Google hasn't checked could be anybody's
+        me(signIn("1001", "Santosh", "riya@example.com", false)).andExpect(jsonPath("$.email").value("new@example.com"));
+        assertThat(jdbc.sql("select email from account").query(String.class).single()).isEqualTo("new@example.com");
+
+        vote(poll, token, UUID.randomUUID(), "Santosh", "goa").andExpect(jsonPath("$.votes", hasSize(1))).andExpect(content().string(not(containsString("@"))));
+        send(get("/api/polls/" + poll), null, null).andExpect(content().string(not(containsString("@"))));
     }
 
     @Test

@@ -33,10 +33,11 @@ import tools.jackson.databind.json.JsonMapper;
 public class GoogleClient {
 
     /**
-     * @param id   the number Google knows them by. It never changes, and an email can
-     * @param name their first name as they typed it at Google, or ""
+     * @param id    the number Google knows them by. It never changes, and an email can
+     * @param name  their first name as they typed it at Google, or ""
+     * @param email their email address, or null when Google hasn't checked that it's theirs
      */
-    public record Person(String id, String name) {
+    public record Person(String id, String name, String email) {
     }
 
     private static final Logger log = LoggerFactory.getLogger(GoogleClient.class);
@@ -109,6 +110,7 @@ public class GoogleClient {
             log.warn("An ID token that isn't for this sign-in");
             return Optional.empty();
         }
-        return Optional.of(new Person(id, says.path("given_name").asString(says.path("name").asString(""))));
+        String email = says.path("email_verified").asBoolean(false) ? says.path("email").asString(null) : null;
+        return Optional.of(new Person(id, says.path("given_name").asString(says.path("name").asString("")), email));
     }
 }

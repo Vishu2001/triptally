@@ -13,7 +13,7 @@ import dev.vishal.triptally.accounts.model.Account;
 import dev.vishal.triptally.accounts.model.SavedTrip;
 
 /**
- * Accounts, the devices that are signed in, and the trips they planned, in Postgres (tables: V9__accounts.sql).
+ * Accounts, the devices that are signed in, and the trips they planned, in Postgres (tables: V9__accounts.sql, V10__account_email.sql).
  *
  * The devices seen lately are in memory too. An open poll asks for new votes again and again, and the database sleeps when
  * nobody needs it. Right for one server: with several, a device that signs out at one would still be known at another.
@@ -32,13 +32,15 @@ public class AccountStore {
         this.jdbc = jdbc;
     }
 
-    /** The first time someone comes, this makes their account. */
-    public Account of(String google, String name) {
-        return jdbc.sql("""
-                        insert into account (id, google, name) values (:id, :google, :name)
-                        on conflict (google) do update set name = excluded.name
-                        returning id, name""")
-                .param("id", UUID.randomUUID()).param("google", google).param("name", name).query(Account.class).single();
+    /** The first time someone comes, this makes their account. After that it brings it up to date. */
+    public Account of(String google, String name, String email) {
+        Account account = jdbc.sql("""
+                        insert into account (id, google, name, email) values (:id, :google, :name, :email)
+                        on conflict (google) do update set name = excluded.name, email = coalesce(excluded.email, account.email)
+                        returning id, name, email""")
+                .param("id", UUID.randomUUID()).param("google", google).param("name", name).param("email", email).query(Account.class).single();
+        forget(account.id()); // their other devices get to know it too
+        return account;
     }
 
     public void signIn(String tokenHash, Account account) {
@@ -51,7 +53,7 @@ public class AccountStore {
             lately.clear();
         }
         return Optional.ofNullable(lately.computeIfAbsent(tokenHash, token -> jdbc.sql("""
-                        select account.id, account.name from sign_in join account on account.id = account_id
+                        select account.id, account.name, account.email from sign_in join account on account.id = account_id
                         where token_hash = :token and sign_in.created_at > now() - make_interval(days => :days)""")
                 .param("token", token).param("days", DAYS_SIGNED_IN).query(Account.class).optional().orElse(null)));
     }
@@ -64,6 +66,10 @@ public class AccountStore {
     /** The devices that are signed in to it and its trips go with it. */
     public void delete(UUID account) {
         jdbc.sql("delete from account where id = :id").param("id", account).update();
+        forget(account);
+    }
+
+    private void forget(UUID account) {
         lately.values().removeIf(known -> known.id().equals(account));
     }
 
