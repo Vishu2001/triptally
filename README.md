@@ -57,7 +57,7 @@ Without a token all of this is off and the catalog's prices are used.
 - **Trips by budget** (`/budget-trips`, and one page for each of 16 big cities): every place that ₹2,000 to ₹50,000 a person pays for, with the nights, the way there and the price. All the trips of a city come in one answer, so changing the budget or the days shows the new ones at once
 - **Vote with friends** (`/vote`): pick two to five trips and send one link. A friend taps the place they'd like, and signs in with Google or just types a first name. Every vote is a stroke of the pen under its place, with the names next to it, and the place with the most votes comes first. Once everyone who's going has voted, the winner takes over the page with a button to its plan
 - **Your trips:** the last trip to each place stays on the start page, one tap away, and the form starts with the same city, group and style as the last time. No account needed: the browser remembers them
-- **Sign in with Google (optional):** the same trips and polls on every device, and one vote for each person. An account is a first name and Google's number for that person. No email, no photo, and a button deletes it
+- **Sign in with Google (optional):** the same trips and polls on every device, and one vote for each person. The letter in the corner of each page opens their profile with all of it. An account is a first name, an email address that only they see, and Google's number for that person. No photo, and a button deletes it
 - **A page for each place** (`/trips/goa`): what a trip there costs each person from 16 big cities, where the money goes, what changes the price, what fits in those nights, what to eat and when to go. Every price opens its plan, which shows the same price
 - **Trips from your city** (`/trips`): every place with its price from one city, cheapest first
 - **Long weekends 2027** (`/long-weekends-2027`): every long weekend, which day to take off, and up to four trips from the visitor's city that fit it, at the price the plan will show. It goes by the holiday list of the city's state (13 states and the central government, each with its source, in `backend/src/main/resources/catalog/holidays.json`)
@@ -190,7 +190,7 @@ The live site has its own client at Google, and your copy needs one too. Until i
 4. Its ID is public. It goes in `frontend/src/lib/signIn.ts` and in `application.properties` (`app.google.client-id`).
 5. Its secret isn't, and Google shows it only once. It goes in `.env` as `GOOGLE_CLIENT_SECRET`, on your machine and in `deploy/` on the server.
 
-The browser goes to Google's page and comes back to `/signed-in` with a code (the authorization code flow, with PKCE). The backend swaps it for the person's number and first name, and gives the device a random token of our own for a year. The database keeps only the token's SHA-256, so a copy of it lets nobody in.
+The browser goes to Google's page and comes back to `/signed-in` with a code (the authorization code flow, with PKCE). The backend swaps it for the person's number, first name and email address, and gives the device a random token of our own for a year. The database keeps only the token's SHA-256, so a copy of it lets nobody in.
 
 ---
 

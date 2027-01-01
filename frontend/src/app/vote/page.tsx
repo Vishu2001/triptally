@@ -4,6 +4,7 @@ import { PHOTOS } from "@/components/photos";
 import VoteView from "@/components/VoteView";
 import { cheapestTrips } from "@/lib/budgetTrips";
 import { previewOf, savedBudgetTrips } from "@/lib/savedTrips";
+import { TRIP_PLACES } from "@/lib/tripPlaces";
 import type { Poll } from "@/lib/types";
 
 const title = "Vote with friends on where to go: a trip poll with prices";
@@ -31,5 +32,5 @@ async function example(): Promise<Poll | null> {
 }
 
 export default async function VotePage() {
-  return <VoteView example={await example()} focus={FOCUS} />;
+  return <VoteView example={await example()} focus={FOCUS} tripPlaces={TRIP_PLACES} />;
 }

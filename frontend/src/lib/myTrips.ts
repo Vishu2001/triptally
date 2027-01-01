@@ -1,4 +1,4 @@
-import { signedIn } from "./account";
+import { signedIn, updateAccount } from "./account";
 import { accountApi } from "./accountApi";
 import { keep } from "./keep";
 import type { SavedTrip } from "./types";
@@ -46,7 +46,8 @@ export function removeTrip(place: string) {
 export async function syncTrips() {
   if (!signedIn()) return;
   const mine = all().filter((t) => !t.saved && t.link.length <= LONGEST);
-  const { trips: account } = mine.length ? await accountApi.saveTrips(mine) : await accountApi.me();
+  const { trips: account, ...who } = mine.length ? await accountApi.saveTrips(mine) : await accountApi.me();
+  updateAccount(who);
   const sent = new Set(mine.map((t) => t.at)), since = all().filter((t) => !t.saved && !sent.has(t.at)), newer = new Set(since.map((t) => t.place));
   put([...account.filter((t) => !newer.has(t.place) && !gone.has(t.place)).map((t) => ({ ...t, saved: true })), ...since]);
 }

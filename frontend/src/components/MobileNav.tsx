@@ -9,10 +9,13 @@ import { tripLine } from "@/lib/modes";
 import { smoothly } from "@/lib/motion";
 import { useMyTrips } from "@/lib/myTrips";
 import { hasChildren, people, perWho } from "@/lib/party";
+import { signIn, useCanSignIn } from "@/lib/signIn";
 import type { Plan, TravelOption } from "@/lib/types";
 import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
+import { GoogleLogo } from "./GoogleButton";
 import NewTrip from "./NewTrip";
+import { Initial, ProfileButton } from "./Profile";
 import { ShareSheetButton } from "./ShareButton";
 import { TipsButton } from "./Tips";
 import { YourTripsPill } from "./YourTrips";
@@ -21,14 +24,15 @@ type Props = {
   plan: Plan | null; option?: TravelOption; folded: boolean; busy: boolean; suggestions: boolean;
   /** Opens the form, which is folded away on a phone while a plan is on screen. */
   onEdit: () => void;
+  onProfile: () => void;
 };
 
 // Phones only. At the top of the page the buttons stand on the photo; further down they get a bar of their own that
 // says which trip this is.
-export default function MobileNav({ plan, option, folded, busy, suggestions, onEdit }: Props) {
+export default function MobileNav({ plan, option, folded, busy, suggestions, onEdit, onProfile }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState({ top: true, form: true, price: true });
-  const trips = useMyTrips(), account = useAccount();
+  const trips = useMyTrips(), account = useAccount(), canSignIn = useCanSignIn();
   useEffect(() => {
     const look = () => {
       const form = document.getElementById("plan")?.getBoundingClientRect();
@@ -77,7 +81,7 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
     if (bookingLinks(plan, option).length) links.push(["book", "Book this trip", "sign"]);
     links.push(["share", "Share or copy link", "share"]);
   }
-  if ((trips.length || account) && !plan && !suggestions) links.push(["your-trips", "Your trips", "bookmark"]);
+  if (trips.length && !plan && !suggestions) links.push(["your-trips", "Your trips", "bookmark"]);
   links.push(["home", "Back to top", "next"]);
 
   return (
@@ -103,7 +107,7 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
         {plan || suggestions
           ? <button type="button" onClick={onEdit} className="bar-button bar-pill">Edit</button>
           : !at.form ? <button type="button" onClick={() => jump("plan")} className="btn animate-tip-text px-5">Plan trip</button>
-          : <YourTripsPill className="bar-button bar-pill" onJump={() => jump("your-trips")} />}
+          : <><YourTripsPill className="bar-button bar-pill" onJump={() => jump("your-trips")} /><ProfileButton onClick={onProfile} /></>}
       </div>
       <dialog ref={menu} aria-labelledby="trip-menu-title" onClick={(e) => { if (e.target === e.currentTarget) menu.current?.close(); }}
         className="paper fixed inset-0 m-0 h-dvh max-h-dvh w-[min(21rem,90vw)] max-w-none overflow-y-auto bg-card backdrop:bg-black/60">
@@ -115,6 +119,13 @@ export default function MobileNav({ plan, option, folded, busy, suggestions, onE
             </button>
           </div>
           <nav aria-label="Trip sections" className="mt-4 divide-y divide-line border-y border-line">
+            {account ? (
+              <button type="button" aria-haspopup="dialog" onClick={() => { menu.current?.close(); onProfile(); }} className="menu-profile flex min-h-13 w-full items-center gap-3 text-left font-medium">
+                <Initial name={account.name} /><span data-clarity-mask="true" className="min-w-0 truncate">{account.name}</span>
+              </button>
+            ) : canSignIn && (
+              <button type="button" onClick={() => void signIn()} className="flex min-h-13 w-full items-center gap-3 text-left font-medium"><GoogleLogo />Sign in with Google</button>
+            )}
             {(plan || suggestions) && <NewTrip className="flex min-h-13 items-center gap-3 font-medium [&>svg]:size-5 [&>svg]:text-brand" />}
             {links.map(([id, label, icon]) => (
               <button key={id} type="button" onClick={() => jump(id)} className="flex min-h-13 w-full items-center gap-3 text-left font-medium">

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { cheapestTrips, FIRST_WISH } from "@/lib/budgetTrips";
 import { savedBudgetTrips } from "@/lib/savedTrips";
+import { TRIP_PLACES } from "@/lib/tripPlaces";
 import { TRIP_CITIES } from "@/lib/weekendCities.mjs";
 import Analytics from "./Analytics";
 import BudgetTrips, { type CityIdea } from "./BudgetTrips";
@@ -9,6 +10,7 @@ import { Scene } from "./DestinationPhoto";
 import Footer from "./Footer";
 import Logo from "./Logo";
 import { PHOTOS } from "./photos";
+import Account from "./Profile";
 import { SharePageButton } from "./ShareButton";
 
 const FOCUS = Object.fromEntries(Object.entries(PHOTOS).map(([place, { focus }]) => [place, focus]));
@@ -36,6 +38,7 @@ export default async function BudgetPage({ city }: { city: string | null }) {
         <div className="flex gap-2">
           <SharePageButton title="Where can we go?" text="Every place our budget takes us to, with what each trip costs." />
           <Link href="/" className="bar-button bar-pill">Plan a trip</Link>
+          <Account places={TRIP_PLACES} />
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">

@@ -5,6 +5,7 @@ import { Scene } from "@/components/DestinationPhoto";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import { PHOTOS } from "@/components/photos";
+import Account from "@/components/Profile";
 import { SharePageButton } from "@/components/ShareButton";
 import TipsNote from "@/components/TipsNote";
 import TripCosts from "@/components/TripCosts";
@@ -13,6 +14,7 @@ import WhatToEat from "@/components/WhatToEat";
 import { photosOf } from "@/lib/photo";
 import { PLACES } from "@/lib/places";
 import { previewOf, savedAbout, savedCityCosts, savedTripCost } from "@/lib/savedTrips";
+import { TRIP_PLACES } from "@/lib/tripPlaces";
 
 /** One page for each place, made when the site is built. */
 export const dynamicParams = false;
@@ -46,6 +48,7 @@ export default async function PlacePage({ params }: PageProps<"/trips/[place]">)
         <div className="flex gap-2">
           <SharePageButton title={`${name} trip cost`} text={`What a trip to ${name} costs, from your city.`} />
           <a href={`/?destination=${place}`} className="bar-button bar-pill">Plan a trip</a>
+          <Account places={TRIP_PLACES} />
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">

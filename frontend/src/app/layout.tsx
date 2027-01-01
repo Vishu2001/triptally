@@ -46,6 +46,8 @@ const { srcSet } = getImageProps({ src: "/scenes/PLACE.jpg", alt: "", fill: true
  * Runs before anything is drawn. A shared link opens a trip, so the start page mustn't show first (Planner.tsx, globals.css),
  * and the trip's own photo (DestinationPhoto.tsx) is fetched right away. So does the link to a vote (VoteView.tsx).
  *
+ * Whoever is signed in has their letter in the corner (ProfileButton in Profile.tsx) from the start.
+ *
  * Until the page's files are all here: when none has arrived for 10 seconds, the connection has probably died. A browser only
  * doubts a connection after 10 silent seconds too, so asking for one small file then makes it check, and replace a dead one.
  * A trip that's still opening gets a Try again button as well.
@@ -59,6 +61,11 @@ const FIRST = `{
       rel: "preload", as: "image", fetchPriority: "high", imageSizes: ${JSON.stringify(SCENE_SIZES)}, imageSrcset: ${JSON.stringify(srcSet)}.replaceAll("PLACE", place),
     }));
   }
+  try {
+    const who = JSON.parse(localStorage.getItem("triptally-account"));
+    page.style.setProperty("--initial", JSON.stringify([...who.name][0].toUpperCase()));
+    page.dataset.account = "";
+  } catch { /* nobody is */ }
   let tapped = 0;
   const timer = setInterval(() => {
     const opening = "link" in page.dataset;

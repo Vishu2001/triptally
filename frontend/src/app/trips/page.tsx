@@ -7,10 +7,12 @@ import { Scene } from "@/components/DestinationPhoto";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import { PHOTOS } from "@/components/photos";
+import Account from "@/components/Profile";
 import { SharePageButton } from "@/components/ShareButton";
 import { KINDS, PLACES, REGIONS } from "@/lib/places";
 import { previewOf, savedTripCost } from "@/lib/savedTrips";
 import { cheapest } from "@/lib/tripCosts";
+import { TRIP_PLACES } from "@/lib/tripPlaces";
 
 const COUNT = Object.keys(PLACES).length;
 const title = "Trips from your city, and what each one costs";
@@ -49,6 +51,7 @@ export default async function TripsPage() {
         <div className="flex gap-2">
           <SharePageButton title="Trips from your city" text={`${COUNT} places, and what a trip to each one costs from your city.`} />
           <Link href="/" className="bar-button bar-pill">Plan a trip</Link>
+          <Account places={TRIP_PLACES} />
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">

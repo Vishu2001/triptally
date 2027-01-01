@@ -16,7 +16,8 @@ async function ask<T = void>(path: string, body?: unknown, method?: "POST" | "DE
   }
 }
 
-type Everything = { name: string; trips: SavedTrip[] };
+type Who = { name: string; email: string | null };
+type Everything = Who & { trips: SavedTrip[] };
 const pollPath = (id: string) => `/api/polls/${encodeURIComponent(id)}`;
 
 export const accountApi = {
@@ -32,7 +33,7 @@ export const accountApi = {
   vote: (id: string, voter: string, name: string, place: string | null) => ask<Poll>(`${pollPath(id)}/votes`, { voter, name, place }),
 
   /** Back from Google (lib/signIn.ts). */
-  signIn: (code: string, verifier: string, nonce: string) => call<{ token: string; name: string }>("/api/sign-in", { code, verifier, nonce }),
+  signIn: (code: string, verifier: string, nonce: string) => call<Who & { token: string }>("/api/sign-in", { code, verifier, nonce }),
 
   signOut: () => ask("/api/sign-out", undefined, "POST"),
 

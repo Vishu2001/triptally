@@ -8,8 +8,10 @@ import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import LongWeekends from "@/components/LongWeekends";
+import Account from "@/components/Profile";
 import { SharePageButton } from "@/components/ShareButton";
 import { daySpan, daysOff, fullDate, listName } from "@/lib/longWeekends";
+import { TRIP_PLACES } from "@/lib/tripPlaces";
 import type { LongWeekends as Answer } from "@/lib/types";
 
 const title = "Long weekends 2027: where to go, and what it costs";
@@ -48,6 +50,7 @@ export default async function LongWeekendsPage() {
         <div className="flex gap-2">
           <SharePageButton title="Long weekends 2027" text="Every long weekend of 2027, with trips from your city and what they cost." />
           <Link href="/" className="bar-button bar-pill">Plan a trip</Link>
+          <Account places={TRIP_PLACES} />
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">

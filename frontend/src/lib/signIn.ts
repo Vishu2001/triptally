@@ -36,7 +36,7 @@ export async function signIn(back = window.location.pathname + window.location.s
   errand.set({ back, state, nonce, verifier });
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
   window.location.assign(`https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
-    client_id: CLIENT, redirect_uri: window.location.origin + RETURN_PAGE, response_type: "code", scope: "openid profile",
+    client_id: CLIENT, redirect_uri: window.location.origin + RETURN_PAGE, response_type: "code", scope: "openid profile email",
     state, nonce, code_challenge: letters(new Uint8Array(hash)), code_challenge_method: "S256",
   })}`);
 }

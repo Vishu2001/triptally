@@ -13,12 +13,14 @@ import { perWho } from "@/lib/party";
 import { startPicking, stopPicking } from "@/lib/picks";
 import { invitation, news, openWhatsApp, pollLink, remember, standing, takeTapped, tripLink, useMyVotes, verdict } from "@/lib/polls";
 import { signOut } from "@/lib/signIn";
+import type { TripPlaces } from "@/lib/tripPlaces";
 import type { Poll } from "@/lib/types";
 import Analytics from "./Analytics";
 import Ballot from "./Ballot";
 import DestinationPhoto, { Scene } from "./DestinationPhoto";
 import Footer from "./Footer";
 import Logo from "./Logo";
+import Account from "./Profile";
 import { SharePageButton, useShare } from "./ShareButton";
 import { Counting } from "./Tally";
 import TripTitle from "./TripTitle";
@@ -32,11 +34,12 @@ const score = (its: number, all: number) => `with ${its < all ? `${its} of ${all
 
 // "Where should we go?" (app/vote). With a poll's link it's that poll: its places, and who'd like which. Without one it says
 // how it works. A caravan stands at the top until everyone has voted; then the place that won takes over, photo and name.
-export default function VoteView({ example, focus }: {
+export default function VoteView({ example, focus, tripPlaces }: {
   /** A poll to try, on the page without a link. null: the site was built without prices. */
   example: Poll | null;
   /** Which part of each place's photo to show. */
   focus: Record<string, string>;
+  tripPlaces: TripPlaces;
 }) {
   const [poll, setPoll] = useState<Poll | null>(null);
   /** What the link led to; null until it's known. */
@@ -72,8 +75,9 @@ export default function VoteView({ example, focus }: {
   const votes = useMyVotes(), mine = id ? votes[id] : undefined, account = useAccount();
   // A vote this phone gave before they signed in still counts as theirs. The next one takes its place.
   const before = mine?.place && poll?.votes.some((v) => v.place === mine.place && v.name === mine.name) ? mine : null;
-  const picked = poll?.mine ?? before?.place ?? null;
-  const name = (poll?.mine ? null : before?.name) ?? account?.name ?? mine?.name ?? Object.values(votes).filter((v) => v.name).sort((a, b) => b.at - a.at)[0]?.name ?? "";
+  // Signed out, the account's vote is a friend's. An answer that was on its way may still call it theirs.
+  const own = account ? poll?.mine : null, picked = own ?? before?.place ?? null;
+  const name = (own ? null : before?.name) ?? account?.name ?? mine?.name ?? Object.values(votes).filter((v) => v.name).sort((a, b) => b.at - a.at)[0]?.name ?? "";
   const { ahead, most, over } = poll ? standing(poll) : { ahead: [], most: 0, over: false };
   const won = over ? ahead[0] : null, revealed = won !== null && look === won.destination;
 
@@ -144,13 +148,6 @@ export default function VoteView({ example, focus }: {
     track("vote", { place: poll.trips.find((t) => t.destination === place)?.name ?? "none" });
   }
 
-  /** Someone else has the phone now. The vote stays, as a friend's. */
-  function leave() {
-    voted.current++; // an answer on its way still says it's theirs
-    signOut();
-    setPoll(poll && { ...poll, mine: null });
-  }
-
   const given = poll?.votes.length ?? 0, now = poll && news(poll), tie = now?.headline.endsWith(" each");
   const line = poll ? `${poll.people === 1 ? "A trip" : `For ${poll.people} friends`}, from ${poll.from}` : "Let your friends vote.";
   /** Nobody else has voted: it hasn't been sent yet. */
@@ -167,6 +164,7 @@ export default function VoteView({ example, focus }: {
         <div className="flex gap-2">
           <SharePageButton title="Where should we go?" text={poll ? invitation(poll) : "Pick a few places, and let your friends vote."} />
           <Link href="/" prefetch={false} className="bar-button bar-pill">Plan a trip</Link>
+          <Account places={tripPlaces} />
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1480px] px-3 pb-10 sm:px-5 lg:px-10">
@@ -207,7 +205,7 @@ export default function VoteView({ example, focus }: {
             <Ballot poll={poll} picked={picked} name={name} asks={!account} tapped={tapped} focus={focus} onVote={vote} />
             {account && (
               <p className="vote-who" data-clarity-mask="true">
-                You vote as {account.name}. <button type="button" onClick={leave} className="text-button">Not you? Sign out</button>
+                You vote as {account.name}. <button type="button" onClick={signOut} className="text-button">Not you? Sign out</button>
               </p>
             )}
             {picked && !fresh && !won && (

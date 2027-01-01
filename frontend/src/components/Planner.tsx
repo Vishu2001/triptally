@@ -20,12 +20,14 @@ import { startToUrl } from "@/lib/start";
 import { DELHI } from "@/lib/starts";
 import { townFromUrl, type Town } from "@/lib/towns";
 import { planToUrl } from "@/lib/tripCosts";
+import { TRIP_PLACES } from "@/lib/tripPlaces";
 import { CITY_PREFIX, HERE, MAX_PEOPLE, TOWN, type Catalog, type ExtraPlace, type Mode, type Plan, type PlanEdits, type Suggestion, type TripForm } from "@/lib/types";
 import MobileNav from "./MobileNav";
 import NewTrip from "./NewTrip";
 import Planning, { PLANNING_TIME } from "./Planning";
 import PlannerForm, { type LocationStatus } from "./PlannerForm";
 import { PHOTOS } from "./photos";
+import { openProfile, Profile, ProfileButton } from "./Profile";
 import StartHere from "./StartHere";
 import type { StartList } from "./StartPicker";
 import Suggestions from "./Suggestions";
@@ -169,6 +171,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
   const [planning, setPlanning] = useState<TripForm | null>(null);
   const [error, setError] = useState("");
   const errorRef = useRef<HTMLDivElement>(null);
+  const profile = useRef<HTMLDialogElement>(null);
   // The form the result on screen was calculated for, and a counter so only the latest request wins.
   const plannedFor = useRef("");
   const latestRequest = useRef(0);
@@ -456,7 +459,8 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
   return (
     <>
       <MobileNav plan={planning ? null : plan} option={planning ? undefined : option} folded={folded}
-        busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} />
+        busy={busy || !!error} suggestions={result?.kind === "suggestions"} onEdit={edit} onProfile={() => openProfile(profile)} />
+      <Profile box={profile} places={TRIP_PLACES} onOpen={openTrip} />
       <p role="status" className="sr-only">{news}</p>
       {/* Until the last trip is in the form, taps made before the page ran have to wait (EarlyTaps.tsx). */}
       <div className="trip-grid" data-filling={opened ? undefined : ""}>
@@ -470,6 +474,7 @@ export default function Planner({ saved, look, bare, onDestinationChange, onOpen
                 <YourTripsPill className="bar-button bar-pill" onJump={() => document.getElementById("your-trips")?.scrollIntoView({ block: "start", behavior: smoothly() })} />
               </>
             )}
+          <ProfileButton onClick={() => openProfile(profile)} className="max-lg:hidden!" />
         </div>
 
         <div ref={side} className="trip-side max-lg:contents">

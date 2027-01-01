@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <div className="mt-3 w-fit lg:mt-5"><Logo /></div>
       <h1 className="mt-10 -ml-[0.065em] text-5xl lg:mt-14 lg:text-7xl">Privacy</h1>
       <p className="mt-4 mb-10 max-w-[60ch] text-lg">
-        Everything here works without an account, and we never ask for your email or phone number. We don&rsquo;t sell data or show ads.
+        Everything here works without an account, and we never ask for your phone number. We don&rsquo;t sell data or show ads.
       </p>
 
       <Part title="Your trip">
@@ -45,17 +45,22 @@ export default function PrivacyPage() {
 
       <Part title="Signing in with Google">
         <p>
-          Google sends us your name, a link to your photo and a number that stands for your Google account. We keep the number and your
-          first name, and nothing else of it. We use them only to recognise you and to show your friends who voted. They&rsquo;re kept in
-          our database at Neon and in its backups at Oracle, and nobody else gets them. We never see your password or your email address.
+          Google sends us your name, your email address, a link to your photo and a number that stands for your Google account. We keep
+          the number, your first name and your email address, and nothing else of it. We never see your password.
+        </p>
+        <p>
+          The number tells us that it&rsquo;s you, and your first name shows your friends who voted. Your email address shows you which
+          account you&rsquo;re signed in with. Nobody else on the site can see it, and we don&rsquo;t send ads or newsletters to it. All
+          three are kept in our database at Neon and in its backups at Oracle, and nobody else gets them.
         </p>
         <p>
           Your account also keeps your last trip to each place, and which polls you started or voted in, so you find them on all your
           devices. Each device stays signed in for a year, or until you sign out.
         </p>
         <p>
-          &ldquo;Delete my account&rdquo;, below your trips, deletes all of that, and your votes. The polls you started stay for your
-          friends until their 90 days are over. Two weeks later it&rsquo;s gone from our backups too.
+          The round button with your first letter, at the top of the page, opens your profile. &ldquo;Delete my account&rdquo; in there
+          deletes all of that, and your votes. The polls you started stay for your friends until their 90 days are over. Two weeks later
+          it&rsquo;s gone from our backups too.
         </p>
       </Part>
 
