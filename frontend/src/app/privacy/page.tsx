@@ -46,7 +46,8 @@ export default function PrivacyPage() {
       <Part title="Signing in with Google">
         <p>
           Google sends us your name, a link to your photo and a number that stands for your Google account. We keep the number and your
-          first name, and nothing else of it. We never see your password or your email address.
+          first name, and nothing else of it. We use them only to recognise you and to show your friends who voted. They&rsquo;re kept in
+          our database at Neon and in its backups at Oracle, and nobody else gets them. We never see your password or your email address.
         </p>
         <p>
           Your account also keeps your last trip to each place, and which polls you started or voted in, so you find them on all your
@@ -112,7 +113,7 @@ export default function PrivacyPage() {
           <a href="https://github.com/Vishu2001/triptally/issues" target="_blank" rel="noopener noreferrer" className={LINK}>Ask on GitHub</a>.
           Questions there are public, so please don&rsquo;t include anything private.
         </p>
-        <p className="text-sm">Last changed on 29 December 2026.</p>
+        <p className="text-sm">Last changed on 1 January 2027.</p>
       </Part>
 
       <div className="border-t border-line pt-8"><Link href="/" className="btn">Plan a trip</Link></div>
